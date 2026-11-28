@@ -62,3 +62,5 @@ tools/external/OpenMontage/.venv/
 tools/external/OpenMontage/node_modules/
 tools/external/OpenMontage/.env
 tools/external/OpenMontage/projects/
+projects/2026-11-28-kambal-3d/node_modules
+projects/2026-11-28-kambal-3d/out/
