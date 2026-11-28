@@ -102,7 +102,11 @@ fi
 
 log "Lemo-Opuscar (99 code-made film styles) + OpenMontage (agentic video pipelines)"
 LO="$ROOT/tools/external/lemo-opuscar"; OM="$ROOT/tools/external/OpenMontage"
-LEMO_OPUSCAR_HOME="$LO" sh "$LO/plugin/skills/lemo-opuscar/scripts/setup.sh" deps voice music 2>&1 | tail -2   # needs ffmpeg 7+ for some steps (system has 6.1)
+if ! /usr/local/bin/ffmpeg -version 2>/dev/null | head -1 | grep -q "ffmpeg version N-\|ffmpeg version [7-9]"; then   # Opuscar needs ffmpeg 7+ (Ubuntu ships 6.1); user approved the BtbN build, 2026-11-28
+  F=$(mktemp -d); curl -fsSL -o "$F/ff.tar.xz" https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linux64-gpl.tar.xz \
+    && tar -xJf "$F/ff.tar.xz" -C "$F" --wildcards '*/bin/ffmpeg' '*/bin/ffprobe' && cp "$F"/*/bin/ffmpeg "$F"/*/bin/ffprobe /usr/local/bin/ && echo "ffmpeg 7+ installed"; rm -rf "$F"
+fi
+LEMO_OPUSCAR_HOME="$LO" sh "$LO/plugin/skills/lemo-opuscar/scripts/setup.sh" deps voice music 2>&1 | tail -2
 if [ -x "$OM/.venv/bin/python" ]; then echo "OpenMontage ready"; else (cd "$OM" && make setup >/dev/null 2>&1 && echo "OpenMontage installed"); fi
 
 log "FaceFusion (face swap)"

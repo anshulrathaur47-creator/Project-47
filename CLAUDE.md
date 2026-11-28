@@ -72,7 +72,7 @@ Learned from past feedback. Follow these unless the user says otherwise.
     - Their transcription falls back to local Whisper when there is no Groq key.
   - Use local Whisper instead of Groq or ElevenLabs keys.
   - See `tools/README.md`.
-- **Lemo-Opuscar** (`tools/external/lemo-opuscar`, skill `lemo-opuscar`): 99 film styles made fully in code (watercolor, ukiyo-e, oil paint, satellite briefing, teardown…). Library home is set by `LEMO_OPUSCAR_HOME` in `.claude/settings.json`. Core, voice and music packages installed. Needs ffmpeg 7+; the system has 6.1 (a static ffmpeg 7 download was not allowed here yet).
+- **Lemo-Opuscar** (`tools/external/lemo-opuscar`, skill `lemo-opuscar`): 99 film styles made fully in code (watercolor, ukiyo-e, oil paint, satellite briefing, teardown…). Library home is set by `LEMO_OPUSCAR_HOME` in `.claude/settings.json`. Core, voice and music packages installed. Needs ffmpeg 7+: a BtbN static build is installed in `/usr/local/bin` (user approved, 2026-11-28; `tools/setup.sh` reinstalls it), ahead of Ubuntu's 6.1.
 - **OpenMontage** (`tools/external/OpenMontage`, skill `openmontage`): agentic video production with 12 pipelines. `make setup` done; API keys in its `.env` are empty, so only free/local providers work.
 - **`spotify-lyric-reel`** (our own, in `tools/spotify-lyric-reel/`): a music-player "Spotify theme" lyric reel.
   - Now-playing card and lyrics that scroll and glow word by word.
