@@ -100,6 +100,11 @@ else
   ls -d "$AK"/models/sherpa-onnx-nemo-parakeet* >/dev/null 2>&1 || (curl -fsSL -o "$AK/models/p.tar.bz2" https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8.tar.bz2 && cd "$AK/models" && tar xjf p.tar.bz2 && rm p.tar.bz2)
 fi
 
+log "Lemo-Opuscar (99 code-made film styles) + OpenMontage (agentic video pipelines)"
+LO="$ROOT/tools/external/lemo-opuscar"; OM="$ROOT/tools/external/OpenMontage"
+LEMO_OPUSCAR_HOME="$LO" sh "$LO/plugin/skills/lemo-opuscar/scripts/setup.sh" deps voice music 2>&1 | tail -2   # needs ffmpeg 7+ for some steps (system has 6.1)
+if [ -x "$OM/.venv/bin/python" ]; then echo "OpenMontage ready"; else (cd "$OM" && make setup >/dev/null 2>&1 && echo "OpenMontage installed"); fi
+
 log "FaceFusion (face swap)"
 FF="$ROOT/tools/external/facefusion"
 if [ -x "$FF/.venv/bin/python" ]; then echo "already installed"

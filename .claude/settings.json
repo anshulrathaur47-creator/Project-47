@@ -1,7 +1,8 @@
 {
   "env": {
     "REMOTION_BROWSER": "/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell",
-    "HYPERFRAMES_BROWSER_PATH": "/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
+    "HYPERFRAMES_BROWSER_PATH": "/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell",
+    "LEMO_OPUSCAR_HOME": "/home/user/Project-47/tools/external/lemo-opuscar"
   },
   "hooks": {
     "UserPromptSubmit": [

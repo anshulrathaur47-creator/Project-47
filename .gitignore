@@ -53,3 +53,12 @@ projects/*/stills/
 projects/*/_render.mp4
 projects/2026-11-28-chakki-3d/node_modules
 projects/2026-11-28-chakki-3d/out/
+tools/external/lemo-opuscar/.venv/
+tools/external/lemo-opuscar/node_modules/
+tools/external/lemo-opuscar/core/tts/*.onnx
+tools/external/lemo-opuscar/core/tts/*.bin
+tools/external/lemo-opuscar/films/
+tools/external/OpenMontage/.venv/
+tools/external/OpenMontage/node_modules/
+tools/external/OpenMontage/.env
+tools/external/OpenMontage/projects/

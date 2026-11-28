@@ -16,3 +16,5 @@ Cloned from GitHub on 2026-11-24 (shallow), `.git` removed, showcase videos over
 | https://github.com/myceldigital/remotion-claude-skill | f1a03cc |
 | https://github.com/JonnyBurger/remotion-wrapped | a48fe5b |
 | https://github.com/facefusion/facefusion | decc6c9 |
+| https://github.com/lemomo-ai/lemo-opuscar | 439b98a (2026-11-28) |
+| https://github.com/OpenMontageInc/OpenMontage | 2e003e6 (2026-11-28) |
