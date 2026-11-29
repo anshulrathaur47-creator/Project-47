@@ -8,6 +8,8 @@ Newest first. Working copies used in a reel also live in `assets/`, `references/
 | 2026-11-29 | [Mere_Humsafar_Original_Score_Female_Version_5FU5j_DvZPg.mp3](2026-11-29/Mere_Humsafar_Original_Score_Female_Version_5FU5j_DvZPg.mp3) | audio | 5.8 MB |
 | 2026-11-29 | [ReelAudio-14106.mp3](2026-11-29/ReelAudio-14106.mp3) | audio | 1.9 MB |
 | 2026-11-29 | [ReelAudio-14106_hin.txt](2026-11-29/ReelAudio-14106_hin.txt) | text | 0.0 MB |
+| 2026-11-29 | [ReelAudio-19355.mp3](2026-11-29/ReelAudio-19355.mp3) | audio | 1.4 MB |
+| 2026-11-29 | [ReelAudio-19355_hin.txt](2026-11-29/ReelAudio-19355_hin.txt) | text | 0.0 MB |
 | 2026-11-29 | [ReelAudio-30424.mp3](2026-11-29/ReelAudio-30424.mp3) | audio | 1.1 MB |
 | 2026-11-29 | [ReelAudio-30424_hin.txt](2026-11-29/ReelAudio-30424_hin.txt) | text | 0.0 MB |
 | 2026-11-28 | [ReelAudio-21913.mp3](2026-11-28/ReelAudio-21913.mp3) | audio | 2.0 MB |
