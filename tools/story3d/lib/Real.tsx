@@ -170,7 +170,7 @@ export const CAP_COLORS = ["#b8242a", "#2a4a9a", "#2a7a3a", "#d8a820", "#e8e4d8"
 export type HLook = {
   skin: string; hair: string; hairStyle: "short" | "bun" | "kid" | "kidgirl" | "bald" | "bob";
   top: string; topStyle: "kurta" | "blouse" | "shirt" | "frock"; bottom: string; bottomStyle: "dhoti" | "saree" | "shorts" | "pants";
-  pallu?: string; stubble?: string; moustache?: string; beard?: string; glasses?: string; vest?: string; cap?: string; chappal?: "torn" | "plain"; worn?: number; bindi?: boolean; lip?: string; turban?: string;
+  pallu?: string; stubble?: string; moustache?: string; beard?: string; glasses?: string; vest?: string; lion?: "lion" | "lioness"; mane?: string; fur?: string; shades?: boolean; chain?: string; cap?: string; chappal?: "torn" | "plain"; worn?: number; bindi?: boolean; lip?: string; turban?: string;
 };
 export type HPose = {
   walk: number; phase: number; armL: [number, number]; armR: [number, number]; elbowL: number; elbowR: number;
@@ -181,7 +181,54 @@ export type HPose = {
 export const hRest = (): HPose => ({ walk: 0, phase: 0, armL: [0, 0.1], armR: [0, -0.1], elbowL: -0.15, elbowR: -0.15, headYaw: 0, headPitch: 0, headRoll: 0,
   spine: 0, sit: 0, eyes: 1, brow: 0, anger: 0, mouth: 0, smile: 0.1, tear: 0, lookX: 0, lookY: 0, capOnHead: true });
 
+// an anthropomorphic lion head (look.lion), same origin and scale as the human head
+const LionHead: React.FC<{ look: HLook; p: HPose }> = ({ look, p }) => {
+  const fur = furMat(look.fur ?? "#efe6d2"), mane = furMat(look.mane ?? "#e8dcbc"), light = furMat("#faf5ec");
+  const lid = (open: number) => lerp(1.62, -0.38, clamp(open));
+  const browC = plainMat("#a89878", 0.9);
+  return (
+    <group scale={1.18}>
+      {look.lion !== "lioness" ? <>
+        <M g={GEO.sphere} m={mane} p={[0, -0.02, -0.07]} s={[0.15, 0.17, 0.11]} />
+        {Array.from({ length: 42 }, (_, k) => { const layer = k % 3; const a = (k / 42) * Math.PI * 2 + layer * 0.07; const r = 0.11 + layer * 0.028 + 0.008 * Math.sin(k * 3.1);
+          return <mesh key={"mn" + k} position={[Math.cos(a) * r, Math.sin(a) * r * 1.06 - 0.02, -0.02 - layer * 0.028]} rotation={[-0.35 * layer, 0, a - Math.PI / 2]} scale={[0.042 + 0.006 * layer, 0.085 + 0.012 * Math.sin(k * 1.7), 0.04]} material={layer === 1 ? furMat(look.mane ?? "#e8dcbc") : mane} castShadow>
+            <sphereGeometry args={[1, 10, 8]} /></mesh>; })}
+        <mesh position={[0, -0.14, 0.03]} rotation={[Math.PI, 0, 0]} material={mane} castShadow><coneGeometry args={[0.06, 0.1, 8]} /></mesh>
+      </> : null}
+      <M g={GEO.sphere} m={fur} s={[0.1, 0.112, 0.105]} />
+      {[-1, 1].map((s) => <group key={"ear" + s} position={[s * 0.082, 0.098, -0.005]}><M g={GEO.sphere} m={fur} s={[0.03, 0.032, 0.016]} /><M g={GEO.sphere} m={plainMat("#7a6050", 0.9)} p={[0, 0, 0.008]} s={[0.017, 0.019, 0.008]} shadow={false} /></group>)}
+      {/* muzzle, bridge, nose */}
+      <M g={GEO.sphere} m={fur} p={[0, 0.018, 0.088]} s={[0.032, 0.055, 0.035]} />
+      <M g={GEO.sphere} m={light} p={[0, -0.05, 0.083]} s={[0.064, 0.047, 0.055]} />
+      {[-1, 1].map((s) => <M key={"lip" + s} g={GEO.sphere} m={light} p={[s * 0.022, -0.06, 0.112]} s={[0.03, 0.022, 0.022]} />)}
+      {[-1, 1].map((s) => [0, 1, 2].map((k) => <M key={`wh${s}${k}`} g={GEO.sphereLo} m={basicMat("#5a4a3a")} p={[s * (0.022 + k * 0.009), -0.052 - k * 0.004, 0.13]} s={0.0024} shadow={false} />))}
+      <M g={GEO.sphere} m={plainMat("#8a5a4a", 0.45)} p={[0, -0.018, 0.122]} s={[0.019, 0.013, 0.012]} />
+      {/* eyes */}
+      {[-1, 1].map((s) => (
+        <group key={"e" + s} position={[s * 0.042, 0.03, 0.09]}>
+          <M g={GEO.sphereLo} m={plainMat("#c89030", 0.2)} s={0.016} shadow={false} />
+          <M g={GEO.sphereLo} m={basicMat("#050302")} p={[p.lookX * 0.004, p.lookY * 0.004, 0.012]} s={[0.0075, 0.0085, 0.004]} shadow={false} />
+          <M g={GEO.sphereLo} m={basicMat("#ffffff")} p={[-0.004, 0.004, 0.015]} s={0.0024} shadow={false} />
+          <M g={GEO.lidTop} m={fur} r={[lid(p.eyes), 0, 0]} s={0.0175} shadow={false} />
+          {p.tear > 0 ? <M g={GEO.box} m={mat("tear", () => std({ color: "#d8e8f0", roughness: 0.02, metalness: 0.1, transparent: true, opacity: 0.55 }))} p={[s * 0.004, -0.014 - 0.03 * p.tear, 0.012 - 0.006 * p.tear]} r={[0.25, 0, 0]} s={[0.004, 0.06 * p.tear, 0.002]} shadow={false} /> : null}
+          <M g={GEO.box} m={browC} p={[0, 0.026 + p.brow * 0.004 - p.anger * 0.005, 0.01]} r={[0, 0, s * (0.38 * p.anger - 0.45 * p.brow)]} s={[0.032, 0.006, 0.008]} shadow={false} />
+        </group>
+      ))}
+      {/* mouth */}
+      {p.mouth > 0.08 ? <M g={GEO.sphereLo} m={basicMat("#3a1414")} p={[0, -0.084, 0.108]} s={[0.022, 0.006 + 0.018 * p.mouth, 0.01]} shadow={false} />
+        : <M g={GEO.arc} m={plainMat("#6a4a40", 0.8)} p={[0, -0.08 - (p.smile >= 0 ? 0.006 : -0.004) * Math.abs(p.smile), 0.112]} r={[0, 0, p.smile >= 0 ? Math.PI : 0]} s={[0.022, 0.006 + 0.01 * Math.abs(p.smile), 0.01]} shadow={false} />}
+      {/* sunglasses */}
+      {look.shades ? <group position={[0, 0.032, 0.11]}>
+        {[-1, 1].map((s) => <mesh key={"ln" + s} position={[s * 0.042, 0, 0]} scale={[0.032, 0.022, 0.006]}><sphereGeometry args={[1, 16, 10]} /><meshStandardMaterial color="#0a0a0c" roughness={0.05} metalness={0.6} /></mesh>)}
+        <mesh position={[0, 0.006, 0]}><boxGeometry args={[0.03, 0.004, 0.004]} /><meshStandardMaterial color="#d8a830" metalness={0.8} roughness={0.25} /></mesh>
+        {[-1, 1].map((s) => <mesh key={"tp" + s} position={[s * 0.078, 0.004, -0.05]} rotation={[0, s * 0.2, 0]}><boxGeometry args={[0.003, 0.004, 0.1]} /><meshStandardMaterial color="#d8a830" metalness={0.8} roughness={0.25} /></mesh>)}
+      </group> : null}
+    </group>
+  );
+};
+
 const HeadR: React.FC<{ look: HLook; p: HPose }> = ({ look, p }) => {
+  if (look.lion) return <LionHead look={look} p={p} />;
   const sk = skinMat(look.skin);
   const lip = plainMat(look.lip ?? "#6e3a32", 0.5);
   const lid = (open: number) => lerp(1.62, -0.38, clamp(open));
@@ -315,6 +362,10 @@ export const Human: React.FC<{ look: HLook; p: HPose }> = ({ look, p }) => {
         <group rotation={[p.spine, 0, 0]}>
           <M g={GEO.capsule} m={top} p={[0, 0.17, 0]} s={[0.135, 0.09, 0.095]} />
           <M g={GEO.sphere} m={top} p={[0, 0.36, 0]} s={[0.172, 0.2, 0.108]} />
+          {look.chain ? <>
+            <mesh position={[0, 0.47, 0.035]} rotation={[Math.PI / 2 - 0.55, 0, 0]}><torusGeometry args={[0.085, 0.007, 8, 30]} /><meshStandardMaterial color={look.chain} metalness={0.85} roughness={0.25} /></mesh>
+            <mesh position={[0, 0.39, 0.124]} rotation={[Math.PI / 2 - 0.25, 0, 0]}><cylinderGeometry args={[0.028, 0.028, 0.008, 20]} /><meshStandardMaterial color={look.chain} metalness={0.85} roughness={0.25} /></mesh>
+          </> : null}
           {look.vest ? <>
             <M g={GEO.sphere} m={clothMat(look.vest)} p={[0, 0.355, 0]} s={[0.18, 0.205, 0.114]} />
             <M g={GEO.capsule} m={clothMat(look.vest)} p={[0, 0.2, 0]} s={[0.142, 0.09, 0.1]} />

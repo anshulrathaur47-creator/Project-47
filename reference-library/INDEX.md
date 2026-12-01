@@ -9,9 +9,12 @@ Newest first. Working copies used in a reel also live in `assets/`, `references/
 | 2026-12-01 | [ReelAudio-28594_hin.txt](2026-12-01/ReelAudio-28594_hin.txt) | text | 0.0 MB |
 | 2026-12-01 | [ReelAudio-58667.mp3](2026-12-01/ReelAudio-58667.mp3) | audio | 1.1 MB |
 | 2026-12-01 | [ReelAudio-58667_hin.txt](2026-12-01/ReelAudio-58667_hin.txt) | text | 0.0 MB |
+| 2026-12-01 | [image.jpg](2026-12-01/image.jpg) | image | 0.5 MB |
 | 2026-12-01 | [reel-DgXjGKCMSiq.mp3](2026-12-01/reel-DgXjGKCMSiq.mp3) | audio | 0.2 MB |
 | 2026-12-01 | [reel-DgZUZAtusgX.mp3](2026-12-01/reel-DgZUZAtusgX.mp3) | audio | 1.8 MB |
 | 2026-12-01 | [reel-DgZUZAtusgX_hin.txt](2026-12-01/reel-DgZUZAtusgX_hin.txt) | text | 0.0 MB |
+| 2026-12-01 | [reel-DgagO-FhWIS-lyrics.txt](2026-12-01/reel-DgagO-FhWIS-lyrics.txt) | text | 0.0 MB |
+| 2026-12-01 | [reel-DgagO-FhWIS.mp3](2026-12-01/reel-DgagO-FhWIS.mp3) | audio | 1.8 MB |
 | 2026-11-30 | [ReelAudio-54950.mp3](2026-11-30/ReelAudio-54950.mp3) | audio | 0.7 MB |
 | 2026-11-30 | [ReelAudio-54950_hin.txt](2026-11-30/ReelAudio-54950_hin.txt) | text | 0.0 MB |
 | 2026-11-30 | [ReelAudio-93871.mp3](2026-11-30/ReelAudio-93871.mp3) | audio | 1.1 MB |
