@@ -106,6 +106,15 @@ The kit used for every 3D story reel since Nov 2026: Remotion, @remotion/three a
   - `gradeFilter(grade, frame)` for the CSS filter of the 3D layer.
   - `layerTransform(frame, grade, rewind, shake)`.
 
+## Saved casts (`lib/Characters.tsx`)
+- **Dholakpur-style kids** (our designs, not copies), from `projects/2026-12-01-kaliya-3d`. For their village akhada set, the cot, the gada and the garlanded photo, grep that reel.
+  - `KALIYA`: a chubby wrestler, scale [0.84, 0.7, 0.84]
+  - `BHEEM`
+  - `KALIYA_BABA`
+  - `DHOLAKPUR_KIDS`
+- **Cartoon leaders:** `LEADER_A` and `LEADER_B`, from the Dost Zone reel.
+- Each cast is `{look, scale}`. Render it as `<group scale={c.scale}><Human look={c.look} p={pose} /></group>`, and pass `s: c.scale[1]` to `headOf`.
+
 ## Animal and prop models (each origin on the ground, facing +z)
 | File | Export | Size / scale | Pose fields (rest fn) |
 |---|---|---|---|
