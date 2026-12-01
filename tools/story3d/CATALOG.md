@@ -69,10 +69,10 @@ The kit used for every 3D story reel since Nov 2026: Remotion, @remotion/three a
 - **Human `{look: HLook, p: HPose}`:** about 1.75 m, origin at the feet.
   - HLook:
     - skin, hair
-    - `hairStyle`: short, bun, kid, kidgirl, bald
+    - `hairStyle`: short, bun, kid, kidgirl, bald, bob (shoulder-length)
     - top, `topStyle`: kurta, blouse, shirt, frock
     - bottom, `bottomStyle`: dhoti, saree, shorts, pants
-    - optional: pallu, stubble, moustache, cap, turban, chappal, worn, bindi, lip
+    - optional: pallu, stubble, moustache, beard, glasses, vest (sleeveless jacket), cap, turban, chappal, worn, bindi, lip
   - HPose (`hRest()`):
     - walk, phase, armL/armR, elbowL/R
     - headYaw/Pitch/Roll, spine, sit (0..1)
