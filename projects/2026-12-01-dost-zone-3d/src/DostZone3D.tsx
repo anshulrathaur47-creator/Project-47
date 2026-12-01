@@ -6,7 +6,7 @@ import { HLook, Human, clamp, hRest, lerp, seg, woodTex } from "./Real";
 import { Heart, heartGeo } from "./Croc";
 import { Act, Blob, Cam, CameraRig, Grade, OutdoorLight, Overlay, River, Sub, Tree, V, add, faceCam, gradeFilter, headOf, layerTransform, lerp3, rotY, yawTo } from "./Stage";
 
-// ReelAudio-58667: a friendship he mistook for love. Generic, made-up characters (no lookalikes of the real people named in the audio).
+// ReelAudio-58667: a friendship he mistook for love. Cartoon caricatures of the two leaders named in the audio (user request): white beard, glasses, kurta + jacket; blonde bob, navy blazer.
 export const DURATION = 2149;
 const FPS = 30;
 const END = DURATION / FPS;
@@ -48,8 +48,8 @@ const BENCH: V = [0.9, 0, 1.4];
 const HE0: V = [0.0, 0, 0.25], SHE0: V = [0.65, 0, 0.25];
 const PARTNER_IN: V = [-3.2, 0, 3.4], MEET: V = [2.4, 0, 0.9];
 
-const HE: HLook = { skin: "#b48058", hair: "#1a120c", hairStyle: "short", top: "#3a6aa8", topStyle: "shirt", bottom: "#c8b898", bottomStyle: "pants", stubble: "#2a1c14", chappal: "plain" };
-const SHE: HLook = { skin: "#e6c0a0", hair: "#c89a50", hairStyle: "bun", top: "#c83a52", topStyle: "blouse", bottom: "#1e2230", bottomStyle: "pants", lip: "#b04a52", chappal: "plain" };
+const HE: HLook = { skin: "#c08a62", hair: "#e8e6e0", hairStyle: "short", top: "#f2eee4", topStyle: "kurta", bottom: "#f2eee4", bottomStyle: "pants", beard: "#eceae4", moustache: "#eceae4", glasses: "#b8a070", vest: "#c8a060", chappal: "plain" };
+const SHE: HLook = { skin: "#f0d0b8", hair: "#e0c070", hairStyle: "bob", top: "#1e2a4a", topStyle: "shirt", bottom: "#1e2a4a", bottomStyle: "pants", lip: "#c05a62", chappal: "plain" };
 const PARTNER: HLook = { skin: "#d8b090", hair: "#3a2a1a", hairStyle: "short", top: "#6a6e78", topStyle: "shirt", bottom: "#2a2e3a", bottomStyle: "pants", stubble: "#3a2a1a", chappal: "plain" };
 
 // a phone in the hand

@@ -4,7 +4,7 @@
 - Timings come from Whisper; 34–46 s was re-transcribed in windows.
 - All timings are estimates.
 
-**Decision:** the audio names real public figures and tells an invented romance about them.
+**Characters (user request):** cartoon caricatures of the two leaders named in the audio. He has a white beard and hair, glasses, a white kurta and a beige sleeveless jacket. She has a blonde bob and a navy blazer and trousers. Her partner is a generic man in a grey shirt.
 - The 3D characters are generic, made-up people: a young man (blue shirt, stubble), a young woman (red top, blonde bun) and her partner (grey shirt).
 - They are not lookalikes. The audio and subtitles are used as given.
 

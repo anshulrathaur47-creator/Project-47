@@ -168,9 +168,9 @@ export const CAP_COLORS = ["#b8242a", "#2a4a9a", "#2a7a3a", "#d8a820", "#e8e4d8"
 
 // ------------------------------------------------------------------ human
 export type HLook = {
-  skin: string; hair: string; hairStyle: "short" | "bun" | "kid" | "kidgirl" | "bald";
+  skin: string; hair: string; hairStyle: "short" | "bun" | "kid" | "kidgirl" | "bald" | "bob";
   top: string; topStyle: "kurta" | "blouse" | "shirt" | "frock"; bottom: string; bottomStyle: "dhoti" | "saree" | "shorts" | "pants";
-  pallu?: string; stubble?: string; moustache?: string; cap?: string; chappal?: "torn" | "plain"; worn?: number; bindi?: boolean; lip?: string; turban?: string;
+  pallu?: string; stubble?: string; moustache?: string; beard?: string; glasses?: string; vest?: string; cap?: string; chappal?: "torn" | "plain"; worn?: number; bindi?: boolean; lip?: string; turban?: string;
 };
 export type HPose = {
   walk: number; phase: number; armL: [number, number]; armR: [number, number]; elbowL: number; elbowR: number;
@@ -224,6 +224,21 @@ const HeadR: React.FC<{ look: HLook; p: HPose }> = ({ look, p }) => {
       {look.hairStyle === "bun" ? <M g={GEO.sphere} m={furMat(look.hair)} p={[0, 0.0, -0.13]} s={[0.05, 0.045, 0.045]} /> : null}
       {look.hairStyle === "kidgirl" ? [-1, 1].map((s) => <M key={s} g={GEO.capsule} m={furMat(look.hair)} p={[s * 0.09, -0.08, -0.06]} s={[0.022, 0.06, 0.022]} />) : null}
       {look.hairStyle === "kid" ? <M g={GEO.sphere} m={furMat(look.hair)} p={[0, 0.085, 0.06]} r={[0.7, 0, 0]} s={[0.085, 0.03, 0.05]} /> : null}
+      {look.hairStyle === "bob" ? <>
+        <M g={GEO.sphere} m={furMat(look.hair)} p={[0, -0.03, -0.045]} s={[0.122, 0.13, 0.105]} />
+        {[-1, 1].map((s) => <M key={"bob" + s} g={GEO.capsule} m={furMat(look.hair)} p={[s * 0.1, -0.075, 0.005]} r={[0.1, 0, s * 0.12]} s={[0.032, 0.06, 0.05]} />)}
+        <M g={GEO.sphere} m={furMat(look.hair)} p={[0.025, 0.085, 0.065]} r={[0.5, 0, -0.35]} s={[0.085, 0.03, 0.05]} />
+      </> : null}
+      {look.beard ? <>
+        <M g={GEO.sphere} m={furMat(look.beard)} p={[0, -0.088, 0.035]} s={[0.092, 0.062, 0.082]} />
+        <M g={GEO.sphere} m={furMat(look.beard)} p={[0, -0.118, 0.06]} s={[0.055, 0.04, 0.045]} />
+        {[-1, 1].map((s) => <M key={"sb" + s} g={GEO.sphere} m={furMat(look.beard!)} p={[s * 0.088, -0.035, 0.0]} s={[0.022, 0.05, 0.04]} />)}
+      </> : null}
+      {look.glasses ? <group position={[0, 0.016, 0.108]}>
+        {[-1, 1].map((s) => <mesh key={"gl" + s} position={[s * 0.037, 0, 0]}><torusGeometry args={[0.022, 0.0022, 6, 24]} /><meshStandardMaterial color={look.glasses} metalness={0.7} roughness={0.3} /></mesh>)}
+        <mesh position={[0, 0.004, 0]}><boxGeometry args={[0.03, 0.003, 0.003]} /><meshStandardMaterial color={look.glasses} metalness={0.7} roughness={0.3} /></mesh>
+        {[-1, 1].map((s) => <mesh key={"tm" + s} position={[s * 0.06, 0.004, -0.055]} rotation={[0, s * 0.12, 0]}><boxGeometry args={[0.003, 0.003, 0.11]} /><meshStandardMaterial color={look.glasses} metalness={0.7} roughness={0.3} /></mesh>)}
+      </group> : null}
       {look.turban ? (
         <group position={[0, 0.085, -0.012]} rotation={[-0.16, 0, 0]}>
           <M g={GEO.sphere} m={clothMat(look.turban)} p={[0, 0.035, 0]} s={[0.108, 0.07, 0.118]} />
@@ -300,6 +315,12 @@ export const Human: React.FC<{ look: HLook; p: HPose }> = ({ look, p }) => {
         <group rotation={[p.spine, 0, 0]}>
           <M g={GEO.capsule} m={top} p={[0, 0.17, 0]} s={[0.135, 0.09, 0.095]} />
           <M g={GEO.sphere} m={top} p={[0, 0.36, 0]} s={[0.172, 0.2, 0.108]} />
+          {look.vest ? <>
+            <M g={GEO.sphere} m={clothMat(look.vest)} p={[0, 0.355, 0]} s={[0.18, 0.205, 0.114]} />
+            <M g={GEO.capsule} m={clothMat(look.vest)} p={[0, 0.2, 0]} s={[0.142, 0.09, 0.1]} />
+            <M g={GEO.box} m={clothMat(look.vest)} p={[0, 0.47, 0.085]} s={[0.07, 0.04, 0.03]} />
+            {[0.42, 0.36, 0.3, 0.24, 0.18].map((y) => <M key={"bt" + y} g={GEO.sphereLo} m={plainMat("#d8c890", 0.4, 0.4)} p={[0, y, 0.112]} s={0.008} shadow={false} />)}
+          </> : null}
           <M g={GEO.capsule} m={top} p={[0, 0.47, -0.005]} r={[0, 0, Math.PI / 2]} s={[0.06, 0.1, 0.07]} />
           {look.pallu ? <M g={GEO.box} m={clothMat(look.pallu)} p={[0.02, 0.3, 0.07]} r={[0.1, 0, 0.75]} s={[0.12, 0.55, 0.03]} /> : null}
           {look.pallu ? <M g={GEO.box} m={clothMat(look.pallu)} p={[-0.13, 0.3, -0.06]} r={[-0.1, 0, 0.1]} s={[0.1, 0.5, 0.02]} /> : null}
