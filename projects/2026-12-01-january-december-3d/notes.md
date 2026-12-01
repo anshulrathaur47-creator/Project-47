@@ -6,7 +6,7 @@
 
 Timings come from Whisper and are estimates.
 
-**Idea:** a year gone in a blink.
+**Idea:** a year gone in a blink. **v2 (user request):** a sad version with an adult man (charcoal kurta, grey shawl, stubble). He walks slowly, stands still while the seasons pass around him, sheds a tear on दिसंबर and walks away alone. The grade is desaturated and foggy.
 - A new girl walks a village road (mustard kurta, maroon shawl, bun, bindi).
 - On "पहरों का चक्कर" a big clock races in the sky while the light cycles from day to night.
 - At a tea stall a hanging calendar flips from जनवरी to दिसंबर while the seasons fly past: winter fog, spring petals, monsoon rain, autumn leaves, fog again. She spins.

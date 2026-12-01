@@ -3,44 +3,42 @@ import { useMemo } from "react";
 import { ThreeCanvas } from "@remotion/three";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { HLook, Human, clamp, dirtTex, hRest, lerp, rng, seg, useGrass, useLeaves, woodTex, strawTex } from "./Real";
-import { Blob, Cam, CameraRig, OutdoorLight, V, add, gradeFilter, headOf, layerTransform, lerp3, rotY } from "./Stage";
+import { Blob, Cam, CameraRig, OutdoorLight, V, add, headOf, layerTransform, lerp3, rotY } from "./Stage";
 
-// "रास्ते में फिर वही पहरों का चक्कर आ गया, जनवरी गुज़रा नहीं था, दिसंबर आ गया" — a year gone in a blink.
+// "रास्ते में फिर वही पहरों का चक्कर आ गया, जनवरी गुज़रा नहीं था, दिसंबर आ गया" — a year gone in a blink. v2: sad, adult man.
 export const DURATION = 328;
 const FPS = 30;
 const END = DURATION / FPS;
 
 // lyrics, word by word (Whisper timings)
 type W = { w: string; t: number; c?: string };
-const L1: W[] = [{ w: "रास्ते", t: 0.05 }, { w: "में", t: 0.58 }, { w: "फिर", t: 0.86 }, { w: "वही", t: 1.2 }, { w: "पहरों", t: 1.56, c: "#ffd060" }, { w: "का", t: 2.06 }, { w: "चक्कर", t: 2.44, c: "#ffd060" }, { w: "आ गया,", t: 3.16 }];
-const L2: W[] = [{ w: "जनवरी", t: 4.72, c: "#9ad4ff" }, { w: "गुज़रा", t: 5.56 }, { w: "नहीं", t: 5.98 }, { w: "था,", t: 6.36 }, { w: "दिसंबर", t: 6.5, c: "#ff7a6a" }, { w: "आ गया", t: 7.26 }];
+const L1: W[] = [{ w: "रास्ते", t: 0.05 }, { w: "में", t: 0.58 }, { w: "फिर", t: 0.86 }, { w: "वही", t: 1.2 }, { w: "पहरों", t: 1.56, c: "#d8c090" }, { w: "का", t: 2.06 }, { w: "चक्कर", t: 2.44, c: "#d8c090" }, { w: "आ गया,", t: 3.16 }];
+const L2: W[] = [{ w: "जनवरी", t: 4.72, c: "#a8c4dc" }, { w: "गुज़रा", t: 5.56 }, { w: "नहीं", t: 5.98 }, { w: "था,", t: 6.36 }, { w: "दिसंबर", t: 6.5, c: "#e08a80" }, { w: "आ गया", t: 7.26 }];
 const MONTHS = ["जनवरी", "फ़रवरी", "मार्च", "अप्रैल", "मई", "जून", "जुलाई", "अगस्त", "सितंबर", "अक्टूबर", "नवंबर", "दिसंबर"];
 const FLIP0 = 4.95, FLIP1 = 6.5;                      // pages flip from January to December
 const monthAt = (t: number) => Math.min(11, Math.max(0, Math.floor(((t - FLIP0) / (FLIP1 - FLIP0)) * 11 + (t >= FLIP0 ? 1 : 0))));
 // seasons while the pages fly: 0 winter fog, 1 spring petals, 2 monsoon rain, 3 autumn leaves, 4 winter again
 const seasonAt = (t: number) => t < FLIP0 ? 0 : t >= FLIP1 ? 4 : 1 + Math.floor(((t - FLIP0) / (FLIP1 - FLIP0)) * 3);
 
-// ------------------------------------------------------------------ the girl (new look: mustard kurta, maroon shawl, black braid-bun, bindi)
-const GIRL: HLook = { skin: "#c48a62", hair: "#120a06", hairStyle: "bun", top: "#e0a020", topStyle: "kurta", bottom: "#f2ece0", bottomStyle: "pants", pallu: "#8a1e3a", bindi: true, lip: "#a8404a", chappal: "plain" };
+// ------------------------------------------------------------------ v2 (sad): an adult man, alone, tired (charcoal kurta, grey shawl, stubble)
+const GIRL: HLook = { skin: "#a8744e", hair: "#1e1610", hairStyle: "short", top: "#2e3440", topStyle: "kurta", bottom: "#c8c0b0", bottomStyle: "pants", pallu: "#7a7a78", stubble: "#2a1e16", moustache: "#1e1610", worn: 0.4, chappal: "plain" };
 const STALL: V = [1.55, 0, 0.6];
 const CAL: V = [1.55 - 0.66, 1.62, 0.05];              // calendar hanging at the stall's front, facing -x (toward the road)
 function girlAt(t: number) {
-  const p = hRest(); p.phase = t * 7.5; p.smile = 0.5; p.eyes = 0.85;
-  if (t < 3.9) { const k = t / 3.9; p.walk = 1; p.headYaw = t > 1.5 && t < 3.6 ? -0.25 : 0; p.headPitch = t > 1.5 && t < 3.6 ? -0.45 : 0; p.smile = 0.7;   // walks, looks up at the sky
-    return { pos: lerp3([0, 0, -6.5], [0.05, 0, -0.2], k), yaw: 0, p }; }
-  if (t < 4.7) { const k = seg(t, 3.9, 4.6); p.walk = 1 - k; p.headYaw = 0.6 * k; return { pos: lerp3([0.05, 0, -0.2], [0.15, 0, 0.35], k), yaw: lerp(0, Math.PI / 2, k), p }; }   // turns to the stall
-  if (t < 5.5) { p.headYaw = 0; p.smile = 0.4; p.eyes = 1; return { pos: [0.15, 0, 0.35] as V, yaw: Math.PI / 2, p }; }
-  if (t < 6.45) {   // spins around as the seasons fly past (masti)
-    const k = seg(t, 5.5, 6.45); p.armL = [-1.6, -0.9]; p.armR = [-1.6, 0.9]; p.elbowL = -0.2; p.elbowR = -0.2; p.smile = 1; p.mouth = 0.4; p.eyes = 0.6; p.headPitch = -0.3;
-    return { pos: [0.15, 0, 0.35] as V, yaw: Math.PI / 2 + k * Math.PI * 2, p };
+  const p = hRest(); p.phase = t * 5.5; p.smile = -0.3; p.eyes = 0.6; p.brow = 0.8; p.headPitch = 0.35;
+  if (t < 3.9) { const k = t / 3.9; p.walk = 0.75; if (t > 1.5 && t < 3.6) { p.headPitch = -0.35; p.eyes = 0.75; p.headYaw = -0.2; }   // a slow walk; looks up as the hours spin
+    return { pos: lerp3([0, 0, -5.2], [0.05, 0, -0.2], k), yaw: 0, p }; }
+  if (t < 4.7) { const k = seg(t, 3.9, 4.6); p.walk = 0.7 * (1 - k); p.headYaw = 0.5 * k; return { pos: lerp3([0.05, 0, -0.2], [0.15, 0, 0.35], k), yaw: lerp(0, Math.PI / 2, k), p }; }   // stops at the stall
+  if (t < 6.5) {   // stands still in front of the calendar while the seasons pass around him
+    p.headPitch = 0.05; p.eyes = 0.7; p.brow = 1; p.smile = -0.4; p.tear = seg(t, 5.6, 6.4) * 0.7;
+    return { pos: [0.15, 0, 0.35] as V, yaw: Math.PI / 2, p };
   }
-  if (t < 7.85) {   // "December already?!" — hand to cheek, wide eyes, then a wistful smile
-    const k = seg(t, 6.9, 7.3); p.eyes = lerp(1, 1.18, k); p.brow = 0.8; p.mouth = 0.55 * k; p.smile = 0.2; p.armR = [lerp(-0.2, -0.6, k), 0.1]; p.elbowR = lerp(-0.2, -2.45, k); p.headRoll = 0.12 * k;
-    if (t > 7.45) { p.mouth = 0.1; p.smile = 0.7; p.eyes = 0.75; }
+  if (t < 7.85) {   // "December already" — a tear, eyes close, head drops
+    p.tear = 1; p.brow = 1; p.smile = -0.5; p.eyes = lerp(0.6, 0.05, seg(t, 7.0, 7.5)); p.headPitch = lerp(0.1, 0.5, seg(t, 7.0, 7.6)); p.armL = [-0.3, 0.2]; p.armR = [-0.3, -0.2];
     return { pos: [0.15, 0, 0.35] as V, yaw: Math.PI / 2 - 1.9 * seg(t, 6.55, 6.95), p };
   }
-  const k = seg(t, 7.85, END); p.walk = 1; p.smile = 0.6; p.armL = [-0.5, 0.25]; p.elbowL = -1.6; p.armR = [-0.5, -0.25]; p.elbowR = -1.6;   // pulls the shawl close, walks on
-  return { pos: lerp3([0.15, 0, 0.35], [0.0, 0, 4.0], k), yaw: lerp(0, 0, k), p };
+  const k = seg(t, 7.85, END); p.walk = 0.6; p.phase = t * 4.5; p.eyes = 0.45; p.tear = 0.8; p.headPitch = 0.45; p.armL = [-0.5, 0.25]; p.elbowL = -1.6; p.armR = [-0.5, -0.25]; p.elbowR = -1.6;   // pulls the shawl close, walks away alone
+  return { pos: lerp3([0.15, 0, 0.35], [0.0, 0, 3.2], k), yaw: 0, p };
 }
 
 // ------------------------------------------------------------------ props
@@ -109,12 +107,12 @@ const World: React.FC<{ t: number }> = ({ t }) => {
   const cyc = ["morn", "noon", "golden", "sunset", "gloom", "morn"];
   const ci = t >= 1.56 && t < 3.8 ? Math.floor(((t - 1.56) / 2.24) * 6) : -1;
   const s = seasonAt(t);
-  const light = ci >= 0 ? cyc[Math.min(5, ci)] : s === 2 ? "gloom" : s === 3 ? "golden" : s === 1 ? "day" : t > 7.85 ? "golden" : "morn";
-  const fogK = s === 0 || s === 4 ? 1 : 0;
+  const light = ci >= 0 ? cyc[Math.min(5, ci)] : s === 2 ? "gloom" : s === 3 ? "eve" : s === 1 ? "eve" : t > 7.85 ? "sunset" : "gloom";
+  const fogK = 1;
   return (
     <group>
       <OutdoorLight name={light} />
-      {fogK ? <fog attach="fog" args={["#d8dce0", 4, 28]} /> : null}
+      {fogK ? <fog attach="fog" args={[t > 7.85 ? "#b8a8a0" : "#a8b0b8", 3, 24]} /> : null}
       <mesh rotation={[-Math.PI / 2, 0, 0]} material={ground}><planeGeometry args={[200, 200]} /></mesh>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.004, -5]} material={road}><planeGeometry args={[2.0, 60]} /></mesh>
       <primitive object={grass} /><primitive object={leaves} />
@@ -175,7 +173,7 @@ export const JanDec3D: React.FC = () => {
   const whip = Math.max(0, 1 - Math.abs(t - 1.56) / 0.12, 1 - Math.abs(t - 3.9) / 0.12, 1 - Math.abs(t - 5.5) / 0.12);
   return (
     <AbsoluteFill style={{ backgroundColor: "#000" }}>
-      <AbsoluteFill style={{ filter: `${gradeFilter(seasonAt(t) === 0 || seasonAt(t) === 4 ? "memory" : "normal", frame)} blur(${whip * 6}px)`, transform: `${layerTransform(frame, "normal")} translateX(${whip * 60}px)` }}>
+      <AbsoluteFill style={{ filter: `saturate(0.55) contrast(1.06) brightness(0.93) blur(${whip * 6}px)`, transform: `${layerTransform(frame, "normal")} translateX(${whip * 60}px)` }}>
         <ThreeCanvas width={1080} height={1920} camera={{ fov: 40, position: [0, 2, 6] }}><Scene t={t} /></ThreeCanvas>
       </AbsoluteFill>
       <AbsoluteFill style={{ background: "radial-gradient(ellipse at center, rgba(0,0,0,0) 58%, rgba(0,0,0,0.42) 100%)" }} />
