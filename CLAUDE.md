@@ -90,6 +90,12 @@ Learned from past feedback. Follow these unless the user says otherwise.
   - Match its pacing (cuts per minute, shot length), cut-on-beat rate, motion mix, shot sizes, colour and text placement.
   - Use `watch` when the style should be saved as a reusable skill.
 
+## 3D story reels (fast path)
+
+- For a narration mp3 plus a `_hin.txt` story, use the `story-3d-reel` skill.
+- Read only `tools/story3d/CATALOG.md`. It covers the shared models and helpers in `tools/story3d/lib/`, `scripts/new_project.sh`, the preview, chunked-render and finish scripts, and the camera and pose rules.
+- Do not re-read old project files in full.
+
 ## Learned styles
 
 - `style-ui-explainer` (`.claude/skills/style-ui-explainer/`): faceless tech/AI explainer reels — VO over animated UI cards, word-by-word Hinglish captions with boxed italic-serif key words, dashed-arrow camera moves, cream or black-green theme, "Comment WORD" CTA. Engine: `tools/ui-explainer-reel/`. Use for "is type ki reel" with a tool / offer / how-to VO.

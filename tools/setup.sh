@@ -63,6 +63,7 @@ if ldconfig -p | grep -q libEGL_mesa; then echo "EGL/Mesa already installed"; el
 log "3D: Remotion + three.js starter (from github.com/remotion-dev/template-three)"
 if [ -d tools/three-starter/node_modules/@remotion/three ]; then echo "already installed"
 else (cd tools/three-starter && npm install --silent); fi
+ln -sfn ../three-starter/node_modules tools/story3d/node_modules   # the story3d kit resolves three/remotion through this
 
 log "Style analysis toolkit (scene cuts, beats, OCR, faces, motion, colour, stems, cutouts)"
 if have tesseract && tesseract --list-langs 2>/dev/null | grep -q hin; then echo "tesseract already installed"
