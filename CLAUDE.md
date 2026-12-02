@@ -104,6 +104,7 @@ Learned from past feedback. Follow these unless the user says otherwise.
 
 ## Learned styles
 
+- **Phone wall** (`tools/phone-wall-reel/`, made 2026-12-02, the user liked it more than the ui-explainer cards): faceless AI/tool promo reels. Deep violet-pink night background with a grid floor, 3D phones playing our own earlier reels (proof that Claude made them), glass UI scenes (chat app, settings, storyboard, timer, conveyor, comment CTA), big bold Poppins Black captions word by word with a yellow marker on key words, and whip/push/zoom/flash transitions with motion blur and SFX. Run `python3 tools/phone-wall-reel/make.py <script.json>` (see its docstring; scenes in `src/scenes.tsx`, `prep_clips.sh` refreshes the phone clips). Example: `projects/2026-12-02-faceless-shorts/phonewall.json`.
 - `style-ui-explainer` (`.claude/skills/style-ui-explainer/`): faceless tech/AI explainer reels — VO over animated UI cards, word-by-word Hinglish captions with boxed italic-serif key words, dashed-arrow camera moves, cream or black-green theme, "Comment WORD" CTA. Engine: `tools/ui-explainer-reel/`. Use for "is type ki reel" with a tool / offer / how-to VO.
 
 ## Workflow
