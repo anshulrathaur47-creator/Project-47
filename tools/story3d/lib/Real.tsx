@@ -184,7 +184,7 @@ export const hRest = (): HPose => ({ walk: 0, phase: 0, armL: [0, 0.1], armR: [0
 // an anthropomorphic lion head (look.lion), same origin and scale as the human head
 const shadeHex = (hex: string, k: number) => { const c = new THREE.Color(hex); c.multiplyScalar(1 + k); return "#" + c.getHexString(); };
 // one lock of mane: a soft teardrop from a wide root (y = 0) to a thin rounded tip (y = 1)
-const LION_LOCK = new THREE.LatheGeometry([[0, 0], [0.7, 0.03], [1, 0.16], [0.92, 0.36], [0.62, 0.62], [0.3, 0.86], [0.1, 0.98], [0, 1]].map(([x, y]) => new THREE.Vector2(x, y)), 9);
+const LION_LOCK = new THREE.LatheGeometry([[0, 0], [0.7, 0.03], [1, 0.18], [0.96, 0.4], [0.78, 0.64], [0.52, 0.84], [0.26, 0.96], [0, 1]].map(([x, y]) => new THREE.Vector2(x, y)), 9);
 type Strand = { pos: [number, number, number]; q: [number, number, number, number]; h: number; w: number; m: number };
 // the mane: ~120 soft locks in three rings around the face that fall with gravity (top locks sweep back over the head,
 // side locks fall out and down, lower ones hang over the chest), plus a forelock and a chin beard
@@ -198,7 +198,7 @@ const maneStrands = (): Strand[] => {
     for (let k = 0; k < n; k++) {
       const a = (k / n) * Math.PI * 2 + layer * 0.17 + (r() - 0.5) * 0.12, cx = Math.cos(a), cy = Math.sin(a);
       const len = len0 + (len1 - len0) * (0.5 - 0.5 * cy) + r() * 0.03;
-      const d = new THREE.Vector3(cx * (0.72 + 0.12 * layer + 0.15 * r()), lerp(-0.95, 0.42, (cy + 1) / 2) + (r() - 0.5) * 0.15, -(0.18 + 0.38 * layer) - Math.max(0, cy) * 0.65);
+      const d = new THREE.Vector3(cx * (0.72 + 0.1 * layer + 0.15 * r()), lerp(-1.0, 0.18, (cy + 1) / 2) - 0.16 * layer + (r() - 0.5) * 0.12, -(0.15 + 0.22 * layer) - Math.max(0, cy) * 0.45);   // locks lie back and fall with gravity, so no spikes from behind
       push(new THREE.Vector3(cx * rad, cy * rad * 1.12 - 0.012, z), d, len, w0 + r() * 0.012, (k + layer) % 3);
     }
   };
@@ -221,7 +221,7 @@ const LionHead: React.FC<{ look: HLook; p: HPose }> = ({ look, p }) => {
   return (
     <group scale={1.18}>
       {look.lion !== "lioness" ? <>
-        <M g={GEO.sphere} m={maneM[1]} p={[0, -0.01, -0.075]} s={[0.15, 0.17, 0.11]} />
+        <M g={GEO.sphere} m={maneM[1]} p={[0, -0.02, -0.075]} s={[0.155, 0.175, 0.125]} />
         <M g={GEO.sphere} m={maneM[0]} p={[0, -0.125, -0.02]} s={[0.13, 0.085, 0.11]} />
         {MANE.map((st, k) => <mesh key={"mn" + k} geometry={LION_LOCK} material={maneM[st.m]} position={st.pos} quaternion={st.q} scale={[st.w, st.h, st.w * 0.75]} castShadow />)}
       </> : null}
