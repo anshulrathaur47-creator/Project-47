@@ -5,6 +5,8 @@ Newest first. Working copies used in a reel also live in `assets/`, `references/
 
 | Date | File | Type | Size |
 |---|---|---|---|
+| 2026-12-02 | [reel-DgQkmjZzYtZ-lyrics.txt](2026-12-02/reel-DgQkmjZzYtZ-lyrics.txt) | text | 0.0 MB |
+| 2026-12-02 | [reel-DgQkmjZzYtZ.mp3](2026-12-02/reel-DgQkmjZzYtZ.mp3) | audio | 1.1 MB |
 | 2026-12-01 | [ReelAudio-28594.mp3](2026-12-01/ReelAudio-28594.mp3) | audio | 1.5 MB |
 | 2026-12-01 | [ReelAudio-28594_hin.txt](2026-12-01/ReelAudio-28594_hin.txt) | text | 0.0 MB |
 | 2026-12-01 | [ReelAudio-58667.mp3](2026-12-01/ReelAudio-58667.mp3) | audio | 1.1 MB |

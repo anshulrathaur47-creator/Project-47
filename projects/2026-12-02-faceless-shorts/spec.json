@@ -1,0 +1,1151 @@
+{
+ "theme": "dark",
+ "handle": "The Media Times .live",
+ "duration": 47.29,
+ "vo": "reel/faceless-shorts.mp3",
+ "music": 0.07,
+ "phrases": [
+  {
+   "zone": "top",
+   "words": [
+    {
+     "t": "Claude",
+     "s": 0.0,
+     "e": 0.319,
+     "k": true
+    },
+    {
+     "t": "se",
+     "s": 0.319,
+     "e": 0.467
+    },
+    {
+     "t": "ab",
+     "s": 0.467,
+     "e": 0.616
+    },
+    {
+     "t": "poora",
+     "s": 0.616,
+     "e": 0.892
+    }
+   ]
+  },
+  {
+   "zone": "bottom",
+   "words": [
+    {
+     "t": "YouTube",
+     "s": 0.892,
+     "e": 1.253,
+     "k": true
+    },
+    {
+     "t": "Shorts",
+     "s": 1.253,
+     "e": 1.572,
+     "k": true
+    },
+    {
+     "t": "channel",
+     "s": 1.572,
+     "e": 1.933
+    },
+    {
+     "t": "banta",
+     "s": 1.933,
+     "e": 2.209
+    },
+    {
+     "t": "hai",
+     "s": 2.209,
+     "e": 2.4
+    }
+   ]
+  },
+  {
+   "zone": "top",
+   "words": [
+    {
+     "t": "Aur",
+     "s": 2.44,
+     "e": 2.661
+    },
+    {
+     "t": "aise",
+     "s": 2.661,
+     "e": 2.931
+    },
+    {
+     "t": "Shorts",
+     "s": 2.931,
+     "e": 3.3
+    },
+    {
+     "t": "pe",
+     "s": 3.3,
+     "e": 3.472
+    }
+   ]
+  },
+  {
+   "zone": "bottom",
+   "words": [
+    {
+     "t": "lakhon",
+     "s": 3.472,
+     "e": 3.84,
+     "k": true
+    },
+    {
+     "t": "views",
+     "s": 3.84,
+     "e": 4.16,
+     "k": true
+    },
+    {
+     "t": "aate",
+     "s": 4.16,
+     "e": 4.43
+    },
+    {
+     "t": "hain",
+     "s": 4.43,
+     "e": 4.7
+    }
+   ]
+  },
+  {
+   "zone": "top",
+   "words": [
+    {
+     "t": "Na",
+     "s": 4.74,
+     "e": 4.96
+    },
+    {
+     "t": "camera,",
+     "s": 4.96,
+     "e": 5.431,
+     "k": true
+    },
+    {
+     "t": "na",
+     "s": 5.431,
+     "e": 5.65
+    },
+    {
+     "t": "editing,",
+     "s": 5.65,
+     "e": 6.184,
+     "k": true
+    },
+    {
+     "t": "na",
+     "s": 6.184,
+     "e": 6.404
+    },
+    {
+     "t": "animator",
+     "s": 6.404,
+     "e": 7.0,
+     "k": true
+    }
+   ]
+  },
+  {
+   "zone": "bottom",
+   "words": [
+    {
+     "t": "Ye",
+     "s": 7.06,
+     "e": 7.214
+    },
+    {
+     "t": "saare",
+     "s": 7.214,
+     "e": 7.5
+    },
+    {
+     "t": "Shorts",
+     "s": 7.5,
+     "e": 7.83
+    },
+    {
+     "t": "maine",
+     "s": 7.83,
+     "e": 8.116
+    },
+    {
+     "t": "Claude",
+     "s": 8.116,
+     "e": 8.446,
+     "k": true
+    }
+   ]
+  },
+  {
+   "zone": "top",
+   "words": [
+    {
+     "t": "se",
+     "s": 8.446,
+     "e": 8.6
+    },
+    {
+     "t": "code",
+     "s": 8.6,
+     "e": 8.842,
+     "k": true
+    },
+    {
+     "t": "mein",
+     "s": 8.842,
+     "e": 9.084
+    },
+    {
+     "t": "banwaye",
+     "s": 9.084,
+     "e": 9.458
+    },
+    {
+     "t": "hain",
+     "s": 9.458,
+     "e": 9.7
+    }
+   ]
+  },
+  {
+   "zone": "top",
+   "words": [
+    {
+     "t": "Kaise?",
+     "s": 9.78,
+     "e": 10.28,
+     "k": true
+    }
+   ]
+  },
+  {
+   "zone": "bottom",
+   "words": [
+    {
+     "t": "Ek",
+     "s": 10.3,
+     "e": 10.464
+    },
+    {
+     "t": "free",
+     "s": 10.464,
+     "e": 10.723,
+     "k": true
+    },
+    {
+     "t": "Claude",
+     "s": 10.723,
+     "e": 11.075
+    },
+    {
+     "t": "skill",
+     "s": 11.075,
+     "e": 11.38,
+     "k": true
+    },
+    {
+     "t": "hai,",
+     "s": 11.38,
+     "e": 11.591
+    }
+   ]
+  },
+  {
+   "zone": "top",
+   "words": [
+    {
+     "t": "link",
+     "s": 11.591,
+     "e": 11.85
+    },
+    {
+     "t": "main",
+     "s": 11.85,
+     "e": 12.108
+    },
+    {
+     "t": "DM",
+     "s": 12.108,
+     "e": 12.272
+    },
+    {
+     "t": "mein",
+     "s": 12.272,
+     "e": 12.53
+    },
+    {
+     "t": "de",
+     "s": 12.53,
+     "e": 12.695
+    },
+    {
+     "t": "dunga",
+     "s": 12.695,
+     "e": 13.0
+    }
+   ]
+  },
+  {
+   "zone": "top",
+   "words": [
+    {
+     "t": "Claude",
+     "s": 13.12,
+     "e": 13.545
+    },
+    {
+     "t": "ki",
+     "s": 13.545,
+     "e": 13.744
+    },
+    {
+     "t": "app",
+     "s": 13.744,
+     "e": 13.999
+    },
+    {
+     "t": "mein",
+     "s": 13.999,
+     "e": 14.311
+    },
+    {
+     "t": "Settings,",
+     "s": 14.311,
+     "e": 14.849,
+     "k": true
+    }
+   ]
+  },
+  {
+   "zone": "bottom",
+   "words": [
+    {
+     "t": "Skills,",
+     "s": 14.849,
+     "e": 15.275,
+     "k": true
+    },
+    {
+     "t": "Upload",
+     "s": 15.275,
+     "e": 15.7,
+     "k": true
+    }
+   ]
+  },
+  {
+   "zone": "top",
+   "words": [
+    {
+     "t": "Bas",
+     "s": 15.92,
+     "e": 16.225
+    },
+    {
+     "t": "ab",
+     "s": 16.225,
+     "e": 16.462
+    },
+    {
+     "t": "likho",
+     "s": 16.462,
+     "e": 16.903
+    }
+   ]
+  },
+  {
+   "zone": "bottom",
+   "words": [
+    {
+     "t": "/faceless",
+     "s": 16.903,
+     "e": 17.546,
+     "k": true
+    },
+    {
+     "t": "shorts",
+     "s": 17.546,
+     "e": 18.055
+    },
+    {
+     "t": "aur",
+     "s": 18.055,
+     "e": 18.36
+    },
+    {
+     "t": "topic",
+     "s": 18.36,
+     "e": 18.8,
+     "k": true
+    }
+   ]
+  },
+  {
+   "zone": "top",
+   "words": [
+    {
+     "t": "Jaise",
+     "s": 19.1,
+     "e": 19.417
+    },
+    {
+     "t": "teen",
+     "s": 19.417,
+     "e": 19.685,
+     "k": true
+    },
+    {
+     "t": "din",
+     "s": 19.685,
+     "e": 19.904,
+     "k": true
+    },
+    {
+     "t": "na",
+     "s": 19.904,
+     "e": 20.074
+    }
+   ]
+  },
+  {
+   "zone": "bottom",
+   "words": [
+    {
+     "t": "soye",
+     "s": 20.074,
+     "e": 20.342
+    },
+    {
+     "t": "to",
+     "s": 20.342,
+     "e": 20.513
+    },
+    {
+     "t": "kya",
+     "s": 20.513,
+     "e": 20.732
+    },
+    {
+     "t": "hoga?",
+     "s": 20.732,
+     "e": 21.0
+    }
+   ]
+  },
+  {
+   "zone": "top",
+   "words": [
+    {
+     "t": "Claude",
+     "s": 21.08,
+     "e": 21.426
+    },
+    {
+     "t": "pehle",
+     "s": 21.426,
+     "e": 21.726
+    },
+    {
+     "t": "script",
+     "s": 21.726,
+     "e": 22.071,
+     "k": true
+    },
+    {
+     "t": "aur",
+     "s": 22.071,
+     "e": 22.279
+    },
+    {
+     "t": "14",
+     "s": 22.279,
+     "e": 22.44,
+     "k": true
+    },
+    {
+     "t": "scenes",
+     "s": 22.44,
+     "e": 22.786,
+     "k": true
+    }
+   ]
+  },
+  {
+   "zone": "bottom",
+   "words": [
+    {
+     "t": "ka",
+     "s": 22.786,
+     "e": 22.948
+    },
+    {
+     "t": "plan",
+     "s": 22.948,
+     "e": 23.201
+    },
+    {
+     "t": "dikhata",
+     "s": 23.201,
+     "e": 23.593
+    },
+    {
+     "t": "hai,",
+     "s": 23.593,
+     "e": 23.801
+    },
+    {
+     "t": "facts",
+     "s": 23.801,
+     "e": 24.101
+    },
+    {
+     "t": "check",
+     "s": 24.101,
+     "e": 24.4
+    },
+    {
+     "t": "karke",
+     "s": 24.4,
+     "e": 24.7
+    }
+   ]
+  },
+  {
+   "zone": "top",
+   "words": [
+    {
+     "t": "Tum",
+     "s": 24.9,
+     "e": 25.104
+    },
+    {
+     "t": "haan",
+     "s": 25.104,
+     "e": 25.353,
+     "k": true
+    },
+    {
+     "t": "bolo,",
+     "s": 25.353,
+     "e": 25.602
+    },
+    {
+     "t": "10",
+     "s": 25.602,
+     "e": 25.76,
+     "k": true
+    },
+    {
+     "t": "minute",
+     "s": 25.76,
+     "e": 26.1,
+     "k": true
+    }
+   ]
+  },
+  {
+   "zone": "bottom",
+   "words": [
+    {
+     "t": "se",
+     "s": 26.1,
+     "e": 26.258
+    },
+    {
+     "t": "kam",
+     "s": 26.258,
+     "e": 26.462
+    },
+    {
+     "t": "mein",
+     "s": 26.462,
+     "e": 26.711
+    },
+    {
+     "t": "Short",
+     "s": 26.711,
+     "e": 27.006
+    },
+    {
+     "t": "ready",
+     "s": 27.006,
+     "e": 27.3
+    }
+   ]
+  },
+  {
+   "zone": "top",
+   "words": [
+    {
+     "t": "Voice,",
+     "s": 27.48,
+     "e": 27.869
+    },
+    {
+     "t": "captions,",
+     "s": 27.869,
+     "e": 28.437
+    },
+    {
+     "t": "animation,",
+     "s": 28.437,
+     "e": 29.066,
+     "k": true
+    },
+    {
+     "t": "music",
+     "s": 29.066,
+     "e": 29.455
+    },
+    {
+     "t": "sab.",
+     "s": 29.455,
+     "e": 29.724
+    }
+   ]
+  },
+  {
+   "zone": "bottom",
+   "words": [
+    {
+     "t": "5",
+     "s": 29.724,
+     "e": 29.933,
+     "k": true
+    },
+    {
+     "t": "styles",
+     "s": 29.933,
+     "e": 30.382,
+     "k": true
+    },
+    {
+     "t": "milte",
+     "s": 30.382,
+     "e": 30.771
+    },
+    {
+     "t": "hain",
+     "s": 30.771,
+     "e": 31.1
+    }
+   ]
+  },
+  {
+   "zone": "top",
+   "words": [
+    {
+     "t": "Ya",
+     "s": 31.14,
+     "e": 31.286
+    },
+    {
+     "t": "kisi",
+     "s": 31.286,
+     "e": 31.516
+    },
+    {
+     "t": "bhi",
+     "s": 31.516,
+     "e": 31.705
+    },
+    {
+     "t": "trending",
+     "s": 31.705,
+     "e": 32.102,
+     "k": true
+    },
+    {
+     "t": "video",
+     "s": 32.102,
+     "e": 32.374
+    },
+    {
+     "t": "ka",
+     "s": 32.374,
+     "e": 32.52
+    },
+    {
+     "t": "screenshot",
+     "s": 32.52,
+     "e": 33.001,
+     "k": true
+    },
+    {
+     "t": "do,",
+     "s": 33.001,
+     "e": 33.148
+    }
+   ]
+  },
+  {
+   "zone": "bottom",
+   "words": [
+    {
+     "t": "aur",
+     "s": 33.148,
+     "e": 33.336
+    },
+    {
+     "t": "Claude",
+     "s": 33.336,
+     "e": 33.65
+    },
+    {
+     "t": "wahi",
+     "s": 33.65,
+     "e": 33.88
+    },
+    {
+     "t": "style",
+     "s": 33.88,
+     "e": 34.152,
+     "k": true
+    },
+    {
+     "t": "bana",
+     "s": 34.152,
+     "e": 34.382
+    },
+    {
+     "t": "deta",
+     "s": 34.382,
+     "e": 34.612
+    },
+    {
+     "t": "hai",
+     "s": 34.612,
+     "e": 34.8
+    }
+   ]
+  },
+  {
+   "zone": "top",
+   "words": [
+    {
+     "t": "Aur",
+     "s": 34.86,
+     "e": 35.061
+    },
+    {
+     "t": "roz",
+     "s": 35.061,
+     "e": 35.263
+    },
+    {
+     "t": "subah",
+     "s": 35.263,
+     "e": 35.554,
+     "k": true
+    },
+    {
+     "t": "Claude",
+     "s": 35.554,
+     "e": 35.89
+    }
+   ]
+  },
+  {
+   "zone": "bottom",
+   "words": [
+    {
+     "t": "khud",
+     "s": 35.89,
+     "e": 36.136
+    },
+    {
+     "t": "naya",
+     "s": 36.136,
+     "e": 36.382
+    },
+    {
+     "t": "topic",
+     "s": 36.382,
+     "e": 36.673,
+     "k": true
+    },
+    {
+     "t": "dhoondta",
+     "s": 36.673,
+     "e": 37.099
+    },
+    {
+     "t": "hai",
+     "s": 37.099,
+     "e": 37.3
+    }
+   ]
+  },
+  {
+   "zone": "top",
+   "words": [
+    {
+     "t": "Short",
+     "s": 37.46,
+     "e": 37.702
+    },
+    {
+     "t": "banata",
+     "s": 37.702,
+     "e": 37.982
+    },
+    {
+     "t": "hai,",
+     "s": 37.982,
+     "e": 38.15
+    },
+    {
+     "t": "aur",
+     "s": 38.15,
+     "e": 38.318
+    },
+    {
+     "t": "tumhare",
+     "s": 38.318,
+     "e": 38.635
+    }
+   ]
+  },
+  {
+   "zone": "bottom",
+   "words": [
+    {
+     "t": "YouTube",
+     "s": 38.635,
+     "e": 38.952,
+     "k": true
+    },
+    {
+     "t": "pe",
+     "s": 38.952,
+     "e": 39.082
+    },
+    {
+     "t": "daal",
+     "s": 39.082,
+     "e": 39.287
+    },
+    {
+     "t": "deta",
+     "s": 39.287,
+     "e": 39.492
+    },
+    {
+     "t": "hai",
+     "s": 39.492,
+     "e": 39.66
+    }
+   ]
+  },
+  {
+   "zone": "top",
+   "words": [
+    {
+     "t": "Link",
+     "s": 39.7,
+     "e": 39.97
+    },
+    {
+     "t": "aur",
+     "s": 39.97,
+     "e": 40.191
+    },
+    {
+     "t": "poora",
+     "s": 40.191,
+     "e": 40.51
+    },
+    {
+     "t": "setup",
+     "s": 40.51,
+     "e": 40.829,
+     "k": true
+    },
+    {
+     "t": "chahiye?",
+     "s": 40.829,
+     "e": 41.246
+    }
+   ]
+  },
+  {
+   "zone": "bottom",
+   "words": [
+    {
+     "t": "Comment",
+     "s": 41.246,
+     "e": 41.664
+    },
+    {
+     "t": "karo",
+     "s": 41.664,
+     "e": 41.934
+    },
+    {
+     "t": "FACELESS",
+     "s": 41.934,
+     "e": 42.4,
+     "k": true
+    }
+   ]
+  },
+  {
+   "zone": "top",
+   "words": [
+    {
+     "t": "Aur",
+     "s": 42.7,
+     "e": 42.942
+    },
+    {
+     "t": "follow",
+     "s": 42.942,
+     "e": 43.346,
+     "k": true
+    },
+    {
+     "t": "kar",
+     "s": 43.346,
+     "e": 43.589
+    },
+    {
+     "t": "lo,",
+     "s": 43.589,
+     "e": 43.777
+    }
+   ]
+  },
+  {
+   "zone": "bottom",
+   "words": [
+    {
+     "t": "Shorts",
+     "s": 43.777,
+     "e": 44.181
+    },
+    {
+     "t": "channel",
+     "s": 44.181,
+     "e": 44.639
+    },
+    {
+     "t": "aaj",
+     "s": 44.639,
+     "e": 44.881,
+     "k": true
+    },
+    {
+     "t": "se",
+     "s": 44.881,
+     "e": 45.07,
+     "k": true
+    },
+    {
+     "t": "shuru",
+     "s": 45.07,
+     "e": 45.42
+    }
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "start": 0.0,
+   "card": {
+    "type": "hero",
+    "window": "studio — faceless-shorts",
+    "title": "Faceless Shorts",
+    "subtitle": "poora channel, code se",
+    "badge": "9:16 · AUTO",
+    "phone": {
+     "tag": "NEW SHORT",
+     "title": "3 DIN NA SOYE?",
+     "sub": "14 scenes · 50 sec"
+    },
+    "stat": {
+     "value": "Lakhon",
+     "label": "views aise Shorts pe"
+    },
+    "checks": [
+     "Voice + captions",
+     "Animation + music",
+     "Auto upload"
+    ]
+   }
+  },
+  {
+   "start": 4.69,
+   "card": {
+    "type": "compare",
+    "title": "Purana tareeka vs Claude",
+    "bad": [
+     {
+      "t": "Camera + shooting",
+      "s": "ghanton ka setup"
+     },
+     {
+      "t": "Editing software",
+      "s": "har video pe ek din"
+     },
+     {
+      "t": "Animator hire karna",
+      "s": "mehenga"
+     }
+    ],
+    "good": {
+     "t": "Claude + ek skill",
+     "s": "topic do → Short ready",
+     "chip": "READY ✓"
+    },
+    "stamp": "ZERO EDITING"
+   }
+  },
+  {
+   "start": 9.73,
+   "card": {
+    "type": "big",
+    "kicker": "CLAUDE SKILL",
+    "big": "FREE",
+    "sub": "link DM mein"
+   }
+  },
+  {
+   "start": 13.07,
+   "card": {
+    "type": "steps",
+    "title": "Skill install karo",
+    "steps": [
+     {
+      "t": "Settings",
+      "s": "Claude app kholo"
+     },
+     {
+      "t": "Skills",
+      "s": "skills section"
+     },
+     {
+      "t": "Upload",
+      "s": "zip file chuno"
+     }
+    ],
+    "timer": "1 min"
+   },
+   "tag": "STEP 01 · SKILL UPLOAD"
+  },
+  {
+   "start": 15.87,
+   "card": {
+    "type": "chat",
+    "title": "claude — new chat",
+    "prompt": "/faceless-shorts 3 din na soye to kya hoga?",
+    "reply": "Script + 14 scenes ka plan bana raha hun",
+    "typeAt": 0.6
+   },
+   "tag": "STEP 02 · COMMAND LIKHO"
+  },
+  {
+   "start": 21.03,
+   "card": {
+    "type": "checklist",
+    "title": "Plan: 3 din bina neend",
+    "icon": "doc",
+    "items": [
+     "Hook: 72 ghante jaage to?",
+     "Script · 50 sec",
+     "14 scenes ka plan",
+     "Facts checked"
+    ],
+    "footer": "Approve karo? Haan ✓"
+   }
+  },
+  {
+   "start": 24.85,
+   "card": {
+    "type": "download",
+    "file": "3-din-na-soye.mp4",
+    "size": "1080×1920 · 50 sec",
+    "button": "Render"
+   }
+  },
+  {
+   "start": 27.43,
+   "card": {
+    "type": "checklist",
+    "title": "Ek Short mein sab",
+    "icon": "spark",
+    "items": [
+     "Voice-over",
+     "Word-by-word captions",
+     "Animation",
+     "Music + SFX"
+    ],
+    "footer": "5 styles ✓"
+   }
+  },
+  {
+   "start": 31.09,
+   "card": {
+    "type": "chat",
+    "title": "claude — style copy",
+    "files": [
+     {
+      "name": "trending-short.png",
+      "size": "screenshot",
+      "kind": "PNG"
+     }
+    ],
+    "prompt": "Isi style mein Short banao",
+    "reply": "Same style, naya topic ✓",
+    "typeAt": 0.6
+   }
+  },
+  {
+   "start": 34.81,
+   "card": {
+    "type": "terminal",
+    "title": "auto — har subah 7:00",
+    "cmd": "faceless-shorts --daily",
+    "logs": [
+     "Naya topic mila: agar chaand gayab ho jaye?",
+     "Script + 14 scenes ready",
+     "Voice, captions, music",
+     "Render 1080×1920",
+     "YouTube pe upload ho gaya"
+    ],
+    "pills": [
+     {
+      "t": "DAILY",
+      "s": "7:00 AM"
+     },
+     {
+      "t": "AUTO UPLOAD",
+      "s": "YouTube"
+     }
+    ]
+   }
+  },
+  {
+   "start": 39.65,
+   "card": {
+    "type": "cta",
+    "keyword": "FACELESS",
+    "handle": "The Media Times .live",
+    "reply": {
+     "title": "Ye raha skill link + setup",
+     "files": [
+      "faceless-shorts-skill.zip",
+      "setup-guide.pdf"
+     ]
+    }
+   }
+  }
+ ]
+}

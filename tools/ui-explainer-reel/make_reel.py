@@ -69,9 +69,14 @@ def build(script, work):
     lines = script["lines"]
     if script.get("vo"):
         vo = os.path.join(work, "vo" + os.path.splitext(script["vo"])[1])
-        shutil.copy(script["vo"], vo)
-        subprocess.run([sys.executable, os.path.join(ROOT, "tools", "transcribe.py"), vo, "--lang", "hi", "--no-vad", "--out", work], check=True)
-        times = line_times_from_whisper(lines, os.path.splitext(vo)[0] + ".words.json")
+        if not os.path.exists(vo) or not os.path.samefile(script["vo"], vo):
+            shutil.copy(script["vo"], vo)
+        if all(l.get("at") for l in lines):   # line times picked by hand from the Whisper segments: "at": [start, end]
+            times = [tuple(l["at"]) for l in lines]
+        else:
+            if not os.path.exists(os.path.splitext(vo)[0] + ".words.json"):
+                subprocess.run([sys.executable, os.path.join(ROOT, "tools", "transcribe.py"), vo, "--lang", "hi", "--no-vad", "--out", work], check=True)
+            times = line_times_from_whisper(lines, os.path.splitext(vo)[0] + ".words.json")
     else:
         json.dump([l["hi"] for l in lines], open(os.path.join(work, "lines.json"), "w"), ensure_ascii=False)
         subprocess.run([KIT_PY, os.path.join(HERE, "tts.py"), os.path.join(work, "lines.json"), work, script.get("voice", "hm_omega"), str(script.get("speed", 1.08))], check=True)
