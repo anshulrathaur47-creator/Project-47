@@ -74,6 +74,10 @@ Learned from past feedback. Follow these unless the user says otherwise.
   - See `tools/README.md`.
 - **Lemo-Opuscar** (`tools/external/lemo-opuscar`, skill `lemo-opuscar`): 99 film styles made fully in code (watercolor, ukiyo-e, oil paint, satellite briefing, teardown…). Library home is set by `LEMO_OPUSCAR_HOME` in `.claude/settings.json`. Core, voice and music packages installed. Needs ffmpeg 7+: a BtbN static build is installed in `/usr/local/bin` (user approved, 2026-11-28; `tools/setup.sh` reinstalls it), ahead of Ubuntu's 6.1.
 - **OpenMontage** (`tools/external/OpenMontage`, skill `openmontage`): agentic video production with 12 pipelines. `make setup` done; API keys in its `.env` are empty, so only free/local providers work.
+- **Open Higgsfield** (`tools/external/open-higgsfield`, from GitHub `wide-trace/open-higgsfield`): a Next.js studio for AI image and video generation (38 models: Soul, Seedance, Kling, Wan, Flux, Ideogram, MiniMax and more). Installed and builds (`pnpm dev` / `pnpm build`).
+  - It calls the Higgsfield platform API (`platform.higgsfield.ai`, set in its `.env.local`) with the user's own key (`id:secret`). Every generation spends Higgsfield credits, so it is a **paid tool: ask before every run**.
+  - Not usable yet: the environment's network blocks `platform.higgsfield.ai`, and no key is saved. When the user wants it, ask for the key with `request_credential` (that also allows the host). Never put the key in a file or chat.
+  - Image/video inputs (start frame, references) also need a Vercel Blob token; text-to-image/video does not.
 - **`spotify-lyric-reel`** (our own, in `tools/spotify-lyric-reel/`): a music-player "Spotify theme" lyric reel.
   - Now-playing card and lyrics that scroll and glow word by word.
   - Beat-reactive glowing bars, light leaks and particles; colours come from the cover.

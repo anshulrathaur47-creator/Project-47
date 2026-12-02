@@ -116,5 +116,10 @@ if [ -x "$FF/.venv/bin/python" ]; then echo "already installed"
 else python3 -m venv "$FF/.venv" && "$FF/.venv/bin/pip" install -q -r "$FF/requirements.txt"; fi
 # models download on first run from GitHub (curl_builder.ping is patched for this proxy)
 
+log "Open Higgsfield (AI image/video studio, needs a Higgsfield API key)"
+OH="$ROOT/tools/external/open-higgsfield"
+[ -f "$OH/.env.local" ] || printf 'HF_API_BASE_URL=https://platform.higgsfield.ai\n' > "$OH/.env.local"
+if [ -d "$OH/node_modules/next" ]; then echo "already installed"; else (cd "$OH" && pnpm install --frozen-lockfile >/dev/null 2>&1 && echo "Open Higgsfield installed"); fi
+
 log "Testing everything"
 bash tools/verify.sh

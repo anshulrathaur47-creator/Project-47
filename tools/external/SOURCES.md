@@ -18,3 +18,4 @@ Cloned from GitHub on 2026-11-24 (shallow), `.git` removed, showcase videos over
 | https://github.com/facefusion/facefusion | decc6c9 |
 | https://github.com/lemomo-ai/lemo-opuscar | 439b98a (2026-11-28) |
 | https://github.com/OpenMontageInc/OpenMontage | 2e003e6 (2026-11-28) |
+| https://github.com/wide-trace/open-higgsfield | b16a0ef (2026-09-17), added 2026-12-02 |
