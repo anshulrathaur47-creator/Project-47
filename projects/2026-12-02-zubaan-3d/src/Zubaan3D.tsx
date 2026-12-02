@@ -32,8 +32,8 @@ const F1: V = [-0.48, 0, 0.3], F2: V = [0.48, 0, 0.3];
 const BOND: V = [0, 1.28, 0.3];               // the golden thread between the two friends, with a heart in the middle
 
 const WOOD: HLook = { skin: "#a8724a", hair: "#140e0a", hairStyle: "short", top: "#7a3a2a", topStyle: "shirt", vest: "#3a2a1a", bottom: "#e8dcc0", bottomStyle: "dhoti", beard: "#140e0a", turban: "#d88a2a", chappal: "plain" };
-const SPEAKER: HLook = { skin: "#c89a70", hair: "#1a120c", hairStyle: "short", top: "#2a5aa8", topStyle: "shirt", bottom: "#33333a", bottomStyle: "pants", stubble: "#2a1a10", chappal: "plain" };
-const FRIEND: HLook = { skin: "#b88456", hair: "#120c08", hairStyle: "short", top: "#e8b840", topStyle: "kurta", bottom: "#f2ecdc", bottomStyle: "pants", moustache: "#120c08", chappal: "plain" };
+const GIRL: HLook = { skin: "#dcae8c", hair: "#120c08", hairStyle: "bob", top: "#c8285a", topStyle: "blouse", bottom: "#1e2a4a", bottomStyle: "pants", lip: "#b03050", chappal: "plain" };
+const BOY: HLook = { skin: "#b88456", hair: "#120c08", hairStyle: "short", top: "#f2f0ea", topStyle: "shirt", bottom: "#34466a", bottomStyle: "pants", stubble: "#2a1a10", chappal: "plain" };
 
 // ------------------------------------------------------------------ props
 const Knife: React.FC<{ glint: number; glow?: number }> = ({ glint, glow = 0 }) => {
@@ -70,18 +70,20 @@ function castAt(t: number): P[] {
     if (t > 8.2) { p.anger = 0; p.brow = 0.8; p.mouth = 0.35; p.eyes = 1.1; p.headPitch = -0.3; }   // stares as the hair floats away
     out.push({ pos: add(STUMP, [0, 0, -0.72]), yaw: 0, p, look: WOOD, who: "wood" });
   }
-  if (t >= T.strike - 0.6) {   // two friends, then the harsh words
+  if (t >= T.strike - 0.6) {   // a couple; she speaks the cutting words and walks away, he is left heartbroken
     const a = hRest(), b = hRest();
-    a.smile = 0.6; b.smile = 0.6; a.eyes = 0.85; b.eyes = 0.85;
+    a.smile = 0.6; b.smile = 0.7; a.eyes = 0.85; b.eyes = 0.85;
     if (t >= T.zubaan) {
       const k = seg(t, T.zubaan, T.zubaan + 0.3);
-      a.smile = -0.6 * k; a.anger = 1 * k; a.brow = -0.8 * k; a.mouth = (0.35 + 0.35 * Math.abs(Math.sin(t * 11))) * k * (t < T.after ? 1 : 0.2); a.armR = [-1.35 * k, 0.05]; a.elbowR = -0.1; a.spine = 0.12 * k;
-      const h = seg(t, T.snap - 0.1, T.snap + 0.4); b.smile = lerp(0.6, -0.6, h); b.eyes = lerp(0.85, 0.5, h); b.brow = 1 * h; b.tear = h; b.headPitch = 0.35 * h;
+      a.smile = -0.5 * k; a.anger = 0.9 * k; a.brow = -0.7 * k; a.mouth = (0.3 + 0.35 * Math.abs(Math.sin(t * 11))) * k * (t < T.snap + 0.3 ? 1 : 0); a.armR = [-1.3 * k * (1 - seg(t, 14.3, 14.6)), 0.05]; a.elbowR = -0.1; a.headPitch = -0.12 * k;
+      const h = seg(t, T.snap - 0.1, T.snap + 0.4); b.smile = lerp(0.7, -0.7, h); b.eyes = lerp(0.85, 0.45, h); b.brow = 1 * h; b.tear = h; b.headPitch = 0.4 * h;
+      b.armL = [lerp(0, 0.5, h), lerp(0.1, -0.1, h)]; b.elbowL = lerp(-0.15, -2.35, h);   // hand to his chest
+      b.sit = 0.45 * seg(t, 15.6, 16.6); b.spine = 0.3 * seg(t, 15.6, 16.6);
     }
-    const turn = seg(t, 14.5, 15.3), walk = seg(t, 15.6, END);
-    if (walk > 0) { b.walk = 0.7; b.phase = t * 5; }
-    out.push({ pos: F1, yaw: Math.PI / 2, p: a, look: SPEAKER, who: "a" });
-    out.push({ pos: lerp3(F2, add(F2, [1.2, 0, -2.4]), walk), yaw: lerp(-Math.PI / 2, Math.PI * 0.85, turn), p: b, look: FRIEND, who: "b" });
+    const turn = seg(t, 14.4, 15.0), walk = seg(t, 14.95, END);
+    if (walk > 0) { a.walk = 0.75; a.phase = t * 5; a.anger = 0.3; a.mouth = 0; a.headPitch = 0.1; }
+    out.push({ pos: lerp3(F1, add(F1, [-1.0, 0, -3.0]), walk), yaw: lerp(Math.PI / 2, Math.PI + 0.35, turn), p: a, look: GIRL, who: "a" });
+    out.push({ pos: F2, yaw: -Math.PI / 2 + 0.25 * seg(t, 14.6, 15.4), p: b, look: BOY, who: "b" });
   }
   return out;
 }
@@ -98,7 +100,7 @@ function camAt(t: number, cast: P[]): Cam {
   const a = cast.find((c) => c.who === "a")!;
   if (t < T.snap - 0.05) return faceCam(headOf({ pos: a.pos, yaw: a.yaw, p: a.p }), a.yaw, 1.15, -0.3, 0.02, 36);
   if (t < T.after) return { pos: [0.15, 1.4, 2.9], target: add(BOND, [0, -0.15, 0]), fov: 42 };
-  return { pos: lerp3([0.35, 0.32, 1.25], [0.3, 0.4, 1.45], L(T.after, END)), target: [0.05, 0.12, 0.35], fov: 40 };
+  return { pos: lerp3([1.3, 1.2, 1.55], [1.45, 1.3, 1.85], L(T.after, END)), target: [-0.45, 0.85, -0.85], fov: 44 };   // over his shoulder as she walks away   // him in front, her walking away behind
 }
 
 // knife path: hovers, flies into the trunk, sticks, drops
@@ -201,8 +203,8 @@ export const Zubaan3D: React.FC = () => {
       <Word t={t} at={T.strike + 0.15} until={12.75} text="✓" color="#7cff9a" top={520} size={150} />
       <Word t={t} at={13.35} until={15.2} text="ज़ुबान" color="#ff3a3a" top={240} size={170} />
       {card > 0 ? <div style={{ position: "absolute", top: 1180, left: 0, right: 0, textAlign: "center", opacity: card }}>
-        <div style={{ fontFamily: "'Noto Sans Devanagari', sans-serif", fontWeight: 900, fontSize: 104, color: "#ffd860", textShadow: "0 0 34px rgba(255,200,80,0.8), 0 6px 0 rgba(0,0,0,0.6)" }}>सोच कर बोलो।</div>
-        <div style={{ marginTop: 10, fontFamily: "'Noto Sans Devanagari', sans-serif", fontWeight: 700, fontSize: 50, color: "#f4ecdc", opacity: clamp((t - 16.0) / 0.5) }}>शब्द वापस नहीं आते।</div>
+        <div style={{ fontFamily: "'Noto Sans Devanagari', sans-serif", fontWeight: 900, fontSize: 96, color: "#ff5a78", textShadow: "0 0 34px rgba(255,60,100,0.8), 0 6px 0 rgba(0,0,0,0.6)" }}>दिल काट कर चली गई…</div>
+        <div style={{ marginTop: 10, fontFamily: "'Noto Sans Devanagari', sans-serif", fontWeight: 700, fontSize: 48, color: "#f4ecdc", opacity: clamp((t - 16.0) / 0.5) }}>सिर्फ़ ज़ुबान से।</div>
       </div> : null}
       {sub ? <div style={{ position: "absolute", top: 1300, left: 60, right: 60, textAlign: "center", fontFamily: "'Noto Serif Devanagari', serif", fontWeight: 700, fontSize: 56, lineHeight: 1.4, color: "#faf6ee", WebkitTextStroke: "3px #0c0e18", paintOrder: "stroke fill", textShadow: "0 4px 14px rgba(0,0,0,0.75)" }}>{sub[2]}</div> : null}
       <div style={{ position: "absolute", left: 0, right: 0, top: 1560, textAlign: "center", fontFamily: "sans-serif", fontWeight: 700, fontSize: 28, color: "rgba(255,255,255,0.45)" }}>@anshul_rathaur47</div>
