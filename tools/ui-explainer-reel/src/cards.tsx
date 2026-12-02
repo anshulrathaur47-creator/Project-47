@@ -13,17 +13,19 @@ export type CardSpec =
   | { type: "steps"; title?: string; steps: { t: string; s?: string }[]; timer?: string }
   | { type: "cta"; keyword: string; handle: string; reply?: { title: string; files: string[] } }
   | { type: "big"; kicker?: string; big: string; sub?: string };
-export type Cue = { at: number; sfx: "click" | "pop" | "ding" | "typing" | "whoosh"; dur?: number; vol?: number };
+export type Cue = { at: number; sfx: "click" | "pop" | "ding" | "typing" | "whoosh" | "whip" | "whooshFast" | "whooshDeep" | "swoosh" | "boom" | "sparkle" | "shutter" | "riser"; dur?: number; vol?: number };
 type P<T> = { th: Theme; u: number; dur: number; c: T };
 const W = 900;
 const label = (th: Theme): React.CSSProperties => ({ fontFamily: MONO, fontSize: 20, letterSpacing: 2, color: th.sub, textTransform: "uppercase" });
-const appear = (u: number): React.CSSProperties => { const k = easeOut(k01(u, 0, 0.45)); return { opacity: k, transform: `scale(${0.94 + 0.06 * k})` }; };
+// Lead: true when the scene transition already moves the card shell in (the shell then shows at once; its contents still build in)
+export const Lead = React.createContext(false);
+const appear = (u: number, lead = false): React.CSSProperties => { if (lead) return {}; const k = easeOut(k01(u, 0, 0.45)); return { opacity: k, transform: `scale(${0.94 + 0.06 * k})` }; };
 
 // ------------------------------------------------------------------ hero: app window, phone preview, a stat with a drawing line, checks
 const Hero: React.FC<P<Extract<CardSpec, { type: "hero" }>>> = ({ th, u, c }) => {
   const line = easeOut(k01(u, 0.9, 1.1));
   return (
-    <div style={appear(u)}>
+    <div style={appear(u, React.useContext(Lead))}>
       <Panel th={th} w={W} h={720}>
         <WindowBar th={th} title={c.window ?? "studio — new-reel"} />
         <div style={{ display: "flex", alignItems: "center", padding: "26px 34px 10px", gap: 22, ...pop(u, 0.15) }}>
@@ -77,7 +79,7 @@ const Compare: React.FC<P<Extract<CardSpec, { type: "compare" }>>> = ({ th, u, c
   const goodAt = 0.7 + c.bad.length * 0.55;
   const stampK = k01(u, goodAt + 0.6, 0.3);
   return (
-    <div style={appear(u)}>
+    <div style={appear(u, React.useContext(Lead))}>
       <Panel th={th} w={W} style={{ padding: "34px 34px 40px", boxSizing: "border-box" }}>
         <div style={{ textAlign: "center", fontFamily: SANS, fontWeight: 700, fontSize: 36, color: th.ink, marginBottom: 26 }}>{c.title}</div>
         {c.bad.map((r, i) => {
@@ -121,7 +123,7 @@ const Chat: React.FC<P<Extract<CardSpec, { type: "chat" }>>> = ({ th, u, c }) =>
   const sent = u >= send;
   const keys: CursorKey[] = [{ t: done - 0.5, x: 520, y: 640 }, { t: send - 0.05, x: 800, y: 585, click: true }, { t: send + 0.8, x: 780, y: 610 }];
   return (
-    <div style={appear(u)}>
+    <div style={appear(u, React.useContext(Lead))}>
       <Panel th={th} w={W} h={720}>
         <WindowBar th={th} title={c.title ?? "new chat"} />
         <div style={{ padding: "30px 34px", display: "flex", flexDirection: "column", gap: 18, alignItems: "flex-end" }}>
@@ -166,7 +168,7 @@ const Terminal: React.FC<P<Extract<CardSpec, { type: "terminal" }>>> = ({ th, u,
   const { typeAt, done, log0 } = termT(c);
   const pillsAt = log0 + c.logs.length * 0.42 + 0.2;
   return (
-    <div style={appear(u)}>
+    <div style={appear(u, React.useContext(Lead))}>
       <Panel th={th} w={W} dark style={{ boxShadow: "0 34px 70px rgba(0,0,0,0.4)" }}>
         <WindowBar th={th} title={c.title ?? "terminal"} dark />
         <div style={{ padding: "28px 34px 34px", fontFamily: MONO, fontSize: 28, color: "#d6dbe6", minHeight: 300 }}>
@@ -202,7 +204,7 @@ const termEvents = (c: Extract<CardSpec, { type: "terminal" }>): Cue[] => { cons
 const Checklist: React.FC<P<Extract<CardSpec, { type: "checklist" }>>> = ({ th, u, dur, c }) => {
   const step = Math.min(0.75, (dur - 1.2) / Math.max(1, c.items.length));
   return (
-    <div style={appear(u)}>
+    <div style={appear(u, React.useContext(Lead))}>
       <Panel th={th} w={W} style={{ padding: "32px 34px", boxSizing: "border-box" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 20, marginBottom: 26, ...pop(u, 0.1) }}>
           <AppIcon th={th} glyph={c.icon ?? "doc"} size={66} />
@@ -231,7 +233,7 @@ const Download: React.FC<P<Extract<CardSpec, { type: "download" }>>> = ({ th, u,
   const done = u > 2.0;
   const keys: CursorKey[] = [{ t: 0.1, x: 600, y: 330 }, { t: 0.45, x: 760, y: 130, click: true }, { t: 2.1, x: 720, y: 200 }];
   return (
-    <div style={appear(u)}>
+    <div style={appear(u, React.useContext(Lead))}>
       <Panel th={th} w={W} style={{ padding: "30px 34px", boxSizing: "border-box" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
           <FileIcon color={th.accent} label="MP4" size={70} />
@@ -273,7 +275,7 @@ const Price: React.FC<P<Extract<CardSpec, { type: "price" }>>> = ({ th, u, c }) 
   const k = k01(u, 1.35, 0.35);
   const keys: CursorKey[] = [{ t: 0.3, x: 640, y: 420 }, { t: 0.95, x: 330, y: 230, click: true }, { t: 1.8, x: 420, y: 300 }];
   return (
-    <div style={appear(u)}>
+    <div style={appear(u, React.useContext(Lead))}>
       <Panel th={th} w={W} style={{ padding: "34px 40px", boxSizing: "border-box" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
           <span style={{ fontFamily: SANS, fontWeight: 700, fontSize: 34, color: th.ink }}>{c.plan}</span>
@@ -300,7 +302,7 @@ const priceEvents = (): Cue[] => [{ at: 0.95, sfx: "click", vol: 0.5 }, { at: 1.
 const Steps: React.FC<P<Extract<CardSpec, { type: "steps" }>>> = ({ th, u, dur, c }) => {
   const step = Math.min(0.9, (dur - 1.0) / Math.max(1, c.steps.length));
   return (
-    <div style={appear(u)}>
+    <div style={appear(u, React.useContext(Lead))}>
       <Panel th={th} w={W} style={{ padding: "32px 34px", boxSizing: "border-box" }}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 22 }}>
           <span style={{ fontFamily: SANS, fontWeight: 700, fontSize: 32, color: th.ink }}>{c.title ?? `Sirf ${c.steps.length} steps`}</span>

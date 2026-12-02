@@ -1,6 +1,6 @@
 {
  "theme": "dark",
- "handle": "The Media Times .live",
+ "handle": "@anshul_rathaur47",
  "duration": 47.29,
  "vo": "reel/faceless-shorts.mp3",
  "music": 0.07,
@@ -1006,7 +1006,8 @@
      "chip": "READY ✓"
     },
     "stamp": "ZERO EDITING"
-   }
+   },
+   "tr": "whip"
   },
   {
    "start": 9.73,
@@ -1015,7 +1016,8 @@
     "kicker": "CLAUDE SKILL",
     "big": "FREE",
     "sub": "link DM mein"
-   }
+   },
+   "tr": "zoom"
   },
   {
    "start": 13.07,
@@ -1038,7 +1040,8 @@
     ],
     "timer": "1 min"
    },
-   "tag": "STEP 01 · SKILL UPLOAD"
+   "tag": "STEP 01 · SKILL UPLOAD",
+   "tr": "push"
   },
   {
    "start": 15.87,
@@ -1047,9 +1050,10 @@
     "title": "claude — new chat",
     "prompt": "/faceless-shorts 3 din na soye to kya hoga?",
     "reply": "Script + 14 scenes ka plan bana raha hun",
-    "typeAt": 0.6
+    "typeAt": 0.75
    },
-   "tag": "STEP 02 · COMMAND LIKHO"
+   "tag": "STEP 02 · COMMAND LIKHO",
+   "tr": "flip"
   },
   {
    "start": 21.03,
@@ -1064,7 +1068,8 @@
      "Facts checked"
     ],
     "footer": "Approve karo? Haan ✓"
-   }
+   },
+   "tr": "whip"
   },
   {
    "start": 24.85,
@@ -1073,7 +1078,8 @@
     "file": "3-din-na-soye.mp4",
     "size": "1080×1920 · 50 sec",
     "button": "Render"
-   }
+   },
+   "tr": "flip"
   },
   {
    "start": 27.43,
@@ -1088,7 +1094,8 @@
      "Music + SFX"
     ],
     "footer": "5 styles ✓"
-   }
+   },
+   "tr": "push"
   },
   {
    "start": 31.09,
@@ -1104,8 +1111,9 @@
     ],
     "prompt": "Isi style mein Short banao",
     "reply": "Same style, naya topic ✓",
-    "typeAt": 0.6
-   }
+    "typeAt": 0.75
+   },
+   "tr": "iris"
   },
   {
    "start": 34.81,
@@ -1130,14 +1138,15 @@
       "s": "YouTube"
      }
     ]
-   }
+   },
+   "tr": "arrow"
   },
   {
    "start": 39.65,
    "card": {
     "type": "cta",
     "keyword": "FACELESS",
-    "handle": "The Media Times .live",
+    "handle": "@anshul_rathaur47",
     "reply": {
      "title": "Ye raha skill link + setup",
      "files": [
@@ -1145,7 +1154,8 @@
       "setup-guide.pdf"
      ]
     }
-   }
+   },
+   "tr": "zoom"
   }
  ]
 }

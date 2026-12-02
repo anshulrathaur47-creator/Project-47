@@ -7,3 +7,8 @@
 - **Handle:** "The Media Times .live" from `brand-kit/` (change `handle` in `script.json` if this goes on another page).
 - **Export:** `exports/2026-12-02_faceless-shorts_v1.mp4` (47.4 s, -14 LUFS).
 - Engine change: `make_reel.py` now takes hand-picked line times (`"at"`), and skips copying or re-transcribing a VO that is already in the project.
+
+## v2 (2026-12-02)
+- User asked for "ekdum professional" transitions and the handle **@anshul_rathaur47** (not The Media Times).
+- Engine now has per-scene transitions (`tr`): whip → zoom (FREE) → push → flip → whip → flip → push → iris (screenshot, with shutter) → arrow → zoom (CTA, with a riser before it). Directional motion blur (SVG), light streaks, bloom, light sweep on landing, and a sound per transition type.
+- Export: `exports/2026-12-02_faceless-shorts_v2.mp4` (47.4 s, -14.1 LUFS).

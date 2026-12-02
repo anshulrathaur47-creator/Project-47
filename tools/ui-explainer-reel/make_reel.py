@@ -93,10 +93,10 @@ def build(script, work):
             d = (e - s) * wt / tot
             words.append({"t": w, "s": round(t, 3), "e": round(t + d, 3), **({"k": True} if key else {})}); t += d
         if line.get("scene") or li == 0:
-            scenes.append({"start": 0.0 if li == 0 else round(s - 0.05, 3), "card": dict(line.get("scene", {"type": "big", "big": "?"})), **({"tag": line["tag"]} if line.get("tag") else {})})
+            scenes.append({"start": 0.0 if li == 0 else round(s - 0.05, 3), "card": dict(line.get("scene", {"type": "big", "big": "?"})), **({"tag": line["tag"]} if line.get("tag") else {}), **({"tr": line["tr"]} if line.get("tr") else {})})
             zone_flip = 0
         if line.get("mark"):
-            scenes[-1]["card"][line["mark"]] = round(s - scenes[-1]["start"] + 0.2 + 0.35, 3)
+            scenes[-1]["card"][line["mark"]] = round(s - scenes[-1]["start"] + 0.35 + 0.35, 3)   # card clock starts 0.35 s before the scene
         if len(words) <= 6:
             chunks = [words]
         else:   # split near the middle, preferring a break after punctuation

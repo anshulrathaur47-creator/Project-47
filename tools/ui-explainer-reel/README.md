@@ -19,6 +19,8 @@ Remotion engine for faceless tech/AI explainer reels in the `style-ui-explainer`
      - `scene` (optional): starts a new card.
      - `tag` (optional): adds a step pill above the card.
      - `mark` (optional): sets that card field to this line's start time, e.g. `"mark": "typeAt"` on a chat card.
+     - `tr` (optional, on a line with `scene`): how that card comes in. `whip` (horizontal whip-pan with directional motion blur and light streaks), `push` (vertical swipe like the next Short), `zoom` (zoom-through with an overshoot landing and a bloom), `flip` (3D cube turn), `iris` (camera-shutter flash, circle reveal with an accent ring) or `arrow` (the dashed-arrow pan). Without it, scenes cycle through these. Each type has its own whoosh/whip/boom/shutter sound, and a light sweep crosses the card when it lands.
+     - `at` (optional, on every line): `[start, end]` seconds picked by hand from the Whisper segments, instead of splitting the words by count.
 2. Render the whole reel:
    `python3 tools/ui-explainer-reel/make_reel.py projects/<date>-<name>/script.json --out exports/<date>_<name>_v1.mp4`
    - To preview a few frames first, add `--frames 45,300,800`. The stills go to `<project>/stills/`.

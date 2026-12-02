@@ -36,6 +36,8 @@ Learned from past feedback. Follow these unless the user says otherwise.
 - **Visual signs for words:** when a lyric names something, show it (e.g. "दिल" → a heart, "दर्द" → a breaking heart, "देख" → an eye, "ख्वाब" → a dream bubble).
 - **Text on screen:** for song reels, show **only the song's lyrics**, music-video style (Devanagari, word by word, lower third, key words coloured), clear of the face and of Instagram's bottom caption area. No other captions or hooks unless asked.
 - **Audio:** use the user's track as-is. Sync cuts, steps and signs to the beat and to the lyric timing.
+- **Transitions:** professional and varied, never one repeated move: whip-pan, zoom-through, 3D cube flip, vertical swipe, shutter/iris reveal, with directional motion blur and a matching whoosh/boom/shutter sound (the ui-explainer engine has these as `tr`).
+- **Handle:** the user's Instagram is **@anshul_rathaur47**. Put it on every reel; The Media Times .live branding is only for news reels.
 
 ## Tools and how to render
 
