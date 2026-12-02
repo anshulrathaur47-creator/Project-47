@@ -31,3 +31,6 @@ Timings come from Whisper and are estimates.
 7. Alone facing the sunrise, his long shadow behind him.
 8. A gold flash turns him into the rich Sheru, and the palace sign glows on "दुनिया तुम्हारा नाम ले".
 9. Close-up: he takes off his shades, with a teary smile, for the CTA.
+
+## v2 (2026-12-02)
+- User: "uska face lion jaisa banana". The kit's lion head (`tools/story3d/lib/Real.tsx`, `LionHead`) was redone: a mane of ~120 soft teardrop locks that fall with gravity (top sweeps back, sides fall out and down, a forelock), a broad long nose bridge, dark nose with nostrils and a line to the mouth, white whisker pads and chin, heavy brow, cheeks, amber eyes with dark rims and pale patches, rounder ears. Same story and timing; re-rendered as `exports/2026-12-01_sheru-bhai-3d_v2.mp4`.

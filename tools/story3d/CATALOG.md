@@ -68,6 +68,7 @@ The kit used for every 3D story reel since Nov 2026: Remotion, @remotion/three a
   - `Branch {a, b, r0, r1, m}`: a cylinder between two points.
 - **Human `{look: HLook, p: HPose}`:** about 1.75 m, origin at the feet.
   - HLook:
+    - `lion: "lion" | "lioness"` swaps the head for a lion head (mane of ~120 soft drooping locks, broad nose bridge, dark nose, white whisker pads, amber eyes with dark rims); `mane`, `fur`, `shades` (sunglasses), `chain` (gold chain). Redone 2026-12-02 to look like the user's Sheru Bhai picture.
     - skin, hair
     - `hairStyle`: short, bun, kid, kidgirl, bald, bob (shoulder-length)
     - top, `topStyle`: kurta, blouse, shirt, frock

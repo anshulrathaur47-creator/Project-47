@@ -182,46 +182,86 @@ export const hRest = (): HPose => ({ walk: 0, phase: 0, armL: [0, 0.1], armR: [0
   spine: 0, sit: 0, eyes: 1, brow: 0, anger: 0, mouth: 0, smile: 0.1, tear: 0, lookX: 0, lookY: 0, capOnHead: true });
 
 // an anthropomorphic lion head (look.lion), same origin and scale as the human head
+const shadeHex = (hex: string, k: number) => { const c = new THREE.Color(hex); c.multiplyScalar(1 + k); return "#" + c.getHexString(); };
+// one lock of mane: a soft teardrop from a wide root (y = 0) to a thin rounded tip (y = 1)
+const LION_LOCK = new THREE.LatheGeometry([[0, 0], [0.7, 0.03], [1, 0.16], [0.92, 0.36], [0.62, 0.62], [0.3, 0.86], [0.1, 0.98], [0, 1]].map(([x, y]) => new THREE.Vector2(x, y)), 9);
+type Strand = { pos: [number, number, number]; q: [number, number, number, number]; h: number; w: number; m: number };
+// the mane: ~120 soft locks in three rings around the face that fall with gravity (top locks sweep back over the head,
+// side locks fall out and down, lower ones hang over the chest), plus a forelock and a chin beard
+const maneStrands = (): Strand[] => {
+  const r = rng(77), out: Strand[] = [], up = new THREE.Vector3(0, 1, 0);
+  const push = (base: THREE.Vector3, d: THREE.Vector3, h: number, w: number, m: number) => {
+    d.normalize(); const q = new THREE.Quaternion().setFromUnitVectors(up, d);
+    out.push({ pos: [base.x, base.y, base.z], q: [q.x, q.y, q.z, q.w], h, w, m });
+  };
+  const ring = (n: number, rad: number, z: number, len0: number, len1: number, layer: number, w0: number) => {
+    for (let k = 0; k < n; k++) {
+      const a = (k / n) * Math.PI * 2 + layer * 0.17 + (r() - 0.5) * 0.12, cx = Math.cos(a), cy = Math.sin(a);
+      const len = len0 + (len1 - len0) * (0.5 - 0.5 * cy) + r() * 0.03;
+      const d = new THREE.Vector3(cx * (0.72 + 0.12 * layer + 0.15 * r()), lerp(-0.95, 0.42, (cy + 1) / 2) + (r() - 0.5) * 0.15, -(0.18 + 0.38 * layer) - Math.max(0, cy) * 0.65);
+      push(new THREE.Vector3(cx * rad, cy * rad * 1.12 - 0.012, z), d, len, w0 + r() * 0.012, (k + layer) % 3);
+    }
+  };
+  ring(36, 0.092, 0.005, 0.075, 0.15, 0, 0.032);
+  ring(32, 0.108, -0.035, 0.1, 0.2, 1, 0.038);
+  ring(28, 0.115, -0.075, 0.12, 0.23, 2, 0.044);
+  for (let k = 0; k < 9; k++) { const x = (k - 4) * 0.014; push(new THREE.Vector3(x, -0.092, 0.05 - Math.abs(x) * 0.5), new THREE.Vector3(x * 2.4, -1, -0.25), 0.05 + r() * 0.02, 0.03 + r() * 0.006, k % 3); }   // soft chin ruff, set back so it never reads as tusks
+  for (let k = 0; k < 9; k++) { const a = Math.PI * (0.22 + 0.56 * (k / 8)); push(new THREE.Vector3(Math.cos(a) * 0.065, 0.075 + Math.sin(a) * 0.025, 0.035), new THREE.Vector3(Math.cos(a) * 0.45, 0.55, -1), 0.085 + r() * 0.03, 0.03, (k + 1) % 3); }   // forelock sweeping back
+  return out;
+};
+let MANE: Strand[] | null = null;
 const LionHead: React.FC<{ look: HLook; p: HPose }> = ({ look, p }) => {
-  const fur = furMat(look.fur ?? "#efe6d2"), mane = furMat(look.mane ?? "#e8dcbc"), light = furMat("#faf5ec");
+  const furC = look.fur ?? "#efe6d2", maneC = look.mane ?? "#e8dcbc";
+  const fur = furMat(furC), light = furMat(shadeHex(furC, 0.06)), dark = furMat(shadeHex(furC, -0.18));
+  const maneM = [furMat(maneC), furMat(shadeHex(maneC, -0.14)), furMat(shadeHex(maneC, 0.07))];
+  if (!MANE) MANE = maneStrands();
   const lid = (open: number) => lerp(1.62, -0.38, clamp(open));
-  const browC = plainMat("#a89878", 0.9);
+  const browC = plainMat(shadeHex(furC, -0.35), 0.9);
+  const nose = plainMat("#3e2c2c", 0.4), line = basicMat("#3a2622");
   return (
     <group scale={1.18}>
       {look.lion !== "lioness" ? <>
-        <M g={GEO.sphere} m={mane} p={[0, -0.02, -0.07]} s={[0.15, 0.17, 0.11]} />
-        {Array.from({ length: 42 }, (_, k) => { const layer = k % 3; const a = (k / 42) * Math.PI * 2 + layer * 0.07; const r = 0.11 + layer * 0.028 + 0.008 * Math.sin(k * 3.1);
-          return <mesh key={"mn" + k} position={[Math.cos(a) * r, Math.sin(a) * r * 1.06 - 0.02, -0.02 - layer * 0.028]} rotation={[-0.35 * layer, 0, a - Math.PI / 2]} scale={[0.042 + 0.006 * layer, 0.085 + 0.012 * Math.sin(k * 1.7), 0.04]} material={layer === 1 ? furMat(look.mane ?? "#e8dcbc") : mane} castShadow>
-            <sphereGeometry args={[1, 10, 8]} /></mesh>; })}
-        <mesh position={[0, -0.14, 0.03]} rotation={[Math.PI, 0, 0]} material={mane} castShadow><coneGeometry args={[0.06, 0.1, 8]} /></mesh>
+        <M g={GEO.sphere} m={maneM[1]} p={[0, -0.01, -0.075]} s={[0.15, 0.17, 0.11]} />
+        <M g={GEO.sphere} m={maneM[0]} p={[0, -0.125, -0.02]} s={[0.13, 0.085, 0.11]} />
+        {MANE.map((st, k) => <mesh key={"mn" + k} geometry={LION_LOCK} material={maneM[st.m]} position={st.pos} quaternion={st.q} scale={[st.w, st.h, st.w * 0.75]} castShadow />)}
       </> : null}
-      <M g={GEO.sphere} m={fur} s={[0.1, 0.112, 0.105]} />
-      {[-1, 1].map((s) => <group key={"ear" + s} position={[s * 0.082, 0.098, -0.005]}><M g={GEO.sphere} m={fur} s={[0.03, 0.032, 0.016]} /><M g={GEO.sphere} m={plainMat("#7a6050", 0.9)} p={[0, 0, 0.008]} s={[0.017, 0.019, 0.008]} shadow={false} /></group>)}
-      {/* muzzle, bridge, nose */}
-      <M g={GEO.sphere} m={fur} p={[0, 0.018, 0.088]} s={[0.032, 0.055, 0.035]} />
-      <M g={GEO.sphere} m={light} p={[0, -0.05, 0.083]} s={[0.064, 0.047, 0.055]} />
-      {[-1, 1].map((s) => <M key={"lip" + s} g={GEO.sphere} m={light} p={[s * 0.022, -0.06, 0.112]} s={[0.03, 0.022, 0.022]} />)}
-      {[-1, 1].map((s) => [0, 1, 2].map((k) => <M key={`wh${s}${k}`} g={GEO.sphereLo} m={basicMat("#5a4a3a")} p={[s * (0.022 + k * 0.009), -0.052 - k * 0.004, 0.13]} s={0.0024} shadow={false} />))}
-      <M g={GEO.sphere} m={plainMat("#8a5a4a", 0.45)} p={[0, -0.018, 0.122]} s={[0.019, 0.013, 0.012]} />
-      {/* eyes */}
+      {/* skull, heavy brow, cheeks, the long broad nose bridge */}
+      <M g={GEO.sphere} m={fur} s={[0.097, 0.107, 0.098]} />
+      <M g={GEO.sphere} m={fur} p={[0, 0.047, 0.07]} s={[0.084, 0.03, 0.046]} />
+      {[-1, 1].map((s) => <M key={"ck" + s} g={GEO.sphere} m={fur} p={[s * 0.058, -0.028, 0.056]} s={[0.046, 0.052, 0.05]} />)}
+      <M g={GEO.sphere} m={fur} p={[0, -0.002, 0.098]} r={[-0.22, 0, 0]} s={[0.033, 0.064, 0.034]} />
+      {[-1, 1].map((s) => <group key={"ear" + s} position={[s * 0.074, 0.094, -0.012]}><M g={GEO.sphere} m={fur} s={[0.029, 0.031, 0.015]} /><M g={GEO.sphere} m={dark} p={[0, 0, 0.007]} s={[0.017, 0.019, 0.008]} shadow={false} /></group>)}
+      {/* white muzzle: whisker pads, chin */}
+      <M g={GEO.sphere} m={light} p={[0, -0.06, 0.106]} s={[0.05, 0.032, 0.036]} />
+      {[-1, 1].map((s) => <M key={"pad" + s} g={GEO.sphere} m={light} p={[s * 0.024, -0.061, 0.121]} s={[0.031, 0.025, 0.027]} />)}
+      <M g={GEO.sphere} m={light} p={[0, -0.094, 0.097]} s={[0.027, 0.018, 0.024]} />
+      {[-1, 1].map((s) => [0, 1, 2].map((k) => [0, 1].map((row) => <M key={`wh${s}${k}${row}`} g={GEO.sphereLo} m={basicMat("#4a3a30")} p={[s * (0.02 + k * 0.009), -0.054 - row * 0.008 - k * 0.002, 0.146 - k * 0.004]} s={0.0021} shadow={false} />)))}
+      {/* dark nose with a point down, nostrils, the line to the mouth */}
+      <M g={GEO.sphere} m={nose} p={[0, -0.03, 0.142]} s={[0.025, 0.014, 0.016]} />
+      <M g={GEO.sphere} m={nose} p={[0, -0.04, 0.141]} s={[0.011, 0.01, 0.012]} />
+      {[-1, 1].map((s) => <M key={"ns" + s} g={GEO.sphereLo} m={basicMat("#120a0a")} p={[s * 0.011, -0.034, 0.154]} s={[0.0055, 0.0035, 0.003]} shadow={false} />)}
+      <M g={GEO.box} m={line} p={[0, -0.052, 0.146]} s={[0.0024, 0.018, 0.003]} shadow={false} />
+      {/* eyes: dark rims, amber irises, a pale patch under each */}
       {[-1, 1].map((s) => (
-        <group key={"e" + s} position={[s * 0.042, 0.03, 0.09]}>
-          <M g={GEO.sphereLo} m={plainMat("#c89030", 0.2)} s={0.016} shadow={false} />
-          <M g={GEO.sphereLo} m={basicMat("#050302")} p={[p.lookX * 0.004, p.lookY * 0.004, 0.012]} s={[0.0075, 0.0085, 0.004]} shadow={false} />
-          <M g={GEO.sphereLo} m={basicMat("#ffffff")} p={[-0.004, 0.004, 0.015]} s={0.0024} shadow={false} />
-          <M g={GEO.lidTop} m={fur} r={[lid(p.eyes), 0, 0]} s={0.0175} shadow={false} />
-          {p.tear > 0 ? <M g={GEO.box} m={mat("tear", () => std({ color: "#d8e8f0", roughness: 0.02, metalness: 0.1, transparent: true, opacity: 0.55 }))} p={[s * 0.004, -0.014 - 0.03 * p.tear, 0.012 - 0.006 * p.tear]} r={[0.25, 0, 0]} s={[0.004, 0.06 * p.tear, 0.002]} shadow={false} /> : null}
-          <M g={GEO.box} m={browC} p={[0, 0.026 + p.brow * 0.004 - p.anger * 0.005, 0.01]} r={[0, 0, s * (0.38 * p.anger - 0.45 * p.brow)]} s={[0.032, 0.006, 0.008]} shadow={false} />
+        <group key={"e" + s} position={[s * 0.039, 0.022, 0.092]}>
+          <M g={GEO.sphere} m={light} p={[0, -0.018, 0.004]} s={[0.019, 0.009, 0.011]} shadow={false} />
+          <M g={GEO.sphereLo} m={basicMat("#2a1a12")} s={0.0185} shadow={false} />
+          <M g={GEO.sphereLo} m={plainMat("#d09a30", 0.2)} p={[0, 0, 0.004]} s={0.0155} shadow={false} />
+          <M g={GEO.sphereLo} m={basicMat("#050302")} p={[p.lookX * 0.004, p.lookY * 0.004, 0.016]} s={[0.0065, 0.0085, 0.003]} shadow={false} />
+          <M g={GEO.sphereLo} m={basicMat("#ffffff")} p={[-0.004, 0.004, 0.019]} s={0.0022} shadow={false} />
+          <M g={GEO.lidTop} m={fur} r={[lid(p.eyes), 0, 0]} s={0.0195} shadow={false} />
+          {p.tear > 0 ? <M g={GEO.box} m={mat("tear", () => std({ color: "#d8e8f0", roughness: 0.02, metalness: 0.1, transparent: true, opacity: 0.55 }))} p={[s * 0.004, -0.016 - 0.03 * p.tear, 0.016 - 0.006 * p.tear]} r={[0.25, 0, 0]} s={[0.004, 0.06 * p.tear, 0.002]} shadow={false} /> : null}
+          <M g={GEO.box} m={browC} p={[s * 0.002, 0.022 + p.brow * 0.004 - p.anger * 0.005, 0.016]} r={[0, 0, s * (0.38 * p.anger - 0.45 * p.brow + 0.12)]} s={[0.034, 0.005, 0.008]} shadow={false} />
         </group>
       ))}
-      {/* mouth */}
-      {p.mouth > 0.08 ? <M g={GEO.sphereLo} m={basicMat("#3a1414")} p={[0, -0.084, 0.108]} s={[0.022, 0.006 + 0.018 * p.mouth, 0.01]} shadow={false} />
-        : <M g={GEO.arc} m={plainMat("#6a4a40", 0.8)} p={[0, -0.08 - (p.smile >= 0 ? 0.006 : -0.004) * Math.abs(p.smile), 0.112]} r={[0, 0, p.smile >= 0 ? Math.PI : 0]} s={[0.022, 0.006 + 0.01 * Math.abs(p.smile), 0.01]} shadow={false} />}
-      {/* sunglasses */}
-      {look.shades ? <group position={[0, 0.032, 0.11]}>
-        {[-1, 1].map((s) => <mesh key={"ln" + s} position={[s * 0.042, 0, 0]} scale={[0.032, 0.022, 0.006]}><sphereGeometry args={[1, 16, 10]} /><meshStandardMaterial color="#0a0a0c" roughness={0.05} metalness={0.6} /></mesh>)}
-        <mesh position={[0, 0.006, 0]}><boxGeometry args={[0.03, 0.004, 0.004]} /><meshStandardMaterial color="#d8a830" metalness={0.8} roughness={0.25} /></mesh>
-        {[-1, 1].map((s) => <mesh key={"tp" + s} position={[s * 0.078, 0.004, -0.05]} rotation={[0, s * 0.2, 0]}><boxGeometry args={[0.003, 0.004, 0.1]} /><meshStandardMaterial color="#d8a830" metalness={0.8} roughness={0.25} /></mesh>)}
+      {/* mouth under the whisker pads */}
+      {p.mouth > 0.08 ? <M g={GEO.sphereLo} m={basicMat("#3a1414")} p={[0, -0.084, 0.118]} s={[0.024, 0.006 + 0.018 * p.mouth, 0.01]} shadow={false} />
+        : <M g={GEO.arc} m={plainMat("#4a3028", 0.8)} p={[0, -0.081 - (p.smile >= 0 ? 0.005 : -0.004) * Math.abs(p.smile), 0.128]} r={[0, 0, p.smile >= 0 ? Math.PI : 0]} s={[0.03, 0.006 + 0.01 * Math.abs(p.smile), 0.01]} shadow={false} />}
+      {/* sunglasses resting on the nose bridge */}
+      {look.shades ? <group position={[0, 0.026, 0.12]}>
+        {[-1, 1].map((s) => <mesh key={"ln" + s} position={[s * 0.041, 0, 0]} rotation={[0, s * 0.18, 0]} scale={[0.032, 0.022, 0.006]}><sphereGeometry args={[1, 16, 10]} /><meshStandardMaterial color="#0a0a0c" roughness={0.05} metalness={0.6} /></mesh>)}
+        <mesh position={[0, 0.006, 0.012]}><boxGeometry args={[0.03, 0.004, 0.004]} /><meshStandardMaterial color="#d8a830" metalness={0.8} roughness={0.25} /></mesh>
+        {[-1, 1].map((s) => <mesh key={"tp" + s} position={[s * 0.076, 0.004, -0.05]} rotation={[0, s * 0.2, 0]}><boxGeometry args={[0.003, 0.004, 0.1]} /><meshStandardMaterial color="#d8a830" metalness={0.8} roughness={0.25} /></mesh>)}
       </group> : null}
     </group>
   );
