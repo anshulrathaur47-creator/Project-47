@@ -5,12 +5,12 @@ import { GEO, M, canvasTex, clamp, lerp, mat, plainMat, basicMat } from "./Real"
 export type CPose = { phase: number; swim: number; jaw: number; eyes: number; sad: number; red: number; tear: number; headYaw: number; headPitch: number; turn: number };
 export const cRest = (): CPose => ({ phase: 0, swim: 0, jaw: 0, eyes: 1, sad: 0, red: 0, tear: 0, headYaw: 0, headPitch: 0, turn: 0 });
 
-const scaleTex = () => canvasTex("crocscale", 512, (x, n, r) => {
-  x.fillStyle = "#2e3420"; x.fillRect(0, 0, n, n);
+const scaleTex = (h = 62, sat = 18, l = 24) => canvasTex(`crocscale${h}_${sat}_${l}`, 512, (x, n, r) => {
+  x.fillStyle = `hsl(${h + 8}, ${sat + 6}%, ${l - 8}%)`; x.fillRect(0, 0, n, n);
   const cw = n / 16, ch = n / 22;
   for (let j = 0; j < 22; j++) for (let i = 0; i < 16; i++) {
-    const off = (j % 2) * cw * 0.5; const l = 24 + r() * 10;
-    x.fillStyle = `hsl(${62 + r() * 14}, ${18 + r() * 8}%, ${l}%)`;
+    const off = (j % 2) * cw * 0.5; const lt = l + r() * 10;
+    x.fillStyle = `hsl(${h + r() * 14}, ${sat + r() * 8}%, ${lt}%)`;
     x.beginPath(); x.roundRect(i * cw + off + 1.5, j * ch + 1.5, cw - 3, ch - 3, 4); x.fill();
   }
   for (let k = 0; k < 900; k++) { x.fillStyle = `rgba(20,24,10,${r() * 0.25})`; x.fillRect(r() * n, r() * n, 2, 2); }
@@ -21,10 +21,11 @@ const bellyTex = () => canvasTex("crocbelly", 256, (x, n, r) => {
   for (let i = 0; i < 8; i++) { x.fillStyle = "rgba(90,80,40,0.2)"; x.fillRect(i * n / 8, 0, 2, n); }
 }, [2, 2]);
 
-export const Croc: React.FC<{ p: CPose }> = ({ p }) => {
-  const skin = mat("crocskin", () => { const t = scaleTex(); return new THREE.MeshStandardMaterial({ map: t, bumpMap: t, bumpScale: 0.8, roughness: 0.62, color: "#ffffff" }); });
+// skin = [hue, saturation %, lightness %] of the scales; default is the olive river croc
+export const Croc: React.FC<{ p: CPose; skin?: [number, number, number] }> = ({ p, skin: hsl = [62, 18, 24] }) => {
+  const skin = mat(`crocskin${hsl.join("_")}`, () => { const t = scaleTex(...hsl); return new THREE.MeshStandardMaterial({ map: t, bumpMap: t, bumpScale: 0.8, roughness: 0.62, color: "#ffffff" }); });
   const belly = mat("crocbelly", () => new THREE.MeshStandardMaterial({ map: bellyTex(), roughness: 0.8, color: "#ffffff" }));
-  const scute = plainMat("#3e4828", 0.8);
+  const scute = plainMat(`hsl(${hsl[0] + 10}, ${hsl[1] + 6}%, ${hsl[2] - 2}%)`, 0.8);
   const tooth = plainMat("#f0ead6", 0.35);
   const mouthIn = plainMat("#d89a8a", 0.7);
   const eyeM = mat("croceye" + Math.round(p.red * 10), () => new THREE.MeshStandardMaterial({ color: new THREE.Color("#f2eee0").lerp(new THREE.Color("#d84a40"), p.red * 0.8), roughness: 0.2, emissive: new THREE.Color("#501010"), emissiveIntensity: p.red * 0.35 }));
