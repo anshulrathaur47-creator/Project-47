@@ -7,6 +7,8 @@ Newest first. Working copies used in a reel also live in `assets/`, `references/
 |---|---|---|---|
 | 2026-12-02 | [reel-DgQkmjZzYtZ-lyrics.txt](2026-12-02/reel-DgQkmjZzYtZ-lyrics.txt) | text | 0.0 MB |
 | 2026-12-02 | [reel-DgQkmjZzYtZ.mp3](2026-12-02/reel-DgQkmjZzYtZ.mp3) | audio | 1.1 MB |
+| 2026-12-02 | [reel-DgarbuWSM4X-lyrics.txt](2026-12-02/reel-DgarbuWSM4X-lyrics.txt) | text | 0.0 MB |
+| 2026-12-02 | [reel-DgarbuWSM4X.mp3](2026-12-02/reel-DgarbuWSM4X.mp3) | audio | 0.3 MB |
 | 2026-12-02 | [reel-Dgb1iMGBopX-lyrics.txt](2026-12-02/reel-Dgb1iMGBopX-lyrics.txt) | text | 0.0 MB |
 | 2026-12-02 | [reel-Dgb1iMGBopX.mp3](2026-12-02/reel-Dgb1iMGBopX.mp3) | audio | 2.0 MB |
 | 2026-12-02 | [reel-DgcNJMgSSo5-lyrics.txt](2026-12-02/reel-DgcNJMgSSo5-lyrics.txt) | text | 0.0 MB |
