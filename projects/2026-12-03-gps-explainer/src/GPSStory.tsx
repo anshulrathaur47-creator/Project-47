@@ -11,11 +11,11 @@ import { Cam, Earth, Fonts, L3, Line, Pin, Rig, Satellite, Sphere, Stars, V, War
 // chapter cards and zoom-through / whip transitions.
 export const DURATION = 4966;
 const FPS = 30;
-const END = DURATION / FPS;
+export const END = DURATION / FPS;
 
-const LS = [0.0, 4.76, 9.34, 15.18, 20.58, 24.82, 30.46, 36.18, 44.66, 50.44, 58.22, 66.66, 75.0, 85.1, 93.0, 97.16, 105.86, 112.4, 121.96, 131.42, 141.2, 147.52, 152.62, 162.32];
-const LD = [4.26, 4.14, 5.76, 5.22, 3.82, 5.58, 5.74, 8.42, 5.74, 7.16, 8.38, 8.34, 10.0, 7.7, 4.1, 8.64, 6.44, 9.0, 9.14, 9.38, 6.0, 4.98, 9.18, 1.88];
-const CAP = [
+export const LS = [0.0, 4.76, 9.34, 15.18, 20.58, 24.82, 30.46, 36.18, 44.66, 50.44, 58.22, 66.66, 75.0, 85.1, 93.0, 97.16, 105.86, 112.4, 121.96, 131.42, 141.2, 147.52, 152.62, 162.32];
+export const LD = [4.26, 4.14, 5.76, 5.22, 3.82, 5.58, 5.74, 8.42, 5.74, 7.16, 8.38, 8.34, 10.0, 7.7, 4.1, 8.64, 6.44, 9.0, 9.14, 9.38, 6.0, 4.98, 9.18, 1.88];
+export const CAP = [
   "Raat ke *10 baje*, | Rahul *Manali* ke pahadon mein | akela drive kar raha tha.",
   "Phone par *Google Maps* bol raha tha, | aage *500 meter* par | baayein mudein.",
   "Tabhi network chala gaya. | *No signal.* | Par *neela dot* ab bhi | uske saath saath chal raha tha.",
@@ -42,7 +42,7 @@ const CAP = [
   "Aisi hi kahaniyon ke liye | *follow* karo.",
 ];
 type W = { t: string; s: number; k: boolean };
-const PHRASES: { words: W[]; end: number }[] = (() => {
+export const PHRASES: { words: W[]; end: number }[] = (() => {
   const out: { words: W[]; end: number }[] = [];
   CAP.forEach((line, li) => {
     const parts = line.split("|").map((p) => p.trim().split(/\s+/).filter(Boolean));
@@ -53,11 +53,11 @@ const PHRASES: { words: W[]; end: number }[] = (() => {
   });
   return out;
 })();
-const CITY = 117.7;   // "aur oonchi imaaratein" (the city set)
-const CHAPTERS: [number, string, string][] = [[LS[0] + 0.1, "1", "Raat ka safar"], [LS[4], "2", "Aasmaan ke 31 sitaare"], [LS[7], "3", "Signal ka safar"], [LS[10], "4", "Trilateration"], [LS[12], "5", "Einstein ka twist"],
+export const CITY = 117.7;   // "aur oonchi imaaratein" (the city set)
+export const CHAPTERS: [number, string, string][] = [[LS[0] + 0.1, "1", "Raat ka safar"], [LS[4], "2", "Aasmaan ke 31 sitaare"], [LS[7], "3", "Signal ka safar"], [LS[10], "4", "Trilateration"], [LS[12], "5", "Einstein ka twist"],
   [LS[14], "6", "Quasar aur dagmagaati dharti"], [LS[17], "7", "Raaste ki rukaawatein"], [LS[19], "8", "A-GPS aur offline map"], [LS[21], "9", "Manzil"]];
-const ZOOMS = CHAPTERS.slice(1).map((c) => c[0]);
-const WHIPS = [LS[1], LS[3], LS[15], LS[16], CITY, LS[20], LS[22]];
+export const ZOOMS = CHAPTERS.slice(1).map((c) => c[0]);
+export const WHIPS = [LS[1], LS[3], LS[15], LS[16], CITY, LS[20], LS[22]];
 
 // ------------------------------------------------------------------ space geometry (Earth radius 1, GPS orbit 4.17)
 const R_ORB = 4.17;
@@ -216,7 +216,7 @@ const City: React.FC<{ t: number }> = ({ t }) => {
 
 // ------------------------------------------------------------------ which set is on screen, and the cameras
 type SetName = "road" | "interior" | "space" | "obs" | "city" | "arrive";
-const setAt = (t: number): SetName => t < LS[1] ? "road" : t < LS[4] ? "interior" : t < LS[15] ? "space" : t < LS[16] ? "obs" : t < CITY ? "space" : t < LS[18] ? "city" : t < LS[19] ? "space" : t < LS[20] ? "road" : t < LS[21] ? "interior" : "arrive";
+export const setAt = (t: number): SetName => t < LS[1] ? "road" : t < LS[4] ? "interior" : t < LS[15] ? "space" : t < LS[16] ? "obs" : t < CITY ? "space" : t < LS[18] ? "city" : t < LS[19] ? "space" : t < LS[20] ? "road" : t < LS[21] ? "interior" : "arrive";
 function camAt(t: number): Cam {
   const k = (a: number, b: number) => seg(t, a, b);
   const set = setAt(t);
@@ -312,7 +312,7 @@ const Space: React.FC<{ t: number }> = ({ t }) => {
   );
 };
 
-const Scene: React.FC<{ t: number }> = ({ t }) => {
+export const Scene: React.FC<{ t: number }> = ({ t }) => {
   const set = setAt(t);
   return (
     <>
@@ -324,10 +324,10 @@ const Scene: React.FC<{ t: number }> = ({ t }) => {
 };
 
 // ------------------------------------------------------------------ 2D: theme, phone, cards, chapters, captions
-const C = { cyan: "#38d8ff", pink: "#ff4fd8", yellow: "#ffd23a", green: "#5dff8a", red: "#ff4a5a", orange: "#ff9a2a", ink: "#ffffff", dim: "rgba(255,255,255,0.66)", dark: "#0b1020" };
-const POP = "'Poppins', sans-serif", MONO = "'JetBrains Mono', monospace";
-const pop = (t: number, at: number, d = 0.35): React.CSSProperties => { const k = clamp((t - at) / d); return { opacity: clamp(k * 3), transform: `scale(${0.4 + 0.6 * back(k)})` }; };
-const Card: React.FC<{ style?: React.CSSProperties; children?: React.ReactNode }> = ({ style, children }) => (
+export const C = { cyan: "#38d8ff", pink: "#ff4fd8", yellow: "#ffd23a", green: "#5dff8a", red: "#ff4a5a", orange: "#ff9a2a", ink: "#ffffff", dim: "rgba(255,255,255,0.66)", dark: "#0b1020" };
+export const POP = "'Poppins', sans-serif", MONO = "'JetBrains Mono', monospace";
+export const pop = (t: number, at: number, d = 0.35): React.CSSProperties => { const k = clamp((t - at) / d); return { opacity: clamp(k * 3), transform: `scale(${0.4 + 0.6 * back(k)})` }; };
+export const Card: React.FC<{ style?: React.CSSProperties; children?: React.ReactNode }> = ({ style, children }) => (
   <div style={{ background: "linear-gradient(160deg, rgba(12,20,44,0.88), rgba(6,10,26,0.88))", border: "2px solid rgba(90,184,255,0.5)", borderRadius: 26, boxShadow: "0 0 40px rgba(56,216,255,0.22), 0 20px 50px rgba(0,0,0,0.55)", color: C.ink, fontFamily: POP, ...style }}>{children}</div>
 );
 const Chip: React.FC<{ t: number; at: number; until: number; x?: number; y: number; color?: string; children: React.ReactNode; right?: boolean }> = ({ t, at, until, x = 60, y, color = C.cyan, children, right }) => (t < at || t > until ? null :
@@ -336,7 +336,7 @@ const Chip: React.FC<{ t: number; at: number; until: number; x?: number; y: numb
   </div>);
 const Center: React.FC<{ t: number; at: number; until: number; y?: number; children: React.ReactNode }> = ({ t, at, until, y = 210, children }) => (t < at || t > until ? null :
   <div style={{ position: "absolute", top: y, left: 40, right: 40, display: "flex", justifyContent: "center", ...pop(t, at), opacity: clamp((t - at) * 4) * (1 - clamp((t - until + 0.25) * 4)) }}>{children}</div>);
-const MapScreen: React.FC<{ t: number; drift?: number; route?: number; offline?: boolean; turn?: boolean; nosignal?: boolean; acc?: number }> = ({ t, drift = 0, route = 0, offline, turn, nosignal, acc = 0 }) => {
+export const MapScreen: React.FC<{ t: number; drift?: number; route?: number; offline?: boolean; turn?: boolean; nosignal?: boolean; acc?: number }> = ({ t, drift = 0, route = 0, offline, turn, nosignal, acc = 0 }) => {
   const dotY = 600 - route * 260, dotX = 206 + Math.sin(route * 3) * 30;
   return (
     <div style={{ position: "absolute", inset: 0, background: "#1b2230" }}>
@@ -358,7 +358,7 @@ const MapScreen: React.FC<{ t: number; drift?: number; route?: number; offline?:
     </div>
   );
 };
-const Phone: React.FC<{ style?: React.CSSProperties; children?: React.ReactNode }> = ({ style, children }) => (
+export const Phone: React.FC<{ style?: React.CSSProperties; children?: React.ReactNode }> = ({ style, children }) => (
   <div style={{ position: "absolute", width: 440, height: 900, borderRadius: 64, background: "#0d0f16", padding: 14, boxSizing: "border-box", boxShadow: "0 40px 90px rgba(0,0,0,0.65), 0 0 70px rgba(56,216,255,0.3)", ...style }}>
     <div style={{ width: "100%", height: "100%", borderRadius: 52, overflow: "hidden", position: "relative" }}>{children}</div>
   </div>

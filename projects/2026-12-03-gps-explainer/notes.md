@@ -16,3 +16,9 @@
 ## v2-user-voice (2026-12-03)
 - The user recorded their own voice-over from `gps_voiceover_script.txt`: `user_vo.mp3` (164.3 s). Whisper word times gave new line starts (`LS`) and lengths (`LD`); chapters, whips, car path and chips now follow `LS`. Captions changed where the wording differs (line 13 "Einstein ke siddhaant ke hisaab se", line 18 "signal ko takra kar waapas bhej deti hain", line 19 "Russia ka system"). `public/audio.mp3` remixed: user VO + lofi bed + whooshes, -14 LUFS.
 - Export `exports/2026-12-03_gps-story_v2.mp4`.
+
+## YouTube documentary version (2026-12-03)
+- User: "isko YouTube style video mein banao, like documentary".
+- Comp `GPSDoc` (`src/GPSDoc.tsx`, 1920×1080, 5147 frames = VO 165.55 s + 6 s end screen): same user voice and 3D scenes (`Scene` from GPSStory, rendered at 16:9), cinematic grade with teal-orange and film grain, letterbox on the story parts, the film title "GPS · aasmaan se aati location" after the cold open, serif (Playfair italic) chapter cards and a small chapter tag, lower-thirds for facts, phone on the right, subtitles at the bottom, dip-to-black at chapters, and an end screen with two video slots + Subscribe for YouTube's end-screen elements.
+- Audio `public/audio_doc.mp3`: user VO + lofi bed (fades over the end screen) + soft whooshes on chapters. finish: swap it in for `public/audio.mp3`, then restore.
+- Export `exports/2026-12-03_gps-documentary-16x9_v1.mp4`.
