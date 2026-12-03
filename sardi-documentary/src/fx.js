@@ -297,10 +297,15 @@ export function thenNow(g, t, a, b, then, now, nowAt) {
 }
 
 // ---------------------------------------------------------------- a big centred word or question
-export function bigText(g, t, a, b, s, { y = H * 0.45, px = 120, color = C.text, sub } = {}) {
+export function bigText(g, t, a, b, s, { y = H * 0.45, px = 120, color = C.text, sub, scrim = 0 } = {}) {
   const k = vis(t, a, b, 0.5, 0.5); if (k <= 0) return;
   const e = ease.out(seg(t, a, a + 0.9));
   g.save(); g.globalAlpha = k;
+  if (scrim) { // soft dark pool behind the words, for bright backgrounds
+    g.save(); g.translate(W / 2, y); g.scale(1, 0.42); const rg = g.createRadialGradient(0, 0, 0, 0, 0, 760);
+    rg.addColorStop(0, `rgba(6,14,24,${scrim})`); rg.addColorStop(0.55, `rgba(6,14,24,${scrim * 0.6})`); rg.addColorStop(1, 'rgba(6,14,24,0)');
+    g.fillStyle = rg; g.fillRect(-760, -760, 1520, 1520); g.restore();
+  }
   text(g, s, W / 2, y + (1 - e) * 30, { w: 800, px, align: 'center', color });
   if (sub) text(g, sub, W / 2, y + px * 0.75, { w: 500, px: 36, align: 'center', color: C.muted });
   g.restore();

@@ -178,15 +178,27 @@ export function ll(lat, lon, r = R) { // lat/lon in degrees -> position matching
 }
 // Real Earth (NASA imagery via the three.js examples, the same textures as the user's GPS documentary):
 // day colour, terrain normals, clouds and night lights. Images are embedded; boot() waits for them to decode.
-function imgTex(src, srgb = true) {
+function imgTex(src, srgb = true, onload) {
   const img = new Image(), tx = new THREE.Texture(img);
   if (srgb) tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8;
-  (window.__preload ||= []).push(new Promise(res => { img.onload = () => { tx.needsUpdate = true; res(); }; img.onerror = res; }));
+  (window.__preload ||= []).push(new Promise(res => { img.onload = () => { tx.needsUpdate = true; onload && onload(img); res(); }; img.onerror = res; }));
   img.src = src; return tx;
 }
+// oceans smooth (sun glint), land rough: made from the day image's colours once it loads
+function oceanRoughness() {
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 512; const tx = new THREE.CanvasTexture(c);
+  tx.fill = img => {
+    const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0, 1024, 512);
+    const d = g.getImageData(0, 0, 1024, 512), a = d.data;
+    for (let i = 0; i < a.length; i += 4) { const water = a[i + 2] > a[i] + 8 && (a[i] + a[i + 1] + a[i + 2]) / 3 < 95; a[i] = a[i + 1] = a[i + 2] = water ? 80 : 236; }
+    g.putImageData(d, 0, 0); tx.needsUpdate = true;
+  };
+  return tx;
+}
 function earthMaterial() {
-  const m = new THREE.MeshStandardMaterial({ map: imgTex(DAY), normalMap: imgTex(NORMAL, false), normalScale: new THREE.Vector2(0.85, 0.85),
-    emissiveMap: imgTex(LIGHTS), emissive: new THREE.Color('#ffc884'), emissiveIntensity: 1.6, roughness: 0.78, metalness: 0 });
+  const rough = oceanRoughness();
+  const m = new THREE.MeshStandardMaterial({ map: imgTex(DAY, true, rough.fill), roughnessMap: rough, normalMap: imgTex(NORMAL, false), normalScale: new THREE.Vector2(0.85, 0.85),
+    emissiveMap: imgTex(LIGHTS), emissive: new THREE.Color('#ffc884'), emissiveIntensity: 1.6, roughness: 1, metalness: 0 });
   const uSun = { value: new THREE.Vector3(-1, 0.4, 0.8).normalize() };
   m.onBeforeCompile = sh => { // city lights only on the night side
     sh.uniforms.uSun = uSun;
@@ -226,8 +238,9 @@ export function buildGlobe() {
   for (let i = 0; i < N; i++) { const v = new THREE.Vector3(r() - 0.5, r() - 0.5, r() - 0.5).normalize().multiplyScalar(lerp(150, 300, r())); sp.set([v.x, v.y, v.z], i * 3); }
   const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(sp, 3));
   scene.add(new THREE.Points(sg, new THREE.PointsMaterial({ color: '#cfe0ff', size: 0.7, sizeAttenuation: true, transparent: true, opacity: 0.8 })));
-  scene.add(new THREE.AmbientLight('#4a6a9a', 0.9));
+  const amb = new THREE.AmbientLight('#4a6a9a', 0.9); scene.add(amb);
   const sun = new THREE.DirectionalLight('#fff4e6', 3.2); sun.position.set(-18, 8, 14); scene.add(sun);
+  const sunBase = sun.position.clone();
   const tilt = new THREE.Group(), spin = new THREE.Group(); tilt.add(spin); scene.add(tilt);
   const eMat = earthMaterial(), earth = new THREE.Mesh(new THREE.SphereGeometry(R, 160, 112), eMat);
   spin.add(earth);
@@ -252,7 +265,7 @@ export function buildGlobe() {
   const blanket = new THREE.Mesh(new THREE.SphereGeometry(R * 1.22, 96, 64), fresnelMat('#ff7a3a', 1.6, 0.0, THREE.FrontSide)); scene.add(blanket);
   // western disturbance path: Mediterranean -> Himalaya
   const wdPath = growTube(arcPoints([36, 14], [34, 76], 200, 0.05), 0.035, '#bfe6ff', 2.4); spin.add(wdPath);
-  const wdClouds = [0, 1, 2].map(i => { const c = new THREE.Group(); const m = new THREE.MeshStandardMaterial({ color: '#f4f8ff', roughness: 1, emissive: '#9fb8d8', emissiveIntensity: 0.25 }); for (let j = 0; j < 6; j++) c.add(mesh(new THREE.SphereGeometry(lerp(0.12, 0.22, (j * 37 % 10) / 10), 12, 10), m, { pos: [Math.sin(j * 2.3) * 0.25, Math.cos(j * 1.7) * 0.08, Math.cos(j * 2.9) * 0.2], shadow: false })); spin.add(c); return c; });
+  const wdClouds = [0, 1, 2].map(i => { const c = new THREE.Group(); for (let j = 0; j < 7; j++) { const sp = glowSprite(j % 3 ? '#f2f6fb' : '#dfe8f2', lerp(0.45, 0.8, (j * 37 % 10) / 10), 0.9, false); sp.position.set(Math.sin(j * 2.3) * 0.28, Math.cos(j * 1.7) * 0.06 + 0.05, Math.cos(j * 2.9) * 0.22); c.add(sp); } spin.add(c); return c; });
   const wdPts = arcPoints([36, 14], [34, 76], 200, 0.07);
   // Siberian air -> North India
   const sib = growTube(arcPoints([62, 96], [29, 78], 200, 0.08), 0.045, '#7fd0ff', 2.6); spin.add(sib);
@@ -277,7 +290,7 @@ export function buildGlobe() {
     const h = growTube([hit.clone().multiplyScalar(1.01), top, back], 0.03, '#ff5a3a', 2.4); rays.add(h); heatRays.push(h);
   }
   const delhi = new THREE.Object3D(); delhi.position.copy(ll(28.6, 77.2, R * 1.01)); spin.add(delhi);
-  const ctl = { lat: 20, lon: 78, autoSpin: 0, india: 0, wd: 0, wdClouds: 0, nina: 0, sib: 0, warm: 0, blanket: 0, co2: 0, sunRays: 0, heatRays: 0, atmoWarm: 0 };
+  const ctl = { night: 0, lat: 20, lon: 78, autoSpin: 0, india: 0, wd: 0, wdClouds: 0, nina: 0, sib: 0, warm: 0, blanket: 0, co2: 0, sunRays: 0, heatRays: 0, atmoWarm: 0 };
   const cBlue = new THREE.Color('#4fa3ff'), cOrange = new THREE.Color('#ff8a4a');
   function update(t) {
     const lon = ctl.lon + ctl.autoSpin * t * 4;
@@ -285,6 +298,7 @@ export function buildGlobe() {
     indiaLayer.material.opacity = ctl.india * (0.75 + 0.25 * Math.sin(t * 2.2));
     ninaLayer.material.opacity = ctl.nina; warmLayer.material.opacity = ctl.warm * 0.32;
     cloudLayer.rotation.y = t * 0.004;
+    sun.position.copy(sunBase).applyAxisAngle(new THREE.Vector3(0, 1, 0), -ctl.night * 2.5); amb.intensity = lerp(0.9, 0.3, ctl.night);
     atmo.material.uniforms.color.value.copy(cBlue).lerp(cOrange, ctl.atmoWarm);
     blanket.material.uniforms.strength.value = ctl.blanket * (0.55 + 0.08 * Math.sin(t * 1.5));
     wdPath.grow(ctl.wd); sib.grow(ctl.sib);
@@ -419,7 +433,7 @@ export function buildHimalaya() {
   const sgeo = new THREE.BufferGeometry(); sgeo.setAttribute('position', new THREE.BufferAttribute(sp, 3));
   const snowPts = new THREE.Points(sgeo, new THREE.PointsMaterial({ map: softTex(), color: '#ffffff', size: 0.55, transparent: true, opacity: 0, depthWrite: false })); scene.add(snowPts);
   // cold wind streaks flowing down to the plains
-  const NW = 140, wind = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 0.08, 6), new THREE.MeshBasicMaterial({ color: '#d8f0ff', transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }), NW);
+  const NW = 140, wind = new THREE.InstancedMesh(new THREE.BoxGeometry(0.05, 0.05, 4.5), new THREE.MeshBasicMaterial({ color: '#d8f0ff', transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }), NW);
   const wd = []; const wr = rng(6); for (let i = 0; i < NW; i++) wd.push({ x: lerp(-60, 60, wr()), y0: lerp(14, 26, wr()), ph: wr(), sp: lerp(0.12, 0.22, wr()) });
   scene.add(wind); const dm = new THREE.Object3D();
   const ctl = { snow: 0.9, clouds: 0, snowing: 0, wind: 0 };
@@ -429,7 +443,7 @@ export function buildHimalaya() {
     snowPts.material.opacity = ctl.snowing * 0.9;
     for (let i = 0; i < NS; i++) { sp[i * 3] = sb[i * 3] + clouds.position.x * 0.2 + Math.sin(t + i) * 0.4; sp[i * 3 + 1] = 36 - ((sb[i * 3 + 1] + t * 3.2) % 34); sp[i * 3 + 2] = sb[i * 3 + 2]; }
     sgeo.attributes.position.needsUpdate = true;
-    wind.material.opacity = ctl.wind * 0.55;
+    wind.material.opacity = ctl.wind * 0.32;
     wd.forEach((w, i) => { const ph = (w.ph + t * w.sp) % 1; const z = lerp(-60, 30, ph), y = lerp(w.y0, 1.5, smooth(0, 0.6, ph)); dm.position.set(w.x + Math.sin(ph * 6 + i) * 2, y, z); dm.lookAt(w.x, lerp(w.y0, 1.5, smooth(0, 0.6, ph + 0.02)), z + 1); dm.scale.set(1, 1, Math.sin(Math.PI * ph)); dm.updateMatrix(); wind.setMatrixAt(i, dm.matrix); });
     wind.instanceMatrix.needsUpdate = true;
   }
@@ -459,7 +473,7 @@ export function buildFogRoad() {
   const mist = mistLayer(8, 40, [-25, 25], [0.5, 4], [-80, 16], 8, '#eef1f3', 0.35); scene.add(mist);
   const ctl = { fog: 0.07, truck: 0, sun: 0.5 };
   function update(t) {
-    scene.fog.density = ctl.fog; truck.position.set(1.8, 0, lerp(-70, 6, ctl.truck)); heads.forEach(h => (h.material.opacity = 0.9));
+    scene.fog.density = ctl.fog; truck.position.set(1.8, 0, lerp(-70, -9, ctl.truck)); heads.forEach(h => (h.material.opacity = 0.9));
     sun.material.opacity = ctl.sun; mist.update(t);
   }
   return { scene, update, ctl };

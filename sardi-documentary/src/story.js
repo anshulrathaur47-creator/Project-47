@@ -33,10 +33,11 @@ export function buildStory(stage, B) {
     data: (l, p) => { const e = ease.io(p); return { pos: [Math.sin(l * 0.05) * 6, 3 + Math.sin(l * 0.07) * 1.2, lerp(24, 18, e)], look: [0, 4, -20], fov: 45 }; },
     data2: (l, p) => { const e = ease.io(p); return { pos: [lerp(-8, 6, e), 6, 20], look: [0, 3, -25], fov: 48 }; },
     globeL: (d0, d1) => (l, p) => { const e = ease.io(p), d = lerp(d0, d1, e); return { pos: [0, 0.4, d], look: [-d * 0.2, 0, 0], fov: 38 }; },
+    globeR: (d0, d1) => (l, p) => { const e = ease.io(p), d = lerp(d0, d1, e); return { pos: [0, 0.4, d], look: [d * 0.2, 0, 0], fov: 38 }; }, // globe on the left
     globeC: (d0, d1) => (l, p) => { const e = ease.io(p), d = lerp(d0, d1, e); return { pos: [Math.sin(l * 0.04) * 0.8, 0.3, d], look: [0, 0, 0], fov: 38 }; },
     cityAir: orbit([0, 0, 0], 62, 50, -0.4, 0.5, 34, 24, 3, 38),
     cityAir2: orbit([0, 0, 0], 48, 56, 2.2, 2.9, 20, 28, 2, 38),
-    cityStreet: move([-14.9, 2.2, 34], [-14.9, 2.6, 16], [-14.9, 4, -20], [-12, 5, -20], 44),
+    cityStreet: move([-36, 10, 28], [-24, 6.5, 16], [0, 4, -2], [4, 4, -8], 42), // low drone glide over the rooftops
     himPlain: move([0, 7, 34], [0, 9, 22], [0, 20, -100], [0, 20, -100], 46),
     himAir: move([-60, 34, 10], [-25, 28, -5], [10, 16, -100], [20, 14, -100], 42),
     himWind: move([18, 5, 26], [10, 6, 18], [-10, 14, -80], [-5, 10, -80], 48),
@@ -59,12 +60,17 @@ export function buildStory(stage, B) {
   // memory
   add(S('memory'), 'dawn', cam.dawnFire2, { ...dis(1.2), grade: sepia, update: () => { dawn.ctl.fog = 0.045; } });
   add(A('memory', 1) - 0.2, 'dawn', cam.dawnLane, { ...dis(1.0), grade: sepia });
-  add(A('memory', 2) - 0.4, 'data', cam.data, { ...dis(1.2), update: () => { data.ctl.warm = 0; } });
+  // the data chapter happens on the globe, over India (panels sit on the side the globe leaves free)
+  const ind = (o) => (t) => Object.assign(globe.ctl, { night: 0, lat: 22, lon: 79, autoSpin: 0, india: 0, wd: 0, wdClouds: 0, nina: 0, sib: 0, warm: 0, blanket: 0, co2: 0, sunRays: 0, heatRays: 0, atmoWarm: 0 }, o(t));
+  add(A('memory', 2) - 0.4, 'globe', cam.globeC(30, 21), { ...dis(1.4), update: ind(t => ({ lon: 40 + (t - A('memory', 2)) * 2.2, india: seg(t, A('memory', 3), A('memory', 3) + 3) })) });
   // data
-  add(S('data'), 'data', cam.data2, { ...dis(1.0), update: (t) => { data.ctl.warm = seg(t, A('data', 2), A('data', 4)) * 0.7; } });
-  add(A('data', 3) - 0.3, 'data', cam.data, { ...dis(1.0), update: () => { data.ctl.warm = 0.7; } });
+  add(S('data'), 'globe', cam.globeL(17.5, 15.5), { ...dis(1.0), update: ind(t => ({ lon: lerp(70, 82, seg(t, S('data'), Bn('data', 1))), india: 1, warm: seg(t, A('data', 0) + 1, A('data', 0) + 6) * 0.25 })) });
+  add(A('data', 2) - 0.3, 'globe', cam.globeR(16.5, 15), { ...dis(1.0), update: ind(t => ({ lon: lerp(84, 74, seg(t, A('data', 2), Bn('data', 2))), india: 1, warm: 0.25 + seg(t, A('data', 2), A('data', 2) + 4) * 0.15 })) });
+  add(A('data', 3) - 0.3, 'globe', cam.globeL(17.5, 16), { ...dis(1.0), update: ind(t => ({ lat: 24, lon: lerp(74, 80, seg(t, A('data', 3), Bn('data', 3))), india: 1, warm: 0.4 + seg(t, A('data', 3), A('data', 3) + 4) * 0.15, atmoWarm: 0.4 })) });
+  add(A('data', 4) - 0.3, 'globe', cam.globeR(15.5, 13.5), { ...dis(1.2), update: ind(t => ({ lat: 24, lon: lerp(86, 78, seg(t, A('data', 4), Bn('data', 5))), night: ease.io(seg(t, A('data', 4) - 0.3, A('data', 4) + 3.5)), india: 0.6, warm: 0.25 })) });
+  add(A('data', 6) - 0.3, 'globe', cam.globeC(24, 20), { ...dis(1.2), update: ind(t => ({ lon: 60 + (t - A('data', 6)) * 3, night: 0.15, warm: 0.3, atmoWarm: 0.3 })) });
   // global
-  const gl = (o) => (t) => Object.assign(globe.ctl, { lat: 15, lon: 40, autoSpin: 0, india: 0, wd: 0, wdClouds: 0, nina: 0, sib: 0, warm: 0, blanket: 0, co2: 0, sunRays: 0, heatRays: 0, atmoWarm: 0 }, o(t));
+  const gl = (o) => (t) => Object.assign(globe.ctl, { night: 0, lat: 15, lon: 40, autoSpin: 0, india: 0, wd: 0, wdClouds: 0, nina: 0, sib: 0, warm: 0, blanket: 0, co2: 0, sunRays: 0, heatRays: 0, atmoWarm: 0 }, o(t));
   add(S('global'), 'globe', cam.globeC(19, 15), { ...dis(1.2), update: gl(t => ({ lon: 20, autoSpin: 1, co2: seg(t, A('global', 1), Bn('global', 1)), blanket: 0 })) });
   add(A('global', 2) - 0.3, 'globe', cam.globeC(15.5, 14.5), { ...dis(1.0), update: gl(t => ({ lon: 30, autoSpin: 0.5, co2: 1, blanket: seg(t, A('global', 2), A('global', 2) + 3), sunRays: seg(t, A('global', 2) + 0.5, A('global', 2) + 3), heatRays: seg(t, A('global', 2) + 3.5, A('global', 2) + 6.5), atmoWarm: seg(t, A('global', 2) + 4, Bn('global', 2)) * 0.6 })) });
   add(A('global', 3) - 0.3, 'globe', cam.globeL(16, 14), { ...dis(1.0), update: gl(t => ({ lon: 40 + (t - A('global', 3)) * 1.5, co2: 1, blanket: 1, atmoWarm: 0.8, warm: seg(t, A('global', 3), A('global', 3) + 4) })) });
@@ -75,7 +81,7 @@ export function buildStory(stage, B) {
   add(A('city', 2) - 0.3, 'city', cam.cityStreet, { ...dis(1.0), update: ci(t => ({ day: 1 - seg(t, A('city', 2) + 2, Bn('city', 2)), heat: seg(t, Bn('city', 2) - 2, Bn('city', 2)) * 0.6 })) });
   add(A('city', 3) - 0.3, 'city', cam.cityAir2, { ...dis(1.0), update: ci(t => ({ heat: 0.6 + seg(t, A('city', 3), A('city', 3) + 2) * 0.4, cool: seg(t, A('city', 4), A('city', 4) + 2) })) });
   // western disturbances
-  const wdU = (o) => (t) => Object.assign(globe.ctl, { lat: 30, lon: 45, autoSpin: 0, india: 0, wd: 0, wdClouds: 0, nina: 0, sib: 0, warm: 0, blanket: 0, co2: 0, sunRays: 0, heatRays: 0, atmoWarm: 0 }, o(t));
+  const wdU = (o) => (t) => Object.assign(globe.ctl, { night: 0, lat: 30, lon: 45, autoSpin: 0, india: 0, wd: 0, wdClouds: 0, nina: 0, sib: 0, warm: 0, blanket: 0, co2: 0, sunRays: 0, heatRays: 0, atmoWarm: 0 }, o(t));
   add(S('wd'), 'globe', cam.globeC(15, 12.5), { ...dis(1.2), update: wdU(t => ({ lon: lerp(30, 48, seg(t, S('wd'), A('wd', 3))), wd: ease.io(seg(t, A('wd', 2), A('wd', 2) + 5)), wdClouds: seg(t, A('wd', 2) + 1, A('wd', 2) + 3) })) });
   const hi = (o) => (t) => Object.assign(him.ctl, { snow: 0.9, clouds: 0, snowing: 0, wind: 0 }, o(t));
   add(A('wd', 3) - 0.3, 'him', cam.himAir, { ...dis(1.2), update: hi(t => ({ clouds: seg(t, A('wd', 3) - 0.3, A('wd', 3) + 4), snowing: seg(t, A('wd', 3) + 2, A('wd', 3) + 4), wind: seg(t, Bn('wd', 3) - 3, Bn('wd', 3)) })) });
@@ -86,8 +92,10 @@ export function buildStory(stage, B) {
   add(A('ocean', 2) - 0.3, 'globe', cam.globeC(14, 12.5), { ...dis(1.2), update: wdU(t => ({ lat: lerp(30, 42, ease.io(seg(t, A('ocean', 2), A('ocean', 2) + 4))), lon: lerp(40, 88, ease.io(seg(t, A('ocean', 2) - 0.3, A('ocean', 2) + 4))), sib: ease.io(seg(t, A('ocean', 2) + 4, A('ocean', 2) + 9)), india: seg(t, A('ocean', 2) + 6, A('ocean', 2) + 8) })) });
   add(A('ocean', 4) - 0.3, 'globe', cam.globeC(13, 12), { ...dis(1.0), update: wdU(t => ({ lat: 22, lon: 80, india: 1, warm: seg(t, A('ocean', 4), A('ocean', 4) + 3) * 0.7, atmoWarm: seg(t, A('ocean', 4), A('ocean', 4) + 3) * 0.6 })) });
   // cold waves
-  add(S('coldwave'), 'data', cam.data2, { ...dis(1.2), update: () => { data.ctl.warm = 0; } });
-  add(A('coldwave', 2) - 0.3, 'data', cam.data, { ...dis(1.0) });
+  const cold = 'saturate(0.7) brightness(0.9) contrast(1.06) hue-rotate(-8deg)';
+  add(S('coldwave'), 'him', cam.himAir, { ...dis(1.2), grade: cold, update: hi(() => ({ snow: 1, clouds: 0.9, snowing: 1, wind: 0.2 })) });
+  add(A('coldwave', 1) - 0.3, 'him', cam.himPlain, { ...dis(1.0), grade: cold, update: hi(t => ({ snow: 1, clouds: 0.7, snowing: 1 - seg(t, A('coldwave', 1) + 4, Bn('coldwave', 1)) * 0.6, wind: 0 })) });
+  add(A('coldwave', 2) - 0.3, 'him', cam.himWind, { ...dis(1.0), grade: cold, update: hi(() => ({ snow: 0.8, clouds: 0.4, snowing: 0.35, wind: 0 })) });
   // fog
   const rd = (o) => (t) => Object.assign(road.ctl, { fog: 0.07, truck: seg(t, S('fog'), END('fog')), sun: 0.5 }, o(t));
   add(S('fog'), 'road', cam.roadLow, { ...dis(1.2), update: rd(() => ({})) });
@@ -135,7 +143,8 @@ export function buildStory(stage, B) {
     // chapter cards
     TL.chapters.forEach(c => { if (c.card) F.chapterCard(g, t, c.cardAt, c.card[0], c.card[1]); });
     // memory -> data sources
-    F.chips(g, t, A('memory', 3), END('memory') + 0.6, ['IMD', 'Ministry of Earth Sciences', 'Copernicus · WMO', 'NASA'], F.H * 0.42);
+    F.chips(g, t, A('memory', 3), END('memory') + 0.6, ['IMD', 'Ministry of Earth Sciences', 'Copernicus · WMO', 'NASA'], F.H * 0.74);
+    gpin(t, A('data', 0) + 1, Bn('data', 1), mk.india, 'भारत', { color: F.C.warm, dx: 100, dy: -90 });
     // data
     F.stat(g, t, A('data', 0) + 0.3, Bn('data', 1) + 0.3, { x: 150, y: 260, w: 760, kicker: '1901 से 2018 तक', from: 0, to: 0.7, prefix: '+', suffix: '°C', label: 'भारत के औसत तापमान में बढ़ोतरी', color: F.C.warm });
     F.source(g, t, A('data', 0), Bn('data', 1), 'MoES, Assessment of Climate Change over the Indian Region (2020)');
@@ -171,7 +180,7 @@ export function buildStory(stage, B) {
     gpin(t, A('ocean', 2) + 8, Bn('ocean', 2), mk.india, 'उत्तर भारत', { color: F.C.warm, dx: -110, dy: 90 });
     F.source(g, t, A('ocean', 2), Bn('ocean', 2), 'IMD Met Monograph (cold waves & La Niña years)');
     // cold waves
-    F.bigText(g, t, A('coldwave', 0) + 0.3, Bn('coldwave', 0) + 0.3, 'Cold Wave Days', { px: 110, y: F.H * 0.42, color: F.C.ice, sub: 'क्या कम हुए?' });
+    F.bigText(g, t, A('coldwave', 0) + 0.3, Bn('coldwave', 0) + 0.3, 'Cold Wave Days', { px: 110, y: F.H * 0.42, color: F.C.ice, sub: 'क्या कम हुए?', scrim: 0.62 });
     F.stat(g, t, A('coldwave', 1) + 0.3, Bn('coldwave', 1) + 0.3, { x: 560, y: 300, w: 800, kicker: '1971–2020 · IMD के 86 stations', from: 0, to: -0.62, dec: 2, suffix: ' दिन', label: 'हर दशक में cold wave days का औसत बदलाव', color: F.C.ice });
     F.source(g, t, A('coldwave', 1), Bn('coldwave', 1), 'IMD, Climatology & trends of cold waves (1971–2020)');
     F.diverging(g, t, A('coldwave', 2), END('coldwave') + 0.4, { x: 420, y: 170, w: 1080, h: 620, title: 'इलाक़े के हिसाब से', sub: 'Cold wave days का बदलाव, 1951–2021', unit: 'दिन / दशक', max: 1.4, items: [{ label: 'Punjab', value: -1.3, dec: 1 }, { label: 'West Rajasthan', value: -1.3, dec: 1 }, { label: 'Bihar', value: 0.16, at: A('coldwave', 3) }, { label: 'Odisha', value: 0.2, dec: 1, at: A('coldwave', 3) }] });
