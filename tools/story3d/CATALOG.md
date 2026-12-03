@@ -121,7 +121,7 @@ The kit used for every 3D story reel since Nov 2026: Remotion, @remotion/three a
 |---|---|---|---|
 | `Croc.tsx` | `Croc {p}`, `Turtle`, `Heart {glow}` | croc 3 m, use scale 0.8; body y about −0.26 in water | CPose (`cRest`): phase, swim, jaw, eyes, sad, red (red eyes), tear, headYaw/Pitch, turn. TPose: neck, mouth, eyes, headYaw |
 | `ElephantAnt.tsx` | `Elephant {p}`, `Ant {p, hero}` | elephant 2.6 m; ant built 1 unit, scale 0.045 | EPose (`eRest`): walk, phase, stomp, lie, roll, trunk (curl to sniff), ears (umbrella), head*, eyes, smile, mouth. APose: phase, walk, fist, look, angry, mouth, carry |
-| `Bear.tsx` | `Bear {p}`, `Bush {s, seed}` | about 1 m at the shoulder, scale 1.1 | BPose (`bRest`): walk, phase, rear (stand up), jaw (roar), headPitch/Yaw, eyes, sniff |
+| `Bear.tsx` | `Bear {p, fur?, hi?, snout?, chest?, scarf?}` (colours; `chest={null}` hides the cream V; brown cubs in the Takla Lakha reel), `Bush {s, seed}` | about 1 m at the shoulder, scale 1.1 (cubs 0.8) | BPose (`bRest`): walk, phase, rear (stand up), jaw (roar), headPitch/Yaw, eyes, sniff |
 | `FoxCrane.tsx` | `Fox {p}`, `Crane {p}`, `Bone` | fox 0.45 m; crane 1 m | FPose (`fRest`): walk, phase, mouth, snarl, head*, eyes, brow, lie, lift (hurt leg), wound, bandage, ears (flatten), tail. KPose (`kRest`): reach (beak forward and down), bow, sad, flap, fly, phase, beak, eyes, headYaw, walk |
 | `Mosquito.tsx` | `Mosquito {p, male}`, `Palm {skin}` | built about 1 unit, scale 0.012 | QPose (`qRest`): fly, phase, tremble, eyes, sad, eggs (glow), tear, squash, headPitch, sip |
 | `Axe.tsx` | `Axe {metal, glow}`, `Held {metal}` (put in handR), `metalMat` | handle 0.8 m | metal: iron, gold, silver |

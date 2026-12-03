@@ -5,11 +5,12 @@ import { GEO, M, basicMat, clamp, furMat, lerp, mat, plainMat } from "./Real";
 export type BPose = { walk: number; phase: number; rear: number; jaw: number; headPitch: number; headYaw: number; eyes: number; sniff: number };
 export const bRest = (): BPose => ({ walk: 0, phase: 0, rear: 0, jaw: 0, headPitch: 0, headYaw: 0, eyes: 1, sniff: 0 });
 
-export const Bear: React.FC<{ p: BPose }> = ({ p }) => {
-  const fur = furMat("#1e1b19");
-  const furHi = furMat("#2c2824");
-  const muzzle = furMat("#b8987a");
-  const cream = plainMat("#e8dcc4", 0.9);
+// optional colours (default: black bear with a cream V); chest null hides the V
+export const Bear: React.FC<{ p: BPose; fur?: string; hi?: string; snout?: string; chest?: string | null; scarf?: string }> = ({ p, fur: furC = "#1e1b19", hi = "#2c2824", snout = "#b8987a", chest = "#e8dcc4", scarf }) => {
+  const fur = furMat(furC);
+  const furHi = furMat(hi);
+  const muzzle = furMat(snout);
+  const cream = plainMat(chest ?? "#e8dcc4", 0.9);
   const claw = plainMat("#d8d0c0", 0.4);
   const lid = lerp(1.62, -0.35, clamp(p.eyes));
   const sniffBob = p.sniff * 0.05 * Math.sin(p.phase * 6);
@@ -35,9 +36,10 @@ export const Bear: React.FC<{ p: BPose }> = ({ p }) => {
         <M g={GEO.sphere} m={furHi} p={[0, 0.95, 0.35]} s={[0.36, 0.3, 0.36]} shadow={false} />
         <M g={GEO.sphere} m={fur} p={[0, 0.72, -0.6]} s={[0.36, 0.34, 0.3]} shadow={false} />
         {/* the cream V on the chest */}
-        {[-1, 1].map((s) => <M key={s} g={GEO.box} m={cream} p={[s * 0.1, 0.84, 0.66]} r={[0.25, 0, s * -0.6]} s={[0.05, 0.32, 0.03]} shadow={false} />)}
+        {chest === null ? null : [-1, 1].map((s) => <M key={s} g={GEO.box} m={cream} p={[s * 0.1, 0.84, 0.66]} r={[0.25, 0, s * -0.6]} s={[0.05, 0.32, 0.03]} shadow={false} />)}
         {/* stubby tail */}
         <M g={GEO.sphere} m={fur} p={[0, 0.82, -0.88]} s={0.07} shadow={false} />
+        {scarf ? <mesh material={plainMat(scarf, 0.8)} position={[0, 0.98, 0.6]} rotation={[-0.3, 0, 0]}><torusGeometry args={[0.24, 0.06, 8, 22]} /></mesh> : null}
         {/* head */}
         <group position={[0, 1.02 + sniffBob, 0.78]} rotation={[p.headPitch + p.sniff * 0.55 + p.rear * 0.9, p.headYaw, 0]}>
           <M g={GEO.sphere} m={fur} s={[0.25, 0.23, 0.25]} shadow={false} />
