@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync } from 'fs';
 const T = JSON.parse(readFileSync('src/timeline.json', 'utf8'));
 const mm = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 const names = { open: 'शुरुआत', outro: 'जवाब' };
-let md = `# Voiceover script: आख़िर 20 साल पहले इतनी सर्दी क्यों पड़ती थी?\n\nपढ़ने की रफ़्तार: करीब 140 शब्द प्रति मिनट (आराम से, documentary अंदाज़ में)। हर line के आगे लिखा time वो है जहाँ video में वो line आती है।\nRecording: एक ही file में पूरी script, या हर chapter की अलग file (WAV/MP3)। बीच में 1-2 सेकंड के pause ठीक हैं, video को आपकी recording के हिसाब से sync कर दिया जाएगा।\n\n`;
+let md = `# Voiceover script: आख़िर 20 साल पहले इतनी सर्दी क्यों पड़ती थी?\n\nVideo में अभी AI voice है (Kokoro TTS, hindi voice hm_omega, जो आपके GPS video में थी)। अपनी आवाज़ लगानी हो तो ये script पढ़कर भेजिए। हर line के आगे लिखा time वो है जहाँ video में वो line आती है।\nRecording: एक ही file में पूरी script, या हर chapter की अलग file (WAV/MP3)। आराम से, documentary अंदाज़ में पढ़िए; video को आपकी recording के हिसाब से re-time कर दिया जाएगा (जैसे GPS story v2 में किया था)।\n\n`;
 for (const c of T.chapters) {
   md += `## ${mm(c.start)} · ${c.card ? c.card.join(': ') : names[c.id]}\n\n`;
   c.lines.forEach(l => (md += `**[${mm(l.a)}]** ${l.text}\n\n`));
@@ -11,6 +11,7 @@ for (const c of T.chapters) {
 writeFileSync('voiceover-script.md', md);
 let yt = `आख़िर 20 साल पहले इतनी सर्दी क्यों पड़ती थी? क्या ये सिर्फ़ यादें हैं, या सच में हमारी सर्दियाँ बदल गई हैं? इस documentary में IMD, Ministry of Earth Sciences, Copernicus और NASA के data से जवाब ढूँढते हैं।\n\nChapters\n`;
 for (const c of T.chapters) yt += `${mm(c.start)} ${c.card ? c.card.join(': ') : names[c.id]}\n`;
+yt += `\nEnd screen: आख़िरी 14 सेकंड (${mm(T.endScreen)} से) में दो video slots और एक Subscribe circle बने हैं; YouTube Studio → End screen में वहीं elements लगाइए।\n`;
 yt += `\nSources
 • MoES (2020), Assessment of Climate Change over the Indian Region: https://pib.gov.in/PressReleasePage.aspx?PRID=1706938
 • IMD Annual Climate Summary 2024: https://mausam.imd.gov.in/Forecast/marquee_data/Annual%20climate%20summary%202024_e%20book%20-%20final_compressed.pdf

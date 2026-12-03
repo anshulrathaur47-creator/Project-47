@@ -10,7 +10,7 @@ const slug = (beats.title || 'video').toLowerCase().replace(/[^a-z0-9]+/g, '-').
 const out = process.argv[2] || `build/${slug}.html`;
 mkdirSync('build', { recursive: true });
 
-const res = await build({ entryPoints: ['src/main.js'], bundle: true, format: 'iife', minify: true, write: false, target: 'es2020', loader: { '.json': 'json' }, logLevel: 'warning' });
+const res = await build({ entryPoints: ['src/main.js'], bundle: true, format: 'iife', minify: true, write: false, target: 'es2020', loader: { '.json': 'json', '.jpg': 'dataurl', '.png': 'dataurl' }, logLevel: 'warning' });
 const js = res.outputFiles[0].text.replace(/<\/script/gi, '<\\/script');
 
 let font = '';

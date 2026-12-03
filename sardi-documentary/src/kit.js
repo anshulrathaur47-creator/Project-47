@@ -503,6 +503,7 @@ export async function boot(film, stage, story = {}) {
   window.renderDesign = () => renderDesignSheet(stage, story.design || [], { title: story.designTitle }).toDataURL('image/png');
   window.VIDEO = VIDEO;
   try { await document.fonts.ready; await document.fonts.load('600 40px Title'); for (const w of [400, 600, 700, 800]) { await document.fonts.load(`${w} 40px Doc`, 'कखग'); await document.fonts.load(`${w} 40px Doc`, 'abc°'); } } catch (e) {}
+  await Promise.all(window.__preload || []); // embedded images (e.g. the Earth textures)
   film.renderAt(0);
   window.__ready = true;
   if (navigator.webdriver || Q.has('render')) return; // the renderer drives frames

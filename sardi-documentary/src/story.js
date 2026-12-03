@@ -41,6 +41,7 @@ export function buildStory(stage, B) {
     himAir: move([-60, 34, 10], [-25, 28, -5], [10, 16, -100], [20, 14, -100], 42),
     himWind: move([18, 5, 26], [10, 6, 18], [-10, 14, -80], [-5, 10, -80], 48),
     roadLow: move([-1.3, 1.5, 16], [-1.3, 1.5, 10], [0.4, 1.5, -40], [0.4, 1.5, -40], 42),
+    dawnEnd: move([0.6, 2.6, 14], [0.2, 3.4, 10], [fp.x, 1.0, fp.z], [fp.x, 1.4, fp.z - 4], 40),
     roadField: move([14, 2.4, 6], [12, 2.6, -2], [0, 2, -30], [0, 2, -36], 40),
   };
 
@@ -104,6 +105,7 @@ export function buildStory(stage, B) {
   // outro
   add(S('outro'), 'dawn', cam.dawnHigh, { ...dis(1.4), update: (t) => { dawn.ctl.fog = 0.04; dawn.ctl.sunUp = seg(t, S('outro'), D) * 0.8; } });
   add(A('outro', 2) - 0.3, 'dawn', cam.dawnFire2, { ...dis(1.2), update: () => { dawn.ctl.fog = 0.04; } });
+  add(TL.endScreen - 0.6, 'dawn', cam.dawnEnd, { ...dis(1.6), update: (t) => { dawn.ctl.fog = 0.045; dawn.ctl.sunUp = 0.8; } });
 
   let curSet = 'dawn';
   plan.sort((a, b) => a.at - b.at);
@@ -190,8 +192,12 @@ export function buildStory(stage, B) {
     F.source(g, t, A('future', 1), Bn('future', 2), 'MoES, Assessment of Climate Change over the Indian Region (2020)');
     // outro
     F.checklist(g, t, A('outro', 0) + 0.8, A('outro', 2), ['धरती गर्म हुई', 'शहर गर्म हुए', 'पहाड़ों की ठंडी हवा कमज़ोर', 'हमारी ज़िंदगी बदली'], 1.4);
-    F.cta(g, t, A('outro', 2), A('outro', 3), D - 1.5);
+    F.cta(g, t, A('outro', 2), A('outro', 3), TL.endScreen + 0.4);
+    F.endScreen(g, t, TL.endScreen, D, 'Instagram · @anshul_rathaur47');
     // narration as subtitles
+    // cinematic bars on the story (lane) scenes, as in the GPS documentary
+    const story = [[0, END('open')], [S('memory'), A('memory', 2) - 0.4], [S('life'), A('life', 2) - 0.3], [S('outro'), TL.endScreen]];
+    F.letterbox(g, Math.max(...story.map(([a, b]) => F.vis(t, a, b, 1.0, 1.0))));
     F.subtitles(g, t, subs);
   }
 

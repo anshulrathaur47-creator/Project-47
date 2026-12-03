@@ -2,9 +2,11 @@
 // Shots set the controls in their own update(), so every frame stays a pure function of t.
 import { THREE, clay, glowMat, mesh, group, sunlight, skyGradient, tree, cloud, rng, lerp, clamp, seg, ease, wobble, TAU } from './kit.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { feature } from 'topojson-client';
-import { geoEquirectangular, geoPath, geoGraticule10 } from 'd3-geo';
-import LAND from 'world-atlas/land-50m.json';
+import DAY from './assets/earth/earth_atmos_2048.jpg';
+import NORMAL from './assets/earth/earth_normal_2048.jpg';
+import CLOUDS from './assets/earth/earth_clouds_1024.png';
+import LIGHTS from './assets/earth/earth_lights_2048.png';
+import { human, hRest, blink, FIRE_CAST } from './people.js';
 
 // ---------------------------------------------------------------- shared helpers
 function hash(x, y) { let h = Math.imul(x | 0, 374761393) + Math.imul(y | 0, 668265263); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967295; }
@@ -39,16 +41,24 @@ function mistLayer(seed, n, xr, yr, zr, size, color, opacity) {
   g.update = t => items.forEach(it => { const x = it.x0 + ((it.x - it.x0 + t * it.v) % it.span + it.span) % it.span; it.s.position.set(x, it.y + Math.sin(t * 0.2 + it.z) * 0.2, it.z); });
   return g;
 }
-// figure wrapped in a shawl, sitting or standing (no face: reads as a person at documentary distance)
-function wrappedFigure(r, { shawl = '#7a3b2e', skin = '#a8714f' } = {}) {
-  const sh = clay(shawl, 0.97), sk = clay(skin, 0.8);
-  const prof = [[0.001, 0], [0.46, 0], [0.47, 0.08], [0.40, 0.22], [0.33, 0.42], [0.31, 0.58], [0.27, 0.68], [0.16, 0.74], [0.001, 0.76]].map(([x, y]) => new THREE.Vector2(x, y));
-  const body = mesh(new THREE.LatheGeometry(prof, 20), sh);
-  body.scale.set(1, 1, 0.82);
-  const head = mesh(new THREE.SphereGeometry(0.13, 16, 12), sk, { pos: [0, 0.86, 0.03] });
-  const hood = mesh(new THREE.SphereGeometry(0.165, 16, 12, Math.PI * 0.15, Math.PI * 1.7, 0, Math.PI * 0.62), sh, { pos: [0, 0.86, -0.01] });
-  hood.rotation.y = Math.PI;
-  return group(body, head, hood);
+// weathered plaster: damp at the bottom, rain streaks from the top, patches of exposed brick (4 seeded variants)
+const WALLS = [];
+function wallTex(v) {
+  if (WALLS[v]) return WALLS[v];
+  const n = 512, c = document.createElement('canvas'); c.width = c.height = n; const g = c.getContext('2d'), r = rng(300 + v);
+  g.fillStyle = '#efefef'; g.fillRect(0, 0, n, n);
+  for (let i = 0; i < 70; i++) { const x = r() * n, y = r() * n, rad = lerp(20, 90, r()), gr = g.createRadialGradient(x, y, 0, x, y, rad); const d = r() < 0.6; gr.addColorStop(0, d ? 'rgba(60,50,40,0.10)' : 'rgba(255,255,255,0.18)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(x - rad, y - rad, rad * 2, rad * 2); }
+  for (let i = 0; i < 26; i++) { const x = r() * n, w = lerp(3, 16, r()), l = lerp(40, 260, r()), gr = g.createLinearGradient(0, 0, 0, l); gr.addColorStop(0, 'rgba(50,45,38,0.28)'); gr.addColorStop(1, 'rgba(50,45,38,0)'); g.fillStyle = gr; g.fillRect(x, 0, w, l); }
+  const damp = g.createLinearGradient(0, n * 0.8, 0, n); damp.addColorStop(0, 'rgba(60,52,40,0)'); damp.addColorStop(0.35, 'rgba(60,52,40,0.22)'); damp.addColorStop(1, 'rgba(45,38,30,0.45)'); g.fillStyle = damp; g.fillRect(0, n * 0.8, n, n * 0.2);
+  for (let p = 0; p < 2 + v % 2; p++) { // exposed brick where the plaster fell off
+    const px = r() * (n - 140), py = lerp(n * 0.25, n * 0.75, r()), pw = lerp(60, 140, r()), ph = lerp(40, 90, r());
+    g.save(); g.beginPath(); for (let k = 0; k <= 14; k++) { const a = k / 14 * Math.PI * 2, j = lerp(0.7, 1.05, r()); g.lineTo(px + pw / 2 + Math.cos(a) * pw / 2 * j, py + ph / 2 + Math.sin(a) * ph / 2 * j); } g.closePath(); g.clip();
+    g.fillStyle = '#9a8a7a'; g.fillRect(px, py, pw, ph);
+    for (let by = py; by < py + ph; by += 11) for (let bx = px - ((by / 11) % 2) * 11; bx < px + pw; bx += 22) { g.fillStyle = `rgb(${128 + r() * 30 | 0},${88 + r() * 22 | 0},${70 + r() * 18 | 0})`; g.fillRect(bx + 1, by + 1, 20, 9); }
+    g.restore();
+  }
+  for (let i = 0; i < 9000; i++) { g.fillStyle = r() < 0.5 ? 'rgba(0,0,0,0.05)' : 'rgba(255,255,255,0.06)'; g.fillRect(r() * n, r() * n, 2, 2); }
+  const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8; WALLS[v] = tx; return tx;
 }
 
 // ================================================================= 1. WINTER DAWN: a North Indian lane, fog, a bonfire
@@ -67,7 +77,7 @@ export function buildDawn() {
     while (z > -70) {
       const w = lerp(4, 6.5, r()), h = lerp(3, 6.8, r()), d = lerp(5, 7, r());
       const x = side * (3.4 + d / 2 + r() * 0.4);
-      const mat = clay(plaster[Math.floor(r() * plaster.length)], 0.95);
+      const mat = new THREE.MeshStandardMaterial({ color: plaster[Math.floor(r() * plaster.length)], map: wallTex(Math.floor(r() * 4)), roughness: 0.95 });
       const hb = group(mesh(new THREE.BoxGeometry(d, h, w), mat, { pos: [0, h / 2, 0] }),
         mesh(new THREE.BoxGeometry(d + 0.15, 0.35, w + 0.15), mat, { pos: [0, h + 0.17, 0] }));
       const fx = -side * (d / 2 + 0.01);
@@ -97,8 +107,16 @@ export function buildDawn() {
   const cY = new THREE.Color('#ffd980'), cR = new THREE.Color('#ff5a1f');
   const firelight = new THREE.PointLight('#ff8f45', 18, 14, 1.6); firelight.position.set(0, 0.9, 0); fire.add(firelight);
   const halo = glowSprite('#ff9a50', 3.2, 0.55); halo.position.set(0, 0.6, 0); fire.add(halo);
-  const fr = rng(77);
-  for (let i = 0; i < 5; i++) { const a = (i / 5) * TAU + 0.4; const p = wrappedFigure(fr, { shawl: ['#6d2f2a', '#3f4f6b', '#7a6a4a', '#5a3b52', '#4b5a3c'][i] }); p.position.set(Math.cos(a) * 1.15, 0, Math.sin(a) * 1.15); p.lookAt(fire.position.x, 0, fire.position.z); p.position.add(fire.position).sub(fire.position); fire.add(p); }
+  // people warming their hands (the user's story3d Human, in winter wear)
+  const people = FIRE_CAST.map((c, i) => {
+    const a = (i / FIRE_CAST.length) * TAU + 0.4, rad = c.sit ? 1.05 : 1.3;
+    const h = human(c.look); h.scale.setScalar(c.scale || 1);
+    h.position.set(Math.cos(a) * rad, 0, Math.sin(a) * rad); h.rotation.y = Math.atan2(-Math.cos(a), -Math.sin(a));
+    fire.add(h);
+    if (c.sit) fire.add(mesh(new THREE.BoxGeometry(0.7, 0.03, 0.6), clay('#8a7350', 1), { pos: [Math.cos(a) * (rad + 0.05), 0.015, Math.sin(a) * (rad + 0.05)], rot: [0, -a, 0] })); // jute sack to sit on
+    return { h, c, i };
+  });
+  const P = hRest();
   const smoke = []; for (let i = 0; i < 14; i++) { const s = glowSprite('#b9b6b0', 1, 0.0, false); fire.add(s); smoke.push(s); }
   const mist = mistLayer(5, 34, [-30, 30], [0.4, 3.2], [-60, 14], 7, '#e4e8eb', 0.32); scene.add(mist);
   const sun = glowSprite('#ffe9cf', 22, 0.85); scene.add(sun);
@@ -111,6 +129,14 @@ export function buildDawn() {
     firelight.intensity = 16 + wobble(t * 5, 3) * 5;
     halo.material.opacity = 0.5 + wobble(t * 4, 8) * 0.12;
     smoke.forEach((s, i) => { const ph = ((t * 0.18 + i / smoke.length) % 1); s.position.set(Math.sin(i * 2.1 + t * 0.4) * 0.4 * ph + ph * 1.2, 0.8 + ph * 5.5, -ph * 0.6); s.scale.setScalar(0.6 + ph * 3.2); s.material.opacity = 0.32 * Math.sin(Math.PI * ph); });
+    people.forEach(({ h, c, i }) => {
+      const rub = Math.sin(t * 2.6 + i * 1.9) * 0.06, sway = Math.sin(t * 0.5 + i) * 0.08;
+      P.sit = c.sit; P.spine = c.sit ? 0.22 : 0.08;
+      P.armL = c.sit ? [-1.3, 0.12 + rub] : [-1.05, 0.12 + rub]; P.armR = c.sit ? [-1.3, -0.12 - rub] : [-1.05, -0.12 - rub];
+      P.elbowL = P.elbowR = c.sit ? -0.35 : -0.6;
+      P.headPitch = c.sit ? 0.12 : 0.32; P.headYaw = sway; P.headRoll = sway * 0.3; P.eyes = blink(t, i * 3 + 1); P.smile = 0.15 + 0.1 * Math.sin(t * 0.3 + i);
+      h.pose(P);
+    });
     mist.update(t);
     const sy = 6 + ctl.sunUp * 6; sun.position.set(-26, sy, -90); sunCore.position.set(-26, sy, -89.5);
   }
@@ -150,25 +176,24 @@ export function ll(lat, lon, r = R) { // lat/lon in degrees -> position matching
   const th = (90 - lat) * Math.PI / 180, ph = (lon + 180) * Math.PI / 180;
   return new THREE.Vector3(-r * Math.cos(ph) * Math.sin(th), r * Math.cos(th), r * Math.sin(ph) * Math.sin(th));
 }
-function earthTexture() {
-  const Wt = 4096, Ht = 2048, c = document.createElement('canvas'); c.width = Wt; c.height = Ht; const g = c.getContext('2d');
-  const oc = g.createLinearGradient(0, 0, 0, Ht); oc.addColorStop(0, '#0a2038'); oc.addColorStop(0.5, '#0f2d52'); oc.addColorStop(1, '#0a2038');
-  g.fillStyle = oc; g.fillRect(0, 0, Wt, Ht);
-  const proj = geoEquirectangular().scale(Wt / (2 * Math.PI)).translate([Wt / 2, Ht / 2]);
-  const path = geoPath(proj, g), land = feature(LAND, LAND.objects.land);
-  g.save(); g.beginPath(); path(land); g.clip();
-  // land colours by latitude, with noise for texture
-  const lg = g.createLinearGradient(0, 0, 0, Ht);
-  [[0, '#e8eef2'], [0.12, '#b9c3c2'], [0.2, '#5f6f5a'], [0.32, '#4c6a45'], [0.4, '#8a7b55'], [0.5, '#3f6a3e'], [0.6, '#5c7a46'], [0.7, '#8a7a56'], [0.82, '#7d8c7a'], [0.9, '#dfe6ea'], [1, '#f2f5f7']].forEach(([p, col]) => lg.addColorStop(p, col));
-  g.fillStyle = lg; g.fillRect(0, 0, Wt, Ht);
-  const nc = document.createElement('canvas'); nc.width = 1024; nc.height = 512; const ng = nc.getContext('2d'), ni = ng.createImageData(1024, 512);
-  for (let y = 0; y < 512; y++) for (let x = 0; x < 1024; x++) { const i = (y * 1024 + x) * 4, v = 128 + (fbm(x / 22, y / 22, 4) - 0.5) * 190; ni.data[i] = ni.data[i + 1] = ni.data[i + 2] = v; ni.data[i + 3] = 255; }
-  ng.putImageData(ni, 0, 0);
-  g.globalCompositeOperation = 'overlay'; g.globalAlpha = 0.8; g.drawImage(nc, 0, 0, Wt, Ht); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
-  g.restore();
-  g.beginPath(); path(land); g.strokeStyle = 'rgba(160,210,255,0.55)'; g.lineWidth = 2.2; g.stroke();
-  g.beginPath(); path(geoGraticule10()); g.strokeStyle = 'rgba(150,200,255,0.10)'; g.lineWidth = 1.5; g.stroke();
-  const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 4; return tx;
+// Real Earth (NASA imagery via the three.js examples, the same textures as the user's GPS documentary):
+// day colour, terrain normals, clouds and night lights. Images are embedded; boot() waits for them to decode.
+function imgTex(src, srgb = true) {
+  const img = new Image(), tx = new THREE.Texture(img);
+  if (srgb) tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8;
+  (window.__preload ||= []).push(new Promise(res => { img.onload = () => { tx.needsUpdate = true; res(); }; img.onerror = res; }));
+  img.src = src; return tx;
+}
+function earthMaterial() {
+  const m = new THREE.MeshStandardMaterial({ map: imgTex(DAY), normalMap: imgTex(NORMAL, false), normalScale: new THREE.Vector2(0.85, 0.85),
+    emissiveMap: imgTex(LIGHTS), emissive: new THREE.Color('#ffc884'), emissiveIntensity: 1.6, roughness: 0.78, metalness: 0 });
+  const uSun = { value: new THREE.Vector3(-1, 0.4, 0.8).normalize() };
+  m.onBeforeCompile = sh => { // city lights only on the night side
+    sh.uniforms.uSun = uSun;
+    sh.fragmentShader = 'uniform vec3 uSun;\n' + sh.fragmentShader.replace('#include <emissivemap_fragment>',
+      '#include <emissivemap_fragment>\n totalEmissiveRadiance *= smoothstep(0.12, -0.28, dot(normal, uSun));');
+  };
+  m.uSun = uSun; return m;
 }
 function overlayTex(draw) { // transparent equirectangular layer
   const Wt = 2048, Ht = 1024, c = document.createElement('canvas'); c.width = Wt; c.height = Ht; const g = c.getContext('2d');
@@ -204,8 +229,12 @@ export function buildGlobe() {
   scene.add(new THREE.AmbientLight('#4a6a9a', 0.9));
   const sun = new THREE.DirectionalLight('#fff4e6', 3.2); sun.position.set(-18, 8, 14); scene.add(sun);
   const tilt = new THREE.Group(), spin = new THREE.Group(); tilt.add(spin); scene.add(tilt);
-  const earth = new THREE.Mesh(new THREE.SphereGeometry(R, 128, 96), new THREE.MeshStandardMaterial({ map: earthTexture(), roughness: 0.85, metalness: 0 }));
+  const eMat = earthMaterial(), earth = new THREE.Mesh(new THREE.SphereGeometry(R, 160, 112), eMat);
   spin.add(earth);
+  const sunView = new THREE.Vector3();
+  earth.onBeforeRender = (rr, sc, cam) => { sunView.copy(sun.position).normalize().transformDirection(cam.matrixWorldInverse); eMat.uSun.value.copy(sunView); };
+  const cloudLayer = new THREE.Mesh(new THREE.SphereGeometry(R * 1.008, 128, 96), new THREE.MeshStandardMaterial({ map: imgTex(CLOUDS), transparent: true, opacity: 0.85, depthWrite: false, roughness: 1 }));
+  spin.add(cloudLayer);
   // overlays drawn on the sphere
   const india = overlayTex((g, px) => { const [x, y] = px(23, 79); const gr = g.createRadialGradient(x, y, 0, x, y, 90); gr.addColorStop(0, 'rgba(255,180,90,0.55)'); gr.addColorStop(1, 'rgba(255,180,90,0)'); g.fillStyle = gr; g.fillRect(x - 100, y - 100, 200, 200); });
   const indiaLayer = new THREE.Mesh(new THREE.SphereGeometry(R * 1.002, 96, 64), new THREE.MeshBasicMaterial({ map: india, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }));
@@ -255,6 +284,7 @@ export function buildGlobe() {
     const f = ll(0, lon, 1); spin.rotation.y = Math.atan2(f.x, f.z) * -1; tilt.rotation.x = ctl.lat * Math.PI / 180;
     indiaLayer.material.opacity = ctl.india * (0.75 + 0.25 * Math.sin(t * 2.2));
     ninaLayer.material.opacity = ctl.nina; warmLayer.material.opacity = ctl.warm * 0.32;
+    cloudLayer.rotation.y = t * 0.004;
     atmo.material.uniforms.color.value.copy(cBlue).lerp(cOrange, ctl.atmoWarm);
     blanket.material.uniforms.strength.value = ctl.blanket * (0.55 + 0.08 * Math.sin(t * 1.5));
     wdPath.grow(ctl.wd); sib.grow(ctl.sib);

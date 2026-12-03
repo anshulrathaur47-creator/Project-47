@@ -76,7 +76,7 @@ export function lowerThird(g, t, a, b, main, sub) {
   const k = vis(t, a, b, 0.5, 0.5); if (k <= 0) return;
   const e = ease.out(seg(t, a, a + 0.8));
   g.save(); g.globalAlpha = k;
-  const x = 110, y = 150;
+  const x = 110, y = 175;
   g.fillStyle = C.ice; g.fillRect(x, y - 52, 5, 92 * e);
   text(g, main, x + 26, y, { w: 800, px: 54 });
   if (sub) text(g, sub, x + 28, y + 38, { w: 400, px: 30, color: C.muted });
@@ -318,5 +318,47 @@ export function chips(g, t, a, b, items, y = H * 0.36) {
     text(g, s, 0, 14, { w: 700, px: 40, align: 'center', shadow: false });
     g.restore(); x += ws[i] + 30;
   });
+  g.restore();
+}
+
+// ---------------------------------------------------------------- cinematic letterbox for the story scenes (as in the user's GPS documentary)
+export function letterbox(g, k, bar = 84) {
+  if (k <= 0) return;
+  const h = bar * ease.io(k);
+  g.save(); g.fillStyle = '#000'; g.fillRect(0, 0, W, h); g.fillRect(0, H - h, W, h); g.restore();
+}
+
+// ---------------------------------------------------------------- YouTube end screen: two 16:9 video slots + a round subscribe slot
+// The empty frames mark where YouTube's end-screen elements go (add them in YouTube Studio for the last 14 s).
+export function endScreen(g, t, a, b, handle) {
+  const k = vis(t, a, b + 1, 1.0, 0.1); if (k <= 0) return;
+  g.save(); g.globalAlpha = k;
+  const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, 'rgba(4,8,16,0.72)'); bg.addColorStop(1, 'rgba(4,8,16,0.86)');
+  g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  const e = i => ease.back(seg(t, a + 0.3 + i * 0.18, a + 0.9 + i * 0.18));
+  text(g, 'देखते रहिए', W / 2, 170, { w: 800, px: 64, align: 'center', alpha: e(0) });
+  text(g, 'सर्दी, मौसम और विज्ञान की और कहानियाँ', W / 2, 228, { w: 600, px: 32, align: 'center', color: C.muted, alpha: e(0) });
+  const vw = 620, vh = 349, vy = 330;
+  [[W / 2 - vw - 60, 'अगला वीडियो'], [W / 2 + 60, 'आपके लिए']].forEach(([x, label], i) => {
+    const s = e(i + 1); if (s <= 0) return;
+    g.save(); g.translate(x + vw / 2, vy + vh / 2); g.scale(s, s); g.translate(-(x + vw / 2), -(vy + vh / 2));
+    rr(g, x, vy, vw, vh, 22); g.fillStyle = 'rgba(255,255,255,0.06)'; g.fill();
+    g.setLineDash([14, 10]); g.lineWidth = 3; g.strokeStyle = 'rgba(143,211,255,0.75)'; g.stroke(); g.setLineDash([]);
+    g.beginPath(); g.moveTo(x + vw / 2 - 26, vy + vh / 2 - 34); g.lineTo(x + vw / 2 + 36, vy + vh / 2); g.lineTo(x + vw / 2 - 26, vy + vh / 2 + 34); g.closePath();
+    g.fillStyle = 'rgba(255,255,255,0.8)'; g.fill();
+    text(g, label, x + vw / 2, vy + vh + 52, { w: 700, px: 36, align: 'center' });
+    g.restore();
+  });
+  const s = e(3), cx = W / 2, cy = 860, r = 92, pulse = 1 + 0.035 * Math.sin(t * 5);
+  if (s > 0) {
+    g.save(); g.translate(cx, cy); g.scale(s * pulse, s * pulse);
+    g.beginPath(); g.arc(0, 0, r, 0, Math.PI * 2); g.fillStyle = 'rgba(255,255,255,0.08)'; g.fill(); g.lineWidth = 4; g.strokeStyle = '#e62117'; g.stroke();
+    rr(g, -88, r + 22, 176, 50, 25); g.fillStyle = '#e62117'; g.fill();
+    text(g, 'SUBSCRIBE', 0, r + 57, { w: 800, px: 26, align: 'center', shadow: false });
+    g.strokeStyle = C.text; g.lineWidth = 6; g.lineCap = 'round'; // snowflake
+    for (let i = 0; i < 6; i++) { g.save(); g.rotate(i * Math.PI / 3); g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -48); g.moveTo(0, -30); g.lineTo(-13, -42); g.moveTo(0, -30); g.lineTo(13, -42); g.stroke(); g.restore(); }
+    g.restore();
+  }
+  if (handle) text(g, handle, W - 60, H - 46, { w: 600, px: 28, align: 'right', color: C.muted, alpha: e(4) });
   g.restore();
 }
