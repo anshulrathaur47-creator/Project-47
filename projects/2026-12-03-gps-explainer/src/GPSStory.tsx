@@ -9,12 +9,12 @@ import { Cam, Earth, Fonts, L3, Line, Pin, Rig, Satellite, Sphere, Stars, V, War
 // and inside: satellites, atomic clocks, signals, trilateration, relativity, Earth's wobble and quasars, control stations,
 // ionosphere and city reflections, NavIC/Galileo/GLONASS, A-GPS, offline maps; and he arrives. Hindi VO (Kokoro), Hinglish captions,
 // chapter cards and zoom-through / whip transitions.
-export const DURATION = 4962;
+export const DURATION = 4966;
 const FPS = 30;
 const END = DURATION / FPS;
 
-const LS = [0.25, 4.82, 9.47, 15.42, 20.72, 24.62, 30.73, 36.8, 45.34, 51.55, 58.3, 67.47, 75.73, 84.65, 92.69, 97.48, 106.46, 113.23, 121.97, 131.61, 141.48, 147.84, 153.29, 161.78];
-const LD = [4.42, 4.51, 5.81, 5.0, 3.76, 5.97, 5.93, 8.39, 6.07, 6.61, 9.04, 8.12, 8.77, 7.91, 4.65, 8.84, 6.63, 8.6, 9.5, 9.73, 6.22, 5.31, 8.34, 2.25];
+const LS = [0.0, 4.76, 9.34, 15.18, 20.58, 24.82, 30.46, 36.18, 44.66, 50.44, 58.22, 66.66, 75.0, 85.1, 93.0, 97.16, 105.86, 112.4, 121.96, 131.42, 141.2, 147.52, 152.62, 162.32];
+const LD = [4.26, 4.14, 5.76, 5.22, 3.82, 5.58, 5.74, 8.42, 5.74, 7.16, 8.38, 8.34, 10.0, 7.7, 4.1, 8.64, 6.44, 9.0, 9.14, 9.38, 6.0, 4.98, 9.18, 1.88];
 const CAP = [
   "Raat ke *10 baje*, | Rahul *Manali* ke pahadon mein | akela drive kar raha tha.",
   "Phone par *Google Maps* bol raha tha, | aage *500 meter* par | baayein mudein.",
@@ -28,13 +28,13 @@ const CAP = [
   "Phone bas itna dekhta hai | ki signal ko aane mein | kitna *samay* laga. | Raftaar *guna* samay, | aur mil gayi *doori*.",
   "Ek satellite ki doori se | Rahul ek bade *gole* par | kahin bhi ho sakta hai. | Doosra satellite jodo, | to do gole milkar | ek *ghera* banaate hain.",
   "Teesre se bachte hain | sirf *do point*, | aur *chautha* satellite | phone ki ghadi ki galti theek karta hai. | Ise kehte hain *trilateration*.",
-  "Par space mein | ghadiyaan alag chalti hain. | *Einstein* ki relativity se | satellite ki ghadi roz | *38 microsecond* aage nikal jaati hai.",
+  "Par space mein | ghadiyaan alag chalti hain. | *Einstein* ke siddhaant | ke hisaab se | satellite ki ghadi roz | *38 microsecond* aage nikal jaati hai.",
   "Ise theek na karein, | to Rahul har din karib | *10 km* bhatak jaaye. | Isliye ye ghadiyaan pehle se | thodi *dheemi* rakhi jaati hain.",
   "Aur dharti khud bhi | bilkul seedhi nahi ghoomti, | halka sa *dagmagaati* hai.",
   "Ise naapne ke liye | duniya bhar ke *radio telescope*, | arabon prakash varsh door | *quasar* ko dekhte hain, | jo aasmaan ke sabse *sthir* nishaan hain.",
   "Inhi naapon se | zameen ke *control station*, | har satellite ki ghadi aur raasta | roz *update* karte hain.",
-  "Raaste mein bhi mushkilein hain. | *Ionosphere* ki parat | signal ko dheema karti hai, | aur shehar ki oonchi *imaaratein* | use takra kar lauta deti hain.",
-  "Phone in galtiyon ka | hisaab lagaata hai, | aur America ke GPS ke saath | Bharat ka *NavIC*, | Europe ka *Galileo* | aur Russia ka *GLONASS* bhi sunta hai.",
+  "Raaste mein bhi mushkilein hain. | *Ionosphere* ki parat | signal ko dheema karti hai, | aur oonchi *imaaratein* | signal ko takra kar | waapas bhej deti hain.",
+  "Phone in galtiyon ka | hisaab lagaata hai, | aur America ke GPS ke saath | Bharat ka *NavIC*, | Europe ka *Galileo* | aur Russia ka *system* bhi sunta hai.",
   "Network ho, to internet bas | satellite *jaldi dhoondhne* mein | madad karta hai. | Ise *A-GPS* kehte hain. | Par location hamesha | *aasmaan* se hi aati hai.",
   "Aur map ka data | pehle se phone mein *save* tha, | to neela dot bas us par | Rahul ki jagah dikhaata raha.",
   "Aur is tarah, | bina network ke bhi, | Rahul sahi salaamat | apni *manzil* tak pahunch gaya.",
@@ -53,10 +53,11 @@ const PHRASES: { words: W[]; end: number }[] = (() => {
   });
   return out;
 })();
-const CHAPTERS: [number, string, string][] = [[0.25, "1", "Raat ka safar"], [20.72, "2", "Aasmaan ke 31 sitaare"], [36.8, "3", "Signal ka safar"], [58.3, "4", "Trilateration"], [75.73, "5", "Einstein ka twist"],
-  [92.69, "6", "Quasar aur dagmagaati dharti"], [113.23, "7", "Raaste ki rukaawatein"], [131.61, "8", "A-GPS aur offline map"], [147.84, "9", "Manzil"]];
+const CITY = 117.7;   // "aur oonchi imaaratein" (the city set)
+const CHAPTERS: [number, string, string][] = [[LS[0] + 0.1, "1", "Raat ka safar"], [LS[4], "2", "Aasmaan ke 31 sitaare"], [LS[7], "3", "Signal ka safar"], [LS[10], "4", "Trilateration"], [LS[12], "5", "Einstein ka twist"],
+  [LS[14], "6", "Quasar aur dagmagaati dharti"], [LS[17], "7", "Raaste ki rukaawatein"], [LS[19], "8", "A-GPS aur offline map"], [LS[21], "9", "Manzil"]];
 const ZOOMS = CHAPTERS.slice(1).map((c) => c[0]);
-const WHIPS = [4.82, 15.42, 97.48, 106.46, 117.8, 141.48, 153.29];
+const WHIPS = [LS[1], LS[3], LS[15], LS[16], CITY, LS[20], LS[22]];
 
 // ------------------------------------------------------------------ space geometry (Earth radius 1, GPS orbit 4.17)
 const R_ORB = 4.17;
@@ -82,7 +83,7 @@ const STATIONS: V[] = [[-0.45, 0.62, 0.64], [0.75, 0.2, 0.62], [-0.85, -0.1, 0.5
 
 // ------------------------------------------------------------------ the road (night, Manali)
 const roadX = (z: number) => 2.4 * Math.sin(z * 0.07);
-const carZ = (t: number) => t < 22 ? 6 - 1.5 * t : t < 147.84 ? -14 - 1.2 * (t - 131.61) : -30 - 8 * seg(t, 147.84, 151.6);
+const carZ = (t: number) => t < 22 ? 6 - 1.5 * t : t < LS[21] ? -14 - 1.2 * (t - LS[19]) : -30 - 8 * seg(t, LS[21], LS[21] + 3.8);
 const COTTAGE: V = [roadX(-41) + 4.2, 0, -41];
 const Car: React.FC<{ lights?: boolean }> = ({ lights = true }) => (
   <group>
@@ -197,7 +198,7 @@ const City: React.FC<{ t: number }> = ({ t }) => {
   const win = useMemo(() => { const c = document.createElement("canvas"); c.width = 64; c.height = 128; const x = c.getContext("2d")!; x.fillStyle = "#1a2030"; x.fillRect(0, 0, 64, 128);
     const q = rng(5); for (let j = 0; j < 16; j++) for (let i = 0; i < 4; i++) { x.fillStyle = q() > 0.45 ? "#ffd890" : "#2a3448"; x.fillRect(4 + i * 15, 4 + j * 7.8, 9, 5); } const tx = new THREE.CanvasTexture(c); tx.wrapS = tx.wrapT = THREE.RepeatWrapping; return tx; }, []);
   const sky = v3([-6, 40, -10]), wall = v3([3.0, 9, -1.5]), phone = v3([-0.3, 1.0, 1.5]);
-  const u = ((t - 117.8) * 0.8) % 1;
+  const u = ((t - CITY) * 0.8) % 1;
   return (
     <group>
       <Stars n={900} r={150} size={0.35} />
@@ -215,7 +216,7 @@ const City: React.FC<{ t: number }> = ({ t }) => {
 
 // ------------------------------------------------------------------ which set is on screen, and the cameras
 type SetName = "road" | "interior" | "space" | "obs" | "city" | "arrive";
-const setAt = (t: number): SetName => t < LS[1] ? "road" : t < LS[4] ? "interior" : t < LS[15] ? "space" : t < LS[16] ? "obs" : t < 117.8 ? "space" : t < LS[18] ? "city" : t < LS[19] ? "space" : t < LS[20] ? "road" : t < LS[21] ? "interior" : "arrive";
+const setAt = (t: number): SetName => t < LS[1] ? "road" : t < LS[4] ? "interior" : t < LS[15] ? "space" : t < LS[16] ? "obs" : t < CITY ? "space" : t < LS[18] ? "city" : t < LS[19] ? "space" : t < LS[20] ? "road" : t < LS[21] ? "interior" : "arrive";
 function camAt(t: number): Cam {
   const k = (a: number, b: number) => seg(t, a, b);
   const set = setAt(t);
@@ -258,7 +259,7 @@ const Space: React.FC<{ t: number }> = ({ t }) => {
   const pp = pulseK >= 0 ? sig.clone().lerp(P, pulseK) : null;
   const wob = t >= LS[14] && t < LS[15] ? seg(t, LS[14], LS[14] + 0.8) : 0;
   const tilt: [number, number] = wob > 0 ? [0.41 * Math.cos(t * 2.2) * wob * 0.35, 0.41 * Math.sin(t * 2.2) * wob * 0.35 + 0.41 * wob] : [0, 0];
-  const iono = t >= LS[17] && t < 117.8;
+  const iono = t >= LS[17] && t < CITY;
   const gnss = t >= LS[18] && t < LS[19];
   return (
     <group>
@@ -317,7 +318,7 @@ const Scene: React.FC<{ t: number }> = ({ t }) => {
     <>
       <Rig cam={camAt(t)} />
       {set === "road" ? <Road t={t} /> : set === "arrive" ? <Road t={t} arrive /> : set === "interior" ? <Interior t={t} /> : set === "obs" ? <Observatory t={t} /> : set === "city" ? <City t={t} /> : <Space t={t} />}
-      {set === "arrive" && t > 151 ? (() => { const cz = carZ(t), cx = roadX(cz); const p = hRest(); p.headPitch = t > LS[22] ? -0.7 : 0; p.smile = 0.6; p.eyes = 0.9; p.armL = [0.1, -0.15]; p.armR = [0.1, 0.15]; return <group position={[cx + 1.6, 0, cz + 0.3]} rotation={[0, Math.PI * 0.85, 0]}><Human look={RAHUL} p={p as HPose} /></group>; })() : null}
+      {set === "arrive" && t > LS[21] + 3.3 ? (() => { const cz = carZ(t), cx = roadX(cz); const p = hRest(); p.headPitch = t > LS[22] ? -0.7 : 0; p.smile = 0.6; p.eyes = 0.9; p.armL = [0.1, -0.15]; p.armR = [0.1, 0.15]; return <group position={[cx + 1.6, 0, cz + 0.3]} rotation={[0, Math.PI * 0.85, 0]}><Human look={RAHUL} p={p as HPose} /></group>; })() : null}
     </>
   );
 };
@@ -411,8 +412,8 @@ const Graphics: React.FC<{ t: number }> = ({ t }) => {
       <Chip t={t} at={LS[15] + 1.4} until={LS[16]} y={190} color={C.cyan}>Radio telescopes · VLBI</Chip>
       <Chip t={t} at={LS[15] + 4.0} until={LS[16]} y={300} color={C.orange}>Quasar · arabon prakash varsh door</Chip>
       <Chip t={t} at={LS[16] + 1.2} until={LS[17]} y={200} color={C.yellow}>Ground control · roz update</Chip>
-      <Chip t={t} at={LS[17] + 1.6} until={117.7} y={200} color={C.pink}>Ionosphere · signal dheema</Chip>
-      <Chip t={t} at={118.0} until={LS[18]} y={200} color={C.red}>Multipath · imaarat se takraav</Chip>
+      <Chip t={t} at={LS[17] + 2.2} until={CITY - 0.1} y={200} color={C.pink}>Ionosphere · signal dheema</Chip>
+      <Chip t={t} at={CITY + 0.3} until={LS[18]} y={200} color={C.red}>Multipath · imaarat se takraav</Chip>
       {t >= LS[18] && t < LS[19] ? <div style={{ position: "absolute", left: 60, top: 180, display: "flex", flexDirection: "column", gap: 12 }}>
         {[["GPS · USA", C.cyan, 0.3], ["GLONASS · Russia", C.red, 1.5], ["Galileo · Europe", C.green, 2.7], ["NavIC · Bharat", C.orange, 3.4]].map(([n, c, d]) => <div key={n as string} style={pop(t, LS[18] + (d as number))}><Card style={{ padding: "10px 20px", fontSize: 30, fontWeight: 800, color: c as string, borderColor: c as string }}>● {n}</Card></div>)}
       </div> : null}
