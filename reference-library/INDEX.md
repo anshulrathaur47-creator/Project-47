@@ -8,6 +8,8 @@ Newest first. Working copies used in a reel also live in `assets/`, `references/
 | 2026-12-03 | [gps-reel-voiceover.mp3](2026-12-03/gps-reel-voiceover.mp3) | audio | 1.4 MB |
 | 2026-12-03 | [reel-DgeFR3PvCPb-lyrics.txt](2026-12-03/reel-DgeFR3PvCPb-lyrics.txt) | text | 0.0 MB |
 | 2026-12-03 | [reel-DgeFR3PvCPb.mp3](2026-12-03/reel-DgeFR3PvCPb.mp3) | audio | 0.5 MB |
+| 2026-12-03 | [reel-DgeyVv-tx9O-lyrics.txt](2026-12-03/reel-DgeyVv-tx9O-lyrics.txt) | text | 0.0 MB |
+| 2026-12-03 | [reel-DgeyVv-tx9O.mp3](2026-12-03/reel-DgeyVv-tx9O.mp3) | audio | 1.2 MB |
 | 2026-12-02 | [reel-DgQkmjZzYtZ-lyrics.txt](2026-12-02/reel-DgQkmjZzYtZ-lyrics.txt) | text | 0.0 MB |
 | 2026-12-02 | [reel-DgQkmjZzYtZ.mp3](2026-12-02/reel-DgQkmjZzYtZ.mp3) | audio | 1.1 MB |
 | 2026-12-02 | [reel-DgarbuWSM4X-lyrics.txt](2026-12-02/reel-DgarbuWSM4X-lyrics.txt) | text | 0.0 MB |
