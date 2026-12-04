@@ -3,6 +3,7 @@
 //   node render.mjs --stills 1,4.5,9        quick PNG stills -> build/stills/ + build/stills/sheet.jpg
 //   node render.mjs --design                 design sheet of the cast / key elements -> build/design/design-sheet*.png
 //   options: --html build/x.html --out build/x.mp4 --workers 4 --scale 0.5 (draft) | 2 (4K) --from 3 --to 8 --no-audio
+//            --clean (picture only, no text/charts) --fps 30 (override the film's frame rate)
 import { createRequire } from 'module';
 import { spawn, execFileSync } from 'child_process';
 import { readFileSync, readdirSync, mkdirSync, writeFileSync, existsSync, rmSync } from 'fs';
@@ -21,7 +22,7 @@ const workers = +arg('workers', Math.max(1, Math.min(4, os.cpus().length - 1)));
 const GL = process.env.ANIMATION_GL_ARGS ? process.env.ANIMATION_GL_ARGS.split(' ')
   : process.platform === 'darwin' ? ['--use-angle=metal', '--ignore-gpu-blocklist', '--enable-gpu']
   : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'];
-const url = `file://${html}?render=1&scale=${scale}`;
+const url = `file://${html}?render=1&scale=${scale}${A.includes('--clean') ? '&clean=1' : ''}`; // --clean: picture only, no overlays
 
 async function openPage() {
   const b = await chromium.launch({ args: GL });
@@ -62,7 +63,7 @@ const { p: probe, b: pb } = await openPage();
 const V = await probe.evaluate(() => window.VIDEO);
 console.log('GL:', await probe.evaluate(() => { const g = document.createElement('canvas').getContext('webgl2'); const e = g.getExtension('WEBGL_debug_renderer_info'); return e ? g.getParameter(e.UNMASKED_RENDERER_WEBGL) : g.getParameter(g.RENDERER); }));
 await pb.close();
-const fps = V.fps, f0 = Math.round(+arg('from', 0) * fps), f1 = Math.round(+arg('to', V.duration) * fps);
+const fps = +arg('fps', V.fps), f0 = Math.round(+arg('from', 0) * fps), f1 = Math.round(+arg('to', V.duration) * fps);
 const out = resolve(arg('out', `build/${slug}${scale !== 1 ? `-x${scale}` : ''}.mp4`));
 const tmp = 'build/segments'; rmSync(tmp, { recursive: true, force: true }); mkdirSync(tmp, { recursive: true });
 console.log(`rendering ${f1 - f0} frames (${((f1 - f0) / fps).toFixed(1)} s) at ${V.width * scale}x${V.height * scale}, ${fps} fps, ${workers} workers`);

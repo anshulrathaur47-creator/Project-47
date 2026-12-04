@@ -149,7 +149,7 @@ export function makeFilm(stage, { sets, shots, overlay, finish = {} }) {
     }
     // overlays are drawn in 1920x1080 space whatever the render scale
     ctx.save(); ctx.setTransform(stage.S, 0, 0, stage.S, 0, 0);
-    overlay && overlay(ctx, t);
+    overlay && !Q.has('clean') && overlay(ctx, t); // ?clean=1: 3D picture only (no text, charts or letterbox)
     finishFrame(ctx, t, finish);
     ctx.restore();
   }
