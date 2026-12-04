@@ -173,7 +173,7 @@ export const ClaudeYT: React.FC = () => {
       </svg>
       <AbsoluteFill style={{ perspective: 2200, transformStyle: "preserve-3d" }}>{layers}</AbsoluteFill>
       {fx}
-      <AbsoluteFill style={{ background: "radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.55) 100%)", zIndex: 15, pointerEvents: "none" }} />
+      <AbsoluteFill style={{ background: "radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.4) 100%)", zIndex: 15, pointerEvents: "none" }} />
       <Slams T={T} />
       <Captions T={T} />
       <Chrome T={T} />

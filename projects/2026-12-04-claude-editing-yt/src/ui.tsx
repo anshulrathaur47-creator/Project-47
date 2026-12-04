@@ -40,18 +40,33 @@ export const popIn = (t: number, at: number, d = 0.45) => ({ transform: `transla
 export const typed = (text: string, t: number, at: number, cps = 32) => text.slice(0, Math.max(0, Math.floor((t - at) * cps)));
 
 // ------------------------------------------------------------------ background: deep night, moving grid floor, glow orbs, grain
+// colourful "aurora" backgrounds: a rich base gradient per theme (never plain black) + big drifting colour blobs,
+// a soft top light, a glowing grid floor and floating sparkles. Cards stay dark glass so text reads on top.
+const THEMES = {
+  orange: { base: ["#2b0d3a", "#4a1238", "#170a2c"], blobs: ["#ff7a2f", "#ff3d8b", "#7b4dff"] },
+  cyan: { base: ["#06183d", "#0c2f66", "#120e3c"], blobs: ["#2fd3ff", "#3d6bff", "#a35bff"] },
+  violet: { base: ["#1c0a4a", "#3b0e66", "#120834"], blobs: ["#9a6bff", "#ff4fb0", "#3d7bff"] },
+  red: { base: ["#3a0a24", "#4d0f2e", "#1d0a30"], blobs: ["#ff3d5a", "#ff8a3d", "#c23dff"] },
+  green: { base: ["#032c33", "#06384a", "#0a1838"], blobs: ["#2ee59d", "#2fc6ff", "#5b6bff"] },
+} as const;
 export const Bg: React.FC<{ t: number; hue?: "orange" | "cyan" | "violet" | "red" | "green"; grid?: boolean }> = ({ t, hue = "orange", grid = true }) => {
-  const g = { orange: [C.orange, C.violet], cyan: [C.cyan, C.violet], violet: [C.violet, C.pink], red: [C.red, C.orange], green: [C.green, C.cyan] }[hue];
+  const th = THEMES[hue]; const [b0, b1, b2] = th.blobs;
+  const blob = (x: number, y: number, size: number, col: string, a: string) => (
+    <div style={{ position: "absolute", left: x - size / 2, top: y - size / 2, width: size, height: size, borderRadius: size, background: `radial-gradient(circle, ${col}${a} 0%, ${col}00 66%)` }} />
+  );
   return (
-    <AbsoluteFill style={{ background: `radial-gradient(1200px 700px at 50% 38%, ${C.bg1} 0%, ${C.bg0} 70%)`, overflow: "hidden" }}>
-      <div style={{ position: "absolute", width: 900, height: 900, left: 1100 + 120 * Math.sin(t * 0.21), top: -320 + 60 * Math.cos(t * 0.17), borderRadius: 900, background: `radial-gradient(circle, ${g[0]}38 0%, transparent 65%)` }} />
-      <div style={{ position: "absolute", width: 1000, height: 1000, left: -380 + 90 * Math.cos(t * 0.19), top: 380 + 70 * Math.sin(t * 0.23), borderRadius: 1000, background: `radial-gradient(circle, ${g[1]}30 0%, transparent 65%)` }} />
+    <AbsoluteFill style={{ background: `linear-gradient(${135 + 10 * Math.sin(t * 0.1)}deg, ${th.base[0]} 0%, ${th.base[1]} 48%, ${th.base[2]} 100%)`, overflow: "hidden" }}>
+      {blob(1500 + 160 * Math.sin(t * 0.21), 120 + 80 * Math.cos(t * 0.17), 1250, b0, "8c")}
+      {blob(260 + 140 * Math.cos(t * 0.19), 860 + 70 * Math.sin(t * 0.23), 1300, b1, "80")}
+      {blob(960 + 260 * Math.sin(t * 0.13 + 1), 520 + 90 * Math.cos(t * 0.15), 1000, b2, "55")}
+      {blob(250 + 120 * Math.sin(t * 0.11 + 2), 80, 800, b2, "50")}
+      <div style={{ position: "absolute", inset: 0, background: "radial-gradient(1100px 520px at 50% -8%, rgba(255,255,255,0.13), transparent 70%)" }} />
       {grid ? (
         <div style={{ position: "absolute", left: -600, right: -600, top: 640, height: 900, transform: "perspective(700px) rotateX(68deg)", transformOrigin: "50% 0%",
-          backgroundImage: `linear-gradient(${g[0]}40 1.5px, transparent 1.5px), linear-gradient(90deg, ${g[0]}40 1.5px, transparent 1.5px)`, backgroundSize: "90px 90px", backgroundPosition: `0px ${(t * 40) % 90}px`,
-          maskImage: "linear-gradient(to bottom, rgba(0,0,0,0.9), transparent 75%)", WebkitMaskImage: "linear-gradient(to bottom, rgba(0,0,0,0.9), transparent 75%)" }} />
+          backgroundImage: `linear-gradient(${b0}70 1.5px, transparent 1.5px), linear-gradient(90deg, ${b0}70 1.5px, transparent 1.5px)`, backgroundSize: "90px 90px", backgroundPosition: `0px ${(t * 40) % 90}px`,
+          maskImage: "linear-gradient(to bottom, rgba(0,0,0,0.95), transparent 75%)", WebkitMaskImage: "linear-gradient(to bottom, rgba(0,0,0,0.95), transparent 75%)" }} />
       ) : null}
-      {Array.from({ length: 26 }, (_, i) => { const r = rng(i * 31 + 7); const x = r() * 1920, y0 = r() * 1080, sp = 8 + r() * 22, s = 2 + r() * 4; const y = (y0 - t * sp) % 1080; return <div key={i} style={{ position: "absolute", left: x, top: y < 0 ? y + 1080 : y, width: s, height: s, borderRadius: s, background: i % 3 ? "rgba(255,255,255,0.35)" : g[0], opacity: 0.25 + 0.4 * Math.abs(Math.sin(t + i)) }} />; })}
+      {Array.from({ length: 30 }, (_, i) => { const r = rng(i * 31 + 7); const x = r() * 1920, y0 = r() * 1080, sp = 8 + r() * 22, s = 2 + r() * 5; const y = (y0 - t * sp) % 1080; return <div key={i} style={{ position: "absolute", left: x, top: y < 0 ? y + 1080 : y, width: s, height: s, borderRadius: s, background: i % 3 ? "rgba(255,255,255,0.6)" : b0, boxShadow: i % 3 ? "none" : `0 0 10px ${b0}`, opacity: 0.3 + 0.45 * Math.abs(Math.sin(t + i)) }} />; })}
     </AbsoluteFill>
   );
 };

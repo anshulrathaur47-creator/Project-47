@@ -2,11 +2,13 @@
 
 **Input:** the user's script (`references/claude-editing-yt-script.txt`) + their voice-over (`assets/music/claude-editing-vo.mp3`, 737.44 s).
 **Ask:** "script tum padh lena but visuals khud se khatarnak level wale banana, professional transition cut sab kuch".
+**Output v3 (2026-12-04):** `exports/2026-12-04_claude-editing-yt_v3.mp4` — same as v2 with colourful backgrounds ("background ka colour attractive ho"). Before/after: `bg_before_after.jpg`.
 **Output v2 (2026-12-04):** `exports/2026-12-04_claude-editing-yt_v2.mp4` — sync fixed + pro visual pass (see "v2" below).
 **Output v1:** `exports/2026-12-04_claude-editing-yt_v1.mp4`: 1920×1080, 30 fps, 746.5 s (VO + 9 s end screen), 91.4 MB (H.264 ~810 kbps + AAC 160k, −14.3 LUFS). Render ~58 min in 15 chunks, encode 7 min. Upload kit: `youtube.md`.
 
 ## Look
-- Dark "AI studio" theme: near-black background with drifting orange/cyan/violet glow orbs, perspective grid floor, rising particles, film grain, vignette.
+- v3 background (`Bg` in `src/ui.tsx`): a rich gradient per theme instead of near-black (orange → plum/wine, cyan → navy/blue, violet → indigo/purple, red → wine/magenta, green → teal/petrol), 4 big drifting colour blobs, a soft top light, a glowing grid floor and sparkles. The vignette is lighter (0.4).
+- v1/v2: dark "AI studio" theme: near-black background with drifting orange/cyan/violet glow orbs, perspective grid floor, rising particles, film grain, vignette.
 - Glass UI cards, terminals that type real commands, NLE timelines, waveforms, code editor, Remotion Studio mock, render progress.
 - Proof clips inside the UI are our own earlier exports (GPS documentary, Takla Lakha 3D, Dora 3D).
 - Fonts: Poppins Black/ExtraBold (headlines), JetBrains Mono (terminal), Playfair Display Italic (accents), Anton (big numbers), Noto Color Emoji.
