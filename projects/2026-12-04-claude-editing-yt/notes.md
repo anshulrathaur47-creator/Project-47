@@ -36,6 +36,8 @@ VO as-is (peak-normalised) + `lofi-chill-82bpm` looped with crossfades, auto-duc
   - 9 full-screen kinetic slams on key lines (SIRF TEXT, 0% CODING, 5X SPEED, FREE PLAN = NO, PRO TIP, EXACT PROMPT, LIVE EDIT, GAME CHANGER, BILKUL NAHI). Anton 210 px, blur-in + shake, whoosh + boom.
   - Glass cards: animated conic-gradient glow border + moving sheen on active cards.
   - Chapter cards: the ghost number moved above the title.
+- **Render:** `exports/2026-12-04_claude-editing-yt_v2.mp4`: 1920×1080, 30 fps, 746.5 s, 91.3 MB (H.264 810 kbps + AAC 160k, −14.4 LUFS).
+  - Lesson: "Page crashed!" in chunks 4/10/12 came from a full disk, not from the scenes. Killed renders leave `/tmp/remotion-webpack-bundle-*` folders (38 of them = 1.8 GB), and `out/silent.mp4` is ~860 MB. Clear both before a long render.
 
 ## Pipeline
 ```

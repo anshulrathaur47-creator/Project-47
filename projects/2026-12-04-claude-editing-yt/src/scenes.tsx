@@ -235,7 +235,7 @@ export const Commands: React.FC<SP> = ({ t, d, b, p }) => {
     <AbsoluteFill style={drift(t, d)}>
       <Bg t={t} hue="orange" />
       {label ? <div style={{ position: "absolute", left: 0, right: 0, top: 95 }}><Headline t={t} at={0.1} text={label} size={60} /></div> : null}
-      {p?.warn ? <div style={{ position: "absolute", right: 150, top: 160, zIndex: 3, transform: `rotate(5deg) scale(${back(t, 1.0, 1.4)})` }}><Chip text={String(p.warn)} color={C.amber} size={28} style={{ background: "#2a1d05" }} /></div> : null}
+      {p?.warn ? <div style={{ position: "absolute", right: 110, top: 198, zIndex: 3, transform: `rotate(5deg) scale(${back(t, 1.0, 1.4)})` }}><Chip text={String(p.warn)} color={C.amber} size={28} style={{ background: "#2a1d05" }} /></div> : null}
       <div style={{ position: "absolute", left: 0, top: 0, transform: `perspective(1600px) rotateX(${lerp(8, 2, t / Math.max(1, d))}deg)`, transformOrigin: "50% 100%", width: 1920, height: 1080 }}>
         <Terminal t={t} x={210} y={240} w={1500} h={560} title={String(p?.title ?? "~/my-video — zsh")} lines={lines} size={34} />
       </div>
