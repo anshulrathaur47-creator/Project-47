@@ -5,7 +5,8 @@
 Title: "Claude se Video Editing Kaise Kare (2026 Complete A-to-Z Guide)".
 
 ## Output
-- `exports/2026-12-04_claude-editing-yt_v1.mp4` — 1920x1080, 30 fps, H.264 + AAC, 12:29 (VO + 12 s end screen)
+- `exports/2026-12-04_claude-editing-yt_v1.mp4` — 1920x1080, 30 fps, H.264 + AAC, 12:29 (VO + 12 s end screen), 97 MB (2-pass ~0.86 Mbps so it fits GitHub)
+- High-quality master (CRF 18, 179 MB, best for the YouTube upload): `build/claude-editing.mp4` — not in git (over 100 MB); rebuild with `node render.mjs`
 - `exports/2026-12-04_claude-editing-yt_thumbnail.jpg` — 1280x720
 - `exports/2026-12-04_claude-editing-yt_youtube.md` — titles, description with chapters, tags, pinned comment
 
