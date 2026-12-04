@@ -2,7 +2,7 @@
 
 **Input:** the user's script (`references/claude-editing-yt-script.txt`) + their voice-over (`assets/music/claude-editing-vo.mp3`, 737.44 s).
 **Ask:** "script tum padh lena but visuals khud se khatarnak level wale banana, professional transition cut sab kuch".
-**Output:** `exports/2026-12-04_claude-editing-yt_v1.mp4` — 1920×1080, 30 fps, 746.4 s (VO + 9 s end screen).
+**Output:** `exports/2026-12-04_claude-editing-yt_v1.mp4`: 1920×1080, 30 fps, 746.5 s (VO + 9 s end screen), 91.4 MB (H.264 ~810 kbps + AAC 160k, −14.3 LUFS). Render ~58 min in 15 chunks, encode 7 min. Upload kit: `youtube.md`.
 
 ## Look
 - Dark "AI studio" theme: near-black background with drifting orange/cyan/violet glow orbs, perspective grid floor, rising particles, film grain, vignette.
