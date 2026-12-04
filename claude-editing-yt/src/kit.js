@@ -114,7 +114,7 @@ export function win(g, x, y, w, h, title, o = {}, body) {
   g.fillStyle = 'rgba(255,255,255,0.045)'; g.fillRect(x, y, w, 46);
   g.fillStyle = 'rgba(255,255,255,0.07)'; g.fillRect(x, y + 46, w, 1);
   ['#FF5F57', '#FEBC2E', '#28C840'].forEach((c, i) => { g.beginPath(); g.arc(x + 26 + i * 22, y + 23, 7, 0, TAU); g.fillStyle = c; g.fill(); });
-  if (o.icon) icon(g, o.icon, x + w / 2 - g.measureText(title).width / 2 - 26, y + 23, 18, C.dim);
+  if (o.icon) { font(g, 500, 17); icon(g, o.icon, x + w / 2 - g.measureText(title).width / 2 - 26, y + 23, 18, C.dim); }
   text(g, title, x + w / 2, y + 24, { w: 500, size: 17, color: C.dim, align: 'center' });
   if (body) { g.save(); g.beginPath(); g.rect(x, y + 47, w, h - 47); g.clip(); body(x, y + 47, w, h - 47); g.restore(); }
   g.restore();
