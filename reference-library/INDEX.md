@@ -5,6 +5,8 @@ Newest first. Working copies used in a reel also live in `assets/`, `references/
 
 | Date | File | Type | Size |
 |---|---|---|---|
+| 2026-12-04 | [Claude_Video_Editing_Script_Hindi.txt](2026-12-04/Claude_Video_Editing_Script_Hindi.txt) | text | 0.0 MB |
+| 2026-12-04 | [claude_video_editing_hindi_voiceover_1.mp3](2026-12-04/claude_video_editing_hindi_voiceover_1.mp3) | audio | 14.8 MB |
 | 2026-12-03 | [gps-reel-voiceover.mp3](2026-12-03/gps-reel-voiceover.mp3) | audio | 1.4 MB |
 | 2026-12-03 | [reel-DgeFR3PvCPb-lyrics.txt](2026-12-03/reel-DgeFR3PvCPb-lyrics.txt) | text | 0.0 MB |
 | 2026-12-03 | [reel-DgeFR3PvCPb.mp3](2026-12-03/reel-DgeFR3PvCPb.mp3) | audio | 0.5 MB |
