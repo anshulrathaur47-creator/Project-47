@@ -4,9 +4,10 @@ import { SCENES } from "./scenes";
 import { C, Fonts, Grain, MONO, SANS, clamp, lerp, rng } from "./ui";
 import tl from "./timeline.json";
 
-type Sc = { c: string; s: number; e: number; b: number[]; p?: Record<string, unknown>; tr: string };
+type Sc = { c: string; s: number; e: number; b: number[]; p?: Record<string, unknown>; tr: string; cam?: number[][] };
+type Slam = { s: number; text: string; color: string; sub?: string };
 type Cap = { s: number; e: number; w: { w: string; s: number }[] };
-const TL = tl as unknown as { scenes: Sc[]; caps: Cap[]; chapters: { s: number; n: string; t: string }[]; total: number };
+const TL = tl as unknown as { scenes: Sc[]; caps: Cap[]; chapters: { s: number; n: string; t: string }[]; total: number; slams: Slam[] };
 export const TOTAL = TL.total;
 export const TR = 0.5; // transition length (s)
 
@@ -61,6 +62,50 @@ const TransitionFx: React.FC<{ tr: string; k: number }> = ({ tr, k }) => {
   return null;
 };
 
+// ---------------------------------------------------------------- virtual camera: glides to the element being talked about
+const CAM_D = 0.8;
+function camAt(cam: number[][] | undefined, t: number) {
+  type St = { fx: number; fy: number; z: number };
+  let st: St = { fx: 960, fy: 540, z: 1 }; let tgt: St = st; let t0 = -99;
+  for (const [ti, fx, fy, z] of cam ?? []) {
+    if (t < ti) break;
+    const k = io(clamp((ti - t0) / CAM_D));
+    st = { fx: lerp(st.fx, tgt.fx, k), fy: lerp(st.fy, tgt.fy, k), z: lerp(st.z, tgt.z, k) };
+    tgt = { fx, fy, z }; t0 = ti;
+  }
+  const k = io(clamp((t - t0) / CAM_D));
+  return { fx: lerp(st.fx, tgt.fx, k), fy: lerp(st.fy, tgt.fy, k), z: lerp(st.z, tgt.z, k) };
+}
+function camStyle(cam: number[][] | undefined, b: number[], t: number): React.CSSProperties {
+  const c = camAt(cam, t);
+  let punch = 0; for (const x of b) if (t >= x && t < x + 0.6 && x < 900) punch += 0.014 * Math.exp(-(t - x) / 0.13);
+  // gentler than the keyframes ask (1.3 → ~1.14), and never crop more than a safe margin off any edge
+  const z = (1 + (c.z - 1) * 0.36) * (1 + punch);
+  const lim = (v: number, lo: number, hi: number) => (lo <= hi ? clamp(v, lo, hi) : (lo + hi) / 2);
+  const SIDE = 60, TOP = 20, BOT = 80; // max scene px that may leave the frame on each edge
+  const tx = lim(clamp(960 - c.fx * z, 1920 - 1920 * z, 0), -SIDE * z, 1920 - 1920 * z + SIDE * z);
+  const ty = lim(clamp(540 - c.fy * z, 1080 - 1080 * z, 0), -TOP * z, 1080 - 1080 * z + BOT * z);
+  return { transformOrigin: "0 0", transform: `translate(${tx}px, ${ty}px) scale(${z})` };
+}
+
+// ---------------------------------------------------------------- kinetic text slams on key lines
+const Slams: React.FC<{ T: number }> = ({ T }) => {
+  const sl = (TL.slams ?? []).find((x) => T >= x.s && T < x.s + 1.45);
+  if (!sl) return null;
+  const k = T - sl.s; const inK = 1 - (1 - clamp(k / 0.22)) ** 3; const outK = clamp((k - 1.15) / 0.3);
+  const r = rng(Math.floor(k * 30) + 11); const shake = k < 0.35 ? (0.35 - k) * 40 : 0;
+  return (
+    <AbsoluteFill style={{ zIndex: 16, pointerEvents: "none" }}>
+      <AbsoluteFill style={{ background: `radial-gradient(ellipse at center, rgba(0,0,0,${0.55 * (1 - outK)}) 0%, rgba(0,0,0,${0.35 * (1 - outK)}) 70%)`, opacity: clamp(k / 0.08) }} />
+      <AbsoluteFill style={{ background: "#fff", opacity: clamp(0.5 - k * 4) }} />
+      <AbsoluteFill style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", transform: `translate(${(r() - 0.5) * shake}px, ${(r() - 0.5) * shake}px) rotate(-3deg) scale(${lerp(1.9, 1, inK) * lerp(1, 0.8, outK)})`, opacity: clamp(k / 0.06) * (1 - outK), filter: inK < 0.95 ? `blur(${(1 - inK) * 14}px)` : undefined }}>
+        <div style={{ fontFamily: "Anton", fontSize: 210, lineHeight: 1, letterSpacing: 2, color: "#fff", textShadow: `0 0 40px ${sl.color}aa, 0 10px 0 ${sl.color}` , WebkitTextStroke: `2px ${sl.color}` }}>{sl.text}</div>
+        {sl.sub ? <div style={{ marginTop: 30, fontFamily: SANS, fontWeight: 900, fontSize: 46, color: "#16110a", background: sl.color, borderRadius: 14, padding: "6px 26px", transform: `scaleX(${clamp((k - 0.15) / 0.25)})` }}>{sl.sub}</div> : null}
+      </AbsoluteFill>
+    </AbsoluteFill>
+  );
+};
+
 // ---------------------------------------------------------------- captions (Roman Hinglish, word by word)
 const Captions: React.FC<{ T: number }> = ({ T }) => {
   const cap = TL.caps.find((c) => T >= c.s && T < c.e);
@@ -112,7 +157,7 @@ export const ClaudeYT: React.FC = () => {
     layers.push(
       <AbsoluteFill key={i} style={{ ...st, zIndex: z, overflow: "hidden" }}>
         <svg width="0" height="0" style={{ position: "absolute" }}><filter id={id} x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation={blur} /></filter></svg>
-        <Comp t={t} d={d} b={sc.b} p={sc.p} />
+        <AbsoluteFill style={camStyle(sc.cam, sc.b, t)}><Comp t={t} d={d} b={sc.b} p={sc.p} /></AbsoluteFill>
       </AbsoluteFill>,
     );
   });
@@ -129,6 +174,7 @@ export const ClaudeYT: React.FC = () => {
       <AbsoluteFill style={{ perspective: 2200, transformStyle: "preserve-3d" }}>{layers}</AbsoluteFill>
       {fx}
       <AbsoluteFill style={{ background: "radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.55) 100%)", zIndex: 15, pointerEvents: "none" }} />
+      <Slams T={T} />
       <Captions T={T} />
       <Chrome T={T} />
       <div style={{ position: "absolute", inset: 0, zIndex: 22, pointerEvents: "none" }}><Grain frame={frame} /></div>

@@ -71,7 +71,7 @@ export const Capabilities: React.FC<SP> = ({ t, d, b }) => (
     </div>
     {CAPS.map(([e, txt], i) => {
       const at = B(b, i, 1 + i * 1.6); const left = i % 2 === 0; const y = 140 + i * 140;
-      return <div key={txt} style={{ position: "absolute", [left ? "left" : "right"]: 90, top: y, ...popIn(t, at) } as React.CSSProperties}>
+      return <div key={txt} style={{ position: "absolute", [left ? "left" : "right"]: 125, top: y, ...popIn(t, at) } as React.CSSProperties}>
         <Glass x={0} y={0} w={500} h={110} glow={i % 2 ? C.violet : C.orange} style={{ position: "relative", display: "flex", alignItems: "center", gap: 22, padding: "0 28px" }}>
           <Emoji e={e} s={52} /><div style={{ fontFamily: SANS, fontWeight: 800, fontSize: 32, color: C.text }}>{txt}</div>
           <div style={{ marginLeft: "auto", fontFamily: SANS, fontWeight: 900, fontSize: 30, color: C.green, opacity: clamp((t - at - 0.4) / 0.2) }}>✓</div>
@@ -183,7 +183,7 @@ export const Chapter: React.FC<SP> = ({ t, d, b, p }) => {
   return (
     <AbsoluteFill style={drift(t, d, Math.min(0.08, 0.02 * d / 3))}>
       <Bg t={t} hue={(p?.hue as "orange") ?? "orange"} />
-      <div style={{ position: "absolute", left: 0, right: 0, top: 300, textAlign: "center", fontFamily: "Anton", fontSize: 330, lineHeight: 1, color: "transparent", WebkitTextStroke: `3px ${color}`, opacity: 0.35 + 0.2 * Math.sin(t * 2), transform: `scale(${lerp(1.3, 1, out3(t, 0, 0.8))})` }}>{n}</div>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 105, textAlign: "center", fontFamily: "Anton", fontSize: 300, lineHeight: 1, color: "transparent", WebkitTextStroke: `3px ${color}`, opacity: 0.35 + 0.2 * Math.sin(t * 2), transform: `scale(${lerp(1.3, 1, out3(t, 0, 0.8))})` }}>{n}</div>
       <div style={{ position: "absolute", left: 0, right: 0, top: 440 }}><Headline t={t} at={0.25} text={title} size={104} /></div>
       <div style={{ position: "absolute", left: 0, right: 0, top: 600, textAlign: "center", fontFamily: SERIF, fontStyle: "italic", fontWeight: 700, fontSize: 48, color, opacity: clamp((t - 0.8) / 0.4) }}>{sub}</div>
       <div style={{ position: "absolute", left: 760, width: 400, top: 700, height: 6, borderRadius: 6, background: color, transform: `scaleX(${out3(t, 0.5, 1.3)})` }} />
@@ -344,11 +344,11 @@ export const Disable: React.FC<SP> = ({ t, d, b, p }) => {
   return (
     <AbsoluteFill style={drift(t, d)}>
       <Bg t={t} hue="violet" />
-      <div style={{ position: "absolute", left: 0, right: 0, top: 90 }}><Headline t={t} at={0.1} text={head} size={60} /></div>
-      <div style={{ position: "absolute", left: 160, top: 230, display: "flex", gap: 10, flexWrap: "wrap", width: 1600, ...popIn(t, 0.3) }}>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 112 }}><Headline t={t} at={0.1} text={head} size={60} /></div>
+      <div style={{ position: "absolute", left: 160, top: 245, display: "flex", gap: 10, flexWrap: "wrap", width: 1600, ...popIn(t, 0.3) }}>
         {tx.map((w, i) => { const bad = r() < 0.2; const on = (t * 4) % tx.length > i; return <span key={i} style={{ fontFamily: MONO, fontSize: 24, padding: "2px 8px", borderRadius: 6, color: bad && k > 0.3 ? C.red : on ? C.text : C.dim, textDecoration: bad && k > 0.3 ? "line-through" : "none", background: bad && k > 0.3 ? `${C.red}22` : "transparent" }}>{w}</span>; })}
       </div>
-      <div style={{ position: "absolute", left: 160, top: 330, ...popIn(t, 0.4) }}><Timeline t={t} w={1600} h={420} mess={0.5} seed={31} disabled={dis} play={(t * 0.05) % 1} /></div>
+      <div style={{ position: "absolute", left: 160, top: 335, ...popIn(t, 0.4) }}><Timeline t={t} w={1600} h={410} mess={0.5} seed={31} disabled={dis} play={(t * 0.05) % 1} /></div>
       <div style={{ position: "absolute", left: 0, right: 0, top: 800, display: "flex", justifyContent: "center", gap: 26 }}>{chips.map(([x, c], i) => <div key={x} style={popIn(t, B(b, i + 1, 0.8 + i * 0.3))}><Chip text={x} color={c} size={28} /></div>)}</div>
     </AbsoluteFill>
   );

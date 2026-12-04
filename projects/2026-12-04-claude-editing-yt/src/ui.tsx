@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, OffthreadVideo, Loop, staticFile, continueRender, delayRender } from "remotion";
+import { AbsoluteFill, OffthreadVideo, Loop, staticFile, continueRender, delayRender, useCurrentFrame } from "remotion";
 
 // ------------------------------------------------------------------ design tokens
 export const C = {
@@ -62,9 +62,22 @@ export const Grain: React.FC<{ frame: number }> = ({ frame }) => (
 );
 
 // ------------------------------------------------------------------ surfaces
-export const Glass: React.FC<{ x: number; y: number; w: number; h: number; style?: React.CSSProperties; glow?: string; children?: React.ReactNode; r?: number }> = ({ x, y, w, h, style, glow, children, r = 26 }) => (
-  <div style={{ position: "absolute", left: x, top: y, width: w, height: h, borderRadius: r, background: C.panel, border: `1.5px solid ${C.line}`, boxShadow: `0 30px 80px rgba(0,0,0,0.55)${glow ? `, 0 0 0 1.5px ${glow}55, 0 0 60px ${glow}33` : ""}`, overflow: "hidden", ...style }}>{children}</div>
-);
+export const Glass: React.FC<{ x: number; y: number; w: number; h: number; style?: React.CSSProperties; glow?: string; children?: React.ReactNode; r?: number }> = ({ x, y, w, h, style, glow, children, r = 26 }) => {
+  // glowing cards get an animated gradient border and a light sheen that sweeps across now and then
+  const t = useCurrentFrame() / 30; const seed = Math.abs(x * 7 + y * 13 + w * 3) % 100;
+  const { background, ...rest } = style ?? {};
+  const fill = typeof background === "string" && background.startsWith("rgba") ? background.replace(/,\s*[0-9.]+\)$/, ", 0.96)") : typeof background === "string" ? background : "rgba(19,19,30,0.96)";
+  const ang = (t * 70 + seed * 3.6) % 360; const sw = ((t * 0.32 + seed / 100) % 1.7) - 0.35;
+  return (
+    <div style={{ position: "absolute", left: x, top: y, width: w, height: h, borderRadius: r, overflow: "hidden",
+      background: glow ? `linear-gradient(${fill}, ${fill}) padding-box, conic-gradient(from ${ang}deg, ${glow}, ${glow}10 22%, ${glow}55 45%, ${glow}08 70%, ${glow}) border-box` : (background as string) ?? C.panel,
+      border: glow ? "2px solid transparent" : `1.5px solid ${C.line}`,
+      boxShadow: `0 30px 80px rgba(0,0,0,0.55)${glow ? `, 0 0 70px ${glow}30, inset 0 1px 0 rgba(255,255,255,0.06)` : ", inset 0 1px 0 rgba(255,255,255,0.05)"}`, ...rest }}>
+      {children}
+      {glow && sw > -0.2 && sw < 1.2 ? <div style={{ position: "absolute", inset: 0, pointerEvents: "none", background: `linear-gradient(105deg, transparent ${sw * 100 - 14}%, rgba(255,255,255,0.075) ${sw * 100}%, transparent ${sw * 100 + 14}%)` }} /> : null}
+    </div>
+  );
+};
 export const WinBar: React.FC<{ title: string; dark?: boolean }> = ({ title }) => (
   <div style={{ height: 46, display: "flex", alignItems: "center", gap: 9, padding: "0 18px", borderBottom: `1px solid ${C.line}`, background: "rgba(255,255,255,0.03)" }}>
     {["#ff5f57", "#febc2e", "#28c840"].map((c) => <div key={c} style={{ width: 13, height: 13, borderRadius: 13, background: c }} />)}

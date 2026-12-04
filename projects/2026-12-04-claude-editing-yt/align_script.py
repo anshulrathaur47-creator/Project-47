@@ -72,12 +72,24 @@ def main():
     script, wj, outp = sys.argv[1:4]
     AUDIO = sys.argv[4] if len(sys.argv) > 4 else None
     sents = spoken_text(open(script, encoding="utf-8").read())
-    raw = json.load(open(wj, encoding="utf-8"))
-    words = raw.get("words", raw.get("segments")) if isinstance(raw, dict) else raw
-    if words and "words" in words[0]:
-        # words from sparse segments (few words over a long span) have unreliable times
-        words = [w for seg in words if len(seg["words"]) / max(0.1, seg["end"] - seg["start"]) >= 1.2 for w in seg["words"]]
-    words = [w for w in words if (w.get("end", w.get("e")) - w.get("start", w.get("s"))) <= 1.2]
+    def load_words(path):
+        raw = json.load(open(path, encoding="utf-8"))
+        ws = raw.get("words", raw.get("segments")) if isinstance(raw, dict) else raw
+        if ws and "words" in ws[0]:
+            # words from sparse segments (few words over a long span) have unreliable times
+            ws = [w for seg in ws if len(seg["words"]) / max(0.1, seg["end"] - seg["start"]) >= 1.2 for w in seg["words"]]
+        return [w for w in ws if (w.get("end", w.get("e")) - w.get("start", w.get("s"))) <= 1.2]
+    # several transcripts: the first is primary, later ones only fill stretches the first has no words in
+    files = wj.split(",")
+    words = load_words(files[0])
+    for extra in files[1:]:
+        have = sorted(w.get("start", w.get("s")) for w in words)
+        import bisect
+        def covered(t):
+            i = bisect.bisect_left(have, t - 1.5)
+            return i < len(have) and have[i] <= t + 1.5
+        words += [w for w in load_words(extra) if not covered(w.get("start", w.get("s")))]
+    words.sort(key=lambda w: w.get("start", w.get("s")))
     wchars, wtime = [], []
     for w in words:
         t = w.get("word", w.get("w", ""))
@@ -170,6 +182,16 @@ def main():
             near = [x for x in ends if tt[i] - 0.9 <= x <= tt[i] + 0.6]
             if near:
                 tt[i] = min(near, key=lambda x: abs(x - tt[i])) - 0.03
+        # phrase starts (after a comma, dash, colon) snap to the nearest speech onset too
+        starts = set(first.values())
+        for i in range(1, len(toks)):
+            if i in starts:
+                continue
+            prev = toks[i - 1]["w"]
+            if prev.endswith((",", ":", ";", "—")) or prev in ("—", "-") or toks[i]["w"] in ("—",):
+                near = [x for x in ends if tt[i] - 0.45 <= x <= tt[i] + 0.55]
+                if near:
+                    tt[i] = min(near, key=lambda x: abs(x - tt[i])) - 0.03
     tt = [max(0.0, x) for x in tt]
     for i in range(1, len(tt)):
         tt[i] = max(tt[i], tt[i - 1] + 0.02)

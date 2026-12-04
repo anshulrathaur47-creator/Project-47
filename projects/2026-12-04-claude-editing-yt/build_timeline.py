@@ -75,6 +75,138 @@ SPEC = [
 TR_SFX = {"whip": ("whip-pan", -6), "swipe": ("swoosh-reverse", -6), "zoom": ("whoosh-deep", -5), "cube": ("whoosh-fast", -5),
           "glitch": ("glitch", -9), "iris": ("camera-shutter", -6), "flash": ("boom-hit", -9)}
 
+# key lines that get a full-screen kinetic slam: (phrase, text, colour, sub-line)
+SLAMS = [
+    ("sirf text likhkar", "SIRF TEXT", C["orange"], "aur poori video edit"),
+    ("coding aane", "0% CODING", C["cyan"], "Remotion skills sambhal lenge"),
+    ("editing speed", "5X SPEED", C["green"], "ek baar setup, phir rocket"),
+    ("free plan par", "FREE PLAN = NO", C["red"], "Pro · Max · API chahiye"),
+    ("bahut bada pro tip", "PRO TIP", C["yellow"], "ye koi nahi batata"),
+    ("dhyan se sunna", "EXACT PROMPT", C["orange"], "pause karke screenshot le lo"),
+    ("live feedback", "LIVE EDIT", C["cyan"], "code chhuna bhi nahi"),
+    ("sabse bada game-changer", "GAME CHANGER", C["violet"], "custom editing skill"),
+    ("Bilkul nahi", "BILKUL NAHI", C["red"], None),
+]
+
+
+def cam_for(c, b, d, p):
+    """Virtual-camera keyframes [t, focus x, focus y, zoom] in scene space (1920x1080), local seconds."""
+    K = []
+
+    def B(i):
+        return b[i] if i < len(b) and isinstance(b[i], (int, float)) and 0 <= b[i] < d else None
+
+    def add(t, x, y, z):
+        if t is not None and 0 <= t < d - 0.35:
+            K.append([round(t, 2), x, y, z])
+
+    if c == "HookSplit":
+        r0 = B(0) or 9; res = max(B(1) or r0 + 2, r0 + 2.6)
+        add(0, 960, 470, 1.12); add(B(2), 960, 600, 1.2); add(B(5), 900, 430, 1.25); add(r0 - 0.5, 960, 540, 1.0); add(res, 1430, 700, 1.32); add(res + 2.6, 960, 540, 1.04)
+    elif c == "Capabilities":
+        add(0, 960, 500, 1.0)
+        for i in range(5):
+            add(B(i), 340 if i % 2 == 0 else 1580, 195 + i * 140, 1.3)
+        add(B(5), 960, 700, 1.08)
+    elif c == "Title":
+        add(0, 960, 540, 1.18); add(0.2, 960, 540, 1.0)
+    elif c == "Agenda":
+        add(0, 450, 330, 1.25)
+        for i in range(5):
+            add(B(i), 1410, 214 + i * 150, 1.3)
+        if B(4) is not None:
+            add(B(4) + 1.6, 960, 540, 1.0)
+    elif c == "Myth":
+        add(0, 960, 420, 1.15); add(B(0), 960, 430, 1.35); add((B(0) or 9) + 1.4, 960, 500, 1.05)
+    elif c == "FourWays":
+        if B(4) is not None:
+            add(0, 960, 560, 1.0); add(B(4), 960, 410, 1.22)
+        else:
+            add(0, 960, 560, 1.08); add(2.2, 960, 540, 1.0)
+    elif c == "Way":
+        cx = {0: 620, 1: 630, 2: 620, 3: 740}[p.get("i", 0)]
+        add(0, 650, 230, 1.3); add(B(0), cx, 620, 1.25); add(B(1), cx + 60, 650, 1.35)
+        add(min(d - 1.5, (B(1) or d) + 3), 960, 540, 1.0)
+    elif c == "Pipeline":
+        add(0, 300, 390, 1.35); add(1.0, 960, 390, 1.15); add(B(0), 960, 610, 1.25); add(B(2), 960, 810, 1.35); add((B(2) or d) + 2.4, 960, 540, 1.0)
+    elif c == "Checklist":
+        add(0, 900, 540, 1.0)
+        for i in range(5):
+            add(B(i), 640, 300 + i * 150, 1.3)
+        if B(0) is not None and B(1) is not None:
+            add(B(0) + (B(1) - B(0)) * 0.45, 1500, 560, 1.25)
+        K.sort()
+    elif c == "Commands":
+        add(0, 960, 330, 1.12)
+        if p.get("warn"):
+            add(1.0, 1450, 250, 1.3)
+        for j in range(len(p.get("cmds", []))):
+            add(B(j), 800, 660, 1.3)
+        if p.get("chip"):
+            add(B(len(p["cmds"])), 960, 800, 1.2)
+    elif c == "Studio":
+        add(0, 640, 500, 1.2); add(B(0), 1540, 700, 1.35); add(B(1), 960, 540, 1.0)
+    elif c == "Silence":
+        add(0, 560, 150, 1.4); add(1.4, 960, 440, 1.15); add(B(0), 960, 440, 1.3); add(B(1), 960, 540, 1.0)
+        if B(1) is not None:
+            add(B(1) + 1.6, 1600, 740, 1.35); add(B(1) + 4.2, 960, 540, 1.0)
+    elif c == "ProTip":
+        add(0, 960, 340, 1.25); add(B(0), 960, 700, 1.25)
+        if B(0) is not None:
+            add(B(0) + 4.5, 960, 540, 1.0)
+    elif c == "Prompt":
+        t0, t1, st = B(0) or 0.8, B(1) or d * 0.7, B(2) or d * 0.8
+        add(0, 400, 150, 1.4); add(t0, 640, 330, 1.4); add(t0 + (t1 - t0) * 0.5, 640, 440, 1.35); add(t1 - 1.0, 660, 520, 1.15)
+        add(st, 1540, 520, 1.25)
+        if d - 1.6 > st + 1.2:
+            add(d - 1.6, 960, 540, 1.0)
+    elif c == "Disable":
+        add(0, 960, 220, 1.2); add(B(1), 575, 830, 1.35); add(B(2), 880, 830, 1.35); add(B(0), 960, 540, 1.15); add(B(3), 1270, 830, 1.3)
+        K.sort()
+    elif c == "Frames":
+        add(0, 960, 300, 1.2); add(1.2, 960, 480, 1.1); add(B(0), 960, 780, 1.3); add(B(1), 960, 880, 1.25)
+    elif c == "Features":
+        add(0, 960, 540, 1.0)
+        for i in range(4):
+            if B(i) is None:
+                continue
+            nxt = B(i + 1) or d
+            add(B(i), 1405, 255 + i * 136, 1.3); add(B(i) + 1.8, 520, 445, 1.4)
+            if nxt - B(i) > 7:
+                add(B(i) + (nxt - B(i)) * 0.65, 960, 540, 1.05)
+    elif c == "LiveTweak":
+        ask = B(0) or d * 0.6
+        add(0, 640, 486, 1.25); add(ask * 0.5, 640, 690, 1.38); add(ask, 1540, 400, 1.3); add(ask + 2.0, 640, 690, 1.45); add(ask + 5, 960, 540, 1.0)
+    elif c == "Compare":
+        add(0, 540, 550, 1.2); add(B(0), 1380, 550, 1.25)
+        if B(0) is not None:
+            add(B(0) + 1.8, 960, 540, 1.0)
+    elif c == "Sound":
+        add(0, 960, 540, 1.0); add(4.0, 705, 295, 1.3); add(B(2), 700, 830, 1.3); add(B(0), 710, 610, 1.3); add(B(1), 1580, 560, 1.3)
+        if B(1) is not None:
+            add(B(1) + 2.5, 960, 540, 1.0)
+        K.sort()
+    elif c == "Skill":
+        b0, b1 = B(0) or d * 0.5, B(1) or d * 0.6
+        add(0, 550, 360, 1.3); add(b0 * 0.5, 550, 560, 1.3); add(b0, 550, 760, 1.25); add(b1, 1450, 335, 1.3); add(b1 + 1.6, 1450, 655, 1.3); add(b1 + 5, 960, 540, 1.0)
+    elif c == "Render":
+        add(0, 960, 370, 1.25); add(1.8, 960, 680, 1.3); add(B(0), 960, 760, 1.2)
+    elif c == "Mistake":
+        add(0, 800, 225, 1.25); add(1.5, 530, 680, 1.3); add(B(0), 1400, 525, 1.3); add(B(1), 1400, 677, 1.3)
+        if B(1) is not None:
+            add(B(1) + 3, 960, 540, 1.0)
+    elif c == "Recap":
+        add(0, 450, 340, 1.25)
+        if B(0) is not None:
+            add(B(0) - 0.4, 1420, 420, 1.2)
+        if B(2) is not None:
+            add(B(2) + 1.5, 960, 540, 1.0)
+    elif c == "Outro":
+        add(0, 960, 400, 1.0); add(B(0), 960, 320, 1.3); add(B(1), 960, 610, 1.3)
+        if B(2) is not None:
+            add(B(2) + 1.5, 960, 540, 1.0)
+    return K
+
 
 def norm(w):
     return re.sub(r"[^a-z0-9]", "", w.lower())
@@ -96,10 +228,13 @@ def main():
         raise SystemExit(f"phrase not found after token {start_tok}: {phrase!r}")
 
     scenes, cur, tr_cycle = [], 0, ["whip", "cube", "swipe", "glitch", "zoom", "iris"]
+    checks = []
     for n, (c, at, beats, p, tr) in enumerate(SPEC):
         ti = 0 if at is None else find(at, cur)
-        s = 0.0 if at is None else max(0.0, toks[ti]["s"] - 0.25)
+        s = 0.0 if at is None else max(0.0, toks[ti]["s"] - 0.12)
         cur = ti
+        if at is not None:
+            checks.append({"t": toks[ti]["s"], "phrase": at, "what": f"cut → {c}"})
         scenes.append({"c": c, "s": round(s, 2), "ti": ti, "beats": beats, "p": p, "tr": tr or tr_cycle[n % len(tr_cycle)]})
     total = round(VO + TAIL, 2)
     for i, sc in enumerate(scenes):
@@ -111,9 +246,11 @@ def main():
             elif isinstance(x, (int, float)):
                 b.append(x)
             else:
-                b.append(round(toks[find(x, sc["ti"])]["s"] - sc["s"], 2))
+                b.append(round(toks[find(x, sc["ti"])]["s"] - sc["s"] + 0.06, 2))
+                checks.append({"t": toks[find(x, sc["ti"])]["s"], "phrase": x, "what": f"beat in {sc['c']}"})
         sc["b"] = b
         sc.pop("ti")
+        sc["cam"] = cam_for(sc["c"], b, sc["e"] - sc["s"], sc["p"])
 
     # captions: script words grouped into short lines; skip the typed prompts
     caps = []
@@ -202,7 +339,15 @@ def main():
                 sfx.append([s + x, "pop", -15])
     sfx = [[round(t, 2), n, g] for t, n, g in sfx if 0 <= t < total]
 
-    out = {"total": total, "scenes": scenes, "caps": caps, "chapters": chapters, "sfx": sfx}
+    slams = []
+    for ph, text, col, sub in SLAMS:
+        t = toks[find(ph, 0)]["s"] + 0.05
+        slams.append({"s": round(t, 2), "text": text, "color": col, "sub": sub})
+        checks.append({"t": t - 0.05, "phrase": ph, "what": "slam " + text})
+        sfx += [[round(t - 0.05, 2), "whoosh-fast", -9], [round(t, 2), "boom-hit", -6]]
+    sfx.sort()
+    json.dump(sorted(checks, key=lambda c: c["t"]), open("src/checks.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+    out = {"total": total, "scenes": scenes, "caps": caps, "chapters": chapters, "sfx": sfx, "slams": slams}
     json.dump(out, open("src/timeline.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     for sc in scenes:
         print(f"{sc['s']:7.2f} {sc['e'] - sc['s']:6.2f}s {sc['tr']:6s} {sc['c']:12s} b={sc['b']}")

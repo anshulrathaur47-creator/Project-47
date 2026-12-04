@@ -12,14 +12,14 @@ Free prompts, terminal commands aur Claude editing skill template chahiye? Comme
 
 ⏱️ Chapters
 0:00 Intro
-0:56 Claude editing ke 4 real tarike
-2:23 Complete setup (5 cheezein + commands)
+0:57 Claude editing ke 4 real tarike
+2:24 Complete setup (5 cheezein + commands)
 4:03 Step 1: Raw footage — silence & bad takes
 5:55 Step 2: Motion graphics, captions, zooms
 8:35 Step 3: Sound design + custom editing skill
-10:04 Step 4: Render & export
+10:05 Step 4: Render & export
 10:27 4 common mistakes
-11:49 Outro
+11:50 Outro
 
 Commands used:
 winget install Gyan.FFmpeg   (Windows)
