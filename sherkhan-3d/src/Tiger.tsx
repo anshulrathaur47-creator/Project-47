@@ -41,13 +41,31 @@ const stripeTex = (base: string, dark: string, seed: number) => canvasTex(`tstri
     }
   }
 }, [1, 1]);
+const headTex = (base: string, dark: string) => canvasTex(`thead${base}${dark}`, 512, (x, n) => {
+  const r = rng(5);
+  x.fillStyle = base; x.fillRect(0, 0, n, n);
+  for (let i = 0; i < 7000; i++) { const px = r() * n, py = r() * n, l = 2 + r() * 5; x.strokeStyle = r() < 0.5 ? `rgba(60,20,0,${0.06 + r() * 0.1})` : `rgba(255,220,170,${0.05 + r() * 0.1})`; x.lineWidth = 0.8; x.beginPath(); x.moveTo(px, py); x.lineTo(px, py + l); x.stroke(); }
+  x.strokeStyle = dark; x.lineCap = "round";
+  // forehead: short arched bars stacked above the eyes
+  [[0.13, 0.03, 5], [0.175, 0.045, 5], [0.22, 0.055, 5.5], [0.265, 0.05, 4.5], [0.305, 0.035, 4]].forEach(([v, hl, w], i) => {
+    for (const side of [-1, 1]) { x.lineWidth = w; x.beginPath(); const u0 = 0.25 + side * 0.012, u1 = 0.25 + side * (0.012 + hl);
+      x.moveTo(u0 * n, v * n + (i % 2) * 3); x.quadraticCurveTo(((u0 + u1) / 2) * n, (v - 0.012) * n, u1 * n, (v + 0.01) * n); x.stroke(); }
+  });
+  x.lineWidth = 4; x.beginPath(); x.moveTo(0.25 * n, 0.1 * n); x.lineTo(0.25 * n, 0.2 * n); x.stroke();
+  // temples and cheeks: curved vertical strokes
+  for (const side of [-1, 1]) for (let k = 0; k < 4; k++) {
+    const u = 0.25 + side * (0.11 + k * 0.03), v0 = 0.26 + k * 0.03; x.lineWidth = 5 - k * 0.6; x.beginPath();
+    x.moveTo(u * n, v0 * n); x.quadraticCurveTo((u + side * 0.02) * n, (v0 + 0.1) * n, (u + side * 0.005) * n, (v0 + 0.2) * n); x.stroke();
+  }
+}, [1, 1]);
+const headMat = (base: string, dark: string) => mat(`thmat${base}${dark}`, () => new THREE.MeshStandardMaterial({ color: "#ffffff", map: headTex(base, dark), bumpMap: furTex(base), bumpScale: 0.45, roughness: 1 }));
 const tigerMat = (base: string, dark: string, seed = 7) => mat(`tiger${base}${dark}${seed}`, () => {
   const t = stripeTex(base, dark, seed);
   return new THREE.MeshStandardMaterial({ color: "#ffffff", map: t, bumpMap: furTex(base), bumpScale: 0.5, roughness: 1 });
 });
 const furPlain = (c: string) => mat("tfur" + c, () => new THREE.MeshStandardMaterial({ color: "#ffffff", map: furTex(c), bumpMap: furTex(c), bumpScale: 0.5, roughness: 1 }));
 const tearMat = () => mat("ttear", () => new THREE.MeshStandardMaterial({ color: "#d8eeff", roughness: 0.02, metalness: 0.15, transparent: true, opacity: 0.8 }));
-const ghostMat = (c: string, o: number) => mat(`tghost${c}${o.toFixed(2)}`, () => new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: o, depthWrite: false }));
+const ghostMat = (c: string, o: number) => mat(`tghost${c}${o.toFixed(2)}`, () => new THREE.MeshStandardMaterial({ color: c, emissive: "#ffb048", emissiveIntensity: 0.85, roughness: 0.6, transparent: o < 0.99, opacity: Math.min(1, o * 1.6) }));
 
 export type TigerLook = { base: string; dark: string; white: string; eye: string; seed?: number };
 export const SHERKHAN: TigerLook = { base: "#d4681a", dark: "#140c08", white: "#f2ece0", eye: "#f0b020", seed: 11 };
@@ -56,6 +74,7 @@ export const MOTHER: TigerLook = { base: "#c98034", dark: "#2a1810", white: "#f4
 export const Tiger: React.FC<{ p: GPose; look?: TigerLook; cub?: boolean; ghost?: number }> = ({ p, look = SHERKHAN, cub = false, ghost = 0 }) => {
   const body = ghost > 0 ? ghostMat("#ffd8a0", ghost * 0.5) : tigerMat(look.base, look.dark, look.seed ?? 7);
   const fur = ghost > 0 ? ghostMat("#ffd8a0", ghost * 0.5) : furPlain(look.base);
+  const face = ghost > 0 ? fur : headMat(look.base, look.dark);
   const white = ghost > 0 ? ghostMat("#fff4e0", ghost * 0.55) : furPlain(look.white);
   const black = ghost > 0 ? ghostMat("#ffe8c0", ghost * 0.3) : plainMat(look.dark, 0.9);
   const ph = p.phase;
@@ -98,29 +117,26 @@ export const Tiger: React.FC<{ p: GPose; look?: TigerLook; cub?: boolean; ghost?
         <M g={GEO.sphere} m={body} p={[0, 0.03, 0.42]} r={[Math.PI / 2, 0, 0]} s={[0.27, 0.3, 0.33]} />
         <M g={GEO.sphere} m={body} p={[0, 0.03, -0.44]} r={[Math.PI / 2, 0, 0]} s={[0.27, 0.3, 0.32]} />
         <M g={GEO.sphere} m={white} p={[0, -0.13, 0.06]} s={[0.2, 0.16, 0.6]} />
-        <M g={GEO.sphere} m={white} p={[0, -0.1, 0.6]} s={[0.15, 0.15, 0.1]} />
+        <M g={GEO.sphere} m={white} p={[0, -0.16, 0.57]} s={[0.12, 0.11, 0.07]} />
         {/* tail: orange and black rings, dark tip, curls up at the end */}
         <group position={[0, 0.1, -0.72]}>
-          {Array.from({ length: 16 }, (_, k) => {
-            const f = k / 15, droop = lerp(0.95, 0.25, p.tail) * (1 - low * 0.6);
-            const sway = Math.sin(ph * 0.8 + k * 0.35 + (p.walk + p.run) * ph) * 0.012 * k;
-            const y = -Math.sin(droop) * 0.06 * k + Math.max(0, f - 0.7) * 0.35 * p.tail;
-            return <M key={k} g={GEO.sphereLo} m={k > 13 || k % 3 === 2 ? black : fur} p={[sway, y, -0.02 - Math.cos(droop) * 0.06 * k]} s={0.055 - f * 0.018} />;
+          {Array.from({ length: 24 }, (_, k) => {
+            const f = k / 23, droop = lerp(0.95, 0.25, p.tail) * (1 - low * 0.6);
+            const sway = Math.sin(ph * 0.8 + k * 0.23 + (p.walk + p.run) * ph) * 0.008 * k;
+            const y = -Math.sin(droop) * 0.04 * k + Math.max(0, f - 0.7) * 0.35 * p.tail;
+            return <M key={k} g={GEO.sphereLo} m={k > 20 || k % 4 === 3 ? black : fur} p={[sway, y, -0.02 - Math.cos(droop) * 0.04 * k]} s={0.048 - f * 0.016} />;
           })}
         </group>
         {/* head */}
         <group position={[0, 0.3 - p.crouch * 0.08, 0.8 + p.crouch * 0.03]} rotation={[p.headPitch + p.crouch * 0.25 - pitch * 0.8, p.headYaw, p.headRoll]} scale={hs * 1.15}>
-          <M g={GEO.sphere} m={fur} s={[0.19, 0.17, 0.18]} />
+          <M g={GEO.sphere} m={face} s={[0.19, 0.17, 0.18]} />
           {/* white cheek ruffs and muzzle */}
-          {[-1, 1].map((s) => <M key={"ck" + s} g={GEO.sphere} m={white} p={[s * 0.14, -0.06, 0.04]} r={[0, 0, s * 0.4]} s={[0.1, 0.085, 0.1]} />)}
+          {[-1, 1].map((s) => <M key={"ck" + s} g={GEO.sphere} m={white} p={[s * 0.13, -0.07, 0.05]} r={[0, 0, s * 0.45]} s={[0.08, 0.065, 0.075]} />)}
           <M g={GEO.sphere} m={fur} p={[0, 0.0, 0.13]} s={[0.075, 0.07, 0.12]} />
           {[-1, 1].map((s) => <M key={"mz" + s} g={GEO.sphere} m={white} p={[s * 0.036, -0.055, 0.19]} s={[0.045, 0.038, 0.05]} />)}
           <M g={GEO.sphere} m={plainMat(ghost > 0 ? "#ffe0c0" : "#8a4a42", 0.4)} p={[0, -0.018, 0.238]} s={[0.026, 0.018, 0.016]} />
           {/* whiskers */}
           {ghost > 0 ? null : [-1, 1].map((s) => [0, 1, 2].map((j) => <mesh key={`wk${s}${j}`} position={[s * 0.13, -0.065 - j * 0.012, 0.2]} rotation={[0, 0, s * (Math.PI / 2 + (j - 1) * 0.14)]} material={plainMat("#f4f0e8", 0.5)}><cylinderGeometry args={[0.0018, 0.0012, 0.17, 3]} /></mesh>))}
-          {/* forehead and cheek stripes */}
-          {[[-0.05, 0.12, 0.13, 0.5], [0.05, 0.12, 0.13, -0.5], [0, 0.15, 0.1, 0], [-0.1, 0.1, 0.1, 0.9], [0.1, 0.1, 0.1, -0.9]].map(([x, y, z, rz], k) => <M key={"fs" + k} g={GEO.box} m={black} p={[x, y, z]} r={[-0.5, 0, rz]} s={[0.012, 0.05, 0.008]} shadow={false} />)}
-          {[-1, 1].map((s) => [0, 1].map((j) => <M key={`cs${s}${j}`} g={GEO.box} m={black} p={[s * (0.17 + j * 0.02), -0.03 - j * 0.04, 0.05]} r={[0, s * 0.6, s * (1.1 + j * 0.2)]} s={[0.01, 0.06, 0.008]} shadow={false} />))}
           {/* jaw: opens for the roar */}
           <group position={[0, -0.1, 0.09]} rotation={[p.mouth * 0.55, 0, 0]}>
             <M g={GEO.sphere} m={white} p={[0, -0.01, 0.09]} s={[0.065, 0.035, 0.08]} />
@@ -141,7 +157,7 @@ export const Tiger: React.FC<{ p: GPose; look?: TigerLook; cub?: boolean; ghost?
               <M g={GEO.sphereLo} m={basicMat("#ffffff")} p={[-0.008, 0.01, 0.032]} s={0.0045} shadow={false} />
               <M g={GEO.lidTop} m={fur} r={[lid, 0, 0]} s={0.036} shadow={false} />
               <M g={GEO.sphere} m={white} p={[s * 0.012, 0.046, -0.008]} s={[0.022, 0.01, 0.018]} shadow={false} />
-              <M g={GEO.box} m={black} p={[s * 0.002, 0.038 - Math.abs(p.brow) * 0.004, 0.016]} r={[0, 0, s * (p.brow > 0 ? 0.45 * p.brow : 0.5 * p.brow)]} s={[0.05, 0.009, 0.01]} shadow={false} />
+              <M g={GEO.box} m={black} p={[s * 0.002, 0.037 - Math.abs(p.brow) * 0.004, 0.018]} r={[0, 0, s * (p.brow > 0 ? 0.45 * p.brow : 0.5 * p.brow)]} s={[0.042, 0.0055, 0.008]} shadow={false} />
               {p.tear > 0.02 ? <mesh material={tearMat()} position={[s * 0.004, -0.03 - p.tear * 0.07, 0.022]} scale={[0.008, 0.012 + 0.03 * p.tear, 0.008]}><sphereGeometry args={[1, 8, 6]} /></mesh> : null}
             </group>
           ))}
@@ -176,4 +192,4 @@ export const Rifle: React.FC<{ flash?: number }> = ({ flash = 0 }) => (
     ) : null}
   </group>
 );
-export const RifleHeld: React.FC<{ flash?: number }> = ({ flash }) => <group rotation={[Math.PI / 2, 0, 0]} position={[0, -0.02, -0.1]}><Rifle flash={flash} /></group>;
+export const RifleHeld: React.FC<{ flash?: number }> = ({ flash }) => <group rotation={[Math.PI, 0, 0]} position={[0, -0.03, 0.02]}><Rifle flash={flash} /></group>;

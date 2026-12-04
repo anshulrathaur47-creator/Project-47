@@ -104,6 +104,11 @@ const BUSH_T: V = [4.8, 0, -4.0];                 // where Sherkhan watches from
 const HIDE: V = [4.15, 0, -3.25];                  // the bush in front of him
 const ROCK_TOP = 1.02, ROCK: V = [0, ROCK_TOP, -8.25];
 const CHOP1: V = [6.0, 0, 8.6], CHOP2: V = [-2.9, 0, -1.7];
+/** ground height on the rock ridge (matches the three icosahedrons in Jungle) */
+const rockY = (x: number, z: number) => {
+  const e = (cx: number, cz: number, rx: number, rz: number, y0: number, h: number) => { const q = 1 - ((x - cx) / rx) ** 2 - ((z - cz) / rz) ** 2; return q > 0 ? y0 + h * 0.96 * Math.sqrt(q) : 0; };
+  return Math.max(0, e(ROCK[0], ROCK[2], 1.9, 1.5, 0.32, 0.72), e(ROCK[0] - 1.4, ROCK[2] + 0.4, 0.9, 0.8, 0.2, 0.5));
+};
 
 // --------------- the jungle animals around Mowgli
 function friends(t: number, st: Stage, look: "love" | "watch" | "play" | "guard" | "leave", u = 0) {
@@ -118,7 +123,7 @@ function friends(t: number, st: Stage, look: "love" | "watch" | "play" | "guard"
   } else if (look === "watch") {
     const shake = Math.sin(t * 7) * 0.35 * seg(t, T.say + 0.8, T.say + 1.2);
     st.wolves.push({ pos: [0.3, 0, -1.4], yaw: toT([0.3, 0, -1.4]), p: { ...w, ears: 0.6, tail: 0.15, mouth: 0 } });
-    st.bears.push({ pos: [1.25, 0, -0.75], yaw: toT([1.25, 0, -0.75]), p: { ...b, headYaw: shake }, s: 0.95 });
+    st.bears.push({ pos: [1.5, 0, 0.5], yaw: toT([1.5, 0, 0.5]), p: { ...b, headYaw: shake }, s: 0.95 });
     st.elephants.push({ pos: [-1.3, 0, -2.2], yaw: toT([-1.3, 0, -2.2]), p: { ...e, headYaw: shake * 0.8, ears: 0.8, smile: 0 }, s: 0.72 });
     st.monkeys.push({ pos: [-0.4, 0, 0.6], yaw: toT([-0.4, 0, 0.6]), p: { ...m, grin: 0, brow: 0.6, mouth: 0.4 }, s: 1.25 });
   } else if (look === "guard" || look === "leave") {
@@ -141,7 +146,7 @@ function stageAt(t: number): Stage {
     const k = seg(t, 0, T.chase), p = gRest(); const roar = seg(t, 0.9, 1.3) * (1 - seg(t, 2.15, 2.6));
     p.mouth = roar; p.brow = 0.6 + 0.4 * roar; p.ears = 0.7 * roar; p.headPitch = -0.12 * roar; p.tail = 0.6; p.eyes = 0.85;
     const tg: TA = { pos: [0, 0, 0], yaw: 0.25, p, s: 1 };
-    const st = empty({ pos: lerp3([0.75, 0.42, 3.3], [0.55, 0.5, 2.55], k), target: [0, 1.12, 0.9], fov: 40 }, "day"); st.tigers.push(tg); return st;
+    const st = empty({ pos: lerp3([0.85, 0.42, 3.3], [0.7, 0.5, 2.55], k), target: [0.2, 1.1, 0.9], fov: 40 }, "day"); st.tigers.push(tg); return st;
   }
   // ---- B: Mowgli runs, the tiger stalks behind
   if (t < T.face) {
@@ -160,7 +165,7 @@ function stageAt(t: number): Stage {
     const tg: TA = { pos: [0, 0, 0], yaw: 0.35, p, s: 1 };
     const st = empty(tCam(tg, lerp(1.7, 1.15, seg(t, T.face, T.love)), 0.18, 0.0, 34), "day"); st.tigers.push(tg);
     const hk = seg(t, T.dard, T.dard + 0.7);
-    if (hk > 0) st.hearts.push({ pos: add(tHead(tg), rotY([0.34, -0.36, 0.28], tg.yaw)), s: 0.11 * hk, crack: seg(t, 9.3, 10.2), o: 0.75 * hk, yaw: tg.yaw });
+    if (hk > 0) st.hearts.push({ pos: add(tHead(tg), rotY([0.1, -0.2, 0.3], tg.yaw)), s: 0.06 * hk, crack: seg(t, 9.3, 10.2), o: 0.75 * hk, yaw: tg.yaw });
     return st;
   }
   // ---- D: the animals raise Mowgli with love
@@ -180,9 +185,9 @@ function stageAt(t: number): Stage {
   // ---- F: "how can he be so cruel?" the animals stare; Mowgli hides behind the bear
   if (t < T.rewind) {
     const mp = hRest(); mp.brow = -0.8; mp.smile = 0; mp.mouth = 0.35; mp.armL = [-0.6, -0.2]; mp.armR = [-0.7, 0.2]; mp.elbowL = mp.elbowR = -1.6;
-    const mpos: V = lerp3([0.2, 0, 0.3], [0.62, 0, -0.05], seg(t, T.masoom - 0.6, T.masoom));
+    const mpos: V = lerp3([0.3, 0, 0.55], [0.84, 0, 0.16], seg(t, T.masoom - 0.6, T.masoom));
     const myaw = yawTo(mpos, BUSH_T); mp.headYaw = 0;
-    const st = empty({ pos: [3.4, 1.35, -2.6], target: [0.3, 0.8, -0.5], fov: 44 }, "day");
+    const st = empty({ pos: lerp3([5.8, 1.65, -1.75], [5.3, 1.5, -1.55], seg(t, T.say, T.masoom)), target: [0.4, 0.75, -0.4], fov: 48 }, "day");
     if (t >= T.masoom) { const h = headOf({ pos: mpos, yaw: myaw, p: mp, s: KID_S }); st.cam = { ...faceCam(h, myaw, 1.15, -0.25, 0.02, 36) }; }
     st.humans.push({ pos: mpos, yaw: myaw, p: mp, look: MOWGLI, s: KID_S });
     friends(t, st, "watch"); return st;
@@ -228,8 +233,15 @@ function stageAt(t: number): Stage {
     let cam: Cam;
     if (t < T.tools) cam = { pos: [CUB_AT[0] - 1.3, 0.42, CUB_AT[2] + 0.55], target: [7.0, 1.1, 6.6], fov: 34 };            // H: from the cub, low in the grass
     else if (t < T.chop) {                                                                                                      // I: axes, then the rifle
-      const h = t < T.bandook ? hunters[1] : hunters[0], hand = add(h.pos, [0, 0.95, 0.25]);
-      cam = { pos: add(hand, [-1.25, 0.15, 1.15]), target: hand, fov: 38 };
+      const k = seg(t, t < T.bandook ? T.tools : T.bandook, t < T.bandook ? T.bandook : T.chop);
+      if (t < T.bandook) { const x = hunters[1].pos[0]; cam = { pos: [x - lerp(2.5, 1.95, k), 0.6, 7.05], target: [x + 0.2, 0.95, 7.15], fov: 50 }; }
+      else {
+        // the rifle man stops and raises his gun; chest-up so his feet don't show
+        const hu = hunters[0], h = hu.pos, a = seg(t, T.bandook, T.bandook + 0.55);
+        hu.p.walk = 0; hu.p.armR = [lerp(-0.55, -0.35, a), -0.05]; hu.p.elbowR = lerp(-1.1, -2.2, a);
+        hu.p.headPitch = -0.05 * a; hu.p.eyes = 0.8; hu.p.anger = 0.7; hu.yaw = -Math.PI / 2 - 0.3 * a;
+        cam = { pos: [h[0] - lerp(1.9, 1.6, k), 1.15, 5.75], target: [h[0] - 0.1, 1.45, 6.25], fov: 42 };
+      }
     } else if (t < T.hunt) cam = { pos: [2.6, 1.8, 13.4], target: [5.8, 2.4, 8.2], fov: 52 };                                   // J: wide on the tree
     else if (t < T.mom) cam = { pos: [6.3, 1.75, 7.6], target: [1.5, 1.6, 3.5], fov: 44 };                                     // K: over the shooter's shoulder
     else cam = { pos: [-3.3, 0.6, 7.6], target: [1.2, 0.85, 6.0], fov: 40 };                                                     // L: behind the cub
@@ -256,7 +268,7 @@ function stageAt(t: number): Stage {
     const momHead = tHead(mom);
     const cub: TA = { pos: add(momHead, [-0.05, -momHead[1], 0.72]), yaw: Math.PI + 0.15, p: cp, s: 0.42, cub: true };
     let cam: Cam;
-    if (t < T.dil) cam = { pos: lerp3([1.6, 0.7, 8.4], [1.2, 0.55, 7.9], seg(t, T.grief, T.dil)), target: add(momHead, [-0.1, -0.08, 0.35]), fov: 40 };
+    if (t < T.dil) cam = { pos: lerp3([1.6, 0.58, 5.95], [1.32, 0.46, 6.2], seg(t, T.grief, T.dil)), target: add(momHead, [-0.04, -0.05, 0.26]), fov: 40 };
     else { cp.headPitch = 0.05; cp.headYaw = 0; cp.eyes = 0.7; cp.tear = 1; cam = tCam(cub, lerp(0.85, 0.65, seg(t, T.dil, T.now)), 0.05, 0.0, 34); }
     const st = empty(cam, "gloom"); st.tigers.push(mom, cub); st.rain = 1;
     const hk = seg(t, T.dilSign, T.dilSign + 0.4);
@@ -302,8 +314,8 @@ function stageAt(t: number): Stage {
     const shot = t >= T.shot3, k = seg(t, T.shot3, T.shot3 + 0.5);
     const mm = mRest(); mm.armL = [-1.1, 0.35]; mm.armR = [-1.1, -0.35]; mm.elbowL = mm.elbowR = -1.4; mm.eyes = shot ? lerp(1, 0, k) : 1; mm.brow = shot ? -0.5 : 0; mm.lean = shot ? lerp(0.15, -0.9, k) : 0.15; mm.headPitch = shot ? 0.5 * k : 0.1;
     const bb = mRest(); bb.armL = [-1.6, -0.2]; bb.armR = [-1.6, 0.2]; bb.headPitch = -0.4; bb.eyes = shot ? 0.6 : 1; bb.brow = shot ? -1 : 0; bb.tear = shot ? seg(t, T.shot3 + 0.2, T.shot3 + 0.6) : 0; bb.mouth = shot ? 0.5 : 0;
-    const st = empty({ pos: [1.75, 0.72, 3.45], target: [1.5, 0.42, 2.1], fov: 38 }, "gloom");
-    st.monkeys.push({ pos: [1.5, 0, 2.0], yaw: 0.15, p: mm, s: 1.3 }, { pos: [1.5, 0, 2.38], yaw: Math.PI + 0.15, p: bb, s: 0.62 });
+    const st = empty({ pos: [2.9, 0.75, 3.25], target: [1.5, 0.45, 2.2], fov: 40 }, "gloom");
+    st.monkeys.push({ pos: [1.5, 0, 2.0], yaw: 0.42, p: mm, s: 1.3 }, { pos: [1.5, 0, 2.38], yaw: 2.1, p: bb, s: 0.62 });
     return st;
   }
   // ---- S: on the rock, facing tomorrow
@@ -349,11 +361,11 @@ function stageAt(t: number): Stage {
   const arrive = seg(t, T.samjho, 78.9), sit = seg(t, 78.6, 79.3);
   const mp = hRest(); mp.walk = arrive < 1 ? 1 : 0; mp.phase = t * 9; mp.sit = sit; mp.smile = 0.5; mp.brow = -0.2;
   if (t > 79.6) { mp.armR = [-0.9, 0.55]; mp.elbowR = -0.4; }
-  const mpos = lerp3([-1.0, ROCK_TOP, -4.9], [ROCK[0] - 0.72, ROCK_TOP, ROCK[2] + 0.05], arrive);
-  st.humans.push({ pos: mpos, yaw: arrive < 1 ? yawTo([-1.0, 0, -4.9], [ROCK[0] - 0.72, 0, ROCK[2]]) : Math.PI, p: mp, look: MOWGLI, s: KID_S });
+  const xz = lerp3([-1.95, 0, -6.35], [ROCK[0] - 0.72, 0, ROCK[2] + 0.05], arrive), mpos: V = [xz[0], rockY(xz[0], xz[2]), xz[2]];
+  st.humans.push({ pos: mpos, yaw: arrive < 1 ? yawTo([-1.95, 0, -6.35], [ROCK[0] - 0.72, 0, ROCK[2]]) : Math.PI, p: mp, look: MOWGLI, s: KID_S });
   p.headYaw = 0.75 * seg(t, 79.6, 80.4) * (1 - 0.4 * seg(t, 81.5, 82.5)); p.brow = lerp(-0.3, 0, seg(t, 79.6, 80.6)); p.eyes = lerp(0.85, 0.95, seg(t, 79.6, 80.6));
-  const k = seg(t, T.samjho, END - 0.6);
-  st.cam = { pos: lerp3([2.4, 1.6, -5.2], [3.6, 3.6, -0.2], k), target: lerp3([-0.2, 1.6, -8.2], [0, 1.8, -9.4], k), fov: lerp(40, 46, k) };
+  const c = seg(t, 79.4, END - 0.4);
+  st.cam = { pos: lerp3([3.0, 2.2, -2.2], [3.5, 3.5, -0.5], c), target: lerp3(lerp3([-0.9, 1.0, -7.3], [-0.3, 1.25, -8.2], seg(t, T.samjho, 79.2)), [0, 1.7, -9.4], c), fov: lerp(lerp(56, 48, seg(t, T.samjho, 79.2)), 46, c) };
   return st;
 }
 
@@ -410,7 +422,7 @@ const Rain: React.FC<{ t: number; at: V }> = ({ t, at }) => {
 const TREES: [number, number, number][] = [[-4.6, -3.0, 1.1], [6.4, -5.4, 1.15], [-5.8, 1.0, 1.2], [5.8, 2.6, 1.0], [-7.6, -6.2, 1.3], [8.4, -1.8, 1.2], [-9.2, 3.2, 1.1],
   [10.2, 3.2, 1.2], [-6.2, 10.4, 1.2], [3.0, 11.6, 1.1], [10.6, 11.0, 1.3], [-10.5, -10.5, 1.3], [-12.5, -5.5, 1.4], [12.5, -7.5, 1.4], [-6.5, -15.5, 1.5], [8.5, -16.0, 1.5],
   [14.5, 5.2, 1.4], [13.5, 9.6, 1.3], [16.5, 1.8, 1.5], [-3.4, 3.4, 0.9], [-13, 8, 1.4], [0.5, 15, 1.4], [-2.5, -3.8, 0.85]];
-const BUSHES: [number, number, number, number][] = [[HIDE[0], HIDE[2], 0.95, 1], [-2.0, -5.0, 1.0, 2], [6.6, 0.4, 1.1, 3], [-6.2, 4.2, 1.0, 4], [2.9, 4.0, 0.9, 5], [-1.6, 9.4, 1.1, 6],
+const BUSHES: [number, number, number, number][] = [[HIDE[0], HIDE[2], 0.95, 1], [-2.0, -5.0, 1.0, 2], [6.6, 0.4, 1.1, 3], [-6.2, 4.2, 1.0, 4], [2.9, 4.0, 0.9, 5], [-7.6, 8.4, 1.1, 6],
   [8.6, 9.6, 1.0, 1], [-4.4, -1.2, 0.8, 2], [3.2, -2.0, 0.7, 3], [5.6, -3.2, 0.9, 4]];
 const Jungle: React.FC<{ t: number; chop1: number; chop2: number }> = ({ t, chop1, chop2 }) => {
   const ground = useMemo(() => new THREE.MeshStandardMaterial({ map: dirtTex(50, "#6a6038"), roughness: 1, color: "#ffffff" }), []);
