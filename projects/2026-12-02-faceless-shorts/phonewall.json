@@ -1,0 +1,189 @@
+{
+ "name": "faceless-shorts-v3",
+ "handle": "@anshul_rathaur47",
+ "vo": "projects/2026-12-02-faceless-shorts/vo.mp3",
+ "music": "music/upbeat.mp3",
+ "musicVol": 0.06,
+ "lines": [
+  {
+   "at": [
+    0.0,
+    2.4
+   ],
+   "roman": "*Claude* se ab poora | *YouTube* *Shorts* channel | banta hai"
+  },
+  {
+   "at": [
+    2.44,
+    4.7
+   ],
+   "roman": "Aur aise Shorts pe | *lakhon views* aate hain"
+  },
+  {
+   "at": [
+    4.74,
+    7.0
+   ],
+   "roman": "Na *camera*, | na *editing*, | na *animator*"
+  },
+  {
+   "at": [
+    7.06,
+    9.7
+   ],
+   "roman": "Ye saare Shorts maine | *Claude* se *code* mein | banwaye hain"
+  },
+  {
+   "at": [
+    9.78,
+    10.28
+   ],
+   "roman": "*Kaise?*"
+  },
+  {
+   "at": [
+    10.3,
+    13.0
+   ],
+   "roman": "Ek *free* Claude *skill* hai, | link main DM mein | de dunga"
+  },
+  {
+   "at": [
+    13.12,
+    15.7
+   ],
+   "roman": "Claude ki app mein | *Settings*, *Skills*, *Upload*"
+  },
+  {
+   "at": [
+    15.92,
+    18.8
+   ],
+   "roman": "Bas ab likho | */faceless* shorts | aur *topic*"
+  },
+  {
+   "at": [
+    19.1,
+    21.0
+   ],
+   "roman": "Jaise *teen din* | na soye to kya hoga?"
+  },
+  {
+   "at": [
+    21.08,
+    24.7
+   ],
+   "roman": "Claude pehle *script* aur | *14 scenes* ka plan | dikhata hai, | *facts* check karke"
+  },
+  {
+   "at": [
+    24.9,
+    27.3
+   ],
+   "roman": "Tum *haan* bolo, | *10 minute* se kam | mein Short *ready*"
+  },
+  {
+   "at": [
+    27.48,
+    31.1
+   ],
+   "roman": "Voice, captions, | *animation*, music sab. | *5 styles* milte hain"
+  },
+  {
+   "at": [
+    31.14,
+    34.8
+   ],
+   "roman": "Ya kisi bhi *trending* | video ka *screenshot* do, | aur Claude wahi | *style* bana deta hai"
+  },
+  {
+   "at": [
+    34.86,
+    37.3
+   ],
+   "roman": "Aur roz *subah* | Claude khud | naya *topic* dhoondta hai"
+  },
+  {
+   "at": [
+    37.46,
+    39.66
+   ],
+   "roman": "Short banata hai, | aur tumhare *YouTube* | pe daal deta hai"
+  },
+  {
+   "at": [
+    39.7,
+    42.4
+   ],
+   "roman": "Link aur poora | *setup* chahiye? | Comment karo *FACELESS*"
+  },
+  {
+   "at": [
+    42.7,
+    45.42
+   ],
+   "roman": "Aur *follow* kar lo, | Shorts channel | *aaj se* shuru"
+  }
+ ],
+ "scenes": [
+  {
+   "start": 0.0,
+   "kind": "wall"
+  },
+  {
+   "start": 4.74,
+   "kind": "nocrew",
+   "tr": "whip"
+  },
+  {
+   "start": 7.06,
+   "kind": "code",
+   "tr": "zoom"
+  },
+  {
+   "start": 9.78,
+   "kind": "free",
+   "tr": "flash"
+  },
+  {
+   "start": 13.12,
+   "kind": "settings",
+   "tr": "push"
+  },
+  {
+   "start": 15.92,
+   "kind": "command",
+   "tr": "whip"
+  },
+  {
+   "start": 21.08,
+   "kind": "plan",
+   "tr": "zoom"
+  },
+  {
+   "start": 24.9,
+   "kind": "timer",
+   "tr": "push"
+  },
+  {
+   "start": 27.48,
+   "kind": "features",
+   "tr": "whip"
+  },
+  {
+   "start": 31.14,
+   "kind": "screenshot",
+   "tr": "flash"
+  },
+  {
+   "start": 34.86,
+   "kind": "daily",
+   "tr": "push"
+  },
+  {
+   "start": 39.7,
+   "kind": "cta",
+   "tr": "zoom"
+  }
+ ]
+}
