@@ -106,17 +106,18 @@ const pop = (t: number, t0: number, t1 = 99) => { if (t < t0 || t > t1 + 0.25) r
 const walkTo = (a: V, b: V, t: number, t0: number, t1: number): V => lerp3(a, b, seg(t, t0, t1));
 const sign = (st: Stage, kind: SignKind, pos: V, s: number) => { if (s > 0.01) st.signs.push({ kind, pos, s }); };
 
+const POT_UP = 0.36; // the upside-down pot sits with its mouth on the crown
 const CART: V = [0.6, 0, -1.2], HANDLE: V = [2.15, 0, -1.2];
 const CROWD: { c: Cast; pos: V }[] = [{ c: LADY, pos: [-2.2, 0, 0.6] }, { c: SHOP, pos: [2.6, 0, 0.7] }, { c: OLD, pos: [-1.6, 0, -2.7] }, { c: KID, pos: [-0.5, 0, -2.5] }];
 const CROWD_C: V[] = [[-0.6, 0, 0.1], [1.9, 0, 0.25], [0.95, 0, -2.5], [-0.4, 0, -2.2]];
-const CROWD_L: V[] = [[-1.5, 0, 0.25], [-0.85, 0, 0.95], [-2.05, 0, -0.85], [-1.0, 0, -0.45]];
+const CROWD_L: V[] = [[-1.28, 0, 0.45], [-0.75, 0, -0.27], [-1.51, 0, -0.56], [-0.16, 0, 0.77]];
 const crowd = (st: Stage, t: number, look: V, mood0: "watch" | "laugh" | "puzzled" | "laughC") => {
   const mood = mood0 === "laughC" ? "laugh" : mood0;
   CROWD.forEach(({ c, pos: p0 }, k) => { const pos = mood === "puzzled" ? CROWD_C[k] : mood0 === "laughC" ? CROWD_L[k] : p0;
     const p = P(); p.smile = 0.3; p.headYaw = 0.1 * Math.sin(t * 1.3 + k);
     if (mood === "laugh") laugh(p, t + k * 0.3, 1, k % 2 === 0);
     if (mood === "puzzled") { if (k === 0) { p.armL = [-1.0, -0.2]; p.elbowL = -2.2; p.armR = [-1.0, 0.2]; p.elbowR = -2.2; p.brow = -0.6; p.mouth = 0.3; } else if (k === 3) { p.armR = [-1.45, 0.05]; p.elbowR = -0.1; p.mouth = 0.3; } else scratch(p, t + k); }
-    st.people.push({ pos, yaw: yawTo(pos, look), p, c });
+    st.people.push({ pos, yaw: yawTo(pos, mood0 === "laughC" ? [1.6, 0, 0.6] : look), p, c });
   });
 };
 
@@ -172,7 +173,7 @@ function stageAt(t: number): Stage {
     const gh: HA = { pos: HANDLE, yaw: -Math.PI / 2, p, c: GHASI, twirl: 0.6 };
     const st = empty({ pos: [-1.5, 1.45, 2.0], target: [1.15, 1.2, -1.2], fov: 48 }, "day");
     st.people.push(gh); st.cart = { pos: CART, yaw: 0, tip: lift, broken: 1 }; crowd(st, t, HANDLE, "watch");
-    const top = add(hd(gh), [0, 0.12, 0]);
+    const top = add(hd(gh), [0, POT_UP, 0]);
     st.pot = { pos: t < 23.2 ? [0.1, 0.92, -1.2] : arc([0.1, 0.92, -1.2], top, seg(t, 23.2, 23.92), 1.3), spin: t < 23.2 ? 0 : (hit ? 0 : (t - 23.2) * 9) };
     return st;
   }
@@ -181,17 +182,17 @@ function stageAt(t: number): Stage {
     const p = P(); p.smile = 0.5; p.eyes = 0.8; p.brow = 0.2;
     const gh: HA = { pos: HANDLE, yaw: lerp(-Math.PI / 2, 0.45, seg(t, T.laugh, 25.0)), p, c: GHASI, twirl: 0.6 };
     const early = t < T.feku - 0.12;
-    const st = empty(early ? { pos: [0.5, 1.4, 2.7], target: [-1.35, 1.2, -0.35], fov: 46 } : { pos: [0.3, 1.5, 4.4], target: [1.4, 1.35, -0.8], fov: 42 }, "day");
+    const st = empty(early ? { pos: [0.9, 1.45, 3.6], target: [-0.92, 1.2, 0.04], fov: 46 } : { pos: [0.3, 1.5, 4.4], target: [1.4, 1.35, -0.8], fov: 42 }, "day");
     st.people.push(gh); st.cart = { pos: CART, yaw: 0, tip: 1, broken: 1 }; crowd(st, t, HANDLE, early ? "laughC" : "laugh");
-    const h = hd(gh); st.pot = { pos: add(h, [0, 0.12, 0]), spin: 0 };
+    const h = hd(gh); st.pot = { pos: add(h, [0, POT_UP, 0]), spin: 0 };
     sign(st, "moon", add(h, [-0.05, 0.5, 0.1]), pop(t, T.feku) * 1.3); return st;
   }
   // ---- H: no shame at all: pot on his head, he grins and twirls
   if (t < T.rewind) {
-    const p = P(); proud(p); p.smile = 0.85; twirl(p, t); if (t > T.sharamW && t < T.sharamW + 0.7) { p.eyes = 0.12; p.headRoll = 0.12; p.smile = 1; }
+    const p = P(); akimbo(p); proud(p); p.smile = 0.85; p.headRoll = 0.06 * Math.sin(t * 3.2); if (t > T.sharamW && t < T.sharamW + 0.7) { p.eyes = 0.12; p.headRoll = 0.12; p.smile = 1; }
     const gh: HA = { pos: HANDLE, yaw: 0.45, p, c: GHASI, twirl: 0.5 + 0.5 * Math.sin(t * 4) };
     const h = hd(gh); const st = empty(faceCam(h, gh.yaw, lerp(1.7, 1.45, seg(t, T.sharam, T.rewind)), 0.2, 0.08, 36), "day");
-    st.people.push(gh); st.cart = { pos: CART, yaw: 0, tip: 1, broken: 1 }; st.pot = { pos: add(h, [0, 0.12, 0]), spin: 0 }; return st;
+    st.people.push(gh); st.cart = { pos: CART, yaw: 0, tip: 1, broken: 1 }; st.pot = { pos: add(h, [0, POT_UP, 0]), spin: 0 }; return st;
   }
   // ======== THE TRUTH
   // ---- I: whenever his friends got into big trouble (tied up by the goons)
@@ -342,7 +343,7 @@ function stageAt(t: number): Stage {
   }
   if (t < T.hamesha) {
     const pos = walkTo(GH_DOOR, STEP, t, 71.95, 73.18), p = P(); if (t > 71.95) walkP(p, t, 6);
-    const st = empty({ pos: [1.05, 0.25, -14.3], target: [1.05, 0.28, -12.4], fov: 40 }, "eveN");
+    const st = empty({ pos: [1.2, 0.17, -14.5], target: [0.95, 0.2, -12.4], fov: 46 }, "eveN");
     st.people.push({ pos, yaw: Math.PI, p, c: GHASI, twirl: 1 }); group(st, t); return st;
   }
   if (t < T.moral) {
@@ -358,7 +359,7 @@ function stageAt(t: number): Stage {
     else { p.smile = 1; p.eyes = 0.6; p.mouth = t < T.nahi ? 0.45 : 0; p.headRoll = t < T.nahi ? 0.18 : 0; if (t > T.nahi) { p.headYaw = 0.35 * Math.sin((t - T.nahi) * 14) * (1 - seg(t, 82.0, 82.3)); p.smile = 0.5; p.eyes = 0.9; } }
     const gh: HA = { pos: G0, yaw: 0, p, c: GHASI, twirl: 0.7 };
     let cam: Cam;
-    if (t < T.front) cam = { pos: lerp3([0.7, 1.15, 9.2], [0.5, 1.2, 9.8], seg(t, T.moral, T.front)), target: [0, 1.6, 17], fov: 44 };
+    if (t < T.front) cam = { pos: lerp3([0.05, 1.2, 7.6], [0, 1.25, 8.3], seg(t, T.moral, T.front)), target: [0, 1.5, 17], fov: 46 };
     else if (t < T.bewakoofi) cam = { pos: lerp3([0.6, 0.7, 15.8], [0.5, 0.8, 15.3], seg(t, T.front, T.bewakoofi)), target: [0, 1.45, 12.6], fov: 44 };
     else cam = faceCam(hd(gh), 0, 1.45, 0.18, 0.03, 36);
     const st = empty(cam, "sunsetN"); st.people.push(gh);
