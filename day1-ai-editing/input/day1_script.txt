@@ -1,0 +1,55 @@
+YOUTUBE SHORTS / REELS SCRIPT - DAY 1 / 100
+Series: 100 Days of AI Video Editing
+Topic: Series Intro - 100 Din Mein Bina Heavy Laptop Ke AI Se Pro Editor Bano
+Duration: ~53 seconds
+Language: Hindi / Hinglish
+
+======================================================================
+00:00 - 00:07 | HOOK
+======================================================================
+[VISUAL] Tight punch-in zoom on face, screen ke upar bold badge: "DAY 1 / 100". Background mein ek messy Premiere Pro timeline flash ho aur red cross aaye.
+[SFX] Boom + camera shutter.
+
+VOICEOVER:
+Day 1 of learning AI Video Editing. Bhai, agar tum aaj bhi 5 ghante lagakar ek Reel edit karte ho, toh tum bahut peeche reh jaoge.
+
+======================================================================
+00:07 - 00:15 | BIG PROMISE
+======================================================================
+[VISUAL] Clean split screen: Left side normal laptop / phone, Right side par slick animated captions + B-roll reel play hoti hui.
+[ON-SCREEN TEXT] ZERO TO PRO IN 100 DAYS
+
+VOICEOVER:
+Agle 100 dino mein, bina kisi mehenge laptop ya bhaari software ke, main tumhe bilkul zero se AI Video Editing ka pro banane wala hoon.
+
+======================================================================
+00:15 - 00:34 | 100-DAY ROADMAP MONTAGE (FAST CUTS)
+======================================================================
+[VISUAL] Har point par 1.5 - 2 second ka fast screen-recording / visual flash:
+- Silence auto-cut waveform
+- Audio noise -> studio voice meter
+- Claude Code + Remotion animated yellow captions
+- AI B-roll + SFX timeline
+- Freelance payment / client DM screen
+[SFX] Crisp pop / whoosh on every cut.
+
+VOICEOVER:
+Hum seekhenge ki 1 click mein silence aur galat takes kaise kaatne hain, phone ki kharab audio ko studio quality kaise banana hai, Claude AI aur Remotion se After Effects jaise motion graphics aur viral captions kaise banwane hain, AI se custom B-roll aur sound design kaise karna hai, aur last mein isi skill se freelancing karke paise kaise kamane hain.
+
+======================================================================
+00:34 - 00:45 | FORMAT & PROOF
+======================================================================
+[VISUAL] Simple side-by-side timer graphic: "5 HOURS (X) -> 15 MINS (TICK)".
+[ON-SCREEN TEXT] NO THEORY - ONLY DEMOS & PROMPTS
+
+VOICEOVER:
+Har roz sirf 1 minute ki video. Koi bakwaas theory nahi, seedha practical demo aur exact prompts. Matlab 100 din baad, jo kaam pehle 5 ghante leta tha, tum 15 minute mein karoge.
+
+======================================================================
+00:45 - 00:53 | CTA
+======================================================================
+[VISUAL] Point down toward comment box with floating text 'Comment "DAY 1"' + Subscribe/Follow pop-up animation.
+[SFX] Ding + swoosh out.
+
+VOICEOVER:
+Toh agar is journey mein mere saath ho, toh neeche comment mein "DAY 1" likh do, aur Day 2 miss na ho isliye abhi follow aur subscribe kar lo. Milte hain kal!
