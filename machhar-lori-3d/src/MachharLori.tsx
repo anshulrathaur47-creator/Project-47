@@ -281,7 +281,7 @@ const Scene: React.FC<{ t: number }> = ({ t }) => {
         const from: V = add(LAND, [(r() - 0.5) * 0.12, -0.005, 0.03 + r() * 0.22]); const p = add(lerp3(from, add(LAND, [0, 0.008, 0]), u), [0, Math.sin(u * Math.PI) * 0.03, 0]);
         const c = new THREE.Color("#2a2030").lerp(new THREE.Color("#ffd890"), u);
         return <mesh key={"w" + k} position={p}><sphereGeometry args={[0.0025 + 0.002 * (1 - u), 6, 5]} /><meshBasicMaterial color={c} transparent opacity={0.85 * Math.sin(u * Math.PI)} toneMapped={false} /></mesh>; }) : null}
-      {t >= 40.5 && t < T.palm ? <Glow at={add(LAND, [0, 0.008, 0])} r={0.02} c="#ffd890" o={0.6 * seg(t, 40.5, 41.5)} /> : null}
+      {t >= 40.5 && t < T.palm ? <Glow at={add(LAND, [0, 0.008, 0])} r={0.007} c="#ffd890" o={0.35 * seg(t, 40.5, 41.5)} /> : null}
       {/* "life on her palm": a beating heart above her while the hand looms */}
       {t >= T.palm && t < T.chain ? <HeartM at={add(LAND, [0, 0.024 + 0.002 * Math.sin(t * 3), 0])} s={0.0032 * (0.6 + 0.4 * seg(t, T.palm, T.palm + 0.5)) * (1 + 0.12 * Math.max(0, Math.sin(t * 7)))} o={0.95} /> : null}
       {/* she sleeps peacefully: soft warm glow */}
