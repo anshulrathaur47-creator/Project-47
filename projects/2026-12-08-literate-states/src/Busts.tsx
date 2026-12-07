@@ -25,7 +25,7 @@ export const CHARS: Char[] = [
 export const POSES = ["calm", "proud", "shock"] as const;
 export const bustFrame = (id: string, pose: (typeof POSES)[number]) => CHARS.findIndex((c) => c.id === id) * POSES.length + POSES.indexOf(pose);
 
-const Book: React.FC<{ c: string }> = ({ c }) => (
+export const Book: React.FC<{ c: string }> = ({ c }) => (
   <group rotation={[0.3, 0, 0]} position={[0, -0.02, 0.05]}>
     <mesh material={plainMat(c, 0.7, 0)}><boxGeometry args={[0.2, 0.26, 0.035]} /></mesh>
     <mesh material={plainMat("#f6f1e4", 0.9, 0)} position={[0.004, 0, 0]}><boxGeometry args={[0.195, 0.25, 0.03]} /></mesh>
@@ -33,7 +33,7 @@ const Book: React.FC<{ c: string }> = ({ c }) => (
   </group>
 );
 
-const poseOf = (id: string, pose: (typeof POSES)[number]): HPose => {
+export const poseOf = (id: string, pose: (typeof POSES)[number]): HPose => {
   const p = hRest();
   p.armL = [0.05, -0.12];
   p.armR = [0.05, 0.12];
@@ -51,7 +51,7 @@ const poseOf = (id: string, pose: (typeof POSES)[number]): HPose => {
   return p;
 };
 
-const Board: React.FC = () => (
+export const Board: React.FC = () => (
   <group position={[0, 1.79, 0]} rotation={[-0.12, 0.2, 0]}>
     <mesh material={plainMat("#111216", 0.6, 0)}><cylinderGeometry args={[0.1, 0.1, 0.07, 20]} /></mesh>
     <mesh material={plainMat("#111216", 0.6, 0)} position={[0, 0.04, 0]} rotation={[0, Math.PI / 4, 0]}><boxGeometry args={[0.3, 0.012, 0.3]} /></mesh>
