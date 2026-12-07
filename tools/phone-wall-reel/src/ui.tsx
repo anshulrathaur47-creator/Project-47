@@ -45,7 +45,8 @@ export const Fonts: React.FC = () => {
 
 // ------------------------------------------------------------------ background: deep night with moving violet/pink/orange light and a perspective grid floor
 export const Bg: React.FC<{ t: number }> = ({ t }) => (
-  <AbsoluteFill style={{ background: C.bg, overflow: "hidden" }}>
+  <AbsoluteFill style={{ background: "linear-gradient(165deg, #2b0f63 0%, #4c1172 42%, #2a0b4f 72%, #12093a 100%)", overflow: "hidden" }}>
+    <AbsoluteFill style={{ background: `radial-gradient(ellipse 55% 30% at ${70 + Math.sin(t * 0.25) * 12}% ${12 + Math.cos(t * 0.31) * 5}%, #22d3ee66 0%, #22d3ee22 45%, transparent 75%)` }} />
     <AbsoluteFill style={{ background: `radial-gradient(ellipse 70% 40% at ${30 + Math.sin(t * 0.35) * 12}% ${22 + Math.cos(t * 0.27) * 6}%, ${C.violet}aa 0%, ${C.violet}33 45%, transparent 75%)` }} />
     <AbsoluteFill style={{ background: `radial-gradient(ellipse 60% 35% at ${78 + Math.cos(t * 0.3) * 10}% ${70 + Math.sin(t * 0.22) * 6}%, ${C.pink}88 0%, ${C.orange}33 45%, transparent 75%)` }} />
     <div style={{ position: "absolute", left: -600, right: -600, top: 1180, height: 1400, transformOrigin: "50% 0", transform: "perspective(700px) rotateX(64deg)",

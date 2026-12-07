@@ -1,0 +1,38 @@
+{
+ "name": "2026-12-07_day3-free-ai-tools_v1",
+ "handle": "@anshul_rathaur47",
+ "vo": "projects/2026-12-07-day3-free-ai-tools/vo.mp3",
+ "music": "music/upbeat.mp3",
+ "musicVol": 0.05,
+ "lines": [
+  {"at": [0.0, 2.05], "roman": "*Day 3* of learning | AI Video Editing"},
+  {"at": [2.31, 4.18], "roman": "Bhai, agar tumhara | *budget* *zero* hai"},
+  {"at": [4.18, 7.58], "roman": "toh ye *5 free* AI tools | aaj hi *save* kar lo"},
+  {"at": [8.79, 11.23], "roman": "Number 1, | *Adobe Podcast* | Enhance Speech"},
+  {"at": [11.55, 15.68], "roman": "Bilkul *free* website, | phone ki *kharab*, | shor wali audio ko"},
+  {"at": [15.68, 17.48], "roman": "1 click mein | *studio mic* jaisi"},
+  {"at": [18.45, 19.58], "roman": "Number 2, *CapCut*"},
+  {"at": [19.58, 22.2], "roman": "Phone ho ya laptop, | iske *free* version mein"},
+  {"at": [22.2, 26.23], "roman": "*auto captions*, | *background removal* | aur trending templates"},
+  {"at": [27.0, 28.8], "roman": "Number 3, | *DaVinci Resolve*"},
+  {"at": [28.8, 31.9], "roman": "Duniya ka sabse *powerful* | free editing software"},
+  {"at": [32.08, 35.5], "roman": "bina kisi *watermark* ke, | pro-level cutting aur | *color grading*"},
+  {"at": [36.17, 38.9], "roman": "Number 4, *OpusClip*. | Iske free plan mein"},
+  {"at": [38.9, 43.49], "roman": "lambi video ka *link* daalo, | ye khud best | *viral Shorts* kaat deta hai"},
+  {"at": [44.13, 46.9], "roman": "Aur number 5, | mera *favorite*: | *FFmpeg* aur *Whisper*"},
+  {"at": [47.46, 50.02], "roman": "*100% free* aur | open source. | Aage jab hum"},
+  {"at": [50.14, 54.2], "roman": "*Claude AI* se video | edit karenge, toh yahi dono | *asli magic* karenge"},
+  {"at": [54.52, 59.4], "roman": "Kal *Day 4* mein seekhenge | 1 click mein video ki | *silence* aur *umm-uhh* | kaise hatani hai"},
+  {"at": [59.5, 60.9], "roman": "Toh abhi *follow* kar lo"},
+  {"at": [60.9, 63.9], "roman": "aur tools ki list ke liye | comment mein | *DAY 3* likh do!"}
+ ],
+ "scenes": [
+  {"start": 0.0, "kind": "d3hook"},
+  {"start": 8.5, "kind": "d3adobe", "tr": "flash"},
+  {"start": 18.2, "kind": "d3capcut", "tr": "whip"},
+  {"start": 26.9, "kind": "d3davinci", "tr": "zoom"},
+  {"start": 36.0, "kind": "d3opus", "tr": "push"},
+  {"start": 43.9, "kind": "d3terminal", "tr": "zoom"},
+  {"start": 54.4, "kind": "d3cta", "tr": "whip"}
+ ]
+}

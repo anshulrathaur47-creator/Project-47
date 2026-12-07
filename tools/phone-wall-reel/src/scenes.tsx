@@ -1,5 +1,6 @@
 import React from "react";
 import { AbsoluteFill, Img, staticFile } from "remotion";
+import { DAY3_SCENES } from "./day3";
 import { Bg, C, Chip, DISPLAY, Glass, HEAVY, Icon, MONO, Phone, ReelScreen, Stamp, back, clamp, eOut, eio, k01, pop, rise, typed } from "./ui";
 
 // Scene components for the "phone wall" reel. Each gets lt = seconds since its scene start (negative while it flies in).
@@ -437,5 +438,6 @@ export const SCENES: Record<string, { C: React.FC<SceneProps>; sfx: Cue[] }> = {
   wall: { C: Wall, sfx: wallSfx }, nocrew: { C: NoCrew, sfx: noCrewSfx }, code: { C: CodeToShort, sfx: codeSfx }, free: { C: FreeSkill, sfx: freeSfx },
   settings: { C: Settings, sfx: settingsSfx }, command: { C: Command, sfx: commandSfx }, plan: { C: Plan, sfx: planSfx }, timer: { C: Timer, sfx: timerSfx },
   features: { C: Features, sfx: featuresSfx }, screenshot: { C: Screenshot, sfx: screenshotSfx }, daily: { C: Daily, sfx: dailySfx }, cta: { C: Cta, sfx: ctaSfx },
+  ...DAY3_SCENES,
 };
 export { Bg };

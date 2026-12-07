@@ -5,6 +5,7 @@ Newest first. Working copies used in a reel also live in `assets/`, `references/
 
 | Date | File | Type | Size |
 |---|---|---|---|
+| 2026-12-07 | [Day3_Ai_Editing_Short_Script.txt](2026-12-07/Day3_Ai_Editing_Short_Script.txt) | text | 0.0 MB |
 | 2026-12-07 | [VID-20261207-WA0036.mp4](2026-12-07/VID-20261207-WA0036.mp4) | video | 0.0 MB |
 | 2026-12-07 | [VID-20261207-WA0037.mp4](2026-12-07/VID-20261207-WA0037.mp4) | video | 1.3 MB |
 | 2026-12-07 | [VID-20261207-WA0038.mp4](2026-12-07/VID-20261207-WA0038.mp4) | video | 6.0 MB |
@@ -23,6 +24,7 @@ Newest first. Working copies used in a reel also live in `assets/`, `references/
 | 2026-12-07 | [VID-20261207-WA0054.mp4](2026-12-07/VID-20261207-WA0054.mp4) | video | 0.7 MB |
 | 2026-12-07 | [VID-20261207-WA0055.mp4](2026-12-07/VID-20261207-WA0055.mp4) | video | 5.2 MB |
 | 2026-12-07 | [VID-20261207-WA0057.mp4](2026-12-07/VID-20261207-WA0057.mp4) | video | 11.9 MB |
+| 2026-12-07 | [day3_ai_editing_short.wav](2026-12-07/day3_ai_editing_short.wav) | audio | 3.1 MB |
 | 2026-12-07 | [image.jpg](2026-12-07/image.jpg) | image | 0.1 MB |
 | 2026-12-07 | [jamshedpur-truck-fire-voice-note.mp3](2026-12-07/jamshedpur-truck-fire-voice-note.mp3) | audio | 0.3 MB |
 | 2026-12-04 | [Claude_Video_Editing_Script_Hindi.txt](2026-12-04/Claude_Video_Editing_Script_Hindi.txt) | text | 0.0 MB |
