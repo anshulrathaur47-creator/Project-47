@@ -36,4 +36,5 @@ English text (The Media Times, LIVE) uses Noto Sans because the Devanagari font 
 - Interview picture cuts between a full-width wide (both people) and a tighter shot on the man, every 10–18 s at low-energy points; audio runs unbroken.
 - Text: logo bug, place/date tag, "The Media Times ग्राउंड रिपोर्ट" on the walk-in, one lower third "मौके पर मौजूद व्यक्ति / The Media Times से बातचीत" (5 s). No ticker, no VO captions, no cards, no interview subtitles (Whisper output on this noisy clip was unusable).
 - Music: `assets/music/generated/sad-piano-70bpm.mp3` looped with crossfades, ducked under speech.
+- Export: `exports/2026-12-07_jamshedpur-truck-fire_v3.mp4` (154.7 s, 73 MB).
 - v2's other bytes (0038, 0050, 0045) and question/facts cards are left out of this cut.
