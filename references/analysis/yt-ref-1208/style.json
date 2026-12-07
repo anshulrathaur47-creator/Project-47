@@ -1,0 +1,842 @@
+{
+ "name": "yt-ref-1208",
+ "source": "../../../home/user/Project-47/inspirations/2026-12-08_yt-reference.mp4",
+ "summary": {
+  "duration": 27.86,
+  "size": "720x1280",
+  "fps": 30.0,
+  "shots": 12,
+  "cuts_per_min": 23.7,
+  "shot_len": {
+   "mean": 2.31,
+   "median": 1.93,
+   "min": 0.9,
+   "max": 5.6
+  },
+  "first_3s_cuts": 1,
+  "tempo_bpm": 161.5,
+  "cuts_on_beat_pct": 73.0,
+  "hits_on_cuts_pct": 82.0,
+  "lufs": -14.3,
+  "motion_mix": {
+   "handheld shake": 4,
+   "pan right": 1,
+   "pull-out": 3,
+   "push-in": 4
+  },
+  "scale_mix": {
+   "no face": 12
+  },
+  "avg": {
+   "brightness": 0.32,
+   "saturation": 0.74,
+   "contrast": 0.44,
+   "warmth": 0.02
+  }
+ },
+ "shots": [
+  {
+   "shot": 1,
+   "start": 0.0,
+   "end": 2.43,
+   "dur": 2.43,
+   "motion": "push-in",
+   "motion_energy": 1.519,
+   "scale": "no face",
+   "faces": [],
+   "brightness": 0.35,
+   "saturation": 0.66,
+   "contrast": 0.39,
+   "warmth": 0.02,
+   "palette": [
+    "#052231",
+    "#746044",
+    "#3c351b",
+    "#af9878",
+    "#145582"
+   ],
+   "text": []
+  },
+  {
+   "shot": 2,
+   "start": 2.43,
+   "end": 3.6,
+   "dur": 1.17,
+   "motion": "pull-out",
+   "motion_energy": 0.435,
+   "scale": "no face",
+   "faces": [],
+   "brightness": 0.29,
+   "saturation": 0.69,
+   "contrast": 0.41,
+   "warmth": 0.02,
+   "palette": [
+    "#0c1f1e",
+    "#4e4929",
+    "#9b8868",
+    "#124863",
+    "#f9f7f6"
+   ],
+   "text": []
+  },
+  {
+   "shot": 3,
+   "start": 3.6,
+   "end": 6.9,
+   "dur": 3.3,
+   "motion": "push-in",
+   "motion_energy": 1.027,
+   "scale": "no face",
+   "faces": [],
+   "brightness": 0.33,
+   "saturation": 0.75,
+   "contrast": 0.46,
+   "warmth": -0.04,
+   "palette": [
+    "#060827",
+    "#63563e",
+    "#bfa594",
+    "#114988",
+    "#aa1109"
+   ],
+   "text": []
+  },
+  {
+   "shot": 4,
+   "start": 6.9,
+   "end": 7.97,
+   "dur": 1.07,
+   "motion": "pan right",
+   "motion_energy": 0.591,
+   "scale": "no face",
+   "faces": [],
+   "brightness": 0.29,
+   "saturation": 0.69,
+   "contrast": 0.41,
+   "warmth": 0.03,
+   "palette": [
+    "#0c1e1c",
+    "#52492a",
+    "#9b8768",
+    "#11475e",
+    "#f8f5f3"
+   ],
+   "text": []
+  },
+  {
+   "shot": 5,
+   "start": 7.97,
+   "end": 12.7,
+   "dur": 4.73,
+   "motion": "handheld shake",
+   "motion_energy": 0.312,
+   "scale": "no face",
+   "faces": [],
+   "brightness": 0.29,
+   "saturation": 0.75,
+   "contrast": 0.43,
+   "warmth": 0.02,
+   "palette": [
+    "#04061c",
+    "#443b27",
+    "#857063",
+    "#c60506",
+    "#dcc1be"
+   ],
+   "text": []
+  },
+  {
+   "shot": 6,
+   "start": 12.7,
+   "end": 13.63,
+   "dur": 0.93,
+   "motion": "handheld shake",
+   "motion_energy": 0.059,
+   "scale": "no face",
+   "faces": [],
+   "brightness": 0.3,
+   "saturation": 0.68,
+   "contrast": 0.42,
+   "warmth": 0.03,
+   "palette": [
+    "#0e1f1c",
+    "#584a2c",
+    "#9e886a",
+    "#11465d",
+    "#f8f4f2"
+   ],
+   "text": []
+  },
+  {
+   "shot": 7,
+   "start": 13.63,
+   "end": 16.33,
+   "dur": 2.7,
+   "motion": "push-in",
+   "motion_energy": 0.399,
+   "scale": "no face",
+   "faces": [],
+   "brightness": 0.34,
+   "saturation": 0.75,
+   "contrast": 0.5,
+   "warmth": 0.03,
+   "palette": [
+    "#03031d",
+    "#4f4834",
+    "#8e7151",
+    "#c10405",
+    "#d2c3c1"
+   ],
+   "text": []
+  },
+  {
+   "shot": 8,
+   "start": 16.33,
+   "end": 17.77,
+   "dur": 1.43,
+   "motion": "pull-out",
+   "motion_energy": 1.157,
+   "scale": "no face",
+   "faces": [],
+   "brightness": 0.3,
+   "saturation": 0.68,
+   "contrast": 0.42,
+   "warmth": 0.03,
+   "palette": [
+    "#0e1f1c",
+    "#584b2c",
+    "#9f896b",
+    "#11465d",
+    "#f7f3f1"
+   ],
+   "text": []
+  },
+  {
+   "shot": 9,
+   "start": 17.77,
+   "end": 20.23,
+   "dur": 2.47,
+   "motion": "pull-out",
+   "motion_energy": 0.479,
+   "scale": "no face",
+   "faces": [],
+   "brightness": 0.38,
+   "saturation": 0.8,
+   "contrast": 0.47,
+   "warmth": 0.07,
+   "palette": [
+    "#02011a",
+    "#bb0308",
+    "#444232",
+    "#9d7469",
+    "#dfcbc2"
+   ],
+   "text": []
+  },
+  {
+   "shot": 10,
+   "start": 20.23,
+   "end": 21.13,
+   "dur": 0.9,
+   "motion": "handheld shake",
+   "motion_energy": 0.022,
+   "scale": "no face",
+   "faces": [],
+   "brightness": 0.29,
+   "saturation": 0.68,
+   "contrast": 0.41,
+   "warmth": 0.03,
+   "palette": [
+    "#0d1f1c",
+    "#56492b",
+    "#9e886b",
+    "#12475e",
+    "#f8f2f1"
+   ],
+   "text": []
+  },
+  {
+   "shot": 11,
+   "start": 21.13,
+   "end": 22.17,
+   "dur": 1.03,
+   "motion": "handheld shake",
+   "motion_energy": 0.358,
+   "scale": "no face",
+   "faces": [],
+   "brightness": 0.39,
+   "saturation": 0.83,
+   "contrast": 0.41,
+   "warmth": 0.06,
+   "palette": [
+    "#04031f",
+    "#c20303",
+    "#66543f",
+    "#143c7c",
+    "#ceb1b0"
+   ],
+   "text": []
+  },
+  {
+   "shot": 12,
+   "start": 22.17,
+   "end": 27.77,
+   "dur": 5.6,
+   "motion": "push-in",
+   "motion_energy": 1.112,
+   "scale": "no face",
+   "faces": [],
+   "brightness": 0.26,
+   "saturation": 0.87,
+   "contrast": 0.52,
+   "warmth": -0.11,
+   "palette": [
+    "#010019",
+    "#080238",
+    "#c0c9e5",
+    "#937365",
+    "#b60606"
+   ],
+   "text": []
+  }
+ ],
+ "audio": {
+  "tempo_bpm": 161.5,
+  "beats": [
+   0.09,
+   0.51,
+   0.93,
+   1.3,
+   1.7,
+   2.04,
+   2.39,
+   2.74,
+   3.07,
+   3.44,
+   3.81,
+   4.16,
+   4.5,
+   4.85,
+   5.25,
+   5.57,
+   5.92,
+   6.25,
+   6.59,
+   6.97,
+   7.38,
+   7.78,
+   8.17,
+   8.57,
+   8.94,
+   9.33,
+   9.73,
+   10.1,
+   10.45,
+   10.82,
+   11.19,
+   11.56,
+   11.91,
+   12.28,
+   12.65,
+   13.03,
+   13.37,
+   13.72,
+   14.07,
+   14.42,
+   14.79,
+   15.19,
+   15.6,
+   16.0,
+   16.32,
+   16.7,
+   17.07,
+   17.44,
+   17.81,
+   18.16,
+   18.55,
+   18.99,
+   19.41,
+   19.81,
+   20.2,
+   20.57,
+   20.97,
+   21.34,
+   21.73,
+   22.11,
+   22.48,
+   22.83,
+   23.2,
+   23.57,
+   23.89,
+   24.31,
+   24.71,
+   25.1,
+   25.5,
+   25.89,
+   26.33,
+   26.7,
+   27.05
+  ],
+  "hits": [
+   0.09,
+   0.79,
+   1.28,
+   1.7,
+   1.95,
+   2.39,
+   2.74,
+   3.07,
+   3.69,
+   4.3,
+   4.83,
+   5.25,
+   5.57,
+   5.94,
+   6.59,
+   6.97,
+   7.43,
+   7.99,
+   8.57,
+   8.94,
+   9.22,
+   9.5,
+   9.73,
+   10.1,
+   10.66,
+   11.24,
+   11.56,
+   11.89,
+   12.42,
+   12.65,
+   13.05,
+   13.56,
+   14.05,
+   14.3,
+   14.79,
+   15.19,
+   15.39,
+   15.6,
+   16.0,
+   16.32,
+   16.7,
+   16.93,
+   17.44,
+   18.13,
+   18.53,
+   18.78,
+   18.99,
+   19.27,
+   19.67,
+   19.9,
+   20.2,
+   20.57,
+   21.11,
+   21.87,
+   22.31,
+   22.52,
+   23.57,
+   23.89,
+   24.15,
+   24.71,
+   25.59,
+   25.89,
+   26.15,
+   26.7,
+   27.17
+  ],
+  "silences": [],
+  "lufs": -14.3
+ },
+ "words": [
+  {
+   "word": "इन्दिया",
+   "start": 0.0,
+   "end": 0.42
+  },
+  {
+   "word": "में",
+   "start": 0.42,
+   "end": 0.68
+  },
+  {
+   "word": "सबसे",
+   "start": 0.68,
+   "end": 1.06
+  },
+  {
+   "word": "जादा",
+   "start": 1.06,
+   "end": 1.32
+  },
+  {
+   "word": "कालि",
+   "start": 1.32,
+   "end": 1.58
+  },
+  {
+   "word": "कूं",
+   "start": 1.58,
+   "end": 1.84
+  },
+  {
+   "word": "देता",
+   "start": 1.84,
+   "end": 2.14
+  },
+  {
+   "word": "है",
+   "start": 2.14,
+   "end": 2.26
+  },
+  {
+   "word": "नूमपर",
+   "start": 2.26,
+   "end": 2.62
+  },
+  {
+   "word": "पाज",
+   "start": 2.62,
+   "end": 2.94
+  },
+  {
+   "word": "है",
+   "start": 2.94,
+   "end": 3.22
+  },
+  {
+   "word": "राज़स",
+   "start": 3.22,
+   "end": 3.8
+  },
+  {
+   "word": "फ",
+   "start": 3.8,
+   "end": 3.88
+  },
+  {
+   "word": "exhaustion",
+   "start": 3.88,
+   "end": 4.06
+  },
+  {
+   "word": "जःाहा",
+   "start": 4.06,
+   "end": 4.52
+  },
+  {
+   "word": "फता",
+   "start": 4.52,
+   "end": 4.84
+  },
+  {
+   "word": "विच्डी",
+   "start": 4.84,
+   "end": 5.04
+  },
+  {
+   "word": "सी",
+   "start": 5.04,
+   "end": 5.34
+  },
+  {
+   "word": "बाच",
+   "start": 5.34,
+   "end": 5.7
+  },
+  {
+   "word": "बोली",
+   "start": 5.7,
+   "end": 6.36
+  },
+  {
+   "word": "जाती",
+   "start": 6.36,
+   "end": 6.64
+  },
+  {
+   "word": "है",
+   "start": 6.64,
+   "end": 6.76
+  },
+  {
+   "word": "क्याटे",
+   "start": 6.76,
+   "end": 7.16
+  },
+  {
+   "word": "नाब",
+   "start": 7.16,
+   "end": 7.38
+  },
+  {
+   "word": "पे",
+   "start": 7.38,
+   "end": 7.64
+  },
+  {
+   "word": "है",
+   "start": 7.64,
+   "end": 7.8
+  },
+  {
+   "word": "भिहार",
+   "start": 7.8,
+   "end": 8.36
+  },
+  {
+   "word": "जाहा",
+   "start": 8.36,
+   "end": 8.72
+  },
+  {
+   "word": "शबँन्ती",
+   "start": 8.72,
+   "end": 9.28
+  },
+  {
+   "word": "सी",
+   "start": 9.28,
+   "end": 9.58
+  },
+  {
+   "word": "बाच",
+   "start": 9.58,
+   "end": 9.68
+  },
+  {
+   "word": "बोली",
+   "start": 9.68,
+   "end": 10.2
+  },
+  {
+   "word": "जाती",
+   "start": 10.2,
+   "end": 10.86
+  },
+  {
+   "word": "है",
+   "start": 10.86,
+   "end": 11.0
+  },
+  {
+   "word": "वही",
+   "start": 11.0,
+   "end": 11.38
+  },
+  {
+   "word": "उतर",
+   "start": 11.38,
+   "end": 11.78
+  },
+  {
+   "word": "प्रदेश",
+   "start": 11.78,
+   "end": 12.22
+  },
+  {
+   "word": "जो",
+   "start": 12.22,
+   "end": 12.5
+  },
+  {
+   "word": "तीसरे",
+   "start": 12.5,
+   "end": 12.94
+  },
+  {
+   "word": "पर",
+   "start": 12.94,
+   "end": 13.12
+  },
+  {
+   "word": "है",
+   "start": 13.12,
+   "end": 13.26
+  },
+  {
+   "word": "यहाँ",
+   "start": 13.26,
+   "end": 13.74
+  },
+  {
+   "word": "भी",
+   "start": 13.74,
+   "end": 13.84
+  },
+  {
+   "word": "आक्डा",
+   "start": 13.84,
+   "end": 14.18
+  },
+  {
+   "word": "सेम",
+   "start": 14.18,
+   "end": 14.46
+  },
+  {
+   "word": "है,",
+   "start": 14.46,
+   "end": 14.62
+  },
+  {
+   "word": "74",
+   "start": 14.82,
+   "end": 15.34
+  },
+  {
+   "word": "%",
+   "start": 15.34,
+   "end": 15.82
+  },
+  {
+   "word": "नमबर",
+   "start": 15.82,
+   "end": 16.56
+  },
+  {
+   "word": "दो",
+   "start": 16.56,
+   "end": 16.84
+  },
+  {
+   "word": "पर",
+   "start": 16.84,
+   "end": 17.04
+  },
+  {
+   "word": "है,",
+   "start": 17.04,
+   "end": 17.2
+  },
+  {
+   "word": "पंजाब",
+   "start": 17.34,
+   "end": 17.86
+  },
+  {
+   "word": "यहाँ,",
+   "start": 17.86,
+   "end": 18.38
+  },
+  {
+   "word": "78",
+   "start": 18.46,
+   "end": 19.04
+  },
+  {
+   "word": "%",
+   "start": 19.04,
+   "end": 19.64
+  },
+  {
+   "word": "और",
+   "start": 19.64,
+   "end": 20.08
+  },
+  {
+   "word": "पहले",
+   "start": 20.08,
+   "end": 20.48
+  },
+  {
+   "word": "पर",
+   "start": 20.48,
+   "end": 20.7
+  },
+  {
+   "word": "है,",
+   "start": 20.7,
+   "end": 20.9
+  },
+  {
+   "word": "दिल्ली",
+   "start": 21.04,
+   "end": 21.42
+  },
+  {
+   "word": "जिसने",
+   "start": 21.42,
+   "end": 22.1
+  },
+  {
+   "word": "सब",
+   "start": 22.1,
+   "end": 22.44
+  },
+  {
+   "word": "को",
+   "start": 22.44,
+   "end": 22.58
+  },
+  {
+   "word": "पीचे",
+   "start": 22.58,
+   "end": 22.86
+  },
+  {
+   "word": "चोड़",
+   "start": 22.86,
+   "end": 23.16
+  },
+  {
+   "word": "दिया",
+   "start": 23.16,
+   "end": 23.34
+  },
+  {
+   "word": "यहाँ",
+   "start": 23.34,
+   "end": 23.76
+  },
+  {
+   "word": "20",
+   "start": 23.76,
+   "end": 24.14
+  },
+  {
+   "word": "%",
+   "start": 24.14,
+   "end": 24.5
+  },
+  {
+   "word": "फोमल",
+   "start": 24.5,
+   "end": 24.94
+  },
+  {
+   "word": "नंगविज",
+   "start": 24.94,
+   "end": 25.4
+  },
+  {
+   "word": "और",
+   "start": 25.4,
+   "end": 25.72
+  },
+  {
+   "word": "80",
+   "start": 25.72,
+   "end": 26.08
+  },
+  {
+   "word": "%",
+   "start": 26.08,
+   "end": 26.58
+  },
+  {
+   "word": "गाली",
+   "start": 26.58,
+   "end": 26.92
+  },
+  {
+   "word": "होती",
+   "start": 26.92,
+   "end": 27.22
+  },
+  {
+   "word": "है",
+   "start": 27.22,
+   "end": 27.34
+  }
+ ]
+}
