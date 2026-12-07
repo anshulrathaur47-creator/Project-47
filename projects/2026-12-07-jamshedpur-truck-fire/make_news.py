@@ -52,8 +52,8 @@ SIZE = {"0038": (832, 464), "0051": (848, 480)}
 VERTICAL = {"0037", "0053", "0054", "0055"}
 
 
-def V(clip, t_in, dur, trans="cut", zoom=1.06, cx=None, audio=("nat", 0.15), sup=None, card=None, note=""):
-    return dict(kind="video", clip=clip, t_in=t_in, dur=dur, trans=trans, zoom=zoom, cx=cx, audio=audio, sup=sup, card=card, note=note)
+def V(clip, t_in, dur, trans="cut", zoom=1.06, cx=None, audio=("nat", 0.15), sup=None, card=None, note="", blur=False):
+    return dict(kind="video", clip=clip, t_in=t_in, dur=dur, trans=trans, zoom=zoom, cx=cx, audio=audio, sup=sup, card=card, note=note, blur=blur)
 
 
 SHOTS = [
@@ -69,6 +69,9 @@ SHOTS = [
     V("0049", 9.0, 2.4, trans="cut", zoom=1.12, cx=430, sup="B", card="who", note="flames in the cabin  | 'तो अंदर कौन सो रहा था?'"),
     V("0037", 0.3, 3.0, trans="whip", zoom=1.04, audio=("nat", 0.25), sup="C", note="walking into the yard (vertical)  | 'ग्राउंड रिपोर्ट देखिए'"),
     V("0038", 12.7, 8.2, trans="dip", zoom=1.03, cx=416, audio=("byte", 1.0), sup="D", note="BYTE: man at the spot"),
+    V("0050", 0.0, 2.6, trans="whip", zoom=1.04, cx=470, audio=("byte", 1.0), sup="E", blur=True, note="BYTE: witness, mic blurred"),
+    V("0050", 59.4, 6.3, trans="flash", zoom=1.04, cx=470, audio=("byte", 1.0), sup="E", blur=True, note="BYTE: witness, mic blurred"),
+    V("0045", 2.0, 3.0, trans="whip", zoom=1.04, cx=440, audio=("nat", 0.35), sup="F", blur=True, note="police officer at the spot, mic blurred"),
     V("0046", 2.0, 3.6, trans="whip", cx=430, audio=("nat", 0.4), card="q1", note="police at the yard  | Q1"),
     V("0047", 1.0, 3.9, trans="whip", cx=430, audio=("nat", 0.4), card="q2", note="smoke, crowd  | Q2"),
     V("0044", 1.0, 6.0, trans="flash", cx=424, audio=("nat", 0.3), card="facts", note="crowd and fire  | facts card"),
@@ -90,6 +93,8 @@ SUP_TEXT = {
     "B": ("लावारिस खड़ी थीं गाड़ियां?", "तो फिर उनके अंदर लोग कैसे सो रहे थे"),
     "C": ("The Media Times ग्राउंड रिपोर्ट", "मानगो ट्रांसपोर्ट नगर, जमशेदपुर"),
     "D": ("मौके पर मौजूद व्यक्ति", "आग लगने की वजह पर"),
+    "E": ("प्रत्यक्षदर्शी", "मौके पर मौजूद युवक"),
+    "F": ("पुलिस मौके पर पहुंची", "मामले की जांच शुरू"),
 }
 
 # voice-over captions, in voice-note seconds; *word* is drawn in gold
@@ -104,10 +109,16 @@ VO_LINES = [
 ]
 
 # byte subtitles, in clip-0038 seconds (Whisper on a noisy street recording, read by hand)
-BYTE_LINES = [
-    (12.80, 16.95, "हो सकता है किसी ने बीड़ी-सिगरेट पीकर फेंक दी हो"),
-    (18.70, 20.85, "या फिर शॉर्ट सर्किट भी हो सकता है"),
-]
+BYTE_LINES = {
+    "0038": [
+        (12.80, 16.95, "हो सकता है किसी ने बीड़ी-सिगरेट पीकर फेंक दी हो"),
+        (18.70, 20.85, "या फिर शॉर्ट सर्किट भी हो सकता है"),
+    ],
+    "0050": [
+        (0.50, 2.50, "एक गाड़ी में पहले आग लगी थी"),
+        (59.50, 65.65, "जैसे ही ख़बर मिली, सबने अपनी-अपनी गाड़ी निकाली"),
+    ],
+}
 
 Q1 = ["क्या इन वाहनों की", "निगरानी होती थी?"]
 Q2 = ["क्या किसी को पता था कि", "इन गाड़ियों में लोग रह रहे थे?"]
@@ -319,7 +330,7 @@ class Graphics:
         for i, s in enumerate(SHOTS):
             au = s.get("audio")
             if au and au[0] == "byte":
-                for a, b, t in BYTE_LINES:
+                for a, b, t in BYTE_LINES.get(s["clip"], []):
                     lo, hi = max(a, s["t_in"]), min(b, s["t_in"] + s["dur"])
                     if hi - lo > 0.3:
                         self.subs.append((starts[i] + lo - s["t_in"], starts[i] + hi - s["t_in"], to_np(rich_text(t, 52))))
@@ -500,6 +511,60 @@ def red_bg():
     return _BG.copy()
 
 
+class MicBlur:
+    """Hides another channel's mic (red foam ball + white 'Daily News' flag) in a 1080x900 panel.
+    Finds the red ball per frame (strict red hue, lower half), smooths the box, pixelates ball-top..bottom."""
+    def __init__(self):
+        self.box = None
+
+    def find(self, img):
+        h, w = img.shape[:2]
+        y0 = int(h * 0.50)
+        hsv = cv2.cvtColor(img[y0:], cv2.COLOR_RGB2HSV)
+        hh, ss, vv = hsv[..., 0], hsv[..., 1], hsv[..., 2]
+        m = (((hh < 7) | (hh > 172)) & (ss > 110) & (vv > 110)).astype(np.uint8)
+        m[:, : int(w * 0.2)] = 0
+        m[:, int(w * 0.85):] = 0
+        m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
+        n, lab, st, cen = cv2.connectedComponentsWithStats(m)
+        best = None
+        for k in range(1, n):
+            x, y, bw, bh, area = st[k]
+            if area < 900:
+                continue
+            if best is None or area > best[4]:
+                best = (x, y + y0, bw, bh, area)
+        return best
+
+    def __call__(self, img):
+        h, w = img.shape[:2]
+        f = self.find(img)
+        if f is not None:
+            x, y, bw, bh, _ = f
+            cx = x + bw / 2
+            bw = max(bw, 90)
+            # the flag below the ball is wider than the ball
+            tgt = np.array([cx - bw * 1.05, y - 20, cx + bw * 1.05, h], np.float32)
+            self.box = tgt if self.box is None else self.box * 0.6 + tgt * 0.4
+        if self.box is None:
+            return img
+        x0, y0, x1, y1 = [int(v) for v in self.box]
+        x0, y0, x1, y1 = max(0, x0), max(0, y0), min(w, x1), min(h, y1)
+        if x1 - x0 < 10 or y1 - y0 < 10:
+            return img
+        out = img.copy()
+        reg = out[y0:y1, x0:x1]
+        small = cv2.resize(reg, (max(1, (x1 - x0) // 22), max(1, (y1 - y0) // 22)), interpolation=cv2.INTER_AREA)
+        pix = cv2.resize(small, (x1 - x0, y1 - y0), interpolation=cv2.INTER_NEAREST)
+        pix = cv2.GaussianBlur(pix, (0, 0), 6)
+        # soft edges
+        mk = np.zeros((y1 - y0, x1 - x0), np.float32)
+        cv2.rectangle(mk, (14, 14), (x1 - x0 - 15, y1 - y0 + 40), 1.0, -1)
+        mk = cv2.GaussianBlur(mk, (0, 0), 7)[..., None]
+        out[y0:y1, x0:x1] = (pix * mk + reg * (1 - mk)).astype(np.uint8)
+        return out
+
+
 def shot_frames(i, n):
     s = SHOTS[i]
     N = int(round(s["dur"] * FPS))
@@ -507,7 +572,10 @@ def shot_frames(i, n):
         for _ in range(n):
             yield red_bg()
         return
+    mic = MicBlur() if s.get("blur") else None
     for j, img in enumerate(video_reader(s, n)):
+        if mic is not None:
+            img = mic(img)
         z = 1 + (s["zoom"] - 1) * min(1.0, j / max(1, N - 1))
         if s["clip"] in VERTICAL:
             yield push_in(img, z).astype(np.float32)

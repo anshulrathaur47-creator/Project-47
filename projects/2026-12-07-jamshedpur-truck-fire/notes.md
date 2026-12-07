@@ -22,3 +22,10 @@
 Logo sting → voice-over over fire shots with gold-keyword captions, BREAKING label, lower thirds → "अंदर कौन सो रहा था?" punch → ground-report shot → byte → two question cards → facts card ("अब तक क्या पता है") → summary (1 मौत · 4 घायल · 6 ट्रक खाक, कई सवाल, The Media Times की ग्राउंड रिपोर्ट) → logo end card with "फॉलो करें".
 Cuts: flash, whip-pan with motion blur, hard cuts, a dip into the byte and the end card. Audio: cleaned voice note, nat sound, byte, a code-made low tension bed (drone + 84 bpm pulse), shutter/boom/whip/click SFX, -14 LUFS target.
 English text (The Media Times, LIVE) uses Noto Sans because the Devanagari font has no Latin letters.
+
+## v2 (2026-12-07): witness and police added, other channel's mic blurred
+- User asked to blur the other channel's ("Daily News") mic or credit it. Chose blur.
+- Added 0050 witness byte twice (0.0–2.6 s "एक गाड़ी में पहले आग लगी थी"; 59.4–65.7 s "जैसे ही ख़बर मिली, सबने अपनी-अपनी गाड़ी निकाली"), lower third "प्रत्यक्षदर्शी / मौके पर मौजूद युवक".
+- Added 0045 police officer cutaway (2–5 s, nat sound only, speech unclear), lower third "पुलिस मौके पर पहुंची / मामले की जांच शुरू".
+- `MicBlur` in make_news.py: finds the red foam ball per frame (strict red hue, lower half of the panel), smooths the box, pixelates + blurs from the ball top to the bottom edge (covers the flag). Shots opt in with `blur=True`.
+- BYTE_LINES is now per clip. Length 64.2 s. Export: `exports/2026-12-07_jamshedpur-truck-fire_v2.mp4`.
