@@ -5,6 +5,25 @@ Newest first. Working copies used in a reel also live in `assets/`, `references/
 
 | Date | File | Type | Size |
 |---|---|---|---|
+| 2026-12-07 | [VID-20261207-WA0036.mp4](2026-12-07/VID-20261207-WA0036.mp4) | video | 0.0 MB |
+| 2026-12-07 | [VID-20261207-WA0037.mp4](2026-12-07/VID-20261207-WA0037.mp4) | video | 1.3 MB |
+| 2026-12-07 | [VID-20261207-WA0038.mp4](2026-12-07/VID-20261207-WA0038.mp4) | video | 6.0 MB |
+| 2026-12-07 | [VID-20261207-WA0041.mp4](2026-12-07/VID-20261207-WA0041.mp4) | video | 4.2 MB |
+| 2026-12-07 | [VID-20261207-WA0042.mp4](2026-12-07/VID-20261207-WA0042.mp4) | video | 2.2 MB |
+| 2026-12-07 | [VID-20261207-WA0043.mp4](2026-12-07/VID-20261207-WA0043.mp4) | video | 2.5 MB |
+| 2026-12-07 | [VID-20261207-WA0044.mp4](2026-12-07/VID-20261207-WA0044.mp4) | video | 2.7 MB |
+| 2026-12-07 | [VID-20261207-WA0045.mp4](2026-12-07/VID-20261207-WA0045.mp4) | video | 4.0 MB |
+| 2026-12-07 | [VID-20261207-WA0046.mp4](2026-12-07/VID-20261207-WA0046.mp4) | video | 4.5 MB |
+| 2026-12-07 | [VID-20261207-WA0047.mp4](2026-12-07/VID-20261207-WA0047.mp4) | video | 5.0 MB |
+| 2026-12-07 | [VID-20261207-WA0048.mp4](2026-12-07/VID-20261207-WA0048.mp4) | video | 3.8 MB |
+| 2026-12-07 | [VID-20261207-WA0049.mp4](2026-12-07/VID-20261207-WA0049.mp4) | video | 3.8 MB |
+| 2026-12-07 | [VID-20261207-WA0050.mp4](2026-12-07/VID-20261207-WA0050.mp4) | video | 14.2 MB |
+| 2026-12-07 | [VID-20261207-WA0051.mp4](2026-12-07/VID-20261207-WA0051.mp4) | video | 2.5 MB |
+| 2026-12-07 | [VID-20261207-WA0053.mp4](2026-12-07/VID-20261207-WA0053.mp4) | video | 1.0 MB |
+| 2026-12-07 | [VID-20261207-WA0054.mp4](2026-12-07/VID-20261207-WA0054.mp4) | video | 0.7 MB |
+| 2026-12-07 | [VID-20261207-WA0055.mp4](2026-12-07/VID-20261207-WA0055.mp4) | video | 5.2 MB |
+| 2026-12-07 | [image.jpg](2026-12-07/image.jpg) | image | 0.1 MB |
+| 2026-12-07 | [jamshedpur-truck-fire-voice-note.mp3](2026-12-07/jamshedpur-truck-fire-voice-note.mp3) | audio | 0.3 MB |
 | 2026-12-04 | [Claude_Video_Editing_Script_Hindi.txt](2026-12-04/Claude_Video_Editing_Script_Hindi.txt) | text | 0.0 MB |
 | 2026-12-04 | [claude_video_editing_hindi_voiceover_1.mp3](2026-12-04/claude_video_editing_hindi_voiceover_1.mp3) | audio | 14.8 MB |
 | 2026-12-03 | [gps-reel-voiceover.mp3](2026-12-03/gps-reel-voiceover.mp3) | audio | 1.4 MB |
