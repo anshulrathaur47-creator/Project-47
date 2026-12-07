@@ -29,3 +29,11 @@ English text (The Media Times, LIVE) uses Noto Sans because the Devanagari font 
 - Added 0045 police officer cutaway (2–5 s, nat sound only, speech unclear), lower third "पुलिस मौके पर पहुंची / मामले की जांच शुरू".
 - `MicBlur` in make_news.py: finds the red foam ball per frame (strict red hue, lower half of the panel), smooths the box, pixelates + blurs from the ball top to the bottom edge (covers the flag). Shots opt in with `blur=True`.
 - BYTE_LINES is now per clip. Length 64.2 s. Export: `exports/2026-12-07_jamshedpur-truck-fire_v2.mp4`.
+
+## v3 (2026-12-07): interview cut, very little text, sad music
+- User sent a new clip `VID-20261207-WA0057.mp4` (131 s): The Media Times reporter (own red mic, no blur needed) interviewing a man at the yard. Asked: keep mostly the interview, little text on screen, simple, add sad background music.
+- Script: `make_interview.py` (a copy of make_news.py with changes). Structure: logo sting → voice-over intro over the fire shots (same 10 shots as v1/v2) → interview 0057 from 1.3 s to 130.0 s with continuous audio → logo end card. 154.7 s.
+- Interview picture cuts between a full-width wide (both people) and a tighter shot on the man, every 10–18 s at low-energy points; audio runs unbroken.
+- Text: logo bug, place/date tag, "The Media Times ग्राउंड रिपोर्ट" on the walk-in, one lower third "मौके पर मौजूद व्यक्ति / The Media Times से बातचीत" (5 s). No ticker, no VO captions, no cards, no interview subtitles (Whisper output on this noisy clip was unusable).
+- Music: `assets/music/generated/sad-piano-70bpm.mp3` looped with crossfades, ducked under speech.
+- v2's other bytes (0038, 0050, 0045) and question/facts cards are left out of this cut.
