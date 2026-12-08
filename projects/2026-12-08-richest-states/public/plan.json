@@ -1,0 +1,187 @@
+{
+ "duration": 79.2,
+ "handle": "Fact by Anshul  \u2022  @anshul_rathaur47",
+ "hook": {
+  "tQ": 1.5,
+  "q": [
+   "INDIA KE TOP 10",
+   "SABSE AMEER LOG"
+  ],
+  "tX": 4.1,
+  "x": "KIS STATE SE?"
+ },
+ "intro": {
+  "host": "host",
+  "tHost": 5.6,
+  "brand": [
+   "FACT",
+   "BY ANSHUL"
+  ],
+  "tSource": 7.85,
+  "source": [
+   "SOURCE: FORBES INDIA",
+   "Rich List 2026"
+  ],
+  "tTitle": 11.05,
+  "title": [
+   "TOP 10",
+   "BILLIONAIRES",
+   "+ HOME STATES"
+  ],
+  "tEnd": 14.45
+ },
+ "ranks": [
+  {
+   "n": 10,
+   "state": "Maharashtra",
+   "city": "MUMBAI",
+   "char": "hinduja",
+   "name": "HINDUJA FAMILY",
+   "tag": "BUSINESS ROOTS: MUMBAI",
+   "tCard": 15.12,
+   "tTag": 15.98,
+   "tPerson": 15.98,
+   "tName": 18.1
+  },
+  {
+   "n": 9,
+   "state": "Rajasthan",
+   "city": "PILANI",
+   "char": "birla",
+   "name": "KUMAR MANGALAM BIRLA",
+   "tag": "FAMILY ROOTS: PILANI",
+   "tCard": 20.15,
+   "tTag": 22.36,
+   "tPerson": 21.18,
+   "tName": 23.55,
+   "state2": "Maharashtra",
+   "city2": "MUMBAI",
+   "t2": 25.3,
+   "label1": "ROOTS",
+   "label2": "BASE"
+  },
+  {
+   "n": 8,
+   "state": "Gujarat",
+   "city": "AMRELI",
+   "char": "shanghvi",
+   "name": "DILIP SHANGHVI",
+   "tag": "FOUNDER, SUN PHARMA",
+   "tCard": 26.75,
+   "tTag": 27.54,
+   "tPerson": 28.72,
+   "tName": 29.98
+  },
+  {
+   "n": 7,
+   "state": "Tamil Nadu",
+   "city": "TAMIL NADU",
+   "char": "nadar",
+   "name": "SHIV NADAR",
+   "tag": "FOUNDER, HCL",
+   "tCard": 32.25,
+   "tTag": 33.24,
+   "tPerson": 34.22,
+   "tName": 35.4,
+   "label1": "JANM"
+  },
+  {
+   "n": 6,
+   "state": "Maharashtra",
+   "city": "PUNE",
+   "char": "poonawalla",
+   "name": "CYRUS POONAWALLA",
+   "tag": "VACCINE KING",
+   "tCard": 37.15,
+   "tTag": 38.3,
+   "tPerson": 39.04,
+   "tName": 40.35
+  },
+  {
+   "n": 5,
+   "state": "Punjab",
+   "city": "LUDHIANA",
+   "char": "smittal",
+   "name": "SUNIL MITTAL",
+   "tag": "FOUNDER, AIRTEL",
+   "tCard": 41.9,
+   "tTag": 42.82,
+   "tPerson": 43.84,
+   "tName": 44.9
+  },
+  {
+   "n": 4,
+   "state": "Rajasthan",
+   "city": "CHURU",
+   "char": "lmittal",
+   "name": "LAKSHMI MITTAL",
+   "tag": "STEEL KING",
+   "tCard": 47.1,
+   "tTag": 48.16,
+   "tPerson": 48.86,
+   "tName": 50.2
+  },
+  {
+   "n": 3,
+   "state": "Assam",
+   "city": "ASSAM",
+   "char": "jindal",
+   "name": "SAVITRI JINDAL",
+   "tag": "INDIA KI SABSE AMEER WOMAN",
+   "tCard": 52.45,
+   "tTag": 53.5,
+   "tPerson": 55.06,
+   "tName": 57.2,
+   "state2": "Haryana",
+   "city2": "HISAR",
+   "t2": 58.9,
+   "label1": "JANM",
+   "label2": "FAMILY BASE"
+  },
+  {
+   "n": 2,
+   "state": "Gujarat",
+   "city": "GUJARAT",
+   "char": "ambani",
+   "name": "MUKESH AMBANI",
+   "tag": "FAMILY ROOTS: GUJARAT",
+   "tCard": 61.35,
+   "tTag": 63.14,
+   "tPerson": 62.34,
+   "tName": 64.4,
+   "state2": "Maharashtra",
+   "city2": "MUMBAI",
+   "t2": 65.3,
+   "label1": "ROOTS",
+   "label2": "GHAR"
+  },
+  {
+   "n": 1,
+   "state": "Gujarat",
+   "city": "AHMEDABAD",
+   "char": "adani",
+   "name": "GAUTAM ADANI",
+   "tag": "INDIA KE NO.1 AMEER",
+   "tCard": 67.9,
+   "tTag": 68.6,
+   "tPerson": 69.12,
+   "tName": 70.55,
+   "winner": true
+  }
+ ],
+ "outro": {
+  "t": 72.8,
+  "states": [
+   "Gujarat"
+  ],
+  "chars": [
+   "ambani",
+   "adani"
+  ],
+  "tLight": 74.3,
+  "tCount": 76.45,
+  "big": "TOP 2",
+  "label": "DONO GUJARAT SE!",
+  "tEnd": 78.2
+ }
+}
