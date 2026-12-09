@@ -48,3 +48,15 @@ non-integer height and fails).
 
 ## Ideas for v2
 - Put the user's own face/selfie clip in the hook (like the reference) asking the question to camera.
+
+## v2 — simple ad (user feedback: "kaam mat ginao, simple advertisement type banao")
+No feature list. One idea, 21 s, composition `SimpleAd` (`src/SimpleAd.tsx`), score `tools/music2.py` (felt piano + pad,
+soft drop at 8 s), mix `tools/mix2.py`. Export `exports/2026-12-09_claude-spec-ad_v2.mp4` (2K, -14 LUFS).
+
+| Time | Beat |
+|---|---|
+| 0-4 | Dark. Cursor types "A blank page.", erases, "Too many thoughts." with faint drifting thoughts |
+| 4-8 | Ask Claude: "Kahan se shuru karun?" -> spark thinks -> "Chalo, saath mein sochte hain." -> warm light opens |
+| 8-12 | Cream: spark lands, "Every big idea starts with a *conversation.*" |
+| 12-16 | Brand: spark + "Claude" + "Just ask." with a warm light leak |
+| 16-21 | "Claude, will you hire me *as your video editor?*" + @anshul_rathaur47 + spec-ad note, fade out |
