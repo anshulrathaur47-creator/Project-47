@@ -1,5 +1,6 @@
 import React from "react";
 import { Icon, IconKind, Spark, Words, abs, clamp, eExpIn, eIO, eIn, eOut, eOut5, full, hash, lerp, pop, ramp, typed } from "./kit";
+import { Beams, LOOK, NeonRing, Stage, Sweep, rgba } from "./stage";
 
 /** v3 "hype" spec ad, part A (0-22 s). Visual-first, almost no reading. */
 export const P = { amber: "#F2B36B", clay: "#D97757", coral: "#EE8A6A", rose: "#E07A9A", lilac: "#B9A3E8", sky: "#8EC5EC", sage: "#94BE86", teal: "#5DC1B0", ink: "#0B0A09", white: "#FBFAF6" };
@@ -13,12 +14,10 @@ export const Hook: React.FC<{ t: number }> = ({ t }) => {
   const cam = lerp(1, 1.07, eIO(ramp(t, 0, 3.4)));
   const sq = eIn(ramp(t, 3.3, 3.8));
   const end = eIn(ramp(t, 3.78, 4.0));
-  const blobs: [number, number, number, string][] = [[200, 520, 760, P.clay], [900, 720, 620, P.amber], [520, 1420, 940, P.rose], [920, 1650, 520, P.lilac], [140, 1250, 520, P.amber]];
   return (
-    <div style={{ ...full, background: "#0B0A09" }}>
-      {blobs.map(([x, y, s, c], i) => (
-        <div key={i} style={abs({ left: x - s / 2 + 50 * Math.sin(t * 0.7 + i), top: y - s / 2 + 40 * Math.cos(t * 0.6 + i * 2), width: s, height: s, borderRadius: "50%", background: `radial-gradient(circle, ${c} 0%, rgba(0,0,0,0) 65%)`, opacity: 0.24 * (1 - sq), filter: "blur(30px)" })} />
-      ))}
+    <div style={{ ...full }}>
+      <div style={{ ...full, opacity: 1 - sq * 0.5 }}><Stage t={t} look={LOOK.night} floor={1440} beams={4} parts={26} k={0.9} /></div>
+      <NeonRing t={t} look={LOOK.night} x={540} y={880} r={500} draw={eOut(ramp(t, 0.1, 1.2))} k={0.8 * (1 - sq)} w={6} />
       <div style={{ ...full, overflow: "visible", transform: `scale(${cam})`, transformOrigin: "540px 880px" }}>
         <div style={abs({ left: 40, width: 1000, top: 770, textAlign: "center", lineHeight: 1.04, transform: `scale(${1 + sq * 0.3}, ${1 - sq * 0.985})`, transformOrigin: "500px 110px", filter: sq > 0.01 ? `blur(${sq * 6}px) brightness(${1 + sq * 2})` : undefined, opacity: 1 - end })}>
           <Words words={["Claude,", "will", "you", "hire", "me"]} t={t} at={0.12} step={0.07} rise={34} style={{ fontFamily: "ISerif", fontSize: 108, color: "#F7F3EA", letterSpacing: -1.5, textShadow: "0 0 40px rgba(217,119,87,.35)" }} />
@@ -60,12 +59,14 @@ export const Streak: React.FC<{ t: number }> = ({ t }) => {
   const PW = 840, PH = 150, px = 540 - PW / 2, py = 900 - PH / 2;
   const S = (1 + zoom * 18) * lerp(1, 1.07, eIO(ramp(t, 5.6, 7.45)));
   return (
-    <div style={{ ...full, background: "#060505" }}>
+    <div style={{ ...full }}>
+      <div style={{ ...full, overflow: "visible", transform: `scale(${1 + zoom * 2.5})`, transformOrigin: "540px 900px" }}><Stage t={t} look={LOOK.night} floor={1300} beams={4} k={0.45 + 0.55 * eOut(ramp(t, 4.0, 5.6))} /></div>
       <div style={abs({ left: -260, top: 1340 + (1 - hz) * 260, width: 1600, height: 760, background: `linear-gradient(90deg, ${P.sage}, ${P.amber}, ${P.clay}, ${P.rose}, ${P.lilac}, ${P.sky})`, filter: "blur(90px)", opacity: hz * 0.8, borderRadius: "50%" })} />
       <div style={{ ...full, overflow: "visible", transform: `scale(${S})`, transformOrigin: "540px 900px" }}>
         {t < 5.5 && (
           <div style={abs({ left: lerp(1150, px + 70, sIn), top: 897, width: lerp(240, 540, sIn) * (1 - draw), height: 6, borderRadius: 3, background: `linear-gradient(90deg, ${P.amber}, ${P.clay}, ${P.rose}, ${P.lilac}, rgba(185,163,232,0))`, boxShadow: "0 0 26px 6px rgba(238,138,106,.55)", opacity: clamp(sIn * 3) })} />
         )}
+        <div style={abs({ left: 540 - 520, top: 1190, width: 1040, height: 230, background: `radial-gradient(ellipse 50% 50% at 50% 50%, ${rgba("#FF7A4D", 0.5 * draw)} 0%, rgba(255,79,160,0) 70%)`, mixBlendMode: "screen" })} />
         <div style={abs({ left: px, top: py, width: PW, height: PH })}>
           <GlowPill w={PW} h={PH} t={t} draw={draw} fill={`rgba(22,20,18,${0.94 * ui})`} id="sp" />
           <div style={abs({ left: 0, top: 0, width: PW, height: PH, display: "flex", alignItems: "center", gap: 24, padding: "0 30px 0 46px", opacity: ui })}>
@@ -102,10 +103,12 @@ export const LogoMorph: React.FC<{ t: number }> = ({ t }) => {
   const by = lerp(2350, 1820, bub) - flood * 700;
   const small: [number, number, number, string, number][] = [[380, 1210, 74, P.sage, 10.75], [700, 1060, 48, P.rose, 11.0], [610, 1320, 30, P.sky, 11.0], [300, 980, 38, P.lilac, 11.25], [790, 1270, 58, P.amber, 11.25], [500, 900, 26, P.clay, 11.5]];
   return (
-    <div style={{ ...full, background: P.white }}>
+    <div style={{ ...full }}>
+      <Stage t={t} look={LOOK.violet} floor={1400} beams={4} />
+      <div style={abs({ left: cx - 420, top: cy - 420, width: 840, height: 840, borderRadius: "50%", background: `radial-gradient(circle, ${rgba("#FF7A4D", 0.45 * land)} 0%, rgba(255,122,77,0) 62%)`, mixBlendMode: "screen" })} />
       {retract < 1 && (
         <div style={abs({ left: cx - size / 2, top: cy - size / 2 })}>
-          <Spark size={size} rot={lerp(-320, 0, land) + (t - 8) * 24} draw={1 - retract} />
+          <Spark size={size} rot={lerp(-320, 0, land) + (t - 8) * 24} draw={1 - retract} glow={size < 900 ? 16 : 0} />
         </div>
       )}
       {ringP > 0 && sink < 1 && (
@@ -144,7 +147,7 @@ export const IconGrid: React.FC<{ t: number }> = ({ t }) => {
   const ox = x0 + cc * (T + G) + T / 2, oy = y0 + cr * (T + G) + T / 2;
   const rot = lerp(-7, 0, eOut(ramp(t, 12.0, 13.0)));
   return (
-    <div style={{ ...full, background: P.white }}>
+    <div style={{ ...full, background: "radial-gradient(ellipse 80% 60% at 50% 50%, #1C0E26 0%, #050308 100%)" }}>
       <div style={{ ...full, overflow: "visible", transform: `translate(${540 - ox}px, ${960 - oy}px) rotate(${rot * (1 - zoom)}deg) scale(${S})`, transformOrigin: `${ox}px ${oy}px` }}>
         {Array.from({ length: cols * rows }).map((_, k) => {
           const c = k % cols, r = Math.floor(k / cols);
@@ -155,12 +158,14 @@ export const IconGrid: React.FC<{ t: number }> = ({ t }) => {
           const h = (14 + c * 24 + r * 17 + hash(k) * 40) % 360;
           const center = c === cc && r === cr;
           return (
-            <div key={k} style={abs({ left: x0 + c * (T + G), top: y0 + r * (T + G), width: T, height: T, borderRadius: 36, transform: `scale(${p * wave})`, background: center ? "#171513" : `linear-gradient(150deg, hsl(${h} 85% 72%) 0%, hsl(${(h + 25) % 360} 75% 55%) 100%)`, boxShadow: "0 10px 22px rgba(20,20,19,.12), inset 0 0 0 2px rgba(255,255,255,.25)", display: "flex", alignItems: "center", justifyContent: "center" })}>
+            <div key={k} style={abs({ left: x0 + c * (T + G), top: y0 + r * (T + G), width: T, height: T, borderRadius: 36, transform: `scale(${p * wave})`, background: center ? "#171513" : `linear-gradient(150deg, hsl(${h} 85% 72%) 0%, hsl(${(h + 25) % 360} 75% 55%) 100%)`, boxShadow: center ? "0 0 44px rgba(255,122,77,.85), inset 0 0 0 3px rgba(255,140,100,.8)" : `0 0 30px hsla(${h},95%,62%,.6), inset 0 0 0 2px rgba(255,255,255,.4)`, display: "flex", alignItems: "center", justifyContent: "center" })}>
               {center ? <Spark size={84} t={t} rot={t * 60} /> : <Icon kind={GLYPHS[(c * 5 + r * 3) % GLYPHS.length]} size={62} color="#fff" sw={9} />}
             </div>
           );
         })}
       </div>
+      <Sweep t={t} at={12.45} dur={0.6} k={0.75} />
+      <Sweep t={t} at={13.0} dur={0.5} k={0.55} angle={-20} />
     </div>
   );
 };
@@ -186,7 +191,8 @@ export const DarkCloud: React.FC<{ t: number }> = ({ t }) => {
   const cp = pop(t, 14.0, 0.5, 2);
   const tw = bell(t, 17.15, 17.5);
   return (
-    <div style={{ ...full, background: "radial-gradient(circle 700px at 540px 900px, rgba(217,119,87,.16) 0%, rgba(0,0,0,0) 100%), #060607" }}>
+    <div style={{ ...full }}>
+      <Stage t={t} look={LOOK.night} floor={1580} beams={3} ring={[540, 900, 200]} ringK={cp * (1 - col)} />
       {FR.map((f, i) => {
         const x = f.x * Math.cos(a) + f.z * Math.sin(a), z = -f.x * Math.sin(a) + f.z * Math.cos(a);
         const dz = 900 + z - camZ;
@@ -236,10 +242,11 @@ export const PhonePrompt: React.FC<{ t: number }> = ({ t }) => {
   const S = lerp(1, 2.3, zoom);
   const f = Math.floor(t * 30);
   return (
-    <div style={{ ...full, background: "#050505" }}>
-      <div style={{ ...full, backgroundImage: "repeating-linear-gradient(135deg, rgba(217,119,87,.09) 0 3px, rgba(0,0,0,0) 3px 24px)", WebkitMaskImage: "radial-gradient(ellipse 70% 60% at 50% 50%, #000 0%, rgba(0,0,0,0) 100%)" }} />
+    <div style={{ ...full }}>
+      <Stage t={t} look={LOOK.night} floor={1580} beams={4} />
       <div style={{ ...full, overflow: "visible", transform: `translateY(${(1 - enter) * 1400}px) scale(${S})`, transformOrigin: `${px}px ${py}px` }}>
-        <Phone w={W} h={Hh} style={{ left: 540 - W / 2, top: 980 - Hh / 2 }} screen={{ background: "linear-gradient(180deg, #15120F 0%, #1E1713 100%)" }}>
+        <NeonRing t={t} look={LOOK.night} x={540} y={980} r={540} k={enter} />
+        <Phone w={W} h={Hh} style={{ left: 540 - W / 2, top: 980 - Hh / 2, boxShadow: "0 0 0 3px rgba(255,150,110,.65), 0 0 70px rgba(255,122,77,.5), 0 60px 120px rgba(0,0,0,.6)" }} screen={{ background: "linear-gradient(180deg, #15120F 0%, #1E1713 100%)" }}>
           <div style={abs({ left: 0, width: "100%", top: 170, textAlign: "center", fontFamily: "ISerif", fontSize: 54, color: "#EEE9DE" })}>What shall we make?</div>
           <div style={abs({ left: "50%", top: 290, marginLeft: -35 })}><Spark size={70} t={t} rot={t * 30} /></div>
           <div style={abs({ left: 26, top: 740, width: W - 2 * 26 - 30, height: 96 })}>
@@ -302,7 +309,9 @@ const Flower: React.FC = () => (
     <circle cx="210" cy="200" r="30" fill="#F2C86B" />
   </svg>
 );
-const CARD_BG = ["#BFE3F6", "#F04E45", "#F2A7C9", "#D9B9F3"];
+const CARD_BG = ["radial-gradient(circle at 50% 46%, #EAF8FF 0%, #86CBF2 42%, #1F5E91 100%)", "radial-gradient(circle at 50% 46%, #FF9C86 0%, #F04E45 42%, #5E0B10 100%)", "radial-gradient(circle at 50% 46%, #FFE0EE 0%, #F08DBD 42%, #741C52 100%)", "radial-gradient(circle at 50% 46%, #F3E6FF 0%, #B48AF0 42%, #34186E 100%)"];
+const CARD_NEON = ["#7FDBFF", "#FFC2A6", "#FFB3DA", "#E1C8FF"];
+export const WHITE = { bg0: "#000000", bg1: "#000000", a: "#FFFFFF", b: "#FFFFFF", c: "#FFFFFF" };
 export const ColorCards: React.FC<{ t: number }> = ({ t }) => {
   const i = clamp(Math.floor((t - 20) / 0.5), 0, 3);
   const u = t - 20 - i * 0.5;
@@ -316,9 +325,12 @@ export const ColorCards: React.FC<{ t: number }> = ({ t }) => {
   ][i];
   return (
     <div style={{ ...full, background: CARD_BG[i] }}>
-      <div style={abs({ left: 540 - 230, top: 930 - 230, width: 460, height: 460, borderRadius: 64, overflow: "hidden", transform: `scale(${z})`, boxShadow: "0 40px 80px rgba(0,0,0,.18)", display: "flex", alignItems: "center", justifyContent: "center", background: "#fff" })}>
+      <Beams t={t} look={WHITE} n={4} k={0.5} />
+      <NeonRing t={t + i} look={{ ...WHITE, b: CARD_NEON[i] }} x={540} y={930} r={335 * lerp(0.9, 1, tp)} w={7} />
+      <div style={abs({ left: 540 - 230, top: 930 - 230, width: 460, height: 460, borderRadius: 64, overflow: "hidden", transform: `scale(${z})`, boxShadow: "0 0 90px rgba(255,255,255,.55), 0 40px 80px rgba(0,0,0,.3)", display: "flex", alignItems: "center", justifyContent: "center", background: "#fff" })}>
         <div style={{ transform: "scale(1.1)" }}>{tile}</div>
       </div>
+      <Sweep t={t} at={20.04 + i * 0.5} dur={0.42} k={0.7} />
     </div>
   );
 };

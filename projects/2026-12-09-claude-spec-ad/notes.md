@@ -86,3 +86,13 @@ Export `exports/2026-12-09_claude-spec-ad_v3.mp4` (2K, -14 LUFS).
 
 Gotcha: a transformed `full` layer clips its children to 1080x1920 *before* the transform, so moving rows/collages need
 `overflow: "visible"`.
+
+## v4 — neon stage lighting (user feedback: "Background bahut hi basic h lighting neon bagera bhi toh rakho")
+Same v3 edit and mix, but every scene now sits on a neon stage (`src/stage.tsx`):
+- `Stage`: dark gradient + drifting colour glows (`Orbs`), stage light `Beams` from above, a perspective neon grid
+  `NeonFloor` that scrolls toward camera, a `NeonRing` tube behind the subject, floating `Sparkles`, vignette.
+  Floor, beams and ring pulse on every kick (120 bpm, `pulse(t)`).
+- Looks per scene: `LOOK.night / amber / violet / rose` (all former white scenes are now dark neon; text recoloured with glow).
+- Colour cards: lit radial gradients, white beams, a neon ring and a specular `Sweep`.
+- Global: warm/violet `Leak` washes on the cuts and anamorphic `Flare` streaks on the flash hits (`src/Hype.tsx`).
+Export `exports/2026-12-09_claude-spec-ad_v4.mp4`.

@@ -1,6 +1,7 @@
 import React from "react";
 import { Icon, IconKind, Spark, Words, abs, clamp, eExpIn, eIO, eIn, eOut, eOut5, full, hash, lerp, pop, ramp } from "./kit";
-import { Aurora, P, Phone, bell, inter } from "./hypeA";
+import { Aurora, P, Phone, WHITE, bell, inter } from "./hypeA";
+import { Beams, LOOK, NeonRing, Stage } from "./stage";
 
 /** v3 "hype" spec ad, part B (22-51 s). */
 const glassD: React.CSSProperties = { background: "rgba(255,255,255,.06)", border: "2px solid rgba(255,255,255,.12)", boxShadow: "0 20px 50px rgba(0,0,0,.5)" };
@@ -54,7 +55,8 @@ export const CreateCollage: React.FC<{ t: number }> = ({ t }) => {
   const S = lerp(1, 0.5, out);
   const pan = eIO(ramp(t, 25.0, 26.0)) * -420;
   return (
-    <div style={{ ...full, background: "radial-gradient(circle 800px at 540px 900px, #17141A 0%, #070709 100%)" }}>
+    <div style={{ ...full }}>
+      <Stage t={t} look={LOOK.night} floor={1380} beams={4} />
       <div style={{ ...full, overflow: "visible", transform: `translateX(${pan}px) scale(${S})`, transformOrigin: "540px 900px" }}>
         {COLL.map(([x, y, k], i) => {
           const e = eOut5(ramp(t, 24.35 + i * 0.05, 24.95 + i * 0.05));
@@ -83,7 +85,8 @@ export const AmberFlow: React.FC<{ t: number }> = ({ t }) => {
   const rowPan = lerp(260, -560, eIO(ramp(t, 29.5, 31.6)));
   const glow = "0 0 120px rgba(242,179,107,.55), 0 0 30px rgba(242,179,107,.8)";
   return (
-    <div style={{ ...full, background: "radial-gradient(circle 900px at 540px 900px, #2B1A0D 0%, #0C0806 70%)" }}>
+    <div style={{ ...full }}>
+      <Stage t={t} look={LOOK.amber} floor={1380} beams={4} ring={[540, 900, 400]} ringK={eOut(ramp(t, 26.0, 26.4)) * (1 - row)} />
       {pillOn && <div style={abs({ left: 540 - pillW / 2, top: 900 - 85, width: pillW, height: 170, borderRadius: 85, background: `linear-gradient(90deg, ${P.amber}, ${P.coral})`, boxShadow: glow })} />}
       {dotsOn && Array.from({ length: 9 }).map((_, i) => {
         const s = (16 + 34 * Math.sin((Math.PI * i) / 8)) * pop(t, 26.98 + i * 0.035, 0.3) * (1 - eIn(ramp(t, 27.55, 27.75))) * (1 + 0.25 * bell(t, 27.5, 27.62));
@@ -127,11 +130,12 @@ export const WhiteVoice: React.FC<{ t: number }> = ({ t }) => {
   const img = eOut5(ramp(t, 35.0, 35.4));
   const hey = eOut(ramp(t, 34.1, 34.5));
   return (
-    <div style={{ ...full, background: "radial-gradient(circle 700px at 0px 0px, rgba(185,163,232,.22) 0%, rgba(255,255,255,0) 100%), radial-gradient(circle 700px at 1080px 1920px, rgba(242,179,107,.22) 0%, rgba(255,255,255,0) 100%), #FFFFFF" }}>
-      <div style={abs({ left: 0, width: 1080, top: 640, textAlign: "center", fontFamily: "ISerif", fontSize: 92, color: "#1A1816", opacity: hey * (1 - img), transform: `translateY(${(1 - hey) * 30}px)` })}>Hey <span style={{ fontStyle: "italic", color: P.clay }}>Anshul</span></div>
+    <div style={{ ...full }}>
+      <Stage t={t} look={LOOK.violet} floor={1320} beams={4} />
+      <div style={abs({ left: 0, width: 1080, top: 640, textAlign: "center", fontFamily: "ISerif", fontSize: 92, color: "#F7F2FF", textShadow: "0 0 30px rgba(176,123,255,.7)", opacity: hey * (1 - img), transform: `translateY(${(1 - hey) * 30}px)` })}>Hey <span style={{ fontStyle: "italic", color: "#FF8A63", textShadow: "0 0 30px rgba(255,122,77,.8)" }}>Anshul</span></div>
       <div style={abs({ left: 540 - PW / 2, top: 900 - PH / 2, width: PW, height: PH, transform: `scale(${pop(t, 32.0, 0.4) * (1 - img * 0.3)})`, opacity: 1 - img })}>
         <div style={abs({ left: 40, top: -24, width: PW - 80, height: 70, borderRadius: 40, background: `linear-gradient(90deg, ${P.amber}, ${P.clay}, ${P.rose}, ${P.lilac})`, filter: "blur(28px)", opacity: on * 0.9, transform: `scaleX(${0.6 + 0.4 * on})` })} />
-        <div style={abs({ left: 0, top: 0, width: PW, height: PH, borderRadius: PH / 2, background: "#fff", border: "2px solid #ECE8E0", boxShadow: "0 24px 60px rgba(30,20,10,.10)", display: "flex", alignItems: "center", gap: 22, padding: "0 26px 0 44px" })}>
+        <div style={abs({ left: 0, top: 0, width: PW, height: PH, borderRadius: PH / 2, background: "#fff", border: "2px solid #ECE8E0", boxShadow: "0 0 60px rgba(176,123,255,.5), 0 24px 60px rgba(0,0,0,.4)", display: "flex", alignItems: "center", gap: 22, padding: "0 26px 0 44px" })}>
           <Spark size={52} t={t} rot={t * 40} />
           <div style={{ flex: 1, height: 90, position: "relative" }}>
             <div style={abs({ left: 0, top: 22, ...inter(42, 400, "#A09C92"), opacity: 1 - on })}>Ask Claude anything</div>
@@ -154,7 +158,7 @@ export const WhiteVoice: React.FC<{ t: number }> = ({ t }) => {
         )}
       </div>
       {img > 0 && (
-        <div style={abs({ left: 540 - 330, top: 960 - 330, width: 660, height: 660, borderRadius: 60, overflow: "hidden", transform: `scale(${lerp(0.7, 1, img) * (1 + (t - 35) * 0.06)})`, boxShadow: "0 50px 100px rgba(40,20,60,.28)" })}><Aurora size={660} t={t} /></div>
+        <div style={abs({ left: 540 - 330, top: 960 - 330, width: 660, height: 660, borderRadius: 60, overflow: "hidden", transform: `scale(${lerp(0.7, 1, img) * (1 + (t - 35) * 0.06)})`, boxShadow: "0 0 90px rgba(176,123,255,.6), 0 0 0 3px rgba(255,255,255,.25)" })}><Aurora size={660} t={t} /></div>
       )}
     </div>
   );
@@ -172,11 +176,12 @@ export const PhonesWhite: React.FC<{ t: number }> = ({ t }) => {
   );
   if (seg === 5) {
     return (
-      <div style={{ ...full, background: `linear-gradient(180deg, #FFFFFF 0%, #F6F0FC 55%, #E8DCF8 100%)` }}>
+      <div style={{ ...full }}>
+        <Stage t={t} look={LOOK.violet} floor={1480} beams={4} ring={[540, 900, 430]} ringK={eOut(ramp(t, 39.0, 39.3))} />
         <div style={abs({ left: 0, width: 1080, top: 760, textAlign: "center", lineHeight: 1.08 })}>
-          <Words words={["Hey", "Anshul,"]} t={t} at={39.02} step={0.1} rise={30} style={{ fontFamily: "ISerif", fontSize: 96, color: "#1A1816" }} />
+          <Words words={["Hey", "Anshul,"]} t={t} at={39.02} step={0.1} rise={30} style={{ fontFamily: "ISerif", fontSize: 96, color: "#F7F2FF", textShadow: "0 0 30px rgba(176,123,255,.6)" }} />
           <br />
-          <Words words={["what", "shall", "we", "make?"]} t={t} at={39.22} step={0.08} rise={30} style={{ fontFamily: "ISerif", fontStyle: "italic", fontSize: 96, color: P.clay }} />
+          <Words words={["what", "shall", "we", "make?"]} t={t} at={39.22} step={0.08} rise={30} style={{ fontFamily: "ISerif", fontStyle: "italic", fontSize: 96, color: "#FF8A63", textShadow: "0 0 34px rgba(255,122,77,.8)" }} />
         </div>
         <div style={abs({ left: 0, width: 1080, top: 1060, display: "flex", justifyContent: "center", gap: 14 })}>{[0, 1, 2].map((j) => <div key={j} style={{ width: 16, height: 16, borderRadius: 8, background: P.lilac, transform: `translateY(${-10 * Math.max(0, Math.sin(t * 9 - j * 0.8))}px)` }} />)}</div>
       </div>
@@ -192,9 +197,10 @@ export const PhonesWhite: React.FC<{ t: number }> = ({ t }) => {
   const tilt = seg === 4 ? eIO(ramp(t, 38.0, 39.0)) : 0;
   const close = seg === 3 ? 1.75 : 1;
   return (
-    <div style={{ ...full, background: "#FFFFFF" }}>
+    <div style={{ ...full }}>
+      <Stage t={t} look={LOOK.rose} floor={1500} beams={4} />
       <div style={{ ...full, overflow: "visible", transform: `translate(${tilt * 900}px, ${(1 - rise) * 1300 + (seg === 3 ? -535 : 0)}px) rotate(${tilt * 16}deg) scale(${close * (1 - tilt * 0.3)})`, transformOrigin: "540px 300px" }}>
-        <Phone w={W} h={Hh} style={{ left: 540 - W / 2, top: 520 }} screen={screens[seg]}>
+        <Phone w={W} h={Hh} style={{ left: 540 - W / 2, top: 520, boxShadow: "0 0 0 3px rgba(255,160,200,.6), 0 0 70px rgba(255,95,168,.5), 0 60px 120px rgba(0,0,0,.6)" }} screen={screens[seg]}>
           {seg === 1 && <div style={abs({ left: 0, top: 0 })}><Aurora size={Hh} t={t} /></div>}
           {seg === 2 && <div style={{ padding: "110px 34px", display: "flex", flexDirection: "column", gap: 30 }}>{[0, 1, 2, 3, 4, 5].map((i) => <div key={i} style={{ display: "flex", gap: 18, alignItems: "center" }}><div style={{ width: 64, height: 64, borderRadius: 32, background: [P.amber, P.rose, P.sky, P.sage, P.lilac, P.clay][i] }} /><div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 10 }}><div style={bar(`${50 + hash(i) * 40}%`, "#2A2826", 13)} /><div style={bar(`${70 + hash(i + 4) * 25}%`, "#DDD8CE", 11)} /></div></div>)}</div>}
           {seg === 3 && <div style={abs({ left: "50%", top: 110, marginLeft: -60, padding: "8px 22px", borderRadius: 99, background: "rgba(255,255,255,.8)", ...inter(26, 600, "#2A2826") })}>Live</div>}
@@ -215,9 +221,10 @@ export const ReelReady: React.FC<{ t: number }> = ({ t }) => {
   const zoom = eExpIn(ramp(t, 43.0, 43.95));
   const playX = 540, playY = top + 30 + 600;
   return (
-    <div style={{ ...full, background: "linear-gradient(180deg, #FFFFFF 0%, #F4EEFB 60%, #E6DAF6 100%)" }}>
+    <div style={{ ...full }}>
+      <Stage t={t} look={LOOK.violet} floor={1560} beams={4} />
       <div style={{ ...full, overflow: "visible", transform: `scale(${1 + zoom * 30})`, transformOrigin: `${playX}px ${playY}px` }}>
-        <Phone w={W} h={Hh} style={{ left: 540 - W / 2, top, transform: `translateY(${(1 - eOut5(ramp(t, 40.0, 40.3))) * 900}px)` }} screen={{ background: `linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 50%, #EADFF9 100%)` }}>
+        <Phone w={W} h={Hh} style={{ left: 540 - W / 2, top, boxShadow: "0 0 0 3px rgba(190,150,255,.6), 0 0 80px rgba(176,123,255,.55), 0 60px 120px rgba(0,0,0,.6)", transform: `translateY(${(1 - eOut5(ramp(t, 40.0, 40.3))) * 900}px)` }} screen={{ background: `linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 50%, #EADFF9 100%)` }}>
           <div style={abs({ right: 30, top: 110, padding: "20px 28px", borderRadius: 30, background: "#EFEAF8", ...inter(30, 500, "#24222A"), transform: `scale(${pop(t, 40.15, 0.4)})`, transformOrigin: "right center" })}>Edit my reel on the beat</div>
           <div style={abs({ left: 26, right: 26, top: 230, borderRadius: 36, background: "#fff", boxShadow: "0 24px 60px rgba(60,40,90,.16)", padding: 30, transform: `translateY(${(1 - card) * 900}px)` })}>
             <div style={{ display: "flex", alignItems: "center", gap: 14, ...inter(30, 600, "#24222A") }}>
@@ -240,19 +247,21 @@ export const ReelReady: React.FC<{ t: number }> = ({ t }) => {
 };
 
 /* ---------------- 44-48  ICON POPS, one per beat ---------------- */
-const POPS: { k: IconKind; bg: string; fg: string }[] = [
-  { k: "code", bg: "linear-gradient(150deg, #3A3934 0%, #141413 100%)", fg: P.coral },
-  { k: "doc", bg: "linear-gradient(150deg, #FFFFFF 0%, #E9E4D8 100%)", fg: "#1A1816" },
-  { k: "image", bg: "linear-gradient(150deg, #9CCBF0 0%, #4F84BF 100%)", fg: "#fff" },
-  { k: "mic", bg: `linear-gradient(150deg, #F1A6C2 0%, #B95E85 100%)`, fg: "#fff" },
-  { k: "globe", bg: "linear-gradient(150deg, #F6CC8C 0%, #D3923C 100%)", fg: "#fff" },
-  { k: "term", bg: "linear-gradient(150deg, #2A2926 0%, #0E0E0D 100%)", fg: P.coral },
+const POPS: { k: IconKind; bg: string; fg: string; c: string }[] = [
+  { k: "code", bg: "linear-gradient(150deg, #3A3934 0%, #141413 100%)", fg: P.coral, c: "#FF7A4D" },
+  { k: "doc", bg: "linear-gradient(150deg, #FFFFFF 0%, #E9E4D8 100%)", fg: "#1A1816", c: "#FFD27A" },
+  { k: "image", bg: "linear-gradient(150deg, #9CCBF0 0%, #4F84BF 100%)", fg: "#fff", c: "#4CC9FF" },
+  { k: "mic", bg: `linear-gradient(150deg, #F1A6C2 0%, #B95E85 100%)`, fg: "#fff", c: "#FF5FA8" },
+  { k: "globe", bg: "linear-gradient(150deg, #F6CC8C 0%, #D3923C 100%)", fg: "#fff", c: "#FFB54A" },
+  { k: "term", bg: "linear-gradient(150deg, #2A2926 0%, #0E0E0D 100%)", fg: P.coral, c: "#8C6BFF" },
 ];
 export const IconPops: React.FC<{ t: number }> = ({ t }) => {
   if (t < 44.5) {
     const u = t - 44;
     return (
       <div style={{ ...full, background: "linear-gradient(160deg, #EE9A74 0%, #C95F3E 100%)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+        <Beams t={t} look={WHITE} n={4} k={0.6} />
+        <NeonRing t={t} look={WHITE} x={540} y={960} r={400 * pop(u, 0, 0.4)} w={7} />
         <div style={{ transform: `scale(${pop(u, 0, 0.35, 2) * (1 + u * 0.2)}) rotate(${lerp(-14, 0, eOut5(ramp(u, 0, 0.3)))}deg)`, filter: "drop-shadow(0 0 40px rgba(255,255,255,.6))" }}><Icon kind="chat" size={560} color="#fff" sw={9} /></div>
       </div>
     );
@@ -263,14 +272,15 @@ export const IconPops: React.FC<{ t: number }> = ({ t }) => {
   const a = POPS[clamp(i, 0, 5)];
   const p = pop(u, 0, 0.34, 2.4);
   return (
-    <div style={{ ...full, background: "#FFFFFF" }}>
+    <div style={{ ...full }}>
+      <Stage t={t} look={sparkT ? LOOK.night : { ...LOOK.night, a: a.c, b: a.c }} floor={1420} beams={4} ring={[540, 900, 270 * (sparkT ? pop(t, 47.5, 0.4) : p)]} />
       {!sparkT && (
-        <div style={abs({ left: 540 - 160, top: 900 - 160, width: 320, height: 320, borderRadius: 86, background: a.bg, transform: `scale(${p}) rotate(${lerp(-18, 0, eOut5(ramp(u, 0, 0.25)))}deg)`, boxShadow: "0 40px 80px rgba(20,20,19,.20), inset 0 0 0 2px rgba(255,255,255,.3)", display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden" })}>
+        <div style={abs({ left: 540 - 160, top: 900 - 160, width: 320, height: 320, borderRadius: 86, background: a.bg, transform: `scale(${p}) rotate(${lerp(-18, 0, eOut5(ramp(u, 0, 0.25)))}deg)`, boxShadow: `0 0 80px ${a.c}, 0 0 0 3px ${a.c}, inset 0 0 0 2px rgba(255,255,255,.3)`, display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden" })}>
           <div style={abs({ left: 0, top: 0, width: 320, height: 150, background: "linear-gradient(180deg, rgba(255,255,255,.35), rgba(255,255,255,0))" })} />
           <Icon kind={a.k} size={170} color={a.fg} sw={8} p={ramp(u, 0.02, 0.3)} />
         </div>
       )}
-      {sparkT && <div style={abs({ left: 540 - 150, top: 900 - 150, transform: `scale(${pop(t, 47.5, 0.4, 2.6)})` })}><Spark size={300} t={t} rot={(t - 47.5) * 120} breathe={0.04} /></div>}
+      {sparkT && <div style={abs({ left: 540 - 150, top: 900 - 150, transform: `scale(${pop(t, 47.5, 0.4, 2.6)})` })}><Spark size={300} t={t} rot={(t - 47.5) * 120} breathe={0.04} glow={20} /></div>}
     </div>
   );
 };
@@ -282,17 +292,19 @@ export const EndCard: React.FC<{ t: number }> = ({ t }) => {
   const size = lerp(300, 230, up) * (1 + 0.06 * Math.exp(-Math.max(0, t - 48) / 0.2));
   const hp = pop(t, 49.5, 0.45, 2.2);
   return (
-    <div style={{ ...full, background: "#FFFFFF" }}>
+    <div style={{ ...full }}>
+      <Stage t={t} look={LOOK.night} floor={1560} beams={4} />
+      <NeonRing t={t} look={LOOK.night} x={540} y={sy} r={size * 0.75} draw={eOut(ramp(t, 48.0, 48.6))} w={6} />
       {[48.0, 48.12].map((a, i) => { const p = eOut(ramp(t, a, a + 1.2)); return p > 0 && p < 1 ? <div key={i} style={abs({ left: 540 - 1300 * p, top: 900 - 1300 * p, width: 2600 * p, height: 2600 * p, borderRadius: "50%", border: `${9 - i * 4}px solid ${P.clay}`, opacity: 1 - p })} /> : null; })}
-      <div style={abs({ left: 540 - size / 2, top: sy - size / 2 })}><Spark size={size} t={t} rot={(t - 47.5) * 30} breathe={0.03} /></div>
+      <div style={abs({ left: 540 - size / 2, top: sy - size / 2 })}><Spark size={size} t={t} rot={(t - 47.5) * 30} breathe={0.03} glow={18} /></div>
       <div style={abs({ left: 0, width: 1080, top: 880, textAlign: "center" })}>
-        <Words words={["So…", "am", "I"]} t={t} at={49.0} step={0.12} rise={50} style={{ fontFamily: "ISerif", fontStyle: "italic", fontSize: 150, color: "#141413", letterSpacing: -2 }} />
-        <Words words={["hired?"]} t={t} at={49.36} step={0.1} rise={50} style={{ fontFamily: "ISerif", fontStyle: "italic", fontSize: 150, color: P.clay, letterSpacing: -2 }} />
+        <Words words={["So…", "am", "I"]} t={t} at={49.0} step={0.12} rise={50} style={{ fontFamily: "ISerif", fontStyle: "italic", fontSize: 150, color: "#F7F2EA", textShadow: "0 0 30px rgba(255,255,255,.35)", letterSpacing: -2 }} />
+        <Words words={["hired?"]} t={t} at={49.36} step={0.1} rise={50} style={{ fontFamily: "ISerif", fontStyle: "italic", fontSize: 150, color: "#FF8A63", textShadow: "0 0 36px rgba(255,122,77,.9)", letterSpacing: -2 }} />
       </div>
       <div style={abs({ left: 0, width: 1080, top: 1130, display: "flex", justifyContent: "center" })}>
-        <div style={{ padding: "22px 46px", borderRadius: 999, background: "#141413", ...inter(46, 600, "#F0EEE6"), transform: `scale(${hp})` }}>@anshul_rathaur47</div>
+        <div style={{ padding: "22px 46px", borderRadius: 999, background: "rgba(255,255,255,.08)", border: "2.5px solid #FF8A63", boxShadow: "0 0 40px rgba(255,122,77,.6), inset 0 0 20px rgba(255,122,77,.3)", ...inter(46, 600, "#FFFFFF"), transform: `scale(${hp})` }}>@anshul_rathaur47</div>
       </div>
-      <div style={abs({ left: 0, width: 1080, top: 1480, textAlign: "center", ...inter(26, 400, "#8A877D"), opacity: eOut(ramp(t, 48.8, 49.2)) })}>Spec ad · Not affiliated with Anthropic</div>
+      <div style={abs({ left: 0, width: 1080, top: 1480, textAlign: "center", ...inter(26, 400, "#A8A398"), opacity: eOut(ramp(t, 48.8, 49.2)) })}>Spec ad · Not affiliated with Anthropic</div>
       <div style={{ ...full, background: "#000", opacity: eIO(ramp(t, 50.4, 51.0)) }} />
     </div>
   );
