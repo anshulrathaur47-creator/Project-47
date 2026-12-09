@@ -60,3 +60,29 @@ soft drop at 8 s), mix `tools/mix2.py`. Export `exports/2026-12-09_claude-spec-a
 | 8-12 | Cream: spark lands, "Every big idea starts with a *conversation.*" |
 | 12-16 | Brand: spark + "Claude" + "Just ask." with a warm light leak |
 | 16-21 | "Claude, will you hire me *as your video editor?*" + @anshul_rathaur47 + spec-ad note, fade out |
+
+## v3 — hype montage like the reference (user feedback: "Bahut tagda hona chahiye like refrence")
+Reference-style motion-graphics montage, almost no reading, full-frame 9:16, every move on the 120 bpm score
+(`out/music.wav` from `tools/music.py`). Composition `Hype` (`src/Hype.tsx` routes `src/hypeA.tsx` 0-22 s and
+`src/hypeB.tsx` 22-51 s; scenes take global time `t`). Mix `tools/mix3.py` (CC0 SFX on every hit).
+Export `exports/2026-12-09_claude-spec-ad_v3.mp4` (2K, -14 LUFS).
+
+| Time | Scene |
+|---|---|
+| 0-4 | Hook: "Claude, will you hire me *as your video editor?*" on bokeh, squashes into a glowing line |
+| 4-8 | Light streak -> glowing "Ask Claude anything" pill, sparkles, zoom-through + flash |
+| 8-12 | White: spark lands, rays pull into a gradient ring, dots burst, bubbles pop, gradient flood |
+| 12-14 | Rainbow icon grid pops from the centre, zoom into the dark spark tile |
+| 14-17.5 | Dark 3D cloud of glass UI pieces around the spark, "Thinking ●●●", collapse to a twinkle |
+| 17.5-20 | Phone: "What shall we make?", types "Make my reel unforgettable", zoom, send + flash |
+| 20-22 | 4 colour cards, hard cut every beat |
+| 22-26 | "Create" button -> clock -> checklist ticks -> pull out to a collage row, pan |
+| 26-32 | Amber: pill -> dot column -> glass panel -> round watch card -> row of phones, whip-pan |
+| 32-36 | White: input pill, cursor taps the mic, waveform, "Hey Anshul", aurora image |
+| 36-40 | Phones on white, hard cuts (pink, aurora, chat list, "Live" close-up), "Hey Anshul, *what shall we make?*" |
+| 40-44 | "Edit my reel on the beat" -> Editing… -> "Your reel is ready" -> zoom into play + flash |
+| 44-48 | Clay chat icon, then one glossy app icon per beat, spark |
+| 48-51 | Spark + "So… am I *hired?*", @anshul_rathaur47 pill, "Spec ad · Not affiliated with Anthropic", fade |
+
+Gotcha: a transformed `full` layer clips its children to 1080x1920 *before* the transform, so moving rows/collages need
+`overflow: "visible"`.
