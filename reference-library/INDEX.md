@@ -5,6 +5,8 @@ Newest first. Working copies used in a reel also live in `assets/`, `references/
 
 | Date | File | Type | Size |
 |---|---|---|---|
+| 2026-12-09 | [Day4_Ai_Editing_Short_Script.txt](2026-12-09/Day4_Ai_Editing_Short_Script.txt) | text | 0.0 MB |
+| 2026-12-09 | [day4_ai_editing_short_1.wav](2026-12-09/day4_ai_editing_short_1.wav) | audio | 2.3 MB |
 | 2026-12-07 | [Day3_Ai_Editing_Short_Script.txt](2026-12-07/Day3_Ai_Editing_Short_Script.txt) | text | 0.0 MB |
 | 2026-12-07 | [VID-20261207-WA0036.mp4](2026-12-07/VID-20261207-WA0036.mp4) | video | 0.0 MB |
 | 2026-12-07 | [VID-20261207-WA0037.mp4](2026-12-07/VID-20261207-WA0037.mp4) | video | 1.3 MB |

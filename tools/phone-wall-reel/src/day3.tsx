@@ -7,12 +7,12 @@ type SceneProps = { lt: number; d: number; handle: string };
 type Sfx = "click" | "pop" | "ding" | "typing" | "whoosh" | "boom" | "sparkle" | "shutter" | "punch" | "glitch" | "riser";
 type Cue = { at: number; sfx: Sfx; vol?: number; dur?: number };
 
-const Abs: React.FC<{ x: number; y: number; w?: number; style?: React.CSSProperties; children?: React.ReactNode }> = ({ x, y, w, style, children }) => (
+export const Abs: React.FC<{ x: number; y: number; w?: number; style?: React.CSSProperties; children?: React.ReactNode }> = ({ x, y, w, style, children }) => (
   <div style={{ position: "absolute", left: x, top: y, width: w, ...style }}>{children}</div>
 );
-const center = (w: number) => 540 - w / 2;
-const shake = (lt: number, at: number, amp = 14, d = 0.35) => { const x = (lt - at) / d; if (x < 0 || x > 1) return "none"; const a = amp * (1 - x); return `translate(${Math.sin(x * 48) * a}px, ${Math.cos(x * 37) * a * 0.6}px)`; };
-const Tap: React.FC<{ lt: number; at: number; x: number; y: number }> = ({ lt, at, x, y }) => {
+export const center = (w: number) => 540 - w / 2;
+export const shake = (lt: number, at: number, amp = 14, d = 0.35) => { const x = (lt - at) / d; if (x < 0 || x > 1) return "none"; const a = amp * (1 - x); return `translate(${Math.sin(x * 48) * a}px, ${Math.cos(x * 37) * a * 0.6}px)`; };
+export const Tap: React.FC<{ lt: number; at: number; x: number; y: number }> = ({ lt, at, x, y }) => {
   const k = k01(lt, at, 0.45);
   if (lt < at - 0.25 || k >= 1) return null;
   const pre = clamp((lt - (at - 0.25)) / 0.25);
@@ -25,17 +25,17 @@ const Tap: React.FC<{ lt: number; at: number; x: number; y: number }> = ({ lt, a
 };
 
 // small "DAY 3 / 100" badge kept in the top-left corner of every scene
-const DayBadge: React.FC = () => (
+export const DayBadge: React.FC<{ day?: number }> = ({ day = 3 }) => (
   <div style={{ position: "absolute", left: 44, top: 70, display: "flex", alignItems: "baseline", gap: 8, padding: "10px 22px", borderRadius: 16, background: "rgba(20,16,31,0.8)", border: `2px solid ${C.yellow}` }}>
-    <span style={{ fontFamily: DISPLAY, fontSize: 40, color: C.yellow, letterSpacing: 2 }}>DAY 3</span>
+    <span style={{ fontFamily: DISPLAY, fontSize: 40, color: C.yellow, letterSpacing: 2 }}>DAY {day}</span>
     <span style={{ fontFamily: HEAVY, fontWeight: 700, fontSize: 24, color: C.sub }}>/ 100</span>
   </div>
 );
 
 // tool header: big number + name + tag line
-const Header: React.FC<{ lt: number; n: number; name: string; tag: string; color: string }> = ({ lt, n, name, tag, color }) => (
+export const Header: React.FC<{ lt: number; n: number | string; name: string; tag: string; color: string; day?: number }> = ({ lt, n, name, tag, color, day = 3 }) => (
   <>
-    <DayBadge />
+    <DayBadge day={day} />
     <Abs x={0} y={170} w={1080} style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: 26 }}>
       <div style={{ ...pop(lt, 0.05, 0.4, 0.2), width: 132, height: 132, borderRadius: 40, background: `linear-gradient(150deg, ${color}, ${C.pink})`, display: "flex", alignItems: "center", justifyContent: "center",
         boxShadow: `0 0 50px ${color}99`, fontFamily: DISPLAY, fontSize: 104, color: "#fff" }}>{n}</div>
