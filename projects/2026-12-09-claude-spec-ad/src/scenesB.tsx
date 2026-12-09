@@ -249,7 +249,7 @@ export const Voice: React.FC<{ t: number }> = ({ t }) => {
           <Spark size={150} color="#FFF4EC" rot={t * 25} breathe={speak ? 0.08 : 0.03} t={t} />
         </div>
       </div>
-      <div style={{ ...full, opacity: 1 - zoom }}>
+      <div style={{ ...full, opacity: 1 - eIn(ramp(t, 3.45, 3.7)) }}>
         <div style={abs({ left: 90, width: 900, top: 1060, textAlign: "center" })}>
           <div style={{ ...inter(26, 600, "#77756D"), letterSpacing: 3, marginBottom: 12, opacity: eOut(ramp(t, 0.2, 0.4)) }}>{speak ? "CLAUDE" : "YOU"}</div>
           {!speak ? (
