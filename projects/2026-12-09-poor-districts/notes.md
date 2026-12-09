@@ -60,3 +60,10 @@ Sources:
 - https://factly.in/data-huge-variation-in-multidimensionally-poor-population-across-indias-districts-from-0-in-ernakulam-to-55-in-bahraich
 
 The timing is Whisper-estimated and fine-tuned with silencedetect.
+
+## v1 delivered
+`exports/2026-12-09_poor-districts_v1.mp4`
+- 1440x2560, 30 fps, 86.0 s
+- 89 MB (crf 19, maxrate 8M)
+- -14.0 LUFS, peak -0.8 dBFS
+- 168 SFX cues over the masti 120 bpm bed
