@@ -9,26 +9,26 @@ export const S = [0, 5.87, 11.91, 19.81, 28.17];
 export const END = 34.6;
 
 // ------------------------------------------------------------------ maths
-const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
-const k01 = (t: number, a: number, d: number) => clamp((t - a) / d);
-const eOut = (x: number) => 1 - Math.pow(1 - clamp(x), 3);
-const eio = (x: number) => { x = clamp(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
-const back = (x: number, s = 1.7) => { x = clamp(x) - 1; return 1 + (s + 1) * x ** 3 + s * x ** 2; };
-const pop = (lt: number, at: number, d = 0.45, from = 0.4): React.CSSProperties => { const k = k01(lt, at, d); return { opacity: clamp(k * 3), transform: `scale(${from + (1 - from) * back(k)})` }; };
-const rise = (lt: number, at: number, d = 0.6, dy = 50): React.CSSProperties => { const k = eOut(k01(lt, at, d)); return { opacity: k, transform: `translateY(${(1 - k) * dy}px)` }; };
-const rnd = (i: number) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+export const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+export const k01 = (t: number, a: number, d: number) => clamp((t - a) / d);
+export const eOut = (x: number) => 1 - Math.pow(1 - clamp(x), 3);
+export const eio = (x: number) => { x = clamp(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+export const back = (x: number, s = 1.7) => { x = clamp(x) - 1; return 1 + (s + 1) * x ** 3 + s * x ** 2; };
+export const pop = (lt: number, at: number, d = 0.45, from = 0.4): React.CSSProperties => { const k = k01(lt, at, d); return { opacity: clamp(k * 3), transform: `scale(${from + (1 - from) * back(k)})` }; };
+export const rise = (lt: number, at: number, d = 0.6, dy = 50): React.CSSProperties => { const k = eOut(k01(lt, at, d)); return { opacity: k, transform: `translateY(${(1 - k) * dy}px)` }; };
+export const rnd = (i: number) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 
 // ------------------------------------------------------------------ look
-const GOLD = "#f3cf74", GOLD2 = "#c9952f", CREAM = "#fbf1dc", RED = "#a3101c", DEEP = "#5e060c";
-const SCRIPT = "XGreatVibes", SERIF = "XCinzel", ITALIC = "XPlayfair";
-const goldText: React.CSSProperties = { background: `linear-gradient(175deg, #fff6d0 0%, ${GOLD} 35%, ${GOLD2} 62%, #fff0b8 80%, #b07d1c 100%)`, WebkitBackgroundClip: "text", color: "transparent" };
+export const GOLD = "#f3cf74", GOLD2 = "#c9952f", CREAM = "#fbf1dc", RED = "#a3101c", DEEP = "#5e060c";
+export const SCRIPT = "XGreatVibes", SERIF = "XCinzel", ITALIC = "XPlayfair";
+export const goldText: React.CSSProperties = { background: `linear-gradient(175deg, #fff6d0 0%, ${GOLD} 35%, ${GOLD2} 62%, #fff0b8 80%, #b07d1c 100%)`, WebkitBackgroundClip: "text", color: "transparent" };
 const css = `
 @font-face { font-family: 'XGreatVibes'; src: url('${staticFile("fonts/GreatVibes-Regular.ttf")}'); }
 @font-face { font-family: 'XCinzel'; font-weight: 400 900; src: url('${staticFile("fonts/Cinzel-VF.ttf")}'); }
 @font-face { font-family: 'XPlayfair'; font-style: italic; font-weight: 400 900; src: url('${staticFile("fonts/PlayfairDisplay-Italic-VF.ttf")}'); }
 `;
 let fontsReady: Promise<unknown> | null = null;
-const Fonts: React.FC = () => {
+export const Fonts: React.FC = () => {
   const [h] = React.useState(() => delayRender("fonts"));
   React.useEffect(() => {
     if (!fontsReady) fontsReady = Promise.all([document.fonts.load("80px XGreatVibes"), document.fonts.load("700 80px XCinzel"), document.fonts.load("italic 500 80px XPlayfair")]);
@@ -37,12 +37,12 @@ const Fonts: React.FC = () => {
   return <style>{css}</style>;
 };
 
-const Abs: React.FC<{ x?: number; y: number; w?: number; style?: React.CSSProperties; children?: React.ReactNode }> = ({ x = 0, y, w = 1080, style, children }) => (
+export const Abs: React.FC<{ x?: number; y: number; w?: number; style?: React.CSSProperties; children?: React.ReactNode }> = ({ x = 0, y, w = 1080, style, children }) => (
   <div style={{ position: "absolute", left: x, top: y, width: w, ...style }}>{children}</div>
 );
 
 // ------------------------------------------------------------------ particles
-const Snow: React.FC<{ t: number; n?: number; up?: number; seed?: number; big?: boolean }> = ({ t, n = 90, up = 0, seed = 0, big = false }) => (
+export const Snow: React.FC<{ t: number; n?: number; up?: number; seed?: number; big?: boolean }> = ({ t, n = 90, up = 0, seed = 0, big = false }) => (
   <AbsoluteFill style={{ pointerEvents: "none" }}>
     {Array.from({ length: n }, (_, i) => {
       const r = rnd(i + seed), r2 = rnd(i * 3.1 + seed), r3 = rnd(i * 7.7 + seed);
@@ -56,7 +56,7 @@ const Snow: React.FC<{ t: number; n?: number; up?: number; seed?: number; big?: 
     })}
   </AbsoluteFill>
 );
-const Sparkles: React.FC<{ t: number; n?: number; seed?: number; area?: [number, number, number, number] }> = ({ t, n = 40, seed = 5, area = [0, 0, 1080, 1920] }) => (
+export const Sparkles: React.FC<{ t: number; n?: number; seed?: number; area?: [number, number, number, number] }> = ({ t, n = 40, seed = 5, area = [0, 0, 1080, 1920] }) => (
   <AbsoluteFill style={{ pointerEvents: "none" }}>
     {Array.from({ length: n }, (_, i) => {
       const x = area[0] + rnd(i + seed) * area[2], y = area[1] + rnd(i * 2.3 + seed) * area[3] - ((t * 18 * (0.5 + rnd(i * 5 + seed))) % 120);
@@ -71,7 +71,7 @@ const Sparkles: React.FC<{ t: number; n?: number; seed?: number; area?: [number,
     })}
   </AbsoluteFill>
 );
-const Bokeh: React.FC<{ t: number; n?: number; seed?: number; colors?: string[]; y0?: number; h?: number; blur?: number }> = ({ t, n = 18, seed = 1, colors = [GOLD, "#ff9a5a", "#ffd9a0"], y0 = 0, h = 1920, blur = 14 }) => (
+export const Bokeh: React.FC<{ t: number; n?: number; seed?: number; colors?: string[]; y0?: number; h?: number; blur?: number }> = ({ t, n = 18, seed = 1, colors = [GOLD, "#ff9a5a", "#ffd9a0"], y0 = 0, h = 1920, blur = 14 }) => (
   <AbsoluteFill style={{ pointerEvents: "none" }}>
     {Array.from({ length: n }, (_, i) => {
       const s = 40 + rnd(i + seed) * 120, x = rnd(i * 4.1 + seed) * 1080 + Math.sin(t * 0.3 + i) * 20, y = y0 + rnd(i * 6.3 + seed) * h + Math.cos(t * 0.25 + i) * 14;
@@ -82,7 +82,7 @@ const Bokeh: React.FC<{ t: number; n?: number; seed?: number; colors?: string[];
 );
 
 // ------------------------------------------------------------------ room with frosted window, wooden table, candles
-const Candle: React.FC<{ t: number; x: number; y: number; h: number; blur?: number; seed?: number }> = ({ t, x, y, h, blur = 0, seed = 0 }) => {
+export const Candle: React.FC<{ t: number; x: number; y: number; h: number; blur?: number; seed?: number }> = ({ t, x, y, h, blur = 0, seed = 0 }) => {
   const fl = 0.9 + 0.1 * Math.sin(t * 13 + seed) * Math.sin(t * 7.3 + seed * 2), sway = Math.sin(t * 5 + seed) * 3;
   return (
     <div style={{ position: "absolute", left: x, top: y, filter: blur ? `blur(${blur}px)` : undefined }}>
@@ -94,7 +94,7 @@ const Candle: React.FC<{ t: number; x: number; y: number; h: number; blur?: numb
     </div>
   );
 };
-const Room: React.FC<{ t: number }> = ({ t }) => (
+export const Room: React.FC<{ t: number }> = ({ t }) => (
   <AbsoluteFill style={{ background: "radial-gradient(ellipse 90% 60% at 50% 35%, #3b1a10 0%, #1d0c07 60%, #120604 100%)" }}>
     {/* frosted window with snow outside */}
     <div style={{ position: "absolute", left: 150, top: 140, width: 780, height: 760, borderRadius: 14, overflow: "hidden", border: "26px solid #2c170c", boxShadow: "0 0 80px rgba(0,0,0,0.6)", filter: "blur(2.5px)" }}>
@@ -116,14 +116,14 @@ const Room: React.FC<{ t: number }> = ({ t }) => (
 );
 
 // ------------------------------------------------------------------ the envelope
-const Seal: React.FC<{ size: number; clip?: string }> = ({ size, clip }) => (
+export const Seal: React.FC<{ size: number; clip?: string }> = ({ size, clip }) => (
   <div style={{ position: "absolute", inset: 0, clipPath: clip }}>
     <div style={{ position: "absolute", inset: -6, borderRadius: "48% 52% 50% 50% / 52% 48% 52% 48%", background: "radial-gradient(circle at 38% 32%, #fff0b0 0%, #e8bd5c 30%, #a8761c 70%, #6b470c 100%)", boxShadow: "0 8px 18px rgba(0,0,0,0.55)" }} />
     <div style={{ position: "absolute", inset: size * 0.11, borderRadius: "50%", border: "4px solid rgba(107,71,12,0.55)", boxShadow: "inset 0 2px 4px rgba(255,240,180,0.6), 0 1px 2px rgba(255,240,180,0.5)" }} />
     <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: SCRIPT, fontSize: size * 0.42, color: "#6b470c", textShadow: "0 2px 0 rgba(255,236,170,0.7), 0 -1px 0 rgba(60,35,0,0.5)" }}>P&amp;B</div>
   </div>
 );
-const Envelope: React.FC<{ w: number; t: number; crack: number; open: number; light: number; card: number }> = ({ w, t, crack, open, light, card }) => {
+export const Envelope: React.FC<{ w: number; t: number; crack: number; open: number; light: number; card: number }> = ({ w, t, crack, open, light, card }) => {
   const h = w * 0.66, ss = w * 0.22, tipY = h * 0.6;
   const flapBehind = open > 0.5;
   const flap = (
@@ -178,7 +178,7 @@ const Envelope: React.FC<{ w: number; t: number; crack: number; open: number; li
     </div>
   );
 };
-const GodRays: React.FC<{ t: number; x: number; y: number; k: number; size?: number }> = ({ t, x, y, k, size = 2400 }) => (
+export const GodRays: React.FC<{ t: number; x: number; y: number; k: number; size?: number }> = ({ t, x, y, k, size = 2400 }) => (
   <div style={{ position: "absolute", left: x - size / 2, top: y - size / 2, width: size, height: size, opacity: k, mixBlendMode: "screen", pointerEvents: "none",
     background: `repeating-conic-gradient(from ${t * 8}deg, rgba(255,226,150,0.32) 0deg 4deg, transparent 4deg 13deg)`,
     maskImage: "radial-gradient(circle, black 0%, rgba(0,0,0,0.6) 18%, transparent 50%)", WebkitMaskImage: "radial-gradient(circle, black 0%, rgba(0,0,0,0.6) 18%, transparent 50%)" }} />
@@ -233,7 +233,7 @@ const Scene2: React.FC<{ lt: number }> = ({ lt }) => {
 };
 
 // ------------------------------------------------------------------ scene 3: snowy wonderland, reindeer dancing, the title
-const Reindeer: React.FC<{ t: number; phase: number; s: number; flip?: boolean; glow: number }> = ({ t, phase, s, flip, glow }) => {
+export const Reindeer: React.FC<{ t: number; phase: number; s: number; flip?: boolean; glow: number }> = ({ t, phase, s, flip, glow }) => {
   const ph = t * 7 + phase;
   const leg = (hx: number, hy: number, a1: number, a2: number, key: string) => {
     const L1 = 46, L2 = 44, r1 = (a1 * Math.PI) / 180, r2 = ((a1 + a2) * Math.PI) / 180;
@@ -265,7 +265,7 @@ const Reindeer: React.FC<{ t: number; phase: number; s: number; flip?: boolean; 
     </svg>
   );
 };
-const PineTree: React.FC<{ x: number; y: number; s: number; t: number; seed: number }> = ({ x, y, s, t, seed }) => (
+export const PineTree: React.FC<{ x: number; y: number; s: number; t: number; seed: number }> = ({ x, y, s, t, seed }) => (
   <div style={{ position: "absolute", left: x, top: y, width: 160 * s, height: 260 * s }}>
     {[0, 1, 2].map((i) => <div key={i} style={{ position: "absolute", left: (30 - i * 18) * s, top: (i * 62) * s, width: (100 + i * 36) * s, height: 110 * s, clipPath: "polygon(50% 0, 100% 100%, 0 100%)", background: "linear-gradient(180deg, #1f6b45, #0d3a26)" }} />)}
     <div style={{ position: "absolute", left: 70 * s, top: 225 * s, width: 20 * s, height: 30 * s, background: "#3a210f" }} />
@@ -279,7 +279,7 @@ const PineTree: React.FC<{ x: number; y: number; s: number; t: number; seed: num
     <div style={{ position: "absolute", left: 66 * s, top: -18 * s, fontSize: 30 * s, color: GOLD, textShadow: `0 0 16px ${GOLD}` }}>★</div>
   </div>
 );
-const Garland: React.FC<{ t: number }> = ({ t }) => (
+export const Garland: React.FC<{ t: number }> = ({ t }) => (
   <svg width={1080} height={220} style={{ position: "absolute", left: 0, top: 0 }}>
     <path d="M -20 30 Q 270 170 540 60 Q 810 170 1100 30" stroke="#1d4d33" strokeWidth={14} fill="none" />
     {Array.from({ length: 24 }, (_, i) => {
@@ -346,7 +346,7 @@ const Scene3: React.FC<{ lt: number }> = ({ lt }) => {
 };
 
 // ------------------------------------------------------------------ scene 4: the banquet hall, Santa waves, save the date
-const Lantern: React.FC<{ t: number; x: number; y: number; s: number }> = ({ t, x, y, s }) => {
+export const Lantern: React.FC<{ t: number; x: number; y: number; s: number }> = ({ t, x, y, s }) => {
   const fl = 0.85 + 0.15 * Math.sin(t * 11) * Math.sin(t * 5.3);
   return (
     <div style={{ position: "absolute", left: x, top: y, width: 150 * s, height: 300 * s }}>
@@ -361,7 +361,7 @@ const Lantern: React.FC<{ t: number; x: number; y: number; s: number }> = ({ t, 
     </div>
   );
 };
-const Bow: React.FC<{ s?: number }> = ({ s = 1 }) => (
+export const Bow: React.FC<{ s?: number }> = ({ s = 1 }) => (
   <div style={{ position: "relative", width: 240 * s, height: 110 * s }}>
     {[-1, 1].map((sd) => <div key={sd} style={{ position: "absolute", left: (120 + sd * 58 - 60) * s, top: 10 * s, width: 120 * s, height: 70 * s, borderRadius: "50%", background: `radial-gradient(ellipse at ${sd < 0 ? 70 : 30}% 50%, #e2283c, ${RED} 55%, #5a050b)`, transform: `rotate(${sd * 14}deg)`, boxShadow: "0 6px 12px rgba(0,0,0,0.35)" }} />)}
     {[-1, 1].map((sd) => <div key={`t${sd}`} style={{ position: "absolute", left: (120 + sd * 30 - 14) * s, top: 50 * s, width: 28 * s, height: 70 * s, background: `linear-gradient(180deg, ${RED}, #5a050b)`, transform: `rotate(${sd * 22}deg)`, transformOrigin: "50% 0" }} />)}

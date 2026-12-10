@@ -21,3 +21,23 @@
 **Render:** `npx remotion render src/index.ts Invite out/raw.mp4 --browser-executable=<chromium>` then ffmpeg loudnorm → `exports/2026-12-10_christmas-invite_v1.mp4`.
 
 No @anshul_rathaur47 handle on this one: it is a private invite for the client.
+
+## v2 (2026-12-10) — "next level" transitions + motion graphics
+User feedback on v1: "Something more interesting… transition motion graphics tagde… professional effects… itna basic nhi lgna chahiye".
+Code: `src/InviteV2.tsx` (Composition `InviteV2`, reuses helpers exported from `Invite.tsx`). Same story + beat grid as v1.
+
+Transitions
+- 1→2 camera dives into the wax seal (blur + gold flash), S2 starts zoomed in on the seal and pulls back (match cut).
+- 2→3 push into the card light with a hyperspace warp of gold streaks, white burst; cinematic letterbox bars retract.
+- 3→4 a red glass bauble swings in on its string; the hall lives inside it and the camera dives through (circle iris).
+- 4→5 3D cube rotate with a light-leak streak.
+- End: venue collapses, poster reveals with an iris + 3D tilt settle + flare + confetti, fireworks.
+
+Motion graphics / effects
+- Per-letter kinetic type (3D flip, blur-rise, drop, bounce), gold shimmer sweep on script titles.
+- "Christmas" and "See you there!" draw on as SVG strokes then fill gold.
+- Rolling "25", clock hands spin to 7:00, ornate card frame draws on, fairy lights chase round the hall photo.
+- Santa's sleigh + reindeer fly past the moon with a gold sparkle trail; BASH slams with shockwave + shake.
+- Map card: route draws on, pin drops with ripples; lift counter 1→7 for "7th Floor".
+- Anamorphic lens flares, shockwave rings, wax shards, camera shake, rack focus, vignette, film grain.
+Export: `exports/2026-12-10_christmas-invite_v2.mp4`.
