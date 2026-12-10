@@ -70,3 +70,16 @@ boots arrive (4.4–5.6) · gloved hands pick it up (5.6–6.7) · flap opens, g
 above Santa's open hand, lights up on the beat (8.6–11.6) · zoom-through to globe close-up with sleigh orbit (11.6–14.9) · whip to
 low angle, Santa looks up (14.9–17.4) · SAVE THE DATE arc + 25 DECEMBER, Santa waves (17.4–26.5) · globe fades into snow, Merry Christmas.
 Export: `exports/2026-12-10_christmas-santa-envelope_v1.mp4`.
+
+## v4 realistic (Santa & Magic Envelope v2) — 2026-12-10
+
+User feedback on v1: "Santa ko aur realistic bana do, cartoon jaisa lag raha hai". User chose Figma AI images (credits approved).
+
+- 6 Figma AI stills (gpt-image, 864x1536) in `assets/images/ai/2026-12-10-santa/`: 01-walk, 02-envelope-snow, 03-boots, 04-hands-open, 05-globe-hands, 06-wave.
+- `v4/prep_ai.py` resizes them to `public/v4/ai/*.jpg` (1080x1920) and makes 2.5D layers with rembg + inpaint:
+  walk_santa.png / walk_plate.jpg, wave_hand.png / wave_plate.jpg, env_letter.png / env_plate.jpg (manual polygon mask).
+- `src/InviteV4.tsx` rebuilt: tracking walk with step bob, handheld boots shot, rack-focus envelope, letter lifts out of snow,
+  hands open with god rays, code-made 3D globe forms in Santa's palm, close-up globe with sleigh, look-up shot,
+  Santa waves (hand layer rotates at the wrist) under SAVE THE DATE / 25 DECEMBER, MERRY CHRISTMAS end card.
+- Same timeline and music (user's Jingle Bells track, looped from 4.39 s) as cartoon v1.
+- Export: `exports/2026-12-10_christmas-santa-envelope_v2.mp4`.
