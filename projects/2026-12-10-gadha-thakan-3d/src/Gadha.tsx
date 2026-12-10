@@ -242,7 +242,7 @@ function sethAt(t: number, d: DA): HA {
   }
   if (t < T.dhoop) { lifting(p, t, seg(t, 16.9, 17.2) * (1 - seg(t, 18.9, 19.1))); p.smile = 0.5; return hBase(SETH, [-2.6, 0, 5.15], PI, p); }
   if (t < T.subah) {
-    p.walk = 1; const o = onPath(d.pos[0] + 2.1); p.smile = 0.2;
+    p.walk = 1; const o = onPath(d.pos[0] + lerp(2.1, 4.2, seg(t, 21.6, 22.4))); p.smile = 0.2;
     if (t >= T.baarish && t < T.aaram) { p.armR = [-1.25, -0.15]; p.elbowR = -1.4; return { ...hBase(SETH, o.pos, o.yaw, p), umbrella: true }; }
     return hBase(SETH, o.pos, o.yaw, p);
   }
@@ -284,7 +284,7 @@ function villagersAt(t: number): HA[] {
 function papaAt(t: number): HA {
   const p = hRest(); p.phase = t * 5.0;
   if (t < T.moral) return { ...hBase(PAPA, [0, 0, 0], 0, p), show: false };
-  const carry = () => { p.armL = [-2.45, -0.35]; p.armR = [-2.45, 0.35]; p.elbowL = -1.95; p.elbowR = -1.95; p.spine = 0.3; p.eyes = 0.65; p.brow = 0.6; p.smile = -0.2; };
+  const carry = () => { p.walk = 1; const sw = Math.sin(p.phase) * 0.45 * 0.7; p.armL = [-2.6 + sw, -0.22]; p.armR = [-2.6 - sw, 0.22]; p.elbowL = -1.2; p.elbowR = -1.2; p.spine = 0.06; p.eyes = 0.65; p.brow = 0.6; p.smile = -0.2; };
   if (t < T.farz) { const a: V = [2.4, 0, 3.0], b: V = [5.75, 0, 4.75]; const k = clamp((t - T.moral) / 4.3); carry(); p.walk = 1; return hBase(PAPA, lerp3(a, b, k), yawTo(a, b), p); }
   if (t < T.bahaana) { const k = seg(t, T.farz, 109.6); p.armL = [lerp(-2.45, -0.3, k), -0.2]; p.armR = [lerp(-2.45, -0.3, k), 0.2]; p.elbowL = lerp(-1.95, -0.3, k); p.elbowR = lerp(-1.95, -0.3, k); p.spine = lerp(0.3, 0.1, k);
     p.headYaw = 0.5 * seg(t, 109.8, 110.4); p.eyes = 0.75; p.brow = 0.5; p.smile = 0.15 * seg(t, 110, 110.6); return hBase(PAPA, [5.75, 0, 4.75], 0.6, p); }
@@ -315,48 +315,48 @@ const SHOTS: Shot[] = [
   [0, (t, w) => C(lerp3([0.9, 0.95, -9.0], [0.7, 0.9, -8.5], seg(t, 0, 2.4)), add(dHead(w.d), [0, -0.3, 0]), 40)],
   [2.4, (t) => C(lerp3([3.6, 1.5, -3.8], [3.2, 1.3, -4.2], seg(t, 2.4, 5.4)), [0.2, 0.5, -6.6], 46)],
   [T.rew2, (t, w) => C([w.d.pos[0] + 3.0, 1.05, 4.7], [w.d.pos[0] + 0.35, 1.0, PATH_Z], 42)],
-  [9.84, (t, w) => { const h = dHead(w.d); return C(add(h, rotY([0.35, 0.18, 1.5 - 0.15 * seg(t, 9.84, 11.7)], w.d.yaw)), add(h, [0, 0.12, 0]), 38); }],
-  [T.truth, (t, w) => C([w.d.pos[0] + 1.0, 1.55, -0.35], [w.d.pos[0] + 1.0, 1.0, PATH_Z], 50)],
+  [9.84, (t, w) => { const h = dHead(w.d); return C(add(h, rotY([0.45, 0.2, 2.1 - 0.2 * seg(t, 9.84, 11.7)], w.d.yaw)), add(h, [0, 0.12, 0]), 40); }],
+  [T.truth, (t, w) => C([w.d.pos[0] + 1.0, 1.55, -0.35], [w.d.pos[0] + 0.45, 1.0, PATH_Z], 50)],
   [T.karobaar, (t) => C(lerp3([-4.1, 1.55, 3.85], [-4.2, 1.5, 4.15], seg(t, 14.6, 16.5)), [-4.55, 1.2, 5.6], 40)],
   [T.boriyan, (t) => C(lerp3([-1.8, 1.35, 0.6], [-2.0, 1.4, 0.9], seg(t, 16.5, 19.1)), [-2.65, 1.05, 4.3], 50)],
   [T.dhoop, (t, w) => C([w.d.pos[0] + 2.6, 0.5, PATH_Z + 0.75], [w.d.pos[0], 1.15, PATH_Z], 44)],
-  [T.baarish, (t, w) => C([w.d.pos[0] + 1.3, 1.65, -0.45], [w.d.pos[0] + 1.0, 1.0, PATH_Z], 50, 0.04)],
-  [T.aaram, (t, w) => { const h = dHead(w.d); return C(add(h, rotY([0.75, 0.1, 1.7], w.d.yaw)), add(h, [0, -0.2, 0]), 42); }],
+  [T.baarish, (t, w) => C([w.d.pos[0] + 1.3, 1.65, -0.45], [w.d.pos[0] + 0.45, 1.0, PATH_Z], 50, 0.04)],
+  [T.aaram, (t, w) => { const h = dHead(w.d); return C(add(h, rotY([-0.8, 0.15, 2.1], w.d.yaw)), add(h, [0, 0.12, 0]), 42); }],
   [T.subah, (t) => C(lerp3([-0.9, 1.5, 1.25], [-1.1, 1.45, 1.6], seg(t, 24.3, 27.1)), [-2.6, 1.1, 4.45], 46)],
-  [27.05, (t, w) => { const h = dHead(w.d); return C(add(h, rotY([0.25, 0.05, 1.3], w.d.yaw)), add(h, [0, -0.05, 0]), 38); }],
+  [27.05, (t, w) => { const h = dHead(w.d); return C(add(h, rotY([0.35, 0.1, 1.9], w.d.yaw)), add(h, [0, -0.02, 0]), 40); }],
   [T.nadi1, (t, w) => C([3.6, 1.15, w.d.pos[2] + 1.2], [0, 0.55, w.d.pos[2]], 46)],
-  [30.74, (t, w) => C([1.0, 0.22, w.d.pos[2] + 0.95], [0, 0.12, w.d.pos[2] + 0.05], 42)],
+  [30.74, (t, w) => C([1.0, 0.4, w.d.pos[2] - 2.6], [0, 0.5, w.d.pos[2] - 0.6], 44)],
   [31.9, (t) => C(lerp3([0.75, 0.85, -8.6], [0.7, 0.8, -8.4], seg(t, 31.9, 33.2)), [0, 0.45, SIT_Z], 42)],
-  [T.utha - 0.18, (t, w) => C(lerp3([0.55, 0.95, -8.0], [1.4, 1.75, -9.0], seg(t, 34.4, 35.6)), lerp3(add(dHead(w.d), [0, -0.2, 0]), [0, 0.2, SIT_Z], seg(t, 34.4, 35.6)), 40)],
+  [T.utha - 0.18, (t, w) => C(lerp3([0.85, 1.0, -8.7], [1.4, 1.75, -9.2], seg(t, 34.4, 35.6)), lerp3(add(dHead(w.d), [0, -0.2, 0]), [0, 0.2, SIT_Z], seg(t, 34.4, 35.6)), 40)],
   [T.manzil, (t, w) => C([1.9, 1.15, -12.3], [w.d.pos[0], 0.75, w.d.pos[2]], 44)],
   [T.agle, (t) => C(lerp3([3.4, 1.2, -5.1], [3.1, 1.1, -5.4], seg(t, 39.3, 42)), [0.2, 0.45, -6.0], 46)],
   [T.samajh, (t, w) => faceCam(headOf(w.seth), w.seth.yaw, 1.6 - 0.15 * seg(t, 42, 44.6), 0.2, 0.05, 36)],
   [T.socho, (t, w) => C([w.d.pos[0] + 2.4, 1.2, 1.55], [w.d.pos[0], 1.0, PATH_Z], 44)],
   [T.yaad, (t, w) => { const h = dHead(w.d); return C(add(h, rotY([0.3, 0.22, 1.45], dFace(w.d))), add(h, [0, 0.1, 0]), 38); }],
-  [T.bhaagna, (t, w) => { const h = dHead(w.d); return C(add(h, rotY([-0.3, 0.0, 1.2], dFace(w.d))), add(h, [0, -0.02, 0]), 38); }],
-  [T.chahta, (t, w) => { const h = dHead(w.d); return C(add(h, [0.45, 0.3, 0.95]), [1.4, 1.2, -10.2], 40); }],
+  [T.bhaagna, (t, w) => { const h = dHead(w.d); return C(add(h, rotY([-0.4, 0.05, 1.7], dFace(w.d))), add(h, [0, 0.02, 0]), 40); }],
+  [T.chahta, (t, w) => { const h = dHead(w.d); return C(add(h, [-0.35, 0.35, 1.6]), lerp3(h, [1.4, 1.1, -10.2], 0.45), 46); }],
   [T.rooi, (t) => C(lerp3([-0.6, 1.45, 1.6], [-0.85, 1.4, 1.9], seg(t, 57.2, 59.1)), [-2.65, 1.1, 4.45], 46)],
   [T.smirk, (t, w) => faceCam(headOf(w.seth), w.seth.yaw, 1.3, -0.4, 0.05, 34)],
   [T.khush, (t, w) => { const h = dHead(w.d); return C(add(h, rotY([0.45, 0.12, 1.7], w.d.yaw)), add(h, [0, -0.08, 0]), 40); }],
   [T.laga, (t) => C(lerp3([-1.4, 1.45, 2.15], [-1.6, 1.5, 2.5], seg(t, 63.9, 68.4)), [-2.95, 1.25, 4.6], 44)],
   [T.lekin, (t, w) => C([3.3, 1.2, w.d.pos[2] + 0.8], [0, 0.5, w.d.pos[2]], 46)],
-  [69.9, (t) => C(lerp3([1.3, 0.8, -5.5], [1.15, 0.72, -5.7], seg(t, 69.9, 72)), [0.1, 0.42, SIT_Z], 42)],
-  [T.dekhte, (t, w) => C(lerp3([0.6, 0.78, -7.95], [0.45, 0.7, -7.6], seg(t, 72, 74.9)), add(dHead(w.d), [0, -0.18, 0]), 40)],
+  [69.9, (t) => C(lerp3([2.9, 0.8, -5.9], [2.55, 0.75, -6.05], seg(t, 69.9, 72)), [0, 0.5, SIT_Z - 0.2], 40)],
+  [T.dekhte, (t) => C(lerp3([1.7, 0.95, -8.7], [1.4, 0.85, -8.25], seg(t, 72, 74.9)), [0, 0.45, SIT_Z - 0.5], 42)],
   [T.jis, (t) => C(lerp3([2.2, 4.4, -3.6], [1.6, 3.6, -4.2], seg(t, 75, 79)), [0, 0, -6.4], 46)],
   [T.kinaare, (t, w) => C([1.6, 0.55, -11.9], [w.d.pos[0], 0.65, w.d.pos[2]], 44)],
-  [T.ummeed, (t, w) => { const h = dHead(w.d); return C(add(h, rotY([0.3, -0.04, 1.35], dFace(w.d))), add(h, [0, 0.02, 0]), 36); }],
+  [T.ummeed, (t, w) => { const h = dHead(w.d); return C(add(h, rotY([0.4, 0.0, 1.9], dFace(w.d))), add(h, [0, 0.06, 0]), 38); }],
   [T.magar, (t, w) => { const h = headOf(w.seth); return C(add(h, rotY([0.3, -0.55, 1.05 - 0.15 * seg(t, 84, 86)], w.seth.yaw)), add(h, [0, 0.05, 0]), 36); }],
-  [T.tab, (t, w) => { const h = dHead(w.d); return C(add(h, rotY([-0.25, 0.05, 1.55 - 0.4 * seg(t, 86, 91.6)], dFace(w.d))), add(h, [0, 0.02, 0]), 38); }],
+  [T.tab, (t, w) => { const h = dHead(w.d); return C(add(h, rotY([-0.35, 0.08, 2.1 - 0.5 * seg(t, 86, 91.6)], dFace(w.d))), add(h, [0, 0.16, 0]), 40); }],
   [T.usDin, (t, w) => C([3.9, 0.95, w.d.pos[2] + 1.0], [0, 0.6, w.d.pos[2]], 46)],
-  [T.bojhKam, (t, w) => C([1.15, 1.8, w.d.pos[2] + 0.35], [0, 1.15, w.d.pos[2] + 0.05], 42)],
-  [T.aaram2, (t, w) => { const h = dHead(w.d); return C(add(h, rotY([0.25, 0.08, 1.35], w.d.yaw)), add(h, [0, 0.05, 0]), 38); }],
+  [T.bojhKam, (t, w) => C([w.d.pos[0] + 1.0, 0.55, w.d.pos[2] - 2.8], [w.d.pos[0], 0.85, w.d.pos[2]], 42)],
+  [T.aaram2, (t, w) => { const h = dHead(w.d); return C(add(h, rotY([0.35, 0.12, 1.9], w.d.yaw)), add(h, [0, 0.16, 0]), 40); }],
   [T.duniya, (t) => C(lerp3([-3.55, 1.55, 0.6], [-3.75, 1.5, 0.9], seg(t, 98.9, 102)), [-4.45, 1.25, 4.1], 46)],
   [T.kisiNe, (t, w) => C(lerp3([-3.7, 1.5, 0.9], [-0.4, 1.3, 1.9], seg(t, 102.1, 103.3)), lerp3([-4.4, 1.25, 4.1], add(dHead(w.d), [0, -0.1, 0]), seg(t, 102.1, 103.3)), 44)],
-  [T.moral, (t, w) => C([w.papa.pos[0] - 0.4, 1.35, w.papa.pos[2] + 3.1], [w.papa.pos[0], 1.15, w.papa.pos[2]], 44)],
+  [T.moral, (t, w) => C(add(w.papa.pos, [1.9, 1.3, 2.6]), add(w.papa.pos, [0, 1.25, 0]), 44)],
   [T.farz, (t, w) => { const h = headOf(w.beta); return C(add(h, rotY([-0.32, 0.2, -0.78], w.beta.yaw)), [5.9, 0.95, 4.8], 40); }],
-  [T.bahaana, (t) => C(lerp3([6.65, 1.05, 3.7], [6.65, 1.0, 3.95], seg(t, 111, 113)), [6.65, 0.92, 5.8], 44)],
+  [T.bahaana, (t) => C(lerp3([6.6, 1.25, 1.9], [6.6, 1.2, 2.2], seg(t, 111, 113)), [6.6, 0.8, 5.8], 40)],
   [T.aasaan, (t, w) => faceCam(headOf(w.papa), w.papa.yaw, 1.3 - 0.15 * seg(t, 113, 115.3), 0.2, 0.0, 36)],
-  [T.bhaari3, (t) => C(lerp3([0.6, 0.95, 5.4], [1.4, 2.5, 6.6], seg(t, 115.5, 121)), [lerp(-0.2, 1.6, seg(t, 115.3, 121)), 0.95, 1.4], 46)],
+  [T.bhaari3, (t) => { const x = -0.35 + 0.5 * (t - T.bhaari3); return C([x + 0.5, lerp(1.25, 2.6, seg(t, 115.5, 121)), lerp(5.6, 6.8, seg(t, 115.5, 121))], [x, 1.15, 1.4], 46); }],
 ];
 const camAt = (t: number, w: World): Cam => { let s = SHOTS[0]; for (const x of SHOTS) if (t >= x[0]) s = x; return s[1](t, w); };
 const CUTS = SHOTS.map((s) => s[0]).filter((x) => x > 0.1 && x !== T.rew2);
@@ -419,13 +419,12 @@ const Umbrella: React.FC<{ at: V; yaw: number }> = ({ at, yaw }) => {
   );
 };
 const PapaSack: React.FC<{ a: HA; t: number }> = ({ a, t }) => {
-  const off = t >= T.farz && t < T.bhaari3 ? null : rotY([0, 1.42, -0.3], a.yaw);
-  const on = off ? add(a.pos, off) : ([5.7, 0.28, 5.15] as V);
+  const carried = !(t >= T.farz && t < T.bhaari3);
+  const on = carried ? add(headOf(a), [0, 0.27 * a.cast.scale[1], 0]) : ([5.7, 0.28, 5.15] as V);
   return (
     <group position={on} rotation={[0, a.yaw, 0]}>
-      <mesh scale={[0.3, 0.26, 0.2]}><sphereGeometry args={[1, 18, 14]} /><meshStandardMaterial map={clothTex("#b8946a", 0.6)} color="#ffffff" roughness={1} /></mesh>
-      <mesh position={[0.18, 0.2, 0.05]} scale={[0.16, 0.13, 0.13]}><sphereGeometry args={[1, 14, 10]} /><meshStandardMaterial map={clothTex("#5a7a9a", 0.4)} color="#ffffff" roughness={1} /></mesh>
-      <mesh position={[-0.17, 0.18, 0.02]} scale={[0.15, 0.12, 0.13]}><sphereGeometry args={[1, 14, 10]} /><meshStandardMaterial map={clothTex("#9a4a3a", 0.4)} color="#ffffff" roughness={1} /></mesh>
+      <mesh scale={[0.34, 0.15, 0.24]}><sphereGeometry args={[1, 18, 14]} /><meshStandardMaterial map={clothTex("#b8946a", 0.6)} color="#ffffff" roughness={1} /></mesh>
+      <mesh position={[-0.3, 0.02, 0]} rotation={[0, 0, PI / 2]} scale={[0.06, 0.05, 0.06]}><coneGeometry args={[1, 1.4, 10]} /><meshStandardMaterial map={ropeTex(2)} color="#ffffff" roughness={1} /></mesh>
     </group>
   );
 };
@@ -569,7 +568,7 @@ const Signs: React.FC<{ t: number; w: World; cam: Cam }> = ({ t, w, cam }) => {
   if (t > 34.6 && t < 38.6) { const f = (t - 34.6) / 4; over(add(w.d.pos, [0.35 + 0.25 * Math.sin(t * 2), 1.6 + f * 0.8, 0]), "fe", 0.75 * Math.min(1, f * 6) * (1 - seg(t, 38.1, 38.6)), <Feather />, 0, 0, 25 * Math.sin(t * 2.2)); }
   over(add(headOf(w.seth), [0, 0.4, 0]), "ex", pop(t, T.chalaaki - 0.15, T.socho), <Excl />, 0, 0, 6 * Math.sin(t * 7));
   over(add(h, [0, 0.45, 0]), "q2", pop(t, T.kyaPadi - 0.2, T.bhaagna), <Q c="#ffe9a8" />, 0, -20, 8 * Math.sin(t * 5));
-  if (t > 53.4 && t < T.rooi) { const k = seg(t, 53.5, 54.3) * (1 - seg(t, 56.7, 57.1)); out.push(<div key="bub" style={{ position: "absolute", left: 120, top: 200, opacity: k }}><Bubble k={k} /></div>); }
+  if (t > 53.4 && t < T.rooi) { const k = seg(t, 53.5, 54.3) * (1 - seg(t, 56.7, 57.1)); over(add(h, [-0.1, 0.62, 0]), "bub", k, <Bubble k={k} />); }
   if (t > T.khush && t < T.laga) for (let k = 0; k < 5; k++) { const a = t * 1.6 + k * 1.26; over(add(h, [Math.cos(a) * 0.32, 0.1 + Math.sin(a * 1.3) * 0.18, Math.sin(a) * 0.32]), "sp" + k, pop(t, T.khush + 0.2 + k * 0.1, T.laga) * (0.6 + 0.4 * Math.sin(t * 9 + k)), <Sparkle s={1} />); }
   over(add(h, [0, 0.5, 0]), "h1", pop(t, 66.8, T.lekin) * (1 + 0.06 * Math.sin(t * 8)), <Heart crack={0} split={0} glow={1} />);
   if (t > 87.6 && t < T.usDin) over(add(h, [0, 0.5, 0]), "h2", pop(t, 87.6, T.usDin + 0.3), <Heart crack={seg(t, T.dayaluta + 0.3, 89.6)} split={seg(t, T.saza - 0.05, T.saza + 0.35)} glow={1 - seg(t, T.saza, 91.4)} />);
