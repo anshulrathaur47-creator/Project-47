@@ -83,3 +83,4 @@ User feedback on v1: "Santa ko aur realistic bana do, cartoon jaisa lag raha hai
   Santa waves (hand layer rotates at the wrist) under SAVE THE DATE / 25 DECEMBER, MERRY CHRISTMAS end card.
 - Same timeline and music (user's Jingle Bells track, looped from 4.39 s) as cartoon v1.
 - Export: `exports/2026-12-10_christmas-santa-envelope_v2.mp4`.
+- Text upgrade (user: "Text bahut hi normal lg rha"): `Gold3D` (extruded gold letters, rim light, moving glint), `Ribbon` (red velvet banner with gold borders and swallowtail ends, unfurls) for DECEMBER, `Star4` twinkle stars. SAVE THE DATE arc, 25 and Merry Christmas all use Gold3D.

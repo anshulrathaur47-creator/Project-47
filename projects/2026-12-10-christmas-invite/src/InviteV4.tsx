@@ -229,14 +229,66 @@ const SceneLookUp: React.FC<{ t: number }> = ({ t }) => {
   );
 };
 
-const Letter: React.FC<{ ch: string; t: number; at: number; style?: React.CSSProperties }> = ({ ch, t, at, style }) => {
+const Letter: React.FC<{ ch: string; t: number; at: number; style?: React.CSSProperties; children?: React.ReactNode }> = ({ ch, t, at, style, children }) => {
   const k = k01(t, at, 0.5), e = eOut(k);
-  return <span style={{ display: "inline-block", whiteSpace: "pre", opacity: clamp(k * 3), transform: `translateY(${30 * (1 - e)}px) scale(${1.4 - 0.4 * e})`, filter: k < 1 ? `blur(${8 * (1 - e)}px)` : undefined, ...style }}>{ch}</span>;
+  return <span style={{ display: "inline-block", whiteSpace: "pre", opacity: clamp(k * 3), transform: `translateY(${30 * (1 - e)}px) scale(${1.4 - 0.4 * e})`, filter: k < 1 ? `blur(${8 * (1 - e)}px)` : undefined, ...style }}>{children ?? ch}</span>;
 };
 const goldFill = (t: number): React.CSSProperties => ({
   background: `linear-gradient(100deg, #b07d1c 0%, ${GOLD2} 20%, ${GOLD} 38%, #fffbe6 48%, ${GOLD} 58%, ${GOLD2} 78%, #8a5d10 100%)`, backgroundSize: "300% 100%",
   backgroundPosition: `${100 - ((t * 45) % 200)}% 0`, WebkitBackgroundClip: "text", color: "transparent",
 });
+// ---- premium type: 3D extruded gold, glint sweep, rim light, twinkle stars, red ribbon ----
+const EXTR = ["#4a2a04", "#5c3606", "#6e4209", "#7f4f0c", "#8f5c10", "#9e6914", "#ad7618", "#ba831d"];
+const Gold3D: React.FC<{ text: string; t: number; size: number; font: string; weight?: number; ls?: number; depth?: number; glow?: number; glint?: number }> = ({ text, t, size, font, weight = 400, ls = 0, depth, glow = 0.8, glint = 0 }) => {
+  const d = depth ?? Math.max(3, Math.round(size * 0.055));
+  const base: React.CSSProperties = { fontFamily: font, fontSize: size, fontWeight: weight, letterSpacing: ls, lineHeight: 1.05, whiteSpace: "pre" };
+  const lay = (st: React.CSSProperties, key: string | number) => <span key={key} aria-hidden style={{ ...base, position: "absolute", left: 0, top: 0, ...st }}>{text}</span>;
+  const gx = ((t * 0.55 + glint) % 1.6) / 1.6;
+  return (
+    <span style={{ position: "relative", display: "inline-block" }}>
+      {lay({ color: "rgba(20,0,10,0.6)", transform: `translate(${d * 0.5}px, ${d * 1.9}px)`, filter: `blur(${d * 0.8}px)` }, "sh")}
+      {Array.from({ length: d }).map((_, i) => lay({ color: EXTR[Math.floor((i / d) * EXTR.length)], transform: `translate(${(d - i) * 0.25}px, ${d - i}px)` }, i))}
+      <span style={{ ...base, position: "relative", ...goldFill(t), filter: `drop-shadow(0 0 ${size * 0.08}px rgba(255,214,120,${glow}))` }}>{text}</span>
+      {lay({ color: "transparent", WebkitTextStroke: `${Math.max(1.2, size * 0.009)}px rgba(255,248,215,0.95)`, transform: "translate(0,-1.5px)", clipPath: "inset(0 0 55% 0)" }, "rim")}
+      {lay({ background: `linear-gradient(105deg, transparent ${gx * 140 - 30}%, rgba(255,255,255,0.95) ${gx * 140 - 22}%, transparent ${gx * 140 - 14}%)`, WebkitBackgroundClip: "text", color: "transparent" }, "gl")}
+    </span>
+  );
+};
+const Star4: React.FC<{ x: number; y: number; s: number; t: number; ph: number; c?: string }> = ({ x, y, s, t, ph, c = "#fff6d6" }) => {
+  const tw = 0.5 + 0.5 * Math.sin(t * 5 + ph), sz = s * (0.35 + 0.65 * tw);
+  return (
+    <svg width={sz * 2} height={sz * 2} viewBox="-10 -10 20 20" style={{ position: "absolute", left: x - sz, top: y - sz, transform: `rotate(${t * 40 + ph * 30}deg)`, filter: `drop-shadow(0 0 ${sz * 0.4}px rgba(255,220,140,0.95))`, opacity: 0.3 + 0.7 * tw }}>
+      <path d="M0,-10 C1,-2 2,-1 10,0 C2,1 1,2 0,10 C-1,2 -2,1 -10,0 C-2,-1 -1,-2 0,-10Z" fill={c} />
+    </svg>
+  );
+};
+const Ribbon: React.FC<{ t: number; at: number; text: string }> = ({ t, at, text }) => {
+  const k = k01(t, at, 0.55), open = back(k, 1.6), tails = eOut(k01(t, at + 0.3, 0.45));
+  const W = 700, H = 132;
+  const tail = (side: 1 | -1): React.CSSProperties => ({
+    position: "absolute", top: 34, width: 170, height: H - 8, [side < 0 ? "left" : "right"]: -110 + 60 * (1 - tails),
+    background: "linear-gradient(180deg, #a10c1d, #6d0712 60%, #4a040b)", opacity: tails,
+    clipPath: side < 0 ? "polygon(0 0,100% 0,100% 100%,0 100%,26% 50%)" : "polygon(0 0,100% 0,74% 50%,100% 100%,0 100%)",
+    boxShadow: "inset 0 5px 0 #d9a440, inset 0 -5px 0 #d9a440",
+  });
+  return (
+    <div style={{ position: "relative", width: W, height: H + 40 }}>
+      <div style={tail(-1)} />
+      <div style={tail(1)} />
+      <div style={{ position: "absolute", left: 18, top: 28, width: 60, height: 40, background: "#3d0309", clipPath: "polygon(100% 0,100% 100%,0 0)", opacity: tails }} />
+      <div style={{ position: "absolute", right: 18, top: 28, width: 60, height: 40, background: "#3d0309", clipPath: "polygon(0 0,100% 0,0 100%)", opacity: tails }} />
+      <div style={{ position: "absolute", left: 0, top: 0, width: W, height: H, transform: `scaleX(${open})`, borderRadius: 6,
+        background: "linear-gradient(180deg, #ef3a50 0%, #c8142b 22%, #9e0c1e 62%, #6e0712 100%)",
+        boxShadow: "inset 0 7px 0 #f1c65e, inset 0 -7px 0 #b07d1c, inset 0 12px 0 #8a5d10, inset 0 -12px 0 #5c0510, 0 18px 30px rgba(30,0,10,0.55)",
+        display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden" }}>
+        <div style={{ position: "absolute", inset: 0, background: `linear-gradient(100deg, transparent ${(t * 60) % 260 - 80}%, rgba(255,255,255,0.28) ${(t * 60) % 260 - 65}%, transparent ${(t * 60) % 260 - 50}%)` }} />
+        <div style={{ opacity: clamp((k - 0.4) * 3), transform: `scale(${0.85 + 0.15 * eOut(clamp((k - 0.3) * 1.6))})` }}>
+          <Gold3D text={text} t={t + 0.7} size={88} font={SERIF} weight={900} ls={14} depth={4} glow={0.5} glint={0.6} />
+        </div>
+      </div>
+    </div>
+  );
+};
 const WRIST = { x: 185, y: 1540 };
 const SceneDate: React.FC<{ t: number }> = ({ t }) => {
   const lt = t - T.DATE, settle = eOut(k01(lt, 0, 0.8)), peak = Math.sin(clamp((t - 22.0) / 1.4) * Math.PI);
@@ -256,26 +308,24 @@ const SceneDate: React.FC<{ t: number }> = ({ t }) => {
           const a = ((i - (arc.length - 1) / 2) / (arc.length - 1)) * 120, r = G.R + 108, rad = (a * Math.PI) / 180;
           return (
             <div key={i} style={{ position: "absolute", left: G.x + Math.sin(rad) * r - 40, top: G.y - Math.cos(rad) * r - 50, width: 80, height: 100, textAlign: "center", transform: `rotate(${a}deg)` }}>
-              <Letter ch={ch} t={t} at={17.55 + i * 0.075} style={{ fontFamily: SERIF, fontWeight: 800, fontSize: 70, ...goldFill(t), filter: "drop-shadow(0 0 10px rgba(255,210,110,0.85)) drop-shadow(0 4px 6px rgba(0,0,0,0.6))" }} />
+              <Letter ch={ch} t={t} at={17.55 + i * 0.075}><Gold3D text={ch} t={t + i * 0.04} size={74} font={SERIF} weight={900} depth={5} glow={0.9} glint={-i * 0.06} /></Letter>
             </div>
           );
         })}
       </AbsoluteFill>
       <AbsoluteFill style={{ opacity: 1 - out }}>
-        <div style={{ position: "absolute", left: 0, top: 715, width: 1080, display: "flex", justifyContent: "center", alignItems: "flex-end", gap: 24 }}>
+        <div style={{ position: "absolute", left: 0, top: 690, width: 1080, display: "flex", justifyContent: "center", alignItems: "flex-end", gap: 10 }}>
           {"25".split("").map((ch, i) => {
             const k = k01(t, 19.07 + i * 0.12, 0.45);
-            return <span key={i} style={{ display: "inline-block", fontFamily: SERIF, fontWeight: 900, fontSize: 220, lineHeight: 1, ...goldFill(t), opacity: clamp(k * 3), transform: `translateY(${-300 * (1 - back(k, 2))}px) rotate(${(i ? 8 : -8) * (1 - eOut(k)) + Math.sin(t * 3 + i) * 2}deg)`,
-              filter: "drop-shadow(0 0 16px rgba(255,210,110,0.75)) drop-shadow(0 7px 0 #8a0a1c) drop-shadow(0 14px 14px rgba(0,0,0,0.55))" }}>{ch}</span>;
+            return <span key={i} style={{ display: "inline-block", opacity: clamp(k * 3), transform: `translateY(${-300 * (1 - back(k, 2))}px) rotate(${(i ? 8 : -8) * (1 - eOut(k)) + Math.sin(t * 3 + i) * 2}deg) scale(${1 + 0.04 * peak})` }}>
+              <Gold3D text={ch} t={t + i * 0.3} size={250} font={SERIF} weight={900} depth={16} glow={0.6 + 0.4 * peak} glint={i * 0.12} /></span>;
           })}
         </div>
-        <div style={{ position: "absolute", left: 0, top: 955, width: 1080, display: "flex", justifyContent: "center" }}>
-          {"DECEMBER".split("").map((ch, i) => {
-            const k = k01(t, 19.31 + i * 0.07, 0.45);
-            return <span key={i} style={{ display: "inline-block", fontFamily: SERIF, fontWeight: 900, fontSize: 92, letterSpacing: 6, color: "#fff", opacity: clamp(k * 3), transform: `translateY(${Math.sin(t * 4 + i * 0.7) * 5 * k}px) scale(${back(k, 2.5)}) rotate(${Math.sin(i * 1.7) * 6 * (1 - eOut(k))}deg)`,
-              textShadow: `0 5px 0 #c8102e, 0 0 24px rgba(255,200,120,0.85), 0 12px 20px rgba(0,0,0,0.55)` }}>{ch}</span>;
-          })}
+        <div style={{ position: "absolute", left: 0, top: 975, width: 1080, display: "flex", justifyContent: "center", transform: `translateY(${Math.sin(t * 2.2) * 6}px) rotate(${Math.sin(t * 1.6) * 0.8}deg)` }}>
+          <Ribbon t={t} at={19.31} text="DECEMBER" />
         </div>
+        {[[230, 735, 34, 0], [850, 760, 28, 1.7], [905, 935, 20, 3.1], [180, 930, 22, 4.4], [540, 668, 18, 2.2]].map(([x, y, sz, ph], j) =>
+          t > 19.4 ? <Star4 key={j} x={x} y={y} s={sz} t={t} ph={ph} /> : null)}
       </AbsoluteFill>
       <Sparkles t={t} n={36} seed={61} area={[60, 150, 960, 900]} />
       <Snow t={t} n={70} seed={23} />
@@ -291,13 +341,15 @@ const SceneEnd: React.FC<{ t: number }> = ({ t }) => {
       <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(40,30,120,0.25), rgba(255,220,240,0.2))" }} />
       <AbsoluteFill style={{ background: "radial-gradient(ellipse 70% 40% at 50% 46%, rgba(255,236,190,0.5), transparent 70%)" }} />
       <Abs y={640} style={{ textAlign: "center", clipPath: `inset(-30% ${100 - 100 * rev}% -30% -5%)` }}>
-        <div style={{ fontFamily: SCRIPT, fontSize: 230, lineHeight: 1.0, ...goldFill(t), filter: "drop-shadow(0 0 18px rgba(255,220,140,0.85)) drop-shadow(0 6px 10px rgba(40,10,60,0.6))" }}>Merry</div>
-        <div style={{ fontFamily: SCRIPT, fontSize: 230, lineHeight: 1.0, marginTop: -10, ...goldFill(t + 1), filter: "drop-shadow(0 0 18px rgba(255,220,140,0.85)) drop-shadow(0 6px 10px rgba(40,10,60,0.6))" }}>Christmas</div>
+        <div><Gold3D text="Merry" t={t} size={250} font={SCRIPT} depth={11} glow={0.9} /></div>
+        <div style={{ marginTop: -40 }}><Gold3D text="Christmas" t={t + 1} size={230} font={SCRIPT} depth={11} glow={0.9} glint={0.4} /></div>
       </Abs>
       {rev > 0 && rev < 1 ? <div style={{ position: "absolute", left: 60 + 960 * rev - 40, top: 720 + 160 * Math.sin(rev * Math.PI * 3), width: 80, height: 80, borderRadius: "50%", background: "radial-gradient(circle, #fff, rgba(255,220,140,0.6) 40%, transparent 70%)" }} /> : null}
       <Abs y={1210} style={{ display: "flex", justifyContent: "center", opacity: eOut(k01(lt, 2.0, 0.8)) }}>
         <div style={{ width: 360, height: 3, background: `linear-gradient(90deg, transparent, ${GOLD}, transparent)` }} />
       </Abs>
+      {[[150, 650, 36, 0], [935, 700, 30, 1.3], [880, 1150, 24, 2.6], [190, 1120, 26, 3.9], [560, 600, 20, 5.1]].map(([x, y, sz, ph], j) =>
+        rev > 0.2 + j * 0.12 ? <Star4 key={j} x={x} y={y} s={sz} t={t} ph={ph} /> : null)}
       <Sparkles t={t} n={40} seed={91} area={[60, 500, 960, 800]} />
       <Snow t={t} n={90} seed={33} />
       <Snow t={t} n={12} seed={37} big />
