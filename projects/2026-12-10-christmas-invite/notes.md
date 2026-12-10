@@ -84,3 +84,12 @@ User feedback on v1: "Santa ko aur realistic bana do, cartoon jaisa lag raha hai
 - Same timeline and music (user's Jingle Bells track, looped from 4.39 s) as cartoon v1.
 - Export: `exports/2026-12-10_christmas-santa-envelope_v2.mp4`.
 - Text upgrade (user: "Text bahut hi normal lg rha"): `Gold3D` (extruded gold letters, rim light, moving glint), `Ribbon` (red velvet banner with gold borders and swallowtail ends, unfurls) for DECEMBER, `Star4` twinkle stars. SAVE THE DATE arc, 25 and Merry Christmas all use Gold3D.
+
+## v5 — professional invite (export `exports/2026-12-10_christmas-invite_v4.mp4`) — 2026-12-10
+User: "Yaar jo 1st wala tha baisa hi banao and professional invitation bhejna toh usi hisab se banao".
+Code: `src/InviteV5.tsx` (Composition `InviteV5`), same look and 5-scene story as v1 (envelope + wax seal on the table,
+Santa opens it, reindeer wonderland title, hall + Save the Date card, venue + full poster), with all invite details.
+- Text upgraded with `Gold3D` / `Ribbon` / `Star4` (exported from `InviteV4.tsx`): Invitation, Prem & Burnie, Christmas,
+  BASH ribbon, Save the Date, Ho Ho Ho!, Venue, See you there!. Date card gets embossed red type and a shine sweep.
+- Music: only the user's Jingle Bells track (`v5/make_music.py`, 0 -> 13.12 s then again from 4.39 s, 30.68 s, no filters).
+- Scenes: 0 / 4.39 / 8.75 / 14.77 / 21.86 s (phrase points of the track); poster at 25.5 s, "See you there!" with the outro.

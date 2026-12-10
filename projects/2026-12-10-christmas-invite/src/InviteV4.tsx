@@ -233,13 +233,13 @@ const Letter: React.FC<{ ch: string; t: number; at: number; style?: React.CSSPro
   const k = k01(t, at, 0.5), e = eOut(k);
   return <span style={{ display: "inline-block", whiteSpace: "pre", opacity: clamp(k * 3), transform: `translateY(${30 * (1 - e)}px) scale(${1.4 - 0.4 * e})`, filter: k < 1 ? `blur(${8 * (1 - e)}px)` : undefined, ...style }}>{children ?? ch}</span>;
 };
-const goldFill = (t: number): React.CSSProperties => ({
+export const goldFill = (t: number): React.CSSProperties => ({
   background: `linear-gradient(100deg, #b07d1c 0%, ${GOLD2} 20%, ${GOLD} 38%, #fffbe6 48%, ${GOLD} 58%, ${GOLD2} 78%, #8a5d10 100%)`, backgroundSize: "300% 100%",
   backgroundPosition: `${100 - ((t * 45) % 200)}% 0`, WebkitBackgroundClip: "text", color: "transparent",
 });
 // ---- premium type: 3D extruded gold, glint sweep, rim light, twinkle stars, red ribbon ----
 const EXTR = ["#4a2a04", "#5c3606", "#6e4209", "#7f4f0c", "#8f5c10", "#9e6914", "#ad7618", "#ba831d"];
-const Gold3D: React.FC<{ text: string; t: number; size: number; font: string; weight?: number; ls?: number; depth?: number; glow?: number; glint?: number }> = ({ text, t, size, font, weight = 400, ls = 0, depth, glow = 0.8, glint = 0 }) => {
+export const Gold3D: React.FC<{ text: string; t: number; size: number; font: string; weight?: number; ls?: number; depth?: number; glow?: number; glint?: number }> = ({ text, t, size, font, weight = 400, ls = 0, depth, glow = 0.8, glint = 0 }) => {
   const d = depth ?? Math.max(3, Math.round(size * 0.055));
   const base: React.CSSProperties = { fontFamily: font, fontSize: size, fontWeight: weight, letterSpacing: ls, lineHeight: 1.05, whiteSpace: "pre" };
   const lay = (st: React.CSSProperties, key: string | number) => <span key={key} aria-hidden style={{ ...base, position: "absolute", left: 0, top: 0, ...st }}>{text}</span>;
@@ -254,7 +254,7 @@ const Gold3D: React.FC<{ text: string; t: number; size: number; font: string; we
     </span>
   );
 };
-const Star4: React.FC<{ x: number; y: number; s: number; t: number; ph: number; c?: string }> = ({ x, y, s, t, ph, c = "#fff6d6" }) => {
+export const Star4: React.FC<{ x: number; y: number; s: number; t: number; ph: number; c?: string }> = ({ x, y, s, t, ph, c = "#fff6d6" }) => {
   const tw = 0.5 + 0.5 * Math.sin(t * 5 + ph), sz = s * (0.35 + 0.65 * tw);
   return (
     <svg width={sz * 2} height={sz * 2} viewBox="-10 -10 20 20" style={{ position: "absolute", left: x - sz, top: y - sz, transform: `rotate(${t * 40 + ph * 30}deg)`, filter: `drop-shadow(0 0 ${sz * 0.4}px rgba(255,220,140,0.95))`, opacity: 0.3 + 0.7 * tw }}>
@@ -262,9 +262,9 @@ const Star4: React.FC<{ x: number; y: number; s: number; t: number; ph: number; 
     </svg>
   );
 };
-const Ribbon: React.FC<{ t: number; at: number; text: string }> = ({ t, at, text }) => {
+export const Ribbon: React.FC<{ t: number; at: number; text: string; size?: number; W?: number; ls?: number }> = ({ t, at, text, size = 88, W = 700, ls = 14 }) => {
   const k = k01(t, at, 0.55), open = back(k, 1.6), tails = eOut(k01(t, at + 0.3, 0.45));
-  const W = 700, H = 132;
+  const H = Math.round(size * 1.5);
   const tail = (side: 1 | -1): React.CSSProperties => ({
     position: "absolute", top: 34, width: 170, height: H - 8, [side < 0 ? "left" : "right"]: -110 + 60 * (1 - tails),
     background: "linear-gradient(180deg, #a10c1d, #6d0712 60%, #4a040b)", opacity: tails,
@@ -283,7 +283,7 @@ const Ribbon: React.FC<{ t: number; at: number; text: string }> = ({ t, at, text
         display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden" }}>
         <div style={{ position: "absolute", inset: 0, background: `linear-gradient(100deg, transparent ${(t * 60) % 260 - 80}%, rgba(255,255,255,0.28) ${(t * 60) % 260 - 65}%, transparent ${(t * 60) % 260 - 50}%)` }} />
         <div style={{ opacity: clamp((k - 0.4) * 3), transform: `scale(${0.85 + 0.15 * eOut(clamp((k - 0.3) * 1.6))})` }}>
-          <Gold3D text={text} t={t + 0.7} size={88} font={SERIF} weight={900} ls={14} depth={4} glow={0.5} glint={0.6} />
+          <Gold3D text={text} t={t + 0.7} size={size} font={SERIF} weight={900} ls={ls} depth={Math.max(4, Math.round(size / 20))} glow={0.5} glint={0.6} />
         </div>
       </div>
     </div>
