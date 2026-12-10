@@ -1,0 +1,6 @@
+node_modules
+stills/
+*.mp4
+audio/line_*.wav
+parts/
+audio/mix.wav
