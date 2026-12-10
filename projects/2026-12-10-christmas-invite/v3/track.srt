@@ -1,0 +1,16 @@
+1
+00:00:00,000 --> 00:00:04,380
+Jingle bells, jingle bells, jingle all the way
+
+2
+00:00:04,380 --> 00:00:08,640
+Oh what fun it is to ride in a one horse open sleigh
+
+3
+00:00:08,640 --> 00:00:12,920
+Hey, jingle bells, jingle bells, jingle all the way
+
+4
+00:00:13,500 --> 00:00:17,780
+Oh what fun it is to ride in a one horse open sleigh
+

@@ -41,3 +41,19 @@ Motion graphics / effects
 - Map card: route draws on, pin drops with ripples; lift counter 1→7 for "7th Floor".
 - Anamorphic lens flares, shockwave rings, wax shards, camera shake, rack focus, vignette, film grain.
 Export: `exports/2026-12-10_christmas-invite_v2.mp4`.
+
+## v3 (2026-12-10) — new "pop party" theme on the user's Jingle Bells track
+User: "Theme change kro yee bahut boring lg rha, ye audio use Krna" + `short-oZzkeenRbJY.mp3`
+(saved as `assets/music/christmas-invite-v3-track.mp3`, `public/music3.mp3`; 21.95 s, ~112 bpm, quiet outro after 17.8 s).
+Whisper word timings in `v3/track.words.json`. Code: `src/InviteV3.tsx` (Composition `InviteV3`).
+
+Look: bright pop-art gradients that flip colour on lyric hits (red, green, purple, blue, pink, gold) with sunburst rays,
+halftone dots and glow blobs; sticker-style 3D words (Anton / Poppins Black, white outline, hard extrude) that slam,
+slide, spin or drop on the words; sticker Santa, gifts, bells, candy canes, confetti, snowflakes; beat zoom-punch.
+Plan (lyric → screen):
+- 0–1.6 "Jingle bells" → HO HO HO + Santa · 1.6–2.7 → YOU'RE INVITED! + gifts · 2.7–4.4 → PREM & BURNIE, "invite you to their"
+- candy-stripe wipe · 4.4–6.4 "Oh what fun" → CHRISTMAS (letter drop) BASH (starburst) 2026 · 6.4–8.6 "ride in a sleigh" → sleigh ride, LET'S PARTY!
+- 8.64 "Hey" → comic HEY! burst · calendar flips to 25 DECEMBER 2026 · alarm clock rings at 7 PM ONWARDS
+- vertical swipe · WHERE? + pin · HOTEL DAYAL INTERNATIONAL tapes, building lift 1→7, 7TH FLOOR, address
+- gift box drops, lid pops, poster flies out · SEE YOU THERE! — PREM & BURNIE —
+Export: `exports/2026-12-10_christmas-invite_v3.mp4`.
