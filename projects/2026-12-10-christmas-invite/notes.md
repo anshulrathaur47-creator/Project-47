@@ -1,0 +1,23 @@
+# Christmas Bash invite video (Prem & Burnie, 25 Dec 2026)
+
+**Brief:** the user sent the invite poster (final version: venue "Hotel Dayal International, 7th Floor") and four shot ideas written as AI-video prompts (envelope with wax seal → Santa opens it → golden light, reindeer in a snowy wonderland → banquet hall, Santa waves). Asked: "apni skills ka use krke tagda sa apne hisab se".
+
+**Approach:** made fully in code (Remotion, `src/Invite.tsx`), no paid AI video. Santa and the Christmas tree were cut out of the client's poster with rembg (u2net, `tools/models/rembg`); the hall strip is a crop of the poster. Everything else (room, frosted window, candles, envelope, wax seal "P&B", god rays, snowy hills, pine trees, garland, golden reindeer, lantern, bow, cards) is drawn with CSS/SVG.
+
+**Format:** 1080x1920, 30 fps, 34.6 s. Cuts on the beat of the track (129 bpm, beat 0.4645 s, first beat at 0.3 s).
+
+| Time | Scene |
+|---|---|
+| 0–5.9 | Dark wooden table, frosted window with snow, candles; red envelope with gold wax seal; "A special Invitation just for you"; slow push-in |
+| 5.9–11.9 | Santa slides in, the seal cracks and falls in two halves, the flap opens, golden light and rays spill out, the card rises ("You're invited · Christmas Bash"), snow and gold dust swirl up |
+| 11.9–19.8 | Golden burst → night wonderland (aurora, moon, snowy hills, lit pine trees, garland); three golden reindeer with glowing antlers prance; title builds: Prem & Burnie / Invite You to Their / 2026 / Christmas (written on) / BASH |
+| 19.8–28.2 | Whip + light leak → "Save the Date" over the blurred hall, sharp hall window gliding, date card with bow "25th December 2026 · 7 PM ONWARDS", tree, lantern, Santa slides in and waves, "Ho Ho Ho!" |
+| 28.2–34.6 | Zoom-through → Venue: Hotel Dayal International, 7th Floor, address; then the full poster flies in in a gold frame with a shine sweep and a confetti burst, "See you there! — Prem & Burnie —", fade out |
+
+**Audio:** "Christmas Songs - Holly Jolly" by Roman Ram Lobashkov (CC BY 3.0, via Jamendo/Openverse; credit in `assets/music/CREDITS.md`), from 1.26 s for 34.6 s with fades. SFX: whooshes, sparkle, riser, boom, ding, swoosh-reverse (code-made CC0) + Kenney glass crack and bell (CC0).
+
+**Fonts:** Great Vibes (script), Cinzel (serif), Playfair Display Italic — all OFL.
+
+**Render:** `npx remotion render src/index.ts Invite out/raw.mp4 --browser-executable=<chromium>` then ffmpeg loudnorm → `exports/2026-12-10_christmas-invite_v1.mp4`.
+
+No @anshul_rathaur47 handle on this one: it is a private invite for the client.

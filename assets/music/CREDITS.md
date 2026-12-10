@@ -5,3 +5,4 @@
 
 Tracks downloaded later with `tools/sfx.py get ... --music` are logged below with their licence.
 - `lofi-house.mp3`: "Lofi House" by AstroShroom is licensed under CC BY-SA 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by-sa/3.0/.
+- `christmas-songs-holly-jolly.mp3`: "Christmas Songs - Holly Jolly" by Roman Ram Lobashkov is licensed under CC BY 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/3.0/.

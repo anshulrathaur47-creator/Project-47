@@ -13,3 +13,5 @@ All from Google Fonts (github.com/google/fonts), SIL Open Font License 1.1, free
 - `Poppins-Black.ttf`, `Poppins-ExtraBold.ttf`, `Poppins-ExtraBoldItalic.ttf`: Poppins, by Indian Type Foundry. Big bold captions in the phone-wall reel.
 - `Anton-Regular.ttf`: Anton, by Vernon Adams. Display headlines (KAISE?, FACELESS, stamps).
 - From github.com/google/fonts (ofl/poppins, ofl/anton).
+
+- GreatVibes-Regular.ttf, Cinzel-VF.ttf: Google Fonts (github.com/google/fonts), SIL Open Font License. Added 2026-12-10.
