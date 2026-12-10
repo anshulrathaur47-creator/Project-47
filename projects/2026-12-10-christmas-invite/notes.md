@@ -57,3 +57,16 @@ Plan (lyric → screen):
 - vertical swipe · WHERE? + pin · HOTEL DAYAL INTERNATIONAL tapes, building lift 1→7, 7TH FLOOR, address
 - gift box drops, lid pops, poster flies out · SEE YOU THERE! — PREM & BURNIE —
 Export: `exports/2026-12-10_christmas-invite_v3.mp4`.
+
+## v4 (2026-12-10) — "Santa & the magic envelope" from the user's script, v1 look
+User: script `references/2026-12-10-christmas-santa-globe-script.txt` + "Refrence ka use krke banao jo first time banya tha bo sahi tha",
+then "Music jo bheja tha wahi use kr lena baaki jo part bacha dubara YHI chala dena".
+- Music: only the user's Jingle Bells track. `v4/make_music.py` plays it 0→13.12 s, then again from 4.39 s (same musical spot,
+  found by chroma/onset match) to its end = 30.68 s. During the envelope (4.4–8.6 s) the same track is low-passed and quieter,
+  so the music "changes, softer, magical"; it opens up bright at the globe. Rustle + chime SFX are code-made; footsteps Kenney CC0.
+- Code: `src/InviteV4.tsx` (Composition `InviteV4`). Warm cinematic v1 look: gold Cinzel / Great Vibes, glow, bokeh, snow.
+Shots: wide twilight village + walking Santa (0–2.2) · feet shot, boots + footprints (2.2–4.4) · golden envelope glowing on snow,
+boots arrive (4.4–5.6) · gloved hands pick it up (5.6–6.7) · flap opens, golden glow, orb rises (6.7–8.6) · flash, 3D globe forms
+above Santa's open hand, lights up on the beat (8.6–11.6) · zoom-through to globe close-up with sleigh orbit (11.6–14.9) · whip to
+low angle, Santa looks up (14.9–17.4) · SAVE THE DATE arc + 25 DECEMBER, Santa waves (17.4–26.5) · globe fades into snow, Merry Christmas.
+Export: `exports/2026-12-10_christmas-santa-envelope_v1.mp4`.

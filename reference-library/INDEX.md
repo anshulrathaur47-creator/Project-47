@@ -5,6 +5,7 @@ Newest first. Working copies used in a reel also live in `assets/`, `references/
 
 | Date | File | Type | Size |
 |---|---|---|---|
+| 2026-12-10 | [christmas-santa-globe-script.txt](2026-12-10/christmas-santa-globe-script.txt) | text | 0.0 MB |
 | 2026-12-10 | [image.jpg](2026-12-10/image.jpg) | image | 0.4 MB |
 | 2026-12-10 | [image_2.jpg](2026-12-10/image_2.jpg) | image | 0.5 MB |
 | 2026-12-10 | [short-oZzkeenRbJY.mp3](2026-12-10/short-oZzkeenRbJY.mp3) | audio | 0.8 MB |
