@@ -1,0 +1,129 @@
+GPS story reel: voiceover script (24 lines, ~2:45)
+
+Kaise use karein:
+- Har line alag ya poora ek saath generate kar sakte ho. Video ke scenes isi kram (order) mein hain.
+- Hindi (Devanagari) wali line TTS mein daalo; Hinglish wali sirf padhne ke liye hai.
+- Bracket mein abhi ki timing hai (start - lambai). Aapki aawaz thodi tez/dheemi ho toh koi baat nahi, main nayi aawaz par video dobara sync kar dunga.
+- Tone: kahani sunane wala, thoda suspense, saaf aur energetic. Line 1-5 dheeme/rahasyamay, 6-20 explainer, 21-24 garam ending.
+
+1. [0.2s - 4.4s]
+   HI: रात के दस बजे, राहुल मनाली के पहाड़ों में अकेला ड्राइव कर रहा था।
+   EN: Raat ke 10 baje, Rahul Manali ke pahadon mein akela drive kar raha tha.
+
+2. [4.8s - 4.5s]
+   HI: फ़ोन पर गूगल मैप्स बोल रहा था, आगे पाँच सौ मीटर पर बाएँ मुड़ें।
+   EN: Phone par Google Maps bol raha tha, aage 500 meter par baayein mudein.
+
+3. [9.5s - 5.8s]
+   HI: तभी नेटवर्क चला गया। नो सिग्नल। पर नीला डॉट अब भी उसके साथ साथ चल रहा था।
+   EN: Tabhi network chala gaya. No signal. Par neela dot ab bhi uske saath saath chal raha tha.
+
+4. [15.4s - 5.0s]
+   HI: राहुल सोच में पड़ गया। बिना इंटरनेट के, फ़ोन को कैसे पता कि मैं कहाँ हूँ?
+   EN: Rahul soch mein pad gaya. Bina internet ke, phone ko kaise pata ki main kahaan hoon?
+
+5. [20.7s - 3.8s]
+   HI: जवाब उसके सिर के ऊपर था। बीस हज़ार किलोमीटर ऊपर।
+   EN: Jawaab uske sir ke upar tha. 20,000 km upar.
+
+6. [24.6s - 6.0s]
+   HI: वहाँ इकत्तीस जी पी एस सैटेलाइट, छह रास्तों में, दिन में दो बार धरती का चक्कर लगाते हैं।
+   EN: Wahaan 31 GPS satellite, 6 raaston mein, din mein do baar dharti ka chakkar lagaate hain.
+
+7. [30.7s - 5.9s]
+   HI: हर सैटेलाइट में एटॉमिक घड़ियाँ हैं, जो एक सेकंड के अरबवें हिस्से तक सही समय रखती हैं।
+   EN: Har satellite mein atomic ghadiyaan hain, jo second ke arabve hisse tak sahi samay rakhti hain.
+
+8. [36.8s - 8.4s]
+   HI: हर सैटेलाइट लगातार एक रेडियो सिग्नल भेजता है। इसमें उसका कोड, उसकी सटीक जगह, और सिग्नल निकलने का समय होता है।
+   EN: Har satellite lagaataar ek radio signal bhejta hai. Isme uska code, uski sateek jagah, aur signal nikalne ka samay hota hai.
+
+9. [45.3s - 6.1s]
+   HI: ये सिग्नल रोशनी की रफ़्तार से, करीब सत्तर मिलीसेकंड में राहुल के फ़ोन तक पहुँचता है।
+   EN: Ye signal roshni ki raftaar se, karib 70 millisecond mein Rahul ke phone tak pahunchta hai.
+
+10. [51.5s - 6.6s]
+   HI: फ़ोन बस इतना देखता है कि सिग्नल को आने में कितना समय लगा। रफ़्तार गुणा समय, और मिल गई दूरी।
+   EN: Phone bas itna dekhta hai ki signal ko aane mein kitna samay laga. Raftaar guna samay, aur mil gayi doori.
+
+11. [58.3s - 9.0s]
+   HI: एक सैटेलाइट की दूरी से राहुल एक बड़े गोले पर कहीं भी हो सकता है। दूसरा सैटेलाइट जोड़ो, तो दो गोले मिलकर एक घेरा बनाते हैं।
+   EN: Ek satellite ki doori se Rahul ek bade gole par kahin bhi ho sakta hai. Doosra satellite jodo, to do gole milkar ek ghera banaate hain.
+
+12. [67.5s - 8.1s]
+   HI: तीसरे से बचते हैं सिर्फ़ दो पॉइंट, और चौथा सैटेलाइट फ़ोन की घड़ी की गलती ठीक करता है। इसे कहते हैं ट्राईलेटरेशन।
+   EN: Teesre se bachte hain sirf do point, aur chautha satellite phone ki ghadi ki galti theek karta hai. Ise kehte hain trilateration.
+
+13. [75.7s - 8.8s]
+   HI: पर स्पेस में घड़ियाँ अलग चलती हैं। आइंस्टीन की रिलेटिविटी से सैटेलाइट की घड़ी रोज़ अड़तीस माइक्रोसेकंड आगे निकल जाती है।
+   EN: Par space mein ghadiyaan alag chalti hain. Einstein ki relativity se satellite ki ghadi roz 38 microsecond aage nikal jaati hai.
+
+14. [84.6s - 7.9s]
+   HI: इसे ठीक न करें, तो राहुल हर दिन करीब दस किलोमीटर भटक जाए। इसलिए ये घड़ियाँ पहले से थोड़ी धीमी रखी जाती हैं।
+   EN: Ise theek na karein, to Rahul har din karib 10 km bhatak jaaye. Isliye ye ghadiyaan pehle se thodi dheemi rakhi jaati hain.
+
+15. [92.7s - 4.6s]
+   HI: और धरती खुद भी बिल्कुल सीधी नहीं घूमती, हल्का सा डगमगाती है।
+   EN: Aur dharti khud bhi bilkul seedhi nahi ghoomti, halka sa dagmagaati hai.
+
+16. [97.5s - 8.8s]
+   HI: इसे नापने के लिए दुनिया भर के रेडियो टेलीस्कोप, अरबों प्रकाश वर्ष दूर क्वासार को देखते हैं, जो आसमान के सबसे स्थिर निशान हैं।
+   EN: Ise naapne ke liye duniya bhar ke radio telescope, arabon prakash varsh door quasar ko dekhte hain, jo aasmaan ke sabse sthir nishaan hain.
+
+17. [106.5s - 6.6s]
+   HI: इन्हीं नापों से ज़मीन के कंट्रोल स्टेशन, हर सैटेलाइट की घड़ी और रास्ता रोज़ अपडेट करते हैं।
+   EN: Inhi naapon se zameen ke control station, har satellite ki ghadi aur raasta roz update karte hain.
+
+18. [113.2s - 8.6s]
+   HI: रास्ते में भी मुश्किलें हैं। आयनोस्फियर की परत सिग्नल को धीमा करती है, और शहर की ऊँची इमारतें उसे टकरा कर लौटा देती हैं।
+   EN: Raaste mein bhi mushkilein hain. Ionosphere ki parat signal ko dheema karti hai, aur shehar ki oonchi imaaratein use takra kar lauta deti hain.
+
+19. [122.0s - 9.5s]
+   HI: फ़ोन इन गलतियों का हिसाब लगाता है, और अमेरिका के जी पी एस के साथ भारत का नाविक, यूरोप का गैलीलियो और रूस का ग्लोनास भी सुनता है।
+   EN: Phone in galtiyon ka hisaab lagaata hai, aur America ke GPS ke saath Bharat ka NavIC, Europe ka Galileo aur Russia ka GLONASS bhi sunta hai.
+
+20. [131.6s - 9.7s]
+   HI: नेटवर्क हो, तो इंटरनेट बस सैटेलाइट जल्दी ढूँढने में मदद करता है। इसे ए जी पी एस कहते हैं। पर लोकेशन हमेशा आसमान से ही आती है।
+   EN: Network ho, to internet bas satellite jaldi dhoondhne mein madad karta hai. Ise A-GPS kehte hain. Par location hamesha aasmaan se hi aati hai.
+
+21. [141.5s - 6.2s]
+   HI: और मैप का डेटा पहले से फ़ोन में सेव था, तो नीला डॉट बस उस पर राहुल की जगह दिखाता रहा।
+   EN: Aur map ka data pehle se phone mein save tha, to neela dot bas us par Rahul ki jagah dikhaata raha.
+
+22. [147.8s - 5.3s]
+   HI: और इस तरह, बिना नेटवर्क के भी, राहुल सही सलामत अपनी मंज़िल तक पहुँच गया।
+   EN: Aur is tarah, bina network ke bhi, Rahul sahi salaamat apni manzil tak pahunch gaya.
+
+23. [153.3s - 8.3s]
+   HI: अगली बार नीला डॉट हिले, तो याद रखना, उसके पीछे सैटेलाइट, एटॉमिक घड़ियाँ, आइंस्टीन और क्वासार, सब काम कर रहे हैं।
+   EN: Agli baar neela dot hile, to yaad rakhna, uske peeche satellite, atomic ghadiyaan, Einstein aur quasar, sab kaam kar rahe hain.
+
+24. [161.8s - 2.3s]
+   HI: ऐसी ही कहानियों के लिए फ़ॉलो करो।
+   EN: Aisi hi kahaniyon ke liye follow karo.
+
+--- Sirf Hindi text (ek saath copy ke liye) ---
+रात के दस बजे, राहुल मनाली के पहाड़ों में अकेला ड्राइव कर रहा था।
+फ़ोन पर गूगल मैप्स बोल रहा था, आगे पाँच सौ मीटर पर बाएँ मुड़ें।
+तभी नेटवर्क चला गया। नो सिग्नल। पर नीला डॉट अब भी उसके साथ साथ चल रहा था।
+राहुल सोच में पड़ गया। बिना इंटरनेट के, फ़ोन को कैसे पता कि मैं कहाँ हूँ?
+जवाब उसके सिर के ऊपर था। बीस हज़ार किलोमीटर ऊपर।
+वहाँ इकत्तीस जी पी एस सैटेलाइट, छह रास्तों में, दिन में दो बार धरती का चक्कर लगाते हैं।
+हर सैटेलाइट में एटॉमिक घड़ियाँ हैं, जो एक सेकंड के अरबवें हिस्से तक सही समय रखती हैं।
+हर सैटेलाइट लगातार एक रेडियो सिग्नल भेजता है। इसमें उसका कोड, उसकी सटीक जगह, और सिग्नल निकलने का समय होता है।
+ये सिग्नल रोशनी की रफ़्तार से, करीब सत्तर मिलीसेकंड में राहुल के फ़ोन तक पहुँचता है।
+फ़ोन बस इतना देखता है कि सिग्नल को आने में कितना समय लगा। रफ़्तार गुणा समय, और मिल गई दूरी।
+एक सैटेलाइट की दूरी से राहुल एक बड़े गोले पर कहीं भी हो सकता है। दूसरा सैटेलाइट जोड़ो, तो दो गोले मिलकर एक घेरा बनाते हैं।
+तीसरे से बचते हैं सिर्फ़ दो पॉइंट, और चौथा सैटेलाइट फ़ोन की घड़ी की गलती ठीक करता है। इसे कहते हैं ट्राईलेटरेशन।
+पर स्पेस में घड़ियाँ अलग चलती हैं। आइंस्टीन की रिलेटिविटी से सैटेलाइट की घड़ी रोज़ अड़तीस माइक्रोसेकंड आगे निकल जाती है।
+इसे ठीक न करें, तो राहुल हर दिन करीब दस किलोमीटर भटक जाए। इसलिए ये घड़ियाँ पहले से थोड़ी धीमी रखी जाती हैं।
+और धरती खुद भी बिल्कुल सीधी नहीं घूमती, हल्का सा डगमगाती है।
+इसे नापने के लिए दुनिया भर के रेडियो टेलीस्कोप, अरबों प्रकाश वर्ष दूर क्वासार को देखते हैं, जो आसमान के सबसे स्थिर निशान हैं।
+इन्हीं नापों से ज़मीन के कंट्रोल स्टेशन, हर सैटेलाइट की घड़ी और रास्ता रोज़ अपडेट करते हैं।
+रास्ते में भी मुश्किलें हैं। आयनोस्फियर की परत सिग्नल को धीमा करती है, और शहर की ऊँची इमारतें उसे टकरा कर लौटा देती हैं।
+फ़ोन इन गलतियों का हिसाब लगाता है, और अमेरिका के जी पी एस के साथ भारत का नाविक, यूरोप का गैलीलियो और रूस का ग्लोनास भी सुनता है।
+नेटवर्क हो, तो इंटरनेट बस सैटेलाइट जल्दी ढूँढने में मदद करता है। इसे ए जी पी एस कहते हैं। पर लोकेशन हमेशा आसमान से ही आती है।
+और मैप का डेटा पहले से फ़ोन में सेव था, तो नीला डॉट बस उस पर राहुल की जगह दिखाता रहा।
+और इस तरह, बिना नेटवर्क के भी, राहुल सही सलामत अपनी मंज़िल तक पहुँच गया।
+अगली बार नीला डॉट हिले, तो याद रखना, उसके पीछे सैटेलाइट, एटॉमिक घड़ियाँ, आइंस्टीन और क्वासार, सब काम कर रहे हैं।
+ऐसी ही कहानियों के लिए फ़ॉलो करो।

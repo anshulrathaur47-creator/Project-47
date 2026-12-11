@@ -1,0 +1,55 @@
+YOUTUBE SHORTS / REELS SCRIPT - DAY 4 / 100
+Series: 100 Days of AI Video Editing
+Topic: 1 Click Mein Poori Video Ki Silence Aur "Umm-Uhh" Kaise Hatayein
+Duration: ~47 seconds
+Language: Hindi / Hinglish
+
+======================================================================
+00:00 - 00:07 | HOOK
+======================================================================
+[VISUAL] Tight punch-in zoom on face, top badge: "DAY 4 / 100". Screen par ek lambi audio waveform dikhao jisme red highlighted silence gaps aur "umm... uhh..." text pop ho, fir 1 click mein sab gayab.
+[SFX] Snip + whoosh.
+
+VOICEOVER:
+Day 4 of learning AI Video Editing. Bhai, video editing ka sabse boring kaam hota hai beech ke sannaate aur "umm-uhh" kaatna. Aaj ise 10 second mein khatam karte hain.
+
+======================================================================
+00:07 - 00:15 | WHY IT MATTERS
+======================================================================
+[VISUAL] Phone par finger swipe-up animation ("0.5s pause = SWIPE") + timer graphic "1 HR -> 1 CLICK".
+[SFX] Swipe + pop.
+
+VOICEOVER:
+Agar tumhari Reel mein aadhe second ka bhi faaltu pause hai, toh viewer turant swipe kar deta hai. Manually ise kaatne mein 1 ghanta lagta hai, lekin AI se sirf 1 click.
+
+======================================================================
+00:15 - 00:31 | 3 EXACT TOOLS (PHONE, LAPTOP & 100% FREE)
+======================================================================
+[VISUAL] Fast 3-part screen recording flashes:
+1. Phone (CapCut): Text-Based Editing -> Remove Filler Words toggle ON.
+2. Laptop (Descript): Remove Word Gaps 1-click button.
+3. 100% Free Open-Source (Auto-Editor): Terminal mein "auto-editor raw.mp4" run hote hi clean timeline ready.
+[ON-SCREEN TEXT] 1. CAPCUT (PHONE) | 2. DESCRIPT (LAPTOP) | 3. AUTO-EDITOR (FREE)
+[SFX] Crisp pop on each tool.
+
+VOICEOVER:
+Agar phone par ho, toh CapCut mein video daalo, Text-Based Editing par jao aur Remove Filler Words on kar do. Laptop par ho, toh Descript mein one-click Remove Word Gaps dabao. Aur agar 100% free open-source chahiye, toh Auto-Editor tool chalao - 2 second mein poori timeline clean.
+
+======================================================================
+00:31 - 00:39 | PRO TIP
+======================================================================
+[VISUAL] Zoom-in on settings panel showing: "Silence Threshold: 0.3s" aur "Padding: 50ms".
+[ON-SCREEN TEXT] PRO TIP: 0.3s THRESHOLD + 50ms PADDING
+[SFX] Ding.
+
+VOICEOVER:
+Ek pro tip yaad rakhna. Silence threshold 0.3 second aur 50 millisecond ka padding zaroor rakhna, warna tumhare shabd kat jayenge.
+
+======================================================================
+00:39 - 00:47 | CTA
+======================================================================
+[VISUAL] Teaser text: "DAY 5: ROUGH CUT WITHOUT PREMIERE PRO" + floating 'Comment "DAY 4"' + Follow/Subscribe animation.
+[SFX] Chime + swoosh out.
+
+VOICEOVER:
+Kal Day 5 mein hum bina Premiere Pro ke poori raw video ka rough cut banana seekhenge. Abhi follow kar lo aur in teenon tools ke link ke liye comment mein "DAY 4" likh do!

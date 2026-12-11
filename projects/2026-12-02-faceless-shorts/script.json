@@ -1,0 +1,295 @@
+{
+ "name": "faceless-shorts",
+ "theme": "dark",
+ "handle": "@anshul_rathaur47",
+ "vo": "projects/2026-12-02-faceless-shorts/vo.mp3",
+ "music": 0.07,
+ "lines": [
+  {
+   "at": [
+    0.0,
+    2.4
+   ],
+   "roman": "*Claude* se ab poora *YouTube Shorts* channel banta hai",
+   "scene": {
+    "type": "hero",
+    "window": "studio — faceless-shorts",
+    "title": "Faceless Shorts",
+    "subtitle": "poora channel, code se",
+    "badge": "9:16 · AUTO",
+    "phone": {
+     "tag": "NEW SHORT",
+     "title": "3 DIN NA SOYE?",
+     "sub": "14 scenes · 50 sec"
+    },
+    "stat": {
+     "value": "Lakhon",
+     "label": "views aise Shorts pe"
+    },
+    "checks": [
+     "Voice + captions",
+     "Animation + music",
+     "Auto upload"
+    ]
+   }
+  },
+  {
+   "at": [
+    2.44,
+    4.7
+   ],
+   "roman": "Aur aise Shorts pe *lakhon views* aate hain"
+  },
+  {
+   "at": [
+    4.74,
+    7.0
+   ],
+   "roman": "Na *camera*, na *editing*, na *animator*",
+   "scene": {
+    "type": "compare",
+    "title": "Purana tareeka vs Claude",
+    "bad": [
+     {
+      "t": "Camera + shooting",
+      "s": "ghanton ka setup"
+     },
+     {
+      "t": "Editing software",
+      "s": "har video pe ek din"
+     },
+     {
+      "t": "Animator hire karna",
+      "s": "mehenga"
+     }
+    ],
+    "good": {
+     "t": "Claude + ek skill",
+     "s": "topic do → Short ready",
+     "chip": "READY ✓"
+    },
+    "stamp": "ZERO EDITING"
+   },
+   "tr": "whip"
+  },
+  {
+   "at": [
+    7.06,
+    9.7
+   ],
+   "roman": "Ye saare Shorts maine *Claude* se *code* mein banwaye hain"
+  },
+  {
+   "at": [
+    9.78,
+    10.28
+   ],
+   "roman": "*Kaise?*",
+   "scene": {
+    "type": "big",
+    "kicker": "CLAUDE SKILL",
+    "big": "FREE",
+    "sub": "link DM mein"
+   },
+   "tr": "zoom"
+  },
+  {
+   "at": [
+    10.3,
+    13.0
+   ],
+   "roman": "Ek *free* Claude *skill* hai, link main DM mein de dunga"
+  },
+  {
+   "at": [
+    13.12,
+    15.7
+   ],
+   "roman": "Claude ki app mein *Settings*, *Skills*, *Upload*",
+   "tag": "STEP 01 · SKILL UPLOAD",
+   "scene": {
+    "type": "steps",
+    "title": "Skill install karo",
+    "steps": [
+     {
+      "t": "Settings",
+      "s": "Claude app kholo"
+     },
+     {
+      "t": "Skills",
+      "s": "skills section"
+     },
+     {
+      "t": "Upload",
+      "s": "zip file chuno"
+     }
+    ],
+    "timer": "1 min"
+   },
+   "tr": "push"
+  },
+  {
+   "at": [
+    15.92,
+    18.8
+   ],
+   "roman": "Bas ab likho */faceless* shorts aur *topic*",
+   "tag": "STEP 02 · COMMAND LIKHO",
+   "mark": "typeAt",
+   "scene": {
+    "type": "chat",
+    "title": "claude — new chat",
+    "prompt": "/faceless-shorts 3 din na soye to kya hoga?",
+    "reply": "Script + 14 scenes ka plan bana raha hun"
+   },
+   "tr": "flip"
+  },
+  {
+   "at": [
+    19.1,
+    21.0
+   ],
+   "roman": "Jaise *teen din* na soye to kya hoga?"
+  },
+  {
+   "at": [
+    21.08,
+    24.7
+   ],
+   "roman": "Claude pehle *script* aur *14 scenes* ka plan dikhata hai, facts check karke",
+   "scene": {
+    "type": "checklist",
+    "title": "Plan: 3 din bina neend",
+    "icon": "doc",
+    "items": [
+     "Hook: 72 ghante jaage to?",
+     "Script · 50 sec",
+     "14 scenes ka plan",
+     "Facts checked"
+    ],
+    "footer": "Approve karo? Haan ✓"
+   },
+   "tr": "whip"
+  },
+  {
+   "at": [
+    24.9,
+    27.3
+   ],
+   "roman": "Tum *haan* bolo, *10 minute* se kam mein Short ready",
+   "scene": {
+    "type": "download",
+    "file": "3-din-na-soye.mp4",
+    "size": "1080×1920 · 50 sec",
+    "button": "Render"
+   },
+   "tr": "flip"
+  },
+  {
+   "at": [
+    27.48,
+    31.1
+   ],
+   "roman": "Voice, captions, *animation*, music sab. *5 styles* milte hain",
+   "scene": {
+    "type": "checklist",
+    "title": "Ek Short mein sab",
+    "icon": "spark",
+    "items": [
+     "Voice-over",
+     "Word-by-word captions",
+     "Animation",
+     "Music + SFX"
+    ],
+    "footer": "5 styles ✓"
+   },
+   "tr": "push"
+  },
+  {
+   "at": [
+    31.14,
+    34.8
+   ],
+   "roman": "Ya kisi bhi *trending* video ka *screenshot* do, aur Claude wahi *style* bana deta hai",
+   "mark": "typeAt",
+   "scene": {
+    "type": "chat",
+    "title": "claude — style copy",
+    "files": [
+     {
+      "name": "trending-short.png",
+      "size": "screenshot",
+      "kind": "PNG"
+     }
+    ],
+    "prompt": "Isi style mein Short banao",
+    "reply": "Same style, naya topic ✓"
+   },
+   "tr": "iris"
+  },
+  {
+   "at": [
+    34.86,
+    37.3
+   ],
+   "roman": "Aur roz *subah* Claude khud naya *topic* dhoondta hai",
+   "scene": {
+    "type": "terminal",
+    "title": "auto — har subah 7:00",
+    "cmd": "faceless-shorts --daily",
+    "logs": [
+     "Naya topic mila: agar chaand gayab ho jaye?",
+     "Script + 14 scenes ready",
+     "Voice, captions, music",
+     "Render 1080×1920",
+     "YouTube pe upload ho gaya"
+    ],
+    "pills": [
+     {
+      "t": "DAILY",
+      "s": "7:00 AM"
+     },
+     {
+      "t": "AUTO UPLOAD",
+      "s": "YouTube"
+     }
+    ]
+   },
+   "tr": "arrow"
+  },
+  {
+   "at": [
+    37.46,
+    39.66
+   ],
+   "roman": "Short banata hai, aur tumhare *YouTube* pe daal deta hai"
+  },
+  {
+   "at": [
+    39.7,
+    42.4
+   ],
+   "roman": "Link aur poora *setup* chahiye? Comment karo *FACELESS*",
+   "scene": {
+    "type": "cta",
+    "keyword": "FACELESS",
+    "handle": "@anshul_rathaur47",
+    "reply": {
+     "title": "Ye raha skill link + setup",
+     "files": [
+      "faceless-shorts-skill.zip",
+      "setup-guide.pdf"
+     ]
+    }
+   },
+   "tr": "zoom"
+  },
+  {
+   "at": [
+    42.7,
+    45.42
+   ],
+   "roman": "Aur *follow* kar lo, Shorts channel *aaj se* shuru"
+  }
+ ]
+}
