@@ -7,6 +7,7 @@ import * as THREE from "three";
 import { useThree } from "@react-three/fiber";
 import { ThreeCanvas } from "@remotion/three";
 import { AbsoluteFill, continueRender, delayRender, staticFile, useCurrentFrame } from "remotion";
+import { Human, hRest, HLook, HPose } from "./Real";
 
 const FPS = 30;
 export const DUR = 65.6;
@@ -113,6 +114,105 @@ const Spot: React.FC<{ p: V3; tg: V3; angle: number; pen: number; i: number; d: 
   o.l.intensity = i; o.l.position.set(...p); o.t.position.set(...tg);
   return <><primitive object={o.l} /><primitive object={o.t} /></>;
 };
+// ---------------------------------------------------------------- characters (generic cartoon people, no real likeness)
+const P = (o: Partial<HPose>): HPose => ({ ...hRest(), ...o });
+const Person: React.FC<{ look: HLook; p: HPose; at: V3; yaw?: number; s?: number; bands?: boolean }> = ({ look, p, at, yaw = 0, s = 1, bands }) => (
+  <group position={at} rotation={[0, yaw, 0]} scale={[s, s, s]}>
+    <Human look={look} p={p} />
+  </group>
+);
+const PROS: HLook = { skin: "#b47c55", hair: "#2a2420", hairStyle: "short", top: "#f4f2ec", topStyle: "shirt", vest: "#111114", bottom: "#141416", bottomStyle: "pants", moustache: "#2a2420", chappal: "plain" };
+const JUDGE: HLook = { skin: "#c89a78", hair: "#d8d4cc", hairStyle: "short", top: "#0d0d10", topStyle: "kurta", bottom: "#0d0d10", bottomStyle: "pants", glasses: "#2a2a2a", moustache: "#d0ccc4" };
+const COP: HLook = { skin: "#9a6a44", hair: "#120c08", hairStyle: "short", top: "#b9a46c", topStyle: "shirt", bottom: "#b9a46c", bottomStyle: "pants", cap: "#2e3566", moustache: "#120c08", chappal: "plain" };
+const DEF: HLook = { skin: "#e0b890", hair: "#1a120c", hairStyle: "bob", top: "#16161a", topStyle: "shirt", bottom: "#16161a", bottomStyle: "pants", lip: "#a8505a", chappal: "plain" };
+const WIT1: HLook = { skin: "#a8724a", hair: "#140c08", hairStyle: "bun", top: "#2f7a86", topStyle: "blouse", bottom: "#2f7a86", bottomStyle: "saree", pallu: "#e0b040", bindi: true, chappal: "plain" };
+const WIT2: HLook = { skin: "#8a5a38", hair: "#1a120c", hairStyle: "short", top: "#d8cfb8", topStyle: "kurta", bottom: "#e8e2d2", bottomStyle: "pants", stubble: "#2a1a10", chappal: "plain" };
+const CROWD: HLook[] = [
+  { skin: "#b07a52", hair: "#140c08", hairStyle: "bun", top: "#f2efe8", topStyle: "blouse", bottom: "#f2efe8", bottomStyle: "saree", pallu: "#d8d0c0", bindi: true },
+  { skin: "#9a6a44", hair: "#1a120c", hairStyle: "short", top: "#efeae0", topStyle: "kurta", bottom: "#efeae0", bottomStyle: "pants", moustache: "#1a120c" },
+  { skin: "#c48e66", hair: "#120a06", hairStyle: "kidgirl", top: "#e8e4dc", topStyle: "frock", bottom: "#e8e4dc", bottomStyle: "shorts" },
+  { skin: "#8a5a38", hair: "#d0ccc4", hairStyle: "short", top: "#e6e0d2", topStyle: "kurta", bottom: "#e6e0d2", bottomStyle: "dhoti", beard: "#d8d4cc", glasses: "#3a3a3a" },
+  { skin: "#d0a07a", hair: "#1a120c", hairStyle: "bob", top: "#2a2a30", topStyle: "shirt", bottom: "#3a3a44", bottomStyle: "pants" },
+  { skin: "#a06a48", hair: "#1a120c", hairStyle: "short", top: "#f4f2ee", topStyle: "shirt", bottom: "#2a2a30", bottomStyle: "pants", stubble: "#2a1a10" },
+  { skin: "#b88058", hair: "#140c08", hairStyle: "bun", top: "#e8e0d0", topStyle: "blouse", bottom: "#e8e0d0", bottomStyle: "saree", pallu: "#c03030", bindi: true },
+  { skin: "#94643e", hair: "#120a06", hairStyle: "kid", top: "#f0ece2", topStyle: "shirt", bottom: "#4a4a52", bottomStyle: "shorts" },
+  { skin: "#c08860", hair: "#2a2018", hairStyle: "short", top: "#ece6da", topStyle: "kurta", bottom: "#ece6da", bottomStyle: "pants", moustache: "#2a2018" },
+];
+const flame = (t: number, i: number) => <><Glow p={[0, -0.02, 0.06]} s={0.26 * (0.8 + 0.2 * Math.sin(t * 11 + i))} c="#ffb347" /><Glow p={[0, -0.02, 0.06]} s={0.08} c="#fff3c0" /></>;
+// candle-light vigil: people in white holding candles, eyes closed, some crying
+const Vigil: React.FC<{ t: number }> = ({ t }) => (
+  <group>
+    {CROWD.map((lk, i) => {
+      const x = -4.8 + i * 1.2 + (hash(i * 11) - 0.5) * 0.3, z = 4.3 - (i % 2) * 0.5;
+      const s = lk.hairStyle === "kid" || lk.hairStyle === "kidgirl" ? 0.66 : 0.96 + hash(i) * 0.08;
+      const br = Math.sin(t * 1.4 + i) * 0.03;
+      return <Person key={i} look={lk} at={[x, 0, z]} yaw={(hash(i * 3) - 0.5) * 0.4} s={s} p={P({ armL: [-0.55, 0.32], armR: [-0.55, -0.32], elbowL: -1.75, elbowR: -1.75, headPitch: 0.28 + br, eyes: i % 3 === 0 ? 0.08 : 0.35, brow: -0.5, smile: -0.4, tear: i % 3 === 0 ? 1 : 0, spine: 0.06, handR: i % 2 ? flame(t, i) : null, handL: i % 2 ? null : flame(t, i) })} />;
+    })}
+  </group>
+);
+// police officer stopping the road ("sadkon par nahi")
+const Cops: React.FC<{ t: number }> = ({ t }) => {
+  const up = eout(seg(t, T.nahi - 0.2, T.nahi + 0.15));
+  return <group>
+    <Person look={COP} at={[1.5, 0, 10.1]} s={1} p={P({ armR: [lerp(0, -1.45, up), lerp(-0.1, -0.15, up)], elbowR: lerp(-0.15, -1.3, up), anger: 0.6 * up, brow: 0.5, mouth: 0.25 * up, headPitch: -0.05 })} />
+    <pointLight position={[1.6, 2.2, 13.2]} intensity={40} distance={8} decay={1.3} color="#ffd9b0" />
+    <Person look={COP} at={[3.0, 0, 9.2]} yaw={-0.4} s={1} p={P({ armL: [0, 0.15], armR: [0, -0.15], anger: 0.3, headYaw: -0.3 })} />
+  </group>;
+};
+// the prosecutor at the case-file desk (desk set is 2.6x scale)
+const DS = 2.6;
+const prosPose = (t: number): HPose => {
+  const slam = (t0: number) => { const a = seg(t, t0 - 0.45, t0 - 0.05), b = seg(t, t0 - 0.05, t0 + 0.05); return a * (1 - b); };
+  const s1 = slam(T.zinda), s2 = slam(T.jhutla);
+  if (t < 18.1) { const f = Math.sin(t * 5) * 0.12; return P({ armR: [-0.95 + f, -0.05], armL: [-0.8, 0.1], elbowR: -0.5, elbowL: -0.7, headPitch: 0.45, spine: 0.3, brow: 0.4, lookY: -0.3 }); }
+  if (t < 21.2) return P({ armR: [lerp(-0.85, -2.0, s1), -0.05], elbowR: lerp(-0.3, -1.2, s1), armL: [-0.6, 0.15], elbowL: -0.6, headPitch: 0.4, spine: 0.32, anger: 0.5, brow: 0.6, mouth: t > T.zinda && t < T.zinda + 0.6 ? 0.4 : 0.1 });
+  if (t < 23.3) return P({ armR: [-0.35, -0.1], elbowR: -2.45, armL: [0.05, 0.12], elbowL: -0.2, headPitch: -0.12, headYaw: 0.15, lookY: 0.4, lookX: 0.3, brow: 0.7, spine: 0.08, smile: -0.2 });
+  if (t < 28.3) return P({ armL: [lerp(-0.85, -2.0, s2), 0.05], elbowL: lerp(-0.3, -1.2, s2), armR: [-0.6, -0.15], elbowR: -0.6, headPitch: 0.35, spine: 0.3, anger: 0.6, brow: 0.7, mouth: t > T.jhutla && t < T.jhutla + 0.6 ? 0.45 : 0.1 });
+  if (t < 32.6) { const w = Math.sin(t * 2.2) * 0.1; return P({ armL: [-1.0 + w, -0.55], armR: [-1.0 - w, 0.55], elbowL: -0.3, elbowR: -0.3, headPitch: 0.5, spine: 0.35, brow: 0.5, lookY: -0.4 }); }
+  if (t < 35.4) return P({ armR: [-0.35, -0.1], elbowR: -0.25, armL: [0.05, 0.12], elbowL: -0.2, headPitch: -0.05, smile: 0.35, brow: 0.3, spine: 0 });
+  if (t < 38.5) { const m = eio(seg(t, T.majboot - 0.3, T.majboot + 1.1)); return P({ armL: [-1.1, lerp(-0.7, 0.25, m)], armR: [-1.1, lerp(0.7, -0.25, m)], elbowL: -0.4, elbowR: -0.4, headPitch: 0.45, spine: 0.3, anger: 0.3 * (1 - m), smile: 0.4 * m, brow: 0.4 }); }
+  return P({ armL: [-1.3, -0.4], armR: [-1.3, 0.4], elbowL: -0.5, elbowR: -0.5, headPitch: 0.5, spine: 0.28, smile: 0.45, brow: 0.2 });
+};
+const DeskCast: React.FC<{ t: number }> = ({ t }) => {
+  // an investigator walks in with the accused file and stands by (18.1 - 28.3)
+  const w = seg(t, 18.1, 19.6);
+  return <group>
+    <Person look={PROS} at={[0, -0.75 * DS, -3.55]} s={DS} p={prosPose(t)} />
+    <pointLight position={[0.8, 3.0, -0.6]} intensity={55} distance={9} decay={1.3} color="#ffe2b8" />
+    <pointLight position={[-2.5, 3.5, -5.5]} intensity={30} distance={8} decay={1.3} color="#8aa8ff" />
+    {t > 18 && t < 28.3 ? <Person look={COP} at={[lerp(7.5, 3.9, eout(w)), -0.75 * DS, -3.1]} yaw={-0.6} s={DS} p={P({ walk: 1 - w, phase: t * 7, armL: [0, 0.1], armR: [-0.4, -0.1], elbowR: -0.9, headYaw: -0.25, brow: 0.4, anger: 0.2 })} /> : null}
+  </group>;
+};
+// the prosecutor and the witnesses at the evidence board (board set: feet at y = -4.4)
+const BoardCast: React.FC<{ t: number }> = ({ t }) => {
+  const pt = (t0: number) => eout(seg(t, t0 - 0.1, t0 + 0.35));
+  const a = pt(T.gawah), b = pt(T.tasveer), c = pt(T.tech);
+  const raise = Math.max(a, b, c);
+  return <group>
+    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -4.4, 3]} material={std("bfloor", "#1c120c", { roughness: 0.9 })}><planeGeometry args={[30, 14]} /></mesh>
+    <Person look={PROS} at={[-2.1, -4.4, 2.6]} yaw={0.45} s={2.0} p={P({ armL: [lerp(0, -2.3, raise), lerp(0.1, -0.7, raise)], elbowL: -0.15, armR: [0.1, -0.1], headYaw: lerp(0, 0.6, raise), headPitch: -0.15, brow: 0.5, mouth: Math.max(0, Math.sin(t * 9)) * 0.25 })} />
+    {[{ lk: WIT1, x: 1.9, z: 2.9, t0: T.gawah, yaw: -0.35 }, { lk: WIT2, x: 2.7, z: 2.1, t0: T.gawah + 0.4, yaw: -0.5 }].map((wv, i) => {
+      const k = seg(t, wv.t0 - 1.2, wv.t0 + 0.2);
+      return k > 0 ? <Person key={i} look={wv.lk} at={[lerp(wv.x + 3.5, wv.x, eout(k)), -4.4, wv.z]} yaw={wv.yaw} s={2.0} p={P({ walk: 1 - k, phase: t * 7 + i, armL: [0.05, 0.1], armR: [i ? -0.4 : 0.05, -0.1], elbowR: i ? -1.6 : -0.15, brow: 0.6, smile: -0.25, eyes: 0.9, headPitch: 0.05 })} /> : null;
+    })}
+  </group>;
+};
+// courtroom: judge strikes the gavel, prosecutor argues, defence lawyer, witness in the box
+const CourtCast: React.FC<{ t: number; gav: number }> = ({ t, gav }) => {
+  const up = clamp((-gav + 0.2) / 1.1); // 1 = gavel raised
+  const talk = Math.max(0, Math.sin(t * 10)) * 0.3;
+  return <group>
+    <Person look={JUDGE} at={[0.75, 1.2, -4.95]} s={1.7} p={P({ armL: [lerp(-0.9, -1.8, up), -0.45], elbowL: lerp(-0.6, -1.1, up), armR: [-0.7, 0.1], elbowR: -1.0, headPitch: 0.15, headYaw: 0.15, brow: 0.6, anger: 0.4, mouth: t > T.pahuncha && t < T.pahuncha + 0.5 ? 0.35 : 0 })} />
+    <Person look={PROS} at={[1.3, 0, 2.4]} yaw={Math.PI - 0.35} s={1.6} p={P({ armR: [-1.4, -0.3], elbowR: -0.2, armL: [-0.4, 0.1], elbowL: -1.2, headPitch: -0.2, brow: 0.5, mouth: talk })} />
+    <Person look={DEF} at={[-1.5, 0, 2.7]} yaw={Math.PI + 0.3} s={1.6} p={P({ armL: [0, 0.1], armR: [0, -0.1], headPitch: 0.1, brow: -0.3 })} />
+    <Person look={WIT1} at={[-5.2, 0, -2.75]} yaw={0.7} s={1.4} p={P({ armL: [-0.55, 0.3], armR: [-0.55, -0.3], elbowL: -0.8, elbowR: -0.8, brow: -0.4, smile: -0.3, eyes: 0.85, headPitch: 0.1 })} />
+    {[-7.5, 7.5].map((x) => <Person key={x} look={COP} at={[x, 0, -1.5]} yaw={x < 0 ? 0.5 : -0.5} s={1.6} p={P({ armL: [0, 0.12], armR: [0, -0.12], brow: 0.3 })} />)}
+  </group>;
+};
+// audience silhouettes watching the film
+const Audience: React.FC<{ t: number }> = ({ t }) => (
+  <group>{[-2.4, -1.2, 0, 1.2, 2.4].map((x, i) => <Person key={i} look={CROWD[(i * 2) % CROWD.length]} at={[x + (hash(i) - 0.5) * 0.2, -2.25, 5.2 + (i % 2) * 0.3]} yaw={Math.PI + (hash(i * 5) - 0.5) * 0.2} s={1} p={P({ headYaw: Math.sin(t * 0.5 + i) * 0.05 })} />)}</group>
+);
 // ---------------------------------------------------------------- set A: night skyline + candle memorial (origin)
 const City: React.FC<{ t: number }> = ({ t }) => {
   const bld = useMemo(() => Array.from({ length: 34 }, (_, i) => ({ x: -70 + i * 4.3 + hash(i) * 2, h: 6 + hash(i * 3) * 22, w: 2.6 + hash(i * 5) * 2.2, z: -60 - hash(i * 7) * 14, seed: i % 8 })), []);
@@ -146,6 +246,8 @@ const City: React.FC<{ t: number }> = ({ t }) => {
           <Glow p={[0, h + 0.07, 0]} s={0.1} c="#fff3c0" />
         </group>); })}
       <pointLight position={[0.3, 0.8, 7]} intensity={30 * flick(1)} distance={9} color="#ff9a3a" decay={1.4} />
+      <Vigil t={t} />
+      {t > 6.4 ? <Cops t={t} /> : null}
       {/* police barricade on the road ("sadkon par nahi") */}
       {barr > 0.01 ? <group position={[1.5, 0, 11]} scale={[1, barr, 1]}>
         {[-1.6, 1.6].map((x) => <B key={x} s={[0.12, 1.1, 0.12]} p={[x, 0.55, 0]} m={std("bpost", "#333")} />)}
@@ -192,6 +294,7 @@ const Desk: React.FC<{ t: number }> = ({ t }) => {
     <group position={[DX, 0, 0]}>
       <mesh position={[0, -0.25, 0]}><boxGeometry args={[9, 0.5, 6]} /><meshStandardMaterial map={woodTex()} roughness={0.55} /></mesh>
       <mesh position={[0, -3, -6]} material={std("wall", "#1a1410", { roughness: 1 })}><boxGeometry args={[30, 12, 0.3]} /></mesh>
+      <DeskCast t={t} />
       {/* lamp */}
       <group position={[-3.2, 0, -1.8]}>
         <B s={[0.6, 0.08, 0.6]} p={[0, 0.04, 0]} m={std("brass", "#8a6a2a", { metalness: 0.8, roughness: 0.3 })} />
@@ -270,6 +373,8 @@ const Board: React.FC<{ t: number }> = ({ t }) => (
       </group>;
     })}
     <Spot p={[0, 3, 7]} tg={[0, 0, 0]} angle={0.7} pen={0.5} i={220} d={20} c="#ffe0b0" />
+    <BoardCast t={t} />
+    <pointLight position={[0, -1, 8]} intensity={60} distance={16} decay={1.2} color="#ffe0b0" />
   </group>
 );
 const CX = 800;
@@ -306,6 +411,7 @@ const Court: React.FC<{ t: number }> = ({ t }) => {
       {/* lawyer tables + witness box */}
       {[-3, 3].map((x) => <group key={x}><B s={[3.2, 0.12, 1.2]} p={[x, 1.2, 0.5]} m={wood} /><B s={[0.12, 1.2, 1.0]} p={[x - 1.5, 0.6, 0.5]} m={wood} /><B s={[0.12, 1.2, 1.0]} p={[x + 1.5, 0.6, 0.5]} m={wood} /><Folder p={[x + 0.6, 1.26, 0.45]} top="26/11" label="CHARGESHEET" s={0.7} thick={0.2} /></group>)}
       <B s={[1.8, 1.4, 1.6]} p={[-5.2, 0.7, -2.2]} m={wood} />
+      <CourtCast t={t} gav={gav} />
       <pointLight position={[0, 6, 2]} intensity={120} distance={30} decay={1.2} color="#ffd9a8" />
       <Spot p={[0, 9, -1]} tg={[0, 3, -4]} angle={0.6} pen={0.6} i={260} d={20} c="#ffe6b8" />
     </group>
@@ -338,6 +444,7 @@ const Film: React.FC<{ t: number }> = ({ t }) => {
       <Glow p={[0, 0.5, -27]} s={5} c="#fff1cf" o={beam} />
       <pointLight position={[0, 2, 6]} intensity={90} distance={20} decay={1.2} color="#ffd9a8" />
       <pointLight position={[0, -2, -4]} intensity={60} distance={20} decay={1.2} color={RED} />
+      <Audience t={t} />
     </group>
   );
 };
@@ -347,20 +454,21 @@ type St = { cam: V3; tgt: V3; fov: number; set: "city" | "papers" | "desk" | "bo
 type Shot = { t0: number; t1: number; f: (t: number, k: number) => St };
 const S = (set: St["set"], cam: V3, tgt: V3, fov = 40, bg = "#06080f", fog: [number, number] = [20, 140], roll = 0): St => ({ set, cam, tgt, fov, bg, fog, roll });
 const SHOTS: Shot[] = [
-  { t0: 0, t1: 3.0, f: (t, k) => S("city", L3([0, 2.2, 16], [0, 1.6, 12.5], eio(k)), [0, 4, -40], 42) },
+  { t0: 0, t1: 3.0, f: (t, k) => S("city", L3([0, 2.0, 12.5], [0, 1.7, 10], eio(k)), [0, 2.6, -40], 42) },
   { t0: 3.0, t1: 6.6, f: (t, k) => S("city", L3([-6, 1.0, 9.5], [-3, 0.9, 8.6], k), [0.5, 0.4, 6.6], 36) },
-  { t0: 6.6, t1: 8.3, f: (t, k) => S("city", L3([1.5, 1.6, 15.5], [1.5, 1.3, 14], k), [1.5, 0.8, 11], 40) },
-  { t0: 8.3, t1: 11.9, f: (t, k) => S("desk", L3([0.5, 3.6, 5.2], [0.3, 2.6, 3.8], eio(k)), [0.2, 0, 0.2], 40, "#07060a") },
+  { t0: 6.6, t1: 8.3, f: (t, k) => S("city", L3([1.6, 1.3, 16.8], [1.6, 1.3, 15.4], k), [1.6, 1.45, 10], 40) },
+  { t0: 8.3, t1: 11.9, f: (t, k) => S("desk", L3([1.6, 3.0, 7.6], [1.0, 2.7, 6.2], eio(k)), [0, 1.9, -2.6], 40, "#07060a") },
   { t0: 11.9, t1: 18.1, f: (t, k) => S("papers", L3([0, 4, 9], [0, 4, 1.5], eio(k)), L3([0, 4, -10], [0, 4.2, -18], k), 50, "#0a0a0e", [6, 40], Math.sin(t) * 0.04) },
-  { t0: 18.1, t1: 23.3, f: (t, k) => S("desk", L3([0.9, 3.2, 3.6], [0.6, 2.5, 2.9], k), [0.25, 0, 0.45], 40, "#07060a") },
+  { t0: 18.1, t1: 21.2, f: (t, k) => S("desk", L3([0.9, 3.8, 5.6], [0.6, 3.4, 4.8], k), [0.2, 0.9, -1.2], 42, "#07060a") },
+  { t0: 21.2, t1: 23.3, f: (t, k) => S("desk", L3([1.1, 2.35, 0.6], [0.8, 2.3, 0.2], k), [0, 2.15, -3.4], 34, "#07060a") },
   { t0: 23.3, t1: 26.5, f: (t, k) => S("desk", L3([3.6, 1.8, 2.4], [3.3, 1.5, 1.8], k), [2.4, 0.8, -0.7], 40, "#07060a") },
   { t0: 26.5, t1: 28.3, f: (t, k) => S("desk", L3([0.2, 4.2, 1.6], [0.2, 3.8, 1.2], k), [0.15, 0, 0.15], 40, "#07060a") },
   { t0: 28.3, t1: 32.6, f: (t, k) => S("desk", L3([0, 7.5, 3.2], [0, 6.8, 2.6], k), [0, 0, -0.25], 44, "#07060a") },
-  { t0: 32.6, t1: 35.4, f: (t, k) => S("desk", L3([-3.4, 2.4, 3.6], [-2.6, 2.2, 3.4], k), [0, 0.4, -0.4], 40, "#07060a") },
+  { t0: 32.6, t1: 35.4, f: (t, k) => S("desk", L3([-1.6, 1.4, 2.6], [-1.1, 1.5, 2.0], k), [0, 1.9, -3.5], 40, "#07060a") },
   { t0: 35.4, t1: 38.5, f: (t, k) => S("desk", L3([2.2, 3.0, 3.6], [1.4, 2.4, 2.8], eio(k)), [0, 0.6, 0.2], 40, "#07060a") },
   { t0: 38.5, t1: 42.9, f: (t, k) => S("desk", L3([0.8, 6.8, 4.6], [0.4, 6.0, 4.0], k), [0, 0, 0.2], 44, "#07060a") },
   { t0: 42.9, t1: 48.0, f: (t, k) => S("board", L3([0.6, 0.2, 17], [0, 0.1, 14.5], eio(k)), [0, 0.1, 0], 44, "#0b0807") },
-  { t0: 48.0, t1: 49.0, f: (t, k) => S("court", L3([0, 3.4, 13], [0.3, 3.6, 11.5], k), [0.4, 4.6, -4.5], 46, "#120c08", [20, 60]) },
+  { t0: 48.0, t1: 49.0, f: (t, k) => S("court", L3([0.2, 3.3, 10.5], [0.3, 3.5, 9.0], k), [0.3, 3.2, -4.5], 46, "#120c08", [20, 60]) },
   { t0: 49.0, t1: 50.8, f: (t, k) => S("court", L3([4.4, 4.6, -0.6], [4.0, 4.3, -1.1], k), [2.1, 3.4, -3.9], 40, "#120c08", [20, 60]) },
   { t0: 50.8, t1: 60.2, f: (t, k) => S("film", L3([0, 1.5, 13], [0, 0.5, 9], eio(k)), [0, 0.5, 0], 44, "#050407", [20, 80]) },
   { t0: 60.2, t1: DUR + 1, f: (t, k) => S("film", L3([0, 0.8, 8.5], [0, 0.6, 7.6], k), [0, 0.6, 0], 44, "#050407", [6, 30]) },
@@ -474,8 +582,8 @@ const Overlay: React.FC<{ t: number }> = ({ t }) => {
   E.push(<Line key="h2" t={t} t0={T.gehri} t1={18.1} y={300} text="USSE KAHIN ZYADA GEHRI" size={100} color={GOLD} />);
   E.push(<Tag key="h3" t={t} t0={T.jaanch} t1={18.1} y={450} text="JAANCH" bg="#f2eadb" fg="#111" />);
   E.push(<Tag key="h4" t={t} t0={T.insaaf} t1={18.1} y={560} text="AUR INSAAF KI KAHANI" />);
-  E.push(<Line key="k1" t={t} t0={T.kasab - 0.3} t1={23.3} y={280} text="AJMAL KASAB" size={140} />);
-  E.push(<Tag key="k2" t={t} t0={T.zinda} t1={23.3} y={420} text="ZINDA PAKDA GAYA" />);
+  E.push(<Line key="k1" t={t} t0={T.kasab - 0.3} t1={T.sawaal} y={280} text="AJMAL KASAB" size={140} />);
+  E.push(<Tag key="k2" t={t} t0={T.zinda} t1={T.sawaal} y={420} text="ZINDA PAKDA GAYA" />);
   E.push(<Line key="q1" t={t} t0={T.sawaal - 0.05} t1={26.5} y={240} text="SABSE BADA SAWAAL" size={110} color={GOLD} />);
   E.push(<Line key="q2" t={t} t0={T.desh} t1={26.5} y={370} text="DESH AUR DUNIYA KE SAAMNE" size={80} />);
   E.push(<Line key="q3" t={t} t0={25.3} t1={26.5} y={480} text="CASE KAISE RAKHA JAYE?" size={80} />);
