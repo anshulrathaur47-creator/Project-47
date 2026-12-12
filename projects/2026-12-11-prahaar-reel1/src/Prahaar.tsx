@@ -11,6 +11,8 @@ import { Human, hRest, HLook, HPose } from "./Real";
 
 const FPS = 30;
 export const DUR = 65.6;
+// set to the badge file in public/ once the user provides it (e.g. "netflix-original.png")
+const TITLE_BADGE: string | null = null;
 export const DURATION = Math.round(DUR * FPS);
 export const RES = 4 / 3;
 const SW = 1080, SH = 1920;
@@ -610,15 +612,15 @@ const Overlay: React.FC<{ t: number }> = ({ t }) => {
   E.push(<Line key="k3" t={t} t0={T.kahani} t1={60.2} y={290} text="26/11 KE BAAD SHURU HUI" size={86} />);
   E.push(<Line key="k4" t={t} t0={56.6} t1={60.2} y={400} text="INSAAF KI LADAAI" size={130} color={GOLD} />);
   E.push(<Line key="k5" t={t} t0={58.3} t1={60.2} y={510} text="KI POORI KAHANI" size={86} />);
-  // title card (own typography, no logos)
+  // title card: clean title, optional badge PNG supplied by the user (public/<file>)
   if (t >= T.prahaar - 0.1) {
     const k = eout(seg(t, T.prahaar - 0.1, T.prahaar + 0.6));
-    const slash = seg(t, T.prahaar, T.prahaar + 0.35);
     E.push(<AbsoluteFill key="bk" style={{ background: "radial-gradient(ellipse at 50% 48%, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.6) 45%, rgba(0,0,0,0) 75%)", opacity: k }} />);
-    E.push(<div key="fl" style={{ position: "absolute", left: 0, width: SW, top: 600, textAlign: "center", fontFamily: "PoppinsS", fontSize: 40, letterSpacing: 14, color: "#e8dcc6", opacity: k }}>FILM</div>);
+    E.push(TITLE_BADGE
+      ? <div key="fl" style={{ position: "absolute", left: 0, width: SW, top: 560, display: "flex", justifyContent: "center", opacity: k }}><img src={staticFile(TITLE_BADGE)} style={{ height: 120, objectFit: "contain" }} /></div>
+      : <div key="fl" style={{ position: "absolute", left: 0, width: SW, top: 600, textAlign: "center", fontFamily: "PoppinsS", fontSize: 40, letterSpacing: 14, color: "#e8dcc6", opacity: k }}>FILM</div>);
     E.push(<div key="tt" style={{ position: "absolute", left: 0, width: SW, top: 820, display: "flex", justifyContent: "center", transform: `translateY(-50%) scale(${lerp(1.25, 1, k)})`, opacity: k, filter: `blur(${(1 - k) * 10}px)` }}>
       <div style={{ ...anton(230, "#f4ede0"), letterSpacing: 18, textShadow: `0 0 60px rgba(229,22,31,0.75), 0 0 20px rgba(229,22,31,0.6), ${hard}` }}>PRAHAAR</div></div>);
-    E.push(<div key="sl" style={{ position: "absolute", left: 90, top: 820, width: 900 * slash, height: 10, background: RED, transform: "rotate(-8deg)", transformOrigin: "0 50%", boxShadow: "0 0 30px rgba(229,22,31,1)", opacity: 0.95 }} />);
   }
   if (t >= T.netflix) {
     const k = eout(seg(t, T.netflix, T.netflix + 0.5));

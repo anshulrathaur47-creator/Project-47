@@ -20,3 +20,7 @@
   - audience silhouettes watching the film reel
 - New shots: 21.2-23.3 face close-up; 8.3, 18.1 and 32.6 desk shots reframed on the prosecutor.
 - Export: exports/2026-12-11_prahaar-reel1_v2.mp4
+
+## v3 (2026-12-12)
+- Removed the red strike/slash over the PRAHAAR title; title is clean.
+- Added an optional badge slot above the title: set `TITLE_BADGE` in `src/Prahaar.tsx` to a PNG in `public/` (e.g. the official Netflix original badge from the user's collab kit) and re-render chunk 6 only. Until then it shows "FILM".
