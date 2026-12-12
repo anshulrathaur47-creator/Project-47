@@ -24,3 +24,7 @@
 ## v3 (2026-12-12)
 - Removed the red strike/slash over the PRAHAAR title; title is clean.
 - Added an optional badge slot above the title: set `TITLE_BADGE` in `src/Prahaar.tsx` to a PNG in `public/` (e.g. the official Netflix original badge from the user's collab kit) and re-render chunk 6 only. Until then it shows "FILM".
+
+## v4 (2026-12-12)
+- Title badge: the user's Netflix "N" image (`assets/images/netflix-n-badge-src.jpg`), cut to a round PNG (`public/netflix-n-badge.png`), above the PRAHAAR title.
+- Audio: VO only, as the user asked (no background music, no transition SFX), loudnorm -14 LUFS (`out/mix_vo.wav`).

@@ -12,7 +12,7 @@ import { Human, hRest, HLook, HPose } from "./Real";
 const FPS = 30;
 export const DUR = 65.6;
 // set to the badge file in public/ once the user provides it (e.g. "netflix-original.png")
-const TITLE_BADGE: string | null = null;
+const TITLE_BADGE: string | null = "netflix-n-badge.png";
 export const DURATION = Math.round(DUR * FPS);
 export const RES = 4 / 3;
 const SW = 1080, SH = 1920;
@@ -617,7 +617,7 @@ const Overlay: React.FC<{ t: number }> = ({ t }) => {
     const k = eout(seg(t, T.prahaar - 0.1, T.prahaar + 0.6));
     E.push(<AbsoluteFill key="bk" style={{ background: "radial-gradient(ellipse at 50% 48%, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.6) 45%, rgba(0,0,0,0) 75%)", opacity: k }} />);
     E.push(TITLE_BADGE
-      ? <div key="fl" style={{ position: "absolute", left: 0, width: SW, top: 560, display: "flex", justifyContent: "center", opacity: k }}><img src={staticFile(TITLE_BADGE)} style={{ height: 120, objectFit: "contain" }} /></div>
+      ? <div key="fl" style={{ position: "absolute", left: 0, width: SW, top: 560, display: "flex", justifyContent: "center", opacity: k }}><img src={staticFile(TITLE_BADGE)} style={{ height: 140, objectFit: "contain" }} /></div>
       : <div key="fl" style={{ position: "absolute", left: 0, width: SW, top: 600, textAlign: "center", fontFamily: "PoppinsS", fontSize: 40, letterSpacing: 14, color: "#e8dcc6", opacity: k }}>FILM</div>);
     E.push(<div key="tt" style={{ position: "absolute", left: 0, width: SW, top: 820, display: "flex", justifyContent: "center", transform: `translateY(-50%) scale(${lerp(1.25, 1, k)})`, opacity: k, filter: `blur(${(1 - k) * 10}px)` }}>
       <div style={{ ...anton(230, "#f4ede0"), letterSpacing: 18, textShadow: `0 0 60px rgba(229,22,31,0.75), 0 0 20px rgba(229,22,31,0.6), ${hard}` }}>PRAHAAR</div></div>);
