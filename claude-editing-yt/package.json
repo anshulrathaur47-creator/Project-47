@@ -1,0 +1,9 @@
+{
+  "name": "claude-editing-yt",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@fontsource/inter": "^5.2.5",
+    "esbuild": "^0.28.0"
+  }
+}

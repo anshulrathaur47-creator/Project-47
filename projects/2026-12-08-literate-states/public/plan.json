@@ -1,0 +1,28 @@
+{
+  "duration": 74.5,
+  "handle": "Fact by Anshul  •  @anshul_rathaur47",
+  "unit": "%",
+  "hook": { "state": "Kerala", "tQ": 1.4, "q": "KERALA = NO.1 ?", "tX": 4.25, "x": "GALAT!" },
+  "intro": {
+    "host": "host", "tHost": 5.35, "brand": ["FACT", "BY ANSHUL"],
+    "tSource": 7.55, "source": ["SOURCE: PLFS SURVEY", "Govt. of India  •  latest data"],
+    "tTitle": 10.8, "title": ["TOP 10", "MOST LITERATE", "STATES"], "tEnd": 14.6
+  },
+  "ranks": [
+    { "n": 10, "state": "Assam", "char": "assam", "tCard": 14.95, "tName": 15.98, "tNum": 17.94, "tLock": 18.95, "value": 87.0, "dec": 0 },
+    { "n": 9, "state": "Maharashtra", "char": "maharashtra", "tCard": 19.5, "tName": 20.72, "tNum": 21.4, "tLock": 22.6, "value": 87.3, "dec": 1 },
+    { "n": 8, "state": "Himachal Pradesh", "char": "himachal", "tCard": 23.65, "tName": 24.68, "tNum": 26.22, "tLock": 27.2, "value": 88.8, "dec": 1 },
+    { "n": 7, "state": "Manipur", "char": "manipur", "tCard": 28.55, "tName": 29.64, "tNum": 30.48, "tLock": 31.1, "value": 92.0, "dec": 0 },
+    { "n": 6, "state": "Goa", "char": "goa", "tCard": 32.85, "tName": 34.04, "tNum": 34.8, "tLock": 36.0, "value": 93.6, "dec": 1 },
+    { "n": 5, "state": "Tripura", "char": "tripura", "tCard": 36.85, "tName": 37.96, "tNum": 39.8, "tLock": 41.0, "value": 93.7, "dec": 1 },
+    { "n": 4, "state": "Meghalaya", "char": "meghalaya", "tCard": 41.6, "tName": 42.72, "tNum": 43.46, "tLock": 44.5, "value": 94.2, "dec": 1 },
+    { "n": 3, "state": "Kerala", "char": "kerala", "tCard": 45.25, "tName": 46.6, "tReveal": 50.22, "tNum": 51.0, "tLock": 52.7, "value": 95.3, "dec": 1, "suspense": "JISE SAB NO.1 SAMAJHTE THE" },
+    { "n": 2, "state": "Nagaland", "char": "nagaland", "tCard": 54.15, "tName": 55.12, "tNum": 56.32, "tLock": 57.7, "value": 95.7, "dec": 1 },
+    { "n": 1, "state": "Mizoram", "char": "mizoram", "tCard": 59.75, "tName": 61.06, "tNum": 62.76, "tLock": 64.2, "value": 98.2, "dec": 1, "winner": true }
+  ],
+  "outro": {
+    "t": 68.1, "states": ["Assam", "Manipur", "Tripura", "Meghalaya", "Nagaland", "Mizoram"],
+    "chars": ["assam", "manipur", "tripura", "meghalaya", "nagaland", "mizoram"],
+    "tLight": 69.55, "tCount": 70.56, "big": "6 / 10", "label": "NORTH-EAST INDIA", "tEnd": 73.3
+  }
+}

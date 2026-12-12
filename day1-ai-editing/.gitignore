@@ -1,0 +1,7 @@
+node_modules/
+out/
+stills/
+_render.mp4
+public/reel/
+phonewall.spec.json
+input/whisper.log
