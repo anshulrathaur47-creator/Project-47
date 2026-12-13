@@ -1,0 +1,2 @@
+# vendored repos are re-fetched at pinned commits by fetch_pro_skills.sh (keeps the repo small)
+*/

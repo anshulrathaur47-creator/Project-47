@@ -76,3 +76,20 @@ Copy `kit/ProKit.tsx` into the project's `src/`. It provides:
 - Use Trial Reels to A/B test two hooks.
 - **YouTube Shorts:** "viewed vs swiped away" is the key metric, so the first second decides.
 - Length: fact reels about 25–45 s, story reels 30–60 s, as long as the story needs and no longer.
+
+## 6. Specialist skills to pull in (vetted 2026-12-13, see `references/pro-editor-skill-repos.md`)
+Fetch/link them in a fresh container with `bash tools/external/fetch_pro_skills.sh` (pinned commits, no installers run).
+
+| Job | Skill(s) |
+|---|---|
+| Shot planning: lens, angle, movement, light per line | `cinematography-director`, `three-d-mise-en-scene`, `three-d-staging` |
+| 3D story shorts in three.js + Remotion (acting, camera, QA) | `cartoon-3d-short`, `three-d-body-animation`, `three-d-lookdev`, `three-d-quality-review` |
+| Fact/explainer looks (Kurzgesagt, Vox, 3B1B, maps…) | `kaomei-explainer-video` (132 templates), `motion-styles` (74 looks), `charlie947-vox-explainer`, `heygen-com-vox-explainer` |
+| Numbers and charts | `chart-animation`, `animated-chart`, `animated-infographic`, `milestone-reveal` |
+| Motion quality / "not AI slop" review | `motionmaxxing`, `animation-principles`, `motion-art-direction` |
+| Hooks, scripts, retention, titles | `yt-script` (21 hook formulas), `yt-retention`, `yt-package`, `yt-shorts`, `yt-viral` |
+| Sound design (only when the user wants SFX/music) | `soundexpert`, `sound-effects`, `real-music` |
+| Captions as separate alpha clip / 3D captions | `captions`, `camera-3d-captions` |
+| Lyric / music videos | `vocaloid-style-mv` (test Devanagari), `music-mv` |
+| Blender pipeline (we have 4.0; these target 5.x, use as reference) | `procedural-blender-animation`, `blender-*` |
+| Final vertical export | `reel-export` |
