@@ -563,7 +563,7 @@ const Counter: React.FC<{ t: number; t0: number; t1: number; ta: number; tb: num
 const Overlay: React.FC<{ t: number }> = ({ t }) => {
   const E: React.ReactNode[] = [];
   // intro
-  E.push(<Counter key="a2" t={t} t0={2.2} t1={T.brand} ta={2.3} tb={3.9} from={0} to={145} y={430} suffix=" CRORE" label="LOG" size={180} />);
+  E.push(<Counter key="a2" t={t} t0={2.2} t1={T.brand} ta={2.3} tb={3.9} from={0} to={145} y={520} suffix=" CRORE" label="LOG" size={180} />);
   E.push(<Tag key="a4" t={t} t0={6.25} t1={T.brand} y={770} text="KITNE DIBBE?" />);
   // brand
   if (t >= T.brand && t < T.coach) {
@@ -578,26 +578,26 @@ const Overlay: React.FC<{ t: number }> = ({ t }) => {
   if (t >= 14.0 && t < T.calc) { const n = seats.filter((_, i) => t > 13.9 + i * 0.033 + 0.08).length; E.push(<Counter key="c3" t={t} t0={14.0} t1={T.calc} ta={0} tb={0} from={n} to={n} y={500} suffix=" / 80" label="SEATS" size={150} />); }
   E.push(<Tag key="c4" t={t} t0={15.25} t1={T.calc} y={660} text="1 DIBBA = 80 LOG" bg={GOLD} fg="#111" />);
   // calc
-  E.push(<Line key="d1" t={t} t0={18.5} t1={T.ruler} y={240} text="145 CRORE ÷ 80" size={120} color="#fff" />);
-  E.push(<Tag key="d2" t={t} t0={21.3} t1={22.6} y={420} text="1-2 LAKH?" strike bg="#333" />);
-  E.push(<Counter key="d3" t={t} t0={22.55} t1={T.ruler} ta={22.6} tb={25.3} from={0} to={18125000} y={430} label="DIBBE (1.81 CRORE+)" size={170} />);
+  E.push(<Line key="d1" t={t} t0={18.5} t1={T.ruler} y={330} text="145 CRORE ÷ 80" size={120} color="#fff" />);
+  E.push(<Tag key="d2" t={t} t0={21.3} t1={22.6} y={500} text="1-2 LAKH?" strike bg="#333" />);
+  E.push(<Counter key="d3" t={t} t0={22.55} t1={T.ruler} ta={22.6} tb={25.3} from={0} to={18125000} y={520} label="DIBBE (1.81 CRORE+)" size={170} />);
   // ruler / length
   E.push(<Tag key="e2" t={t} t0={28.9} t1={T.join} y={390} text="1 COACH ≈ 23.5 METER" bg={GOLD} fg="#111" size={54} />);
-  E.push(<Counter key="e5" t={t} t0={35.7} t1={T.earth} ta={35.8} tb={38.05} from={0} to={426000} y={420} suffix=" KM" size={190} />);
+  E.push(<Counter key="e5" t={t} t0={35.7} t1={T.earth} ta={35.8} tb={38.05} from={0} to={426000} y={500} suffix=" KM" size={190} />);
   // earth
   if (t >= T.earth && t < T.moon) {
     const p = eio(seg(t, 38.9, 43.6)); const laps = LAPS * p;
-    E.push(<Line key="f1" t={t} t0={T.earth + 0.2} t1={T.moon} y={240} text="DHARTI KE CHAKKAR" size={100} color="#fff" />);
-    E.push(<div key="f3" style={{ position: "absolute", left: 0, width: SW, top: 410, textAlign: "center", transform: "translateY(-50%)", opacity: seg(t, 38.9, 39.2) * (1 - seg(t, T.moon - 0.25, T.moon)) }}><div style={{ ...anton(200, GOLD), textShadow: hard }}>{laps.toFixed(1)}×</div></div>);
+    E.push(<Line key="f1" t={t} t0={T.earth + 0.2} t1={T.moon} y={330} text="DHARTI KE CHAKKAR" size={100} color="#fff" />);
+    E.push(<div key="f3" style={{ position: "absolute", left: 0, width: SW, top: 520, textAlign: "center", transform: "translateY(-50%)", opacity: seg(t, 38.9, 39.2) * (1 - seg(t, T.moon - 0.25, T.moon)) }}><div style={{ ...anton(200, GOLD), textShadow: hard }}>{laps.toFixed(1)}×</div></div>);
   }
   // moon
-  E.push(<Line key="g1" t={t} t0={T.moon + 0.1} t1={T.eng} y={220} text="DHARTI → CHAAND" size={100} color="#fff" />);
+  E.push(<Line key="g1" t={t} t0={T.moon + 0.1} t1={T.eng} y={310} text="DHARTI → CHAAND" size={100} color="#fff" />);
   E.push(<Tag key="g2" t={t} t0={47.55} t1={T.eng} y={360} text="DOORI: 3,84,400 KM" bg="#e8e8f0" fg="#111" size={52} />);
   E.push(<Tag key="g3" t={t} t0={50.55} t1={T.eng} y={470} text="TRAIN: 4,26,000 KM" bg={GOLD} fg="#111" size={52} />);
   // engines
-  E.push(<Counter key="h2" t={t} t0={56.85} t1={T.phatak} ta={56.9} tb={58.1} from={0} to={750000} y={420} label="ENGINES" size={190} />);
+  E.push(<Counter key="h2" t={t} t0={56.85} t1={T.phatak} ta={56.9} tb={58.1} from={0} to={750000} y={500} label="ENGINES" size={190} />);
   // phatak
-  E.push(<Tag key="i1" t={t} t0={61.4} t1={T.gen} y={240} text="100 KM/H" bg={RED} size={70} />);
+  E.push(<Tag key="i1" t={t} t0={61.4} t1={T.gen} y={330} text="100 KM/H" bg={RED} size={70} />);
   if (t >= 64.95 && t < T.gen) {
     const k = back(seg(t, 64.95, 65.35)); const out = 1 - seg(t, T.gen - 0.25, T.gen);
     const days = Math.floor(lerp(1, 182, eio(seg(t, 65.3, 67.25)))); const months = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL"]; const mi = Math.min(5, Math.floor((days - 1) / 30.5));
@@ -608,7 +608,7 @@ const Overlay: React.FC<{ t: number }> = ({ t }) => {
     </div>);
   }
   // general (caption carries the joke)
-  E.push(<Tag key="j1" t={t} t0={70.95} t1={DUR} y={240} text="GENERAL COACH MODE" bg="#2b4f8f" size={64} />);
+  E.push(<Tag key="j1" t={t} t0={70.95} t1={DUR} y={330} text="GENERAL COACH MODE" bg="#2b4f8f" size={64} />);
   if (t >= T.outro) {
     const k = eout(seg(t, T.outro, T.outro + 0.5));
     E.push(<div key="out" style={{ position: "absolute", left: 0, width: SW, top: 360, textAlign: "center", opacity: k, transform: `translateY(${(1 - k) * 30}px)` }}>
@@ -684,7 +684,7 @@ export const Train: React.FC = () => {
         <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0) 32%, rgba(0,0,0,0) 70%, rgba(0,0,0,0.45) 100%)" }} />
         <Overlay t={t} />
         <Captions t={t} />
-        <div style={{ position: "absolute", top: 1620, width: SW, textAlign: "center", fontFamily: "PoppinsS", fontSize: 30, color: "rgba(255,255,255,0.7)", textShadow: "0 2px 6px rgba(0,0,0,0.6)" }}>@anshul_rathaur47 · Fact by Anshul</div>
+        <div style={{ position: "absolute", top: 1352, width: SW, textAlign: "center", fontFamily: "PoppinsS", fontSize: 30, color: "rgba(255,255,255,0.7)", textShadow: "0 2px 6px rgba(0,0,0,0.6)" }}>@anshul_rathaur47 · Fact by Anshul</div>
         <Grain frame={frame} />
         <AbsoluteFill style={{ background: "#fff", opacity: flash * 0.55 }} />
         <AbsoluteFill style={{ background: "#000", opacity: seg(t, DUR - 0.5, DUR) }} />
