@@ -1,2 +1,4 @@
-# vendored repos are re-fetched at pinned commits by fetch_pro_skills.sh (keeps the repo small)
-*/
+# vendored repos are re-created by skills/setup.sh (workspace links + pinned fetches)
+*
+!.gitignore
+!fetch_pro_skills.sh

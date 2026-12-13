@@ -22,10 +22,4 @@ wish-motion/skills cb36ccb0b01bd2382f74c4fe08df06634f1c7ba3
 echo "$PINS" | while read r sha; do [ -z "$r" ] && continue; d=$(echo $r | sed 's#/#_#')
   if [ ! -d "$d" ]; then git init -q "$d" && git -C "$d" fetch -q --depth 1 https://github.com/$r "$sha" && git -C "$d" checkout -q FETCH_HEAD && rm -rf "$d/.git" && echo "fetched $r" || echo "FAILED $r"; fi
 done
-# link every SKILL.md folder; duplicate names get the repo owner as prefix
-mkdir -p ~/.claude/skills; tmp=$(mktemp)
-for f in $(find . -name SKILL.md -not -path "*/node_modules/*" | sort); do d=$(dirname "$f"); n=$(grep -m1 -E "^name:" "$f" | sed "s/name:\s*//; s/[\"']//g" | tr -d ' '); [ -z "$n" ] && n=$(basename "$d"); echo "$n|${d#./}"; done > "$tmp"
-while IFS='|' read n d; do if [ "$(grep -c "^$n|" "$tmp")" -gt 1 ]; then o=${d%%_*}; n="$(echo $o | tr 'A-Z' 'a-z')-$n"; fi
-  [ -e ~/.claude/skills/$n ] && [ ! -L ~/.claude/skills/$n ] && continue; ln -sfn "$PWD/$d" ~/.claude/skills/$n; done < "$tmp"
-ln -sfn "$(cd ../.. && pwd)/skills/pro-editor" ~/.claude/skills/pro-editor
-echo "linked $(wc -l < "$tmp") skills + pro-editor"; rm -f "$tmp"
+echo "pro-editor repos ready"
