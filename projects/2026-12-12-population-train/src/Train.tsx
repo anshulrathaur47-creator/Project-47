@@ -11,7 +11,7 @@ export const DUR = 77.33;
 export const DURATION = Math.round(DUR * FPS);
 const RES = 4 / 3;
 const SW = 1080, SH = 1920;
-const GOLD = "#ffc94a", CREAM = "#f4ead6", RED = "#e5161f";
+const GOLD = "#ffc94a", RED = "#e5161f";
 
 const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
@@ -75,12 +75,14 @@ const engFront = () => ctex("ef", 256, 290, (g) => {
   g.fillStyle = "#fff8c0"; for (const x of [40, 216]) { g.beginPath(); g.arc(x, 220, 14, 0, 7); g.fill(); }
   g.fillStyle = "#3a3a3a"; g.fillRect(0, 270, 256, 20);
 });
-const fieldTex = () => ctex("field", 1024, 1024, (g) => {
-  const cols = ["#6f8a3c", "#8a9a48", "#a29554", "#5f7f36", "#9aa45a", "#7c8c40", "#b0a060"];
-  for (let i = 0; i < 64; i++) { g.fillStyle = cols[Math.floor(hash(i) * cols.length)]; g.fillRect((i % 8) * 128, Math.floor(i / 8) * 128, 128, 128); }
-  for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(${hash(i) > 0.5 ? "40,50,20" : "200,190,120"},0.12)`; g.fillRect(hash(i * 3) * 1024, hash(i * 7) * 1024, 2 + hash(i) * 6, 1 + hash(i * 2) * 5); }
-  g.strokeStyle = "rgba(60,50,30,0.5)"; g.lineWidth = 3; for (let i = 0; i <= 8; i++) { g.beginPath(); g.moveTo(i * 128, 0); g.lineTo(i * 128, 1024); g.stroke(); g.beginPath(); g.moveTo(0, i * 128); g.lineTo(1024, i * 128); g.stroke(); }
-}, [400, 400]);
+const fieldTex = () => ctex("field2", 1024, 1024, (g) => {
+  g.fillStyle = "#7d8a48"; g.fillRect(0, 0, 1024, 1024);
+  const cols = ["#6f8a3c", "#8d9850", "#a59a5c", "#64803a", "#9aa45a", "#7c8c40", "#b4a468", "#58743a"];
+  for (let i = 0; i < 70; i++) { g.save(); g.translate(hash(i * 1.1) * 1024, hash(i * 2.3) * 1024); g.rotate((hash(i * 3.7) - 0.5) * 0.5); g.globalAlpha = 0.85; g.fillStyle = cols[Math.floor(hash(i * 4.1) * cols.length)]; const w = 120 + hash(i * 5.3) * 260, h = 80 + hash(i * 6.1) * 200; g.fillRect(-w / 2, -h / 2, w, h);
+    g.globalAlpha = 0.12; g.strokeStyle = "#3a4020"; g.lineWidth = 2; for (let r = -h / 2; r < h / 2; r += 9) { g.beginPath(); g.moveTo(-w / 2, r); g.lineTo(w / 2, r); g.stroke(); } g.restore(); }
+  g.globalAlpha = 1;
+  for (let i = 0; i < 4000; i++) { g.fillStyle = `rgba(${hash(i) > 0.5 ? "40,50,20" : "210,200,140"},${0.05 + hash(i * 9) * 0.1})`; const r = 1 + hash(i * 2) * 4; g.fillRect(hash(i * 3) * 1024, hash(i * 7) * 1024, r, r); }
+}, [300, 300]);
 const moonTex = () => ctex("moon", 1024, 512, (g) => {
   g.fillStyle = "#9a9894"; g.fillRect(0, 0, 1024, 512);
   for (let i = 0; i < 26; i++) { g.fillStyle = `rgba(70,70,72,${0.25 + hash(i) * 0.3})`; g.beginPath(); g.ellipse(hash(i * 3) * 1024, 80 + hash(i * 5) * 350, 40 + hash(i * 7) * 110, 30 + hash(i * 9) * 70, 0, 0, 7); g.fill(); }
@@ -207,9 +209,14 @@ const Track: React.FC<{ id: string; x0: number; x1: number; z?: number; sx0?: nu
 
 // ---------------------------------------------------------------- sets
 // 1) night platform with crowd, train arriving
-const crowd: Pp[] = Array.from({ length: 640 }, (_, i) => rndPerson(i, [-70 + hash(i * 1.3) * 140, 1.1, 4.4 + hash(i * 2.7) * 6.4], { yaw: -Math.PI / 2 + (hash(i * 9.1) - 0.5) * 1.6 })).filter((q) => Math.hypot(q.p[0] - 21, q.p[2] - 8) > 5.5);
+const crowd: Pp[] = Array.from({ length: 640 }, (_, i) => rndPerson(i, [-70 + hash(i * 1.3) * 140, 1.1, 4.4 + hash(i * 2.7) * 6.4], { yaw: -Math.PI / 2 + (hash(i * 9.1) - 0.5) * 1.6 })).filter((q) => Math.hypot(q.p[0] - 21, q.p[2] - 8) > 5.5 && Math.hypot(q.p[0] - 16, q.p[2] - 6.8) > 2.6);
+const FG: { p: [number, number]; turn: number; yaw: number; brow: number; mouth: number; smile: number; look: HLook }[] = [
+  { p: [15.6, 6.4], turn: 0.5, yaw: -0.3, brow: 0.5, mouth: 0.3, smile: 0, look: { skin: "#a8714a", hair: "#151010", hairStyle: "short", top: "#2f6fd0", topStyle: "shirt", bottom: "#3a3a40", bottomStyle: "pants", moustache: "#151010" } },
+  { p: [14.2, 7.3], turn: 0.3, yaw: 0.2, brow: 0.2, mouth: 0.1, smile: 0.2, look: { skin: "#d8a47a", hair: "#2a1d14", hairStyle: "bun", top: "#d84a8a", topStyle: "blouse", bottom: "#e8b630", bottomStyle: "saree", pallu: "#e8b630", bindi: true } },
+  { p: [17.2, 7.6], turn: 0.7, yaw: -0.2, brow: -0.3, mouth: 0.5, smile: 0, look: { skin: "#8a5a3a", hair: "#5a5a5a", hairStyle: "short", top: "#f2f2ec", topStyle: "kurta", bottom: "#f2f2ec", bottomStyle: "dhoti", turban: "#e86a2a", beard: "#8a8a8a" } },
+];
 const Platform: React.FC<{ t: number }> = ({ t }) => {
-  const front = lerp(-160, 46, eout(seg(t, 0.4, 7.2)));
+  const front = lerp(-160, 46, eout(seg(t, 2.0, 7.4)));
   const pil: It[] = []; for (let x = -76; x <= 76; x += 9) pil.push({ p: [x, 3.6, 9.6], s: [0.35, 5, 0.35] });
   const lamps: It[] = []; for (let x = -76; x <= 76; x += 6) lamps.push({ p: [x, 5.9, 7.2], s: [3.2, 0.08, 0.3] });
   return <>
@@ -227,11 +234,14 @@ const Platform: React.FC<{ t: number }> = ({ t }) => {
     <Inst id="pil" geo={G.box} mat={std("pillar", "#596068", { metalness: 0.3 })} items={pil} max={40} />
     <Inst id="lamps" geo={G.box} mat={M("lampM", () => new THREE.MeshBasicMaterial({ color: "#fff1cc" }))} items={lamps} max={40} />
     <People id="crowd" list={crowd} />
+    {t < 4.3 ? FG.map((f, i) => { const p = hRest(); p.headYaw = f.yaw + Math.sin(t * 1.3 + i) * 0.15; p.lookX = 0.3; p.brow = f.brow; p.mouth = f.mouth; p.smile = f.smile; if (i === 1) { p.armR = [-1.25, -0.15]; p.elbowR = -1.9; } if (i === 2) { p.armL = [-0.5, 0.2]; p.elbowL = -1.2; }
+      return <group key={i} position={[f.p[0], 1.1, f.p[1]]} rotation={[0, Math.PI + f.turn, 0]}><Human look={f.look} p={p} /></group>; }) : null}
     <TrainSet id="ptr" n={14} frontX={front} night lights={1} />
   </>;
 };
 // 2) daytime countryside: a very long train
 const dayTrainX = (t: number) => (t < T.coach ? 40 + 22 * (t - T.brand) : 40 + 22 * (T.coach - T.brand));
+const TREES = Array.from({ length: 700 }, (_, i) => ({ x: 400 - hash(i * 1.9) * 9000, z: (hash(i * 3.1) > 0.5 ? 1 : -1) * (14 + Math.pow(hash(i * 4.3), 1.6) * 900), s: 2.5 + hash(i * 5.7) * 3.5, c: ["#3f6a2c", "#4d7a30", "#355a26", "#5a8236"][Math.floor(hash(i * 6.6) * 4)] }));
 const Country: React.FC<{ t: number; camY: number }> = ({ t, camY }) => {
   const fx = dayTrainX(t);
   const many = camY > 60 ? 1700 : 260;
@@ -242,7 +252,8 @@ const Country: React.FC<{ t: number; camY: number }> = ({ t, camY }) => {
     <Track id="ct" x0={-45000} x1={2000} sx0={fx - 260} sx1={fx + 60} />
     <TrainSet id="ctr" n={many} frontX={fx} />
     {/* tree clumps */}
-    <Inst id="trees" geo={G.sph} mat={std("tree", "#3f6a2c", { roughness: 1 })} items={Array.from({ length: 600 }, (_, i) => { const x = fx + 400 - hash(i * 1.9) * 9000; const z = (hash(i * 3.1) > 0.5 ? 1 : -1) * (14 + hash(i * 4.3) * 900); const s = 4 + hash(i * 5.7) * 7; return { p: [x, s * 0.7, z] as V3, s: [s, s * 0.9, s] as V3 }; })} max={600} />
+    <Inst id="trees" geo={G.sph} mat={std("tree", "#ffffff", { roughness: 1 })} items={TREES.map((q) => ({ p: [fx + q.x, q.s * 1.25, q.z] as V3, s: [q.s, q.s * 0.85, q.s] as V3, c: q.c }))} max={700} />
+    <Inst id="trunks" geo={G.cyl} mat={std("trunk", "#4a3424", { roughness: 1 })} items={TREES.map((q) => ({ p: [fx + q.x, q.s * 0.35, q.z] as V3, s: [q.s * 0.12, q.s * 0.7, q.s * 0.12] as V3 }))} max={700} />
   </>;
 };
 // 3) cutaway coach (roof off), 80 seats filling
@@ -414,21 +425,62 @@ const General: React.FC<{ t: number }> = ({ t }) => {
 // ---------------------------------------------------------------- cameras
 type Set = "platform" | "country" | "cutaway" | "earth" | "moon" | "engines" | "phatak" | "general";
 type Cam = { set: Set; pos: V3; tgt: V3; fov: number; roll?: number };
+// ~32 shots, a new angle on almost every spoken line (pro pacing: median shot ~2.3 s)
+type Tr = "whipL" | "whipR" | "zoom" | "flash" | "up";
+const SHOTS: { t: number; tr: Tr }[] = [
+  { t: 0, tr: "zoom" }, { t: 2.28, tr: "whipL" }, { t: 4.16, tr: "zoom" }, { t: 6.08, tr: "up" },
+  { t: T.brand, tr: "flash" }, { t: 9.52, tr: "whipR" },
+  { t: T.coach, tr: "zoom" }, { t: 13.42, tr: "whipL" }, { t: 15.28, tr: "zoom" },
+  { t: T.calc, tr: "up" }, { t: 20.68, tr: "whipR" }, { t: 22.58, tr: "zoom" },
+  { t: T.ruler, tr: "whipL" }, { t: 28.06, tr: "zoom" }, { t: T.join, tr: "up" }, { t: T.km, tr: "zoom" },
+  { t: T.earth, tr: "flash" }, { t: 41.22, tr: "whipR" }, { t: 43.8, tr: "zoom" },
+  { t: T.moon, tr: "up" }, { t: 49.7, tr: "zoom" }, { t: 52.36, tr: "whipL" },
+  { t: T.eng, tr: "zoom" }, { t: 56.88, tr: "up" },
+  { t: T.phatak, tr: "whipR" }, { t: 61.44, tr: "zoom" }, { t: 63.22, tr: "whipL" }, { t: 64.96, tr: "zoom" }, { t: 67.18, tr: "zoom" },
+  { t: T.gen, tr: "flash" }, { t: 72.8, tr: "whipR" }, { t: T.outro, tr: "zoom" },
+];
+const shotK = (t: number, a: number, b: number) => eio(seg(t, a, b));
 const camAt = (t: number): Cam => {
-  if (t < 4.4) { const k = eio(seg(t, 0, 4.4)); return { set: "platform", pos: lv([22, 3.6, 8.6], [19, 3.9, 8.0], k), tgt: lv([-30, 1.6, 5.0], [-30, 1.8, 3.0], k), fov: 42 }; }
-  if (t < T.brand) { const k = eio(seg(t, 4.4, T.brand)); return { set: "platform", pos: lv([70, 9, 26], [64, 15, 30], k), tgt: lv([20, 2, 2], [10, 1, 0], k), fov: 40, roll: -0.04 }; }
-  if (t < T.coach) { const fx = dayTrainX(t); const k = seg(t, T.brand, T.coach); return { set: "country", pos: [fx + 8 - 26 * k, 1.6, 9 - 2 * k], tgt: [fx - 30, 2.6, -1], fov: 46, roll: 0.03 }; }
-  if (t < T.calc) { const k = eio(seg(t, T.coach, 13.6)); const k2 = seg(t, 13.6, T.calc); return { set: "cutaway", pos: lv([16, 9.5, 3.8], [14.6, 6.6, 0.4], k), tgt: lv([2, 0.5, -0.5], [-2 - 1.5 * k2, 0.6, 0], k), fov: 56 }; }
+  if (t < 2.28) { const k = eout(seg(t, 0, 2.28)); return { set: "platform", pos: lv([36, 4.4, 7.4], [21, 3.7, 7.8], k), tgt: lv([-20, 1.6, 5.5], [-30, 1.8, 4.2], k), fov: 42 }; }
+  if (t < 4.16) { const k = shotK(t, 2.28, 4.16); return { set: "platform", pos: lv([17.6, 1.5, 4.75], [17.0, 1.75, 4.7], k), tgt: lv([13.5, 2.75, 8.5], [13.2, 2.7, 8.2], k), fov: 44, roll: 0.09 }; }
+  if (t < 6.08) { const k = shotK(t, 4.16, 6.08); return { set: "platform", pos: lv([56, 1.3, 3.4], [55, 1.6, 3.6], k), tgt: [0, 2.6, -0.2], fov: 38, roll: -0.06 }; }
+  if (t < T.brand) { const k = shotK(t, 6.08, T.brand); return { set: "platform", pos: lv([66, 12, 26], [74, 20, 34], k), tgt: lv([16, 2, 2], [6, 1, 0], k), fov: 40, roll: -0.04 }; }
+  if (t < 9.52) { const fx = dayTrainX(t); const k = seg(t, T.brand, 9.52); return { set: "country", pos: [fx + 8 - 18 * k, 1.6, 9 - 2 * k], tgt: [fx - 30, 2.6, -1], fov: 46, roll: 0.03 }; }
+  if (t < T.coach) { const X = dayTrainX(9.52) + 44; const k = shotK(t, 9.52, T.coach); return { set: "country", pos: [X, 0.9, 4.2 - 0.6 * k], tgt: [X - 40, 2.8 + k, -0.4], fov: 40, roll: -0.12 }; }
+  if (t < 13.42) { const k = shotK(t, T.coach, 13.42); return { set: "cutaway", pos: lv([7, 10, 6], [10, 18, 9], k), tgt: lv([0, 0, 0], [-1, 0, 0], k), fov: 50 }; }
+  if (t < 15.28) { const k = shotK(t, 13.42, 15.28); return { set: "cutaway", pos: lv([16, 9.0, 3.4], [14.6, 6.6, 0.4], k), tgt: lv([2, 0.5, -0.5], [-2.5, 0.6, 0], k), fov: 56 }; }
+  if (t < T.calc) { const k = shotK(t, 15.28, T.calc); return { set: "cutaway", pos: lv([-11.2, 1.7, 0.6], [-10.2, 1.9, 0.6], k), tgt: [8, 0.9, -0.2], fov: 62, roll: 0.05 }; }
   const fx = dayTrainX(t);
-  if (t < T.ruler) { const k = eio(seg(t, T.calc, 25.8)); return { set: "country", pos: [fx + lerp(12, 160, k), lerp(6, 260, k), lerp(14, 180, k)], tgt: [fx - lerp(20, 700, k), 2, 0], fov: 40 }; }
-  if (t < T.join) { const k = eio(seg(t, T.ruler, T.join)); const cx = fx - 21.2 - 0.6 - 11.75; return { set: "country", pos: lv([cx + 20, 8, 15], [cx + 15, 6.5, 13], k), tgt: lv([cx - 3, 3, 0], [cx - 5, 3, 0], k), fov: 44 }; }
-  if (t < T.earth) { const k = eio(seg(t, T.join, T.earth)); const h = Math.pow(10, lerp(Math.log10(8), Math.log10(2600), k)); return { set: "country", pos: [fx + 12 + h * 0.25, h, 14 + h * 0.55], tgt: [fx - h * 2.2, 2, 0], fov: 42 }; }
-  if (t < T.moon) { const k = eio(seg(t, T.earth, T.moon)); const a = lerp(-0.4, 0.5, k); const d = lerp(5.2, 3.8, k); return { set: "earth", pos: [Math.sin(a) * d, lerp(1.6, 0.9, k), Math.cos(a) * d], tgt: [0, 0, 0], fov: 40 }; }
-  if (t < T.eng) { const tip = moonTip(t); const top = Math.max(tip, 3); const span = top + 3.2; const d = Math.max(5, (span * 0.5) / Math.tan((20 * Math.PI) / 180) * 1.75); return { set: "moon", pos: [d * 0.32, span * 0.58 - 1.2, d], tgt: [0.4, span * 0.58 - 1.2, 0], fov: 40 }; }
-  if (t < T.phatak) { const k = eio(seg(t, T.eng, T.phatak)); return { set: "engines", pos: lv([22, 4, 9], [60, 120, 90], k), tgt: lv([0, 2.6, -2], [-260, 0, -160], k), fov: 44 }; }
-  if (t < T.gen) { const k = eio(seg(t, T.phatak, 63.2)); const k2 = eio(seg(t, 64.9, T.gen)); if (t < 64.95) return { set: "phatak", pos: lv([7, 2.4, 16.5], [4.2, 1.9, 13.6], k), tgt: lv([-1, 2.3, 3], [-0.5, 2.1, 4.5], k), fov: 46 };
-    return { set: "phatak", pos: lv([4.2, 1.45, 6.9], [3.4, 1.5, 7.4], k2), tgt: [0.6, 1.5, 9.2], fov: 44 }; }
-  const k = eio(seg(t, T.gen, DUR)); return { set: "general", pos: lv([13, 2.0, 10], [11, 5.5, 13], k), tgt: lv([-3, 3.4, 0], [-6, 3.8, 0], k), fov: 44 };
+  if (t < 20.68) { const k = shotK(t, T.calc, 20.68); return { set: "country", pos: [fx + lerp(12, 60, k), lerp(6, 70, k), lerp(14, 50, k)], tgt: [fx - lerp(20, 300, k), 2, 0], fov: 40 }; }
+  if (t < 22.58) { const k = shotK(t, 20.68, 22.58); return { set: "country", pos: [fx - 30 - 10 * k, 1.2, 4.6], tgt: [fx - 300, 2.6, 0.4], fov: 40, roll: 0.15 }; }
+  if (t < T.ruler) { const k = shotK(t, 22.58, T.ruler); return { set: "country", pos: [fx + lerp(90, 220, k), lerp(150, 330, k), lerp(110, 240, k)], tgt: [fx - lerp(500, 900, k), 2, 0], fov: 40 }; }
+  const cx = fx - 21.2 - 0.6 - 11.75;
+  if (t < 28.06) { const k = shotK(t, T.ruler, 28.06); return { set: "country", pos: lv([cx + 5, 2.2, 7.5], [cx + 2, 2.6, 6.2], k), tgt: [cx - 7, 3.1, 0], fov: 44, roll: -0.05 }; }
+  if (t < T.join) { const k = shotK(t, 28.06, T.join); return { set: "country", pos: lv([cx + 20, 8, 15], [cx + 15, 6.5, 13], k), tgt: lv([cx - 3, 3, 0], [cx - 5, 3, 0], k), fov: 44 }; }
+  if (t < T.km) { const k = shotK(t, T.join, T.km); return { set: "country", pos: [cx + 6 - 30 * k, lerp(3, 40, k), lerp(5, 24, k)], tgt: [cx - 120 - 200 * k, 2, 0], fov: 42, roll: 0.06 * (1 - k) }; }
+  if (t < T.earth) { const k = eio(seg(t, T.km, T.earth)); const h = Math.pow(10, lerp(Math.log10(40), Math.log10(2600), k)); return { set: "country", pos: [fx + 12 + h * 0.25, h, 14 + h * 0.55], tgt: [fx - h * 2.2, 2, 0], fov: 42 }; }
+  if (t < 41.22) { const k = shotK(t, T.earth, 41.22); const a = lerp(-0.6, -0.1, k); const d = lerp(5.6, 4.4, k); return { set: "earth", pos: [Math.sin(a) * d, lerp(1.8, 1.2, k), Math.cos(a) * d], tgt: [0, 0, 0], fov: 40 }; }
+  if (t < 43.8) { const k = shotK(t, 41.22, 43.8); const a = lerp(1.2, 1.7, k); const d = lerp(2.7, 2.45, k); return { set: "earth", pos: [Math.sin(a) * d, lerp(-0.5, 0.2, k), Math.cos(a) * d], tgt: [0, 0.35, 0], fov: 44, roll: 0.25 }; }
+  if (t < T.moon) { const k = shotK(t, 43.8, T.moon); const a = lerp(0.3, 0.6, k); const d = lerp(4.0, 6.2, k); return { set: "earth", pos: [Math.sin(a) * d, 0.8, Math.cos(a) * d], tgt: [0, 0, 0], fov: 40 }; }
+  if (t < 52.36) { const tip = moonTip(t); const top = Math.max(tip, 3); const span = top + 3.2; const d = Math.max(5, (span * 0.5) / Math.tan((20 * Math.PI) / 180) * 1.75); return { set: "moon", pos: [d * 0.32, span * 0.58 - 1.2, d], tgt: [0.4, span * 0.58 - 1.2, 0], fov: 40 }; }
+  if (t < T.eng) { const k = shotK(t, 52.36, T.eng); return { set: "moon", pos: lv([9, MOON_Y - 8, 16], [12, MOON_Y - 4, 20], k), tgt: lv([1.5, MOON_Y + 1, 0], [2, MOON_Y + 3, 0], k), fov: 44, roll: -0.08 }; }
+  if (t < 56.88) { const k = shotK(t, T.eng, 56.88); return { set: "engines", pos: lv([30, 1.6, 9], [26, 2.0, 10], k), tgt: [0, 2.6, -6], fov: 42, roll: -0.1 }; }
+  if (t < T.phatak) { const k = shotK(t, 56.88, T.phatak); return { set: "engines", pos: lv([30, 16, 20], [60, 120, 90], k), tgt: lv([-20, 1, -10], [-260, 0, -160], k), fov: 44 }; }
+  if (t < 61.44) { const k = shotK(t, T.phatak, 61.44); return { set: "phatak", pos: lv([5.5, 0.8, 7.6], [4.8, 0.9, 7.4], k), tgt: [-7, 2.4, 0], fov: 44, roll: 0.1 }; }
+  if (t < 63.22) { const k = shotK(t, 61.44, 63.22); return { set: "phatak", pos: lv([7, 2.4, 16.5], [4.2, 1.9, 13.6], k), tgt: lv([-1, 2.3, 3], [-0.5, 2.1, 4.5], k), fov: 46 }; }
+  if (t < 64.96) { const k = shotK(t, 63.22, 64.96); return { set: "phatak", pos: lv([2.0, 1.3, 8.2], [1.6, 1.3, 7.9], k), tgt: [-1.2, 1.3, 6.0], fov: 42, roll: -0.08 }; }
+  if (t < 67.18) { const k = shotK(t, 64.96, 67.18); return { set: "phatak", pos: lv([4.2, 1.45, 6.9], [3.4, 1.5, 7.4], k), tgt: [0.6, 1.5, 9.2], fov: 44 }; }
+  if (t < T.gen) { const k = shotK(t, 67.18, T.gen); return { set: "phatak", pos: lv([1.5, 1.55, 7.6], [1.2, 1.55, 7.9], k), tgt: [0.8, 1.45, 9.1], fov: 40, roll: 0.06 }; }
+  if (t < 72.8) { const k = shotK(t, T.gen, 72.8); return { set: "general", pos: lv([14, 2.0, 11], [12, 2.6, 10], k), tgt: lv([-3, 3.4, 0], [-4, 3.6, 0], k), fov: 44 }; }
+  if (t < T.outro) { const k = shotK(t, 72.8, T.outro); return { set: "general", pos: lv([5, 1.0, 6.2], [3.5, 1.1, 5.6], k), tgt: [-2, 5.2, 0], fov: 46, roll: 0.12 }; }
+  const k = shotK(t, T.outro, DUR); return { set: "general", pos: lv([12, 4, 13], [16, 8, 19], k), tgt: lv([-5, 3.8, 0], [-7, 4, 0], k), fov: 44 };
+};
+/** handheld micro-shake, scaled to the camera distance */
+const shake = (c: Cam, t: number): Cam => {
+  const d = Math.hypot(c.pos[0] - c.tgt[0], c.pos[1] - c.tgt[1], c.pos[2] - c.tgt[2]);
+  const a = (c.set === "earth" || c.set === "moon" ? 0.004 : 0.01) * d;
+  const n = (f: number, p: number) => Math.sin(t * f + p) * 0.6 + Math.sin(t * f * 2.3 + p * 1.7) * 0.4;
+  return { ...c, pos: [c.pos[0] + n(1.3, 0.2) * a, c.pos[1] + n(1.7, 1.1) * a, c.pos[2] + n(1.1, 2.3) * a], tgt: [c.tgt[0] + n(0.9, 3.1) * a * 0.6, c.tgt[1] + n(1.2, 0.7) * a * 0.6, c.tgt[2]] };
 };
 
 const Scene: React.FC<{ t: number; c: Cam }> = ({ t, c }) => {
@@ -511,9 +563,7 @@ const Counter: React.FC<{ t: number; t0: number; t1: number; ta: number; tb: num
 const Overlay: React.FC<{ t: number }> = ({ t }) => {
   const E: React.ReactNode[] = [];
   // intro
-  E.push(<Line key="a1" t={t} t0={0.3} t1={T.brand} y={250} text="AGAR POORA INDIA" size={92} color={CREAM} />);
   E.push(<Counter key="a2" t={t} t0={2.2} t1={T.brand} ta={2.3} tb={3.9} from={0} to={145} y={430} suffix=" CRORE" label="LOG" size={180} />);
-  E.push(<Line key="a3" t={t} t0={4.85} t1={T.brand} y={640} text="EK HI TRAIN MEIN?" size={92} />);
   E.push(<Tag key="a4" t={t} t0={6.25} t1={T.brand} y={770} text="KITNE DIBBE?" />);
   // brand
   if (t >= T.brand && t < T.coach) {
@@ -524,7 +574,6 @@ const Overlay: React.FC<{ t: number }> = ({ t }) => {
     E.push(<Tag key="br2" t={t} t0={9.5} t1={T.coach} y={760} text="CHALO HISAAB LAGAATE HAIN" bg="#1e3a6a" size={50} />);
   }
   // coach
-  E.push(<Line key="c1" t={t} t0={T.coach + 0.1} t1={T.calc} y={230} text="INDIAN RAILWAYS" size={70} color={CREAM} />);
   E.push(<Line key="c2" t={t} t0={13.85} t1={T.calc} y={330} text="LHB SLEEPER COACH" size={100} color="#fff" />);
   if (t >= 14.0 && t < T.calc) { const n = seats.filter((_, i) => t > 13.9 + i * 0.033 + 0.08).length; E.push(<Counter key="c3" t={t} t0={14.0} t1={T.calc} ta={0} tb={0} from={n} to={n} y={500} suffix=" / 80" label="SEATS" size={150} />); }
   E.push(<Tag key="c4" t={t} t0={15.25} t1={T.calc} y={660} text="1 DIBBA = 80 LOG" bg={GOLD} fg="#111" />);
@@ -533,29 +582,22 @@ const Overlay: React.FC<{ t: number }> = ({ t }) => {
   E.push(<Tag key="d2" t={t} t0={21.3} t1={22.6} y={420} text="1-2 LAKH?" strike bg="#333" />);
   E.push(<Counter key="d3" t={t} t0={22.55} t1={T.ruler} ta={22.6} tb={25.3} from={0} to={18125000} y={430} label="DIBBE (1.81 CRORE+)" size={170} />);
   // ruler / length
-  E.push(<Line key="e1" t={t} t0={T.ruler + 0.2} t1={T.join} y={240} text="TRAIN KI LAMBAI?" size={110} color="#fff" />);
   E.push(<Tag key="e2" t={t} t0={28.9} t1={T.join} y={390} text="1 COACH ≈ 23.5 METER" bg={GOLD} fg="#111" size={54} />);
-  E.push(<Line key="e3" t={t} t0={T.join + 0.1} t1={T.km} y={260} text="23.5 M × 1.81 CRORE" size={110} color="#fff" />);
-  E.push(<Line key="e4" t={t} t0={T.km} t1={T.earth} y={240} text="TOTAL LAMBAI" size={90} color={CREAM} />);
   E.push(<Counter key="e5" t={t} t0={35.7} t1={T.earth} ta={35.8} tb={38.05} from={0} to={426000} y={420} suffix=" KM" size={190} />);
   // earth
   if (t >= T.earth && t < T.moon) {
     const p = eio(seg(t, 38.9, 43.6)); const laps = LAPS * p;
     E.push(<Line key="f1" t={t} t0={T.earth + 0.2} t1={T.moon} y={240} text="DHARTI KE CHAKKAR" size={100} color="#fff" />);
-    E.push(<div key="f3" style={{ position: "absolute", left: 0, width: SW, top: 410, textAlign: "center", transform: "translateY(-50%)", opacity: seg(t, 38.9, 39.2) * (1 - seg(t, T.moon - 0.25, T.moon)) }}><div style={{ ...anton(200, GOLD), textShadow: hard }}>{laps < 10 ? laps.toFixed(1) : "10+"}×</div></div>);
-    E.push(<Tag key="f4" t={t} t0={43.8} t1={T.moon} y={1420} text="AUR CHAUNKAANE WAALI BAAT..." bg="#1e3a6a" size={46} />);
+    E.push(<div key="f3" style={{ position: "absolute", left: 0, width: SW, top: 410, textAlign: "center", transform: "translateY(-50%)", opacity: seg(t, 38.9, 39.2) * (1 - seg(t, T.moon - 0.25, T.moon)) }}><div style={{ ...anton(200, GOLD), textShadow: hard }}>{laps.toFixed(1)}×</div></div>);
   }
   // moon
   E.push(<Line key="g1" t={t} t0={T.moon + 0.1} t1={T.eng} y={220} text="DHARTI → CHAAND" size={100} color="#fff" />);
   E.push(<Tag key="g2" t={t} t0={47.55} t1={T.eng} y={360} text="DOORI: 3,84,400 KM" bg="#e8e8f0" fg="#111" size={52} />);
   E.push(<Tag key="g3" t={t} t0={50.55} t1={T.eng} y={470} text="TRAIN: 4,26,000 KM" bg={GOLD} fg="#111" size={52} />);
-  E.push(<Line key="g4" t={t} t0={52.5} t1={T.eng} y={1420} text="+42,000 KM AAGE!" size={120} color={GOLD} />);
   // engines
-  E.push(<Line key="h1" t={t} t0={T.eng + 0.1} t1={T.phatak} y={240} text="ITNI BHAARI TRAIN KHEENCHNE KO" size={70} color={CREAM} />);
   E.push(<Counter key="h2" t={t} t0={56.85} t1={T.phatak} ta={56.9} tb={58.1} from={0} to={750000} y={420} label="ENGINES" size={190} />);
   // phatak
   E.push(<Tag key="i1" t={t} t0={61.4} t1={T.gen} y={240} text="100 KM/H" bg={RED} size={70} />);
-  E.push(<Line key="i2" t={t} t0={63.2} t1={64.9} y={380} text="RAILWAY PHATAK BAND" size={96} color="#fff" />);
   if (t >= 64.95 && t < T.gen) {
     const k = back(seg(t, 64.95, 65.35)); const out = 1 - seg(t, T.gen - 0.25, T.gen);
     const days = Math.floor(lerp(1, 182, eio(seg(t, 65.3, 67.25)))); const months = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL"]; const mi = Math.min(5, Math.floor((days - 1) / 30.5));
@@ -564,11 +606,9 @@ const Overlay: React.FC<{ t: number }> = ({ t }) => {
       <div style={{ ...anton(150, "#111"), padding: "6px 0 2px" }}>{((days - 1) % 30) + 1}</div>
       <div style={{ fontFamily: "PoppinsB", fontSize: 30, color: "#555", paddingBottom: 14, textAlign: "center" }}>DIN {days}</div>
     </div>);
-    E.push(<Line key="i3" t={t} t0={67.15} t1={T.gen} y={760} text="6 MAHINE INTEZAAR!" size={110} color={GOLD} />);
   }
-  // general
+  // general (caption carries the joke)
   E.push(<Tag key="j1" t={t} t0={70.95} t1={DUR} y={240} text="GENERAL COACH MODE" bg="#2b4f8f" size={64} />);
-  E.push(<Line key="j2" t={t} t0={74.25} t1={T.outro + 0.1} y={380} text="TOH THODE DIBBE KAM!" size={100} color={GOLD} />);
   if (t >= T.outro) {
     const k = eout(seg(t, T.outro, T.outro + 0.5));
     E.push(<div key="out" style={{ position: "absolute", left: 0, width: SW, top: 360, textAlign: "center", opacity: k, transform: `translateY(${(1 - k) * 30}px)` }}>
@@ -579,6 +619,36 @@ const Overlay: React.FC<{ t: number }> = ({ t }) => {
   }
   return <>{E}</>;
 };
+// word-by-word Hinglish captions (*key* words yellow), timed to Whisper
+const CAPS: [number, string][] = [
+  [0.0, "Bhai kabhi socha"], [0.92, "agar *poore India* ki"], [2.28, "*145 crore* aabadi ko"], [4.16, "ek hi *train* mein"], [5.28, "bitha diya jaaye"], [6.08, "toh *kitne dibbe* lagenge?"],
+  [7.72, "Swagat hai"], [8.4, "*Fact by Anshul* mein"], [9.52, "chalo iska"], [10.06, "*mind-blowing* hisaab"], [11.2, "lagaate hain"],
+  [12.38, "Indian Railways ke"], [13.42, "ek standard *LHB*"], [14.44, "*sleeper coach* mein"], [15.28, "*80 logon* ke"], [15.94, "baithne ki jagah"],
+  [17.2, "is hisaab se"], [18.22, "*145 crore* logon ko"], [19.96, "baithane ke liye"], [20.68, "ek ya *do lakh* nahi"], [22.1, "balki poore"], [22.88, "*1 crore 81 lakh*"], [24.94, "se zyada *dibbe!*"],
+  [26.34, "ab train ki *lambai* suno"], [28.06, "ek coach kareeb"], [28.9, "*23.5 meter*"], [29.7, "lamba hota hai"], [30.74, "toh *1.81 crore* dibbon ko"], [32.88, "jodne par"],
+  [33.56, "is train ki *total lambai*"], [35.16, "lagbhag"], [35.8, "*4 lakh 26 hazar*"], [38.04, "*kilometer!*"],
+  [38.44, "ye itni lambi hai ki"], [40.3, "poori *dharti* ke"], [41.22, "*10 se zyada chakkar*"], [42.2, "laga sakti hai"],
+  [43.8, "aur *chaunkaane wali* baat"], [45.52, "ki dharti se"], [46.26, "*chaand* ki doori"], [47.56, "sirf *3 lakh 84 hazar* km"],
+  [49.7, "yaani ye train"], [50.82, "dharti se *chaand* tak"], [51.88, "pahunch kar bhi"], [52.54, "*42 hazar km*"], [53.86, "aage nikal jaayegi!"],
+  [54.56, "itni *bhaari* train ko"], [56.24, "kheenchne ke liye"], [56.88, "kareeb *7.5 lakh engine*"], [58.38, "ki zaroorat padegi"],
+  [59.94, "aur socho agar ye train"], [61.44, "*100 km/h* ki speed se"], [63.22, "kisi *railway phatak* se guzre"], [64.96, "toh aapko"], [66.06, "phatak khulne ke liye"], [66.92, "lagbhag"],
+  [67.18, "*6 mahine* tak"], [68.24, "*intezaar* karna padega!"],
+  [69.94, "haan agar"], [70.98, "*Indian general coach*"], [71.82, "ke hisaab se *adjust* karke"], [72.8, "baithein"], [73.14, "toh shaayad"], [74.26, "*thode dibbe kam*"], [75.12, "lag jaayein!"],
+];
+const Captions: React.FC<{ t: number }> = ({ t }) => {
+  const i = CAPS.findIndex((c, j) => t >= c[0] && t < (j + 1 < CAPS.length ? CAPS[j + 1][0] : 75.9));
+  if (i < 0) return null;
+  const [t0, txt] = CAPS[i]; const t1 = i + 1 < CAPS.length ? CAPS[i + 1][0] : 75.9;
+  const words: { w: string; key: boolean }[] = []; let inK = false;
+  for (const raw of txt.split(" ")) { const open = raw.startsWith("*"); const close = /\*[?!.,]*$/.test(raw) && !(open && raw.indexOf("*", 1) < 0); if (open) inK = true; words.push({ w: raw.replace(/\*/g, ""), key: inK }); if (close) inK = false; }
+  const step = Math.min(0.16, ((t1 - t0) * 0.7) / words.length);
+  const k = back(seg(t, t0, t0 + 0.14));
+  return <div style={{ position: "absolute", left: 40, width: SW - 80, top: 1235, display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "4px 18px", transform: `translateY(-50%) scale(${0.85 + 0.15 * k})` }}>
+    {words.map((o, j) => { const a = seg(t, t0 + j * step, t0 + j * step + 0.1); if (a <= 0) return null; return (
+      <span key={j} style={{ fontFamily: "PoppinsB", fontSize: o.key ? 84 : 74, lineHeight: 1.1, color: o.key ? "#111" : "#fff", background: o.key ? GOLD : "transparent", padding: o.key ? "0 14px" : 0, borderRadius: 10, transform: `scale(${0.6 + 0.4 * back(a)}) rotate(${o.key ? -2 : 0}deg)`, display: "inline-block", opacity: clamp(a * 2),
+        textShadow: o.key ? "none" : "0 4px 0 #000, 0 0 18px rgba(0,0,0,0.8), 3px 3px 0 #000, -3px -3px 0 #000, 3px -3px 0 #000, -3px 3px 0 #000", boxShadow: o.key ? "0 8px 24px rgba(0,0,0,0.5)" : undefined }}>{o.w}</span>); })}
+  </div>;
+};
 const Grain: React.FC<{ frame: number }> = ({ frame }) => (
   <AbsoluteFill style={{ opacity: 0.05, mixBlendMode: "overlay", backgroundImage: `repeating-radial-gradient(circle at ${(frame * 37) % 100}% ${(frame * 61) % 100}%, #fff 0px, #000 1px, #fff 2px)`, backgroundSize: "3px 3px" }} />
 );
@@ -587,14 +657,24 @@ export const Train: React.FC = () => {
   const ready = useFonts();
   const frame = useCurrentFrame();
   const t = frame / FPS;
-  const c = camAt(t);
-  const cuts = [T.brand, T.coach, T.calc, T.ruler, T.earth, T.moon, T.eng, T.phatak, T.gen];
-  const cut = cuts.find((x) => t >= x && t < x + 0.22);
-  const flash = cut !== undefined ? 1 - (t - cut) / 0.22 : 0;
+  const c = shake(camAt(t), t);
+  // visual transitions (no SFX): out-phase 0.12 s before a cut, in-phase 0.18 s after
+  let tx = 0, ty = 0, sc = 1, hb = 0, bl = 0, flash = 0;
+  for (const sh of SHOTS) {
+    const pre = seg(t, sh.t - 0.12, sh.t), post = 1 - seg(t, sh.t, sh.t + 0.18);
+    const a = t < sh.t ? pre * pre : 0, b = t >= sh.t ? post * post : 0;
+    if (a <= 0 && b <= 0) continue;
+    if (sh.tr === "whipL") { tx = a * -620 + b * 620; hb = (a + b) * 70; }
+    if (sh.tr === "whipR") { tx = a * 620 - b * 620; hb = (a + b) * 70; }
+    if (sh.tr === "up") { ty = a * -700 + b * 700; bl = (a + b) * 10; }
+    if (sh.tr === "zoom") { sc = 1 + a * 0.45 + b * 0.3; bl = (a + b) * 12; }
+    if (sh.tr === "flash") { flash = Math.max(a, b); sc = 1 + b * 0.12; }
+  }
   return (
     <AbsoluteFill style={{ background: "#05060a", overflow: "hidden" }}>
       <Audio src={staticFile("vo.mp3")} />
-      <AbsoluteFill style={{ transform: `scale(${1.02 + flash * 0.04})` }}>
+      <svg width="0" height="0" style={{ position: "absolute" }}><filter id="hb" x="-20%" y="0" width="140%" height="100%"><feGaussianBlur stdDeviation={`${(hb + bl * 0.8).toFixed(1)} ${(bl * 0.8).toFixed(1)}`} /></filter></svg>
+      <AbsoluteFill style={{ transform: `translate(${tx * RES}px, ${ty * RES}px) scale(${1.02 * sc})`, filter: `${hb > 0.5 || bl > 0.5 ? "url(#hb) " : ""}contrast(1.08) saturate(1.16) brightness(1.02)` }}>
         {ready ? <ThreeCanvas width={SW * RES} height={SH * RES} gl={{ antialias: true, preserveDrawingBuffer: true }} camera={{ fov: 40, position: [0, 3, 10] }}>
           <Scene t={t} c={c} />
         </ThreeCanvas> : null}
@@ -603,10 +683,11 @@ export const Train: React.FC = () => {
         <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 48%, rgba(0,0,0,0) 50%, rgba(0,0,0,0.55) 100%)" }} />
         <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0) 32%, rgba(0,0,0,0) 70%, rgba(0,0,0,0.45) 100%)" }} />
         <Overlay t={t} />
+        <Captions t={t} />
         <div style={{ position: "absolute", top: 1620, width: SW, textAlign: "center", fontFamily: "PoppinsS", fontSize: 30, color: "rgba(255,255,255,0.7)", textShadow: "0 2px 6px rgba(0,0,0,0.6)" }}>@anshul_rathaur47 · Fact by Anshul</div>
         <Grain frame={frame} />
-        <AbsoluteFill style={{ background: "#fff", opacity: flash * 0.22 }} />
-        <AbsoluteFill style={{ background: "#000", opacity: Math.max(1 - seg(t, 0, 0.35), seg(t, DUR - 0.5, DUR)) }} />
+        <AbsoluteFill style={{ background: "#fff", opacity: flash * 0.55 }} />
+        <AbsoluteFill style={{ background: "#000", opacity: seg(t, DUR - 0.5, DUR) }} />
       </div>
     </AbsoluteFill>
   );
