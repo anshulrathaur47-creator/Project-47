@@ -54,7 +54,7 @@ def main():
     chk(size_mb < 100, "file size", f"{size_mb:.1f} MB (GitHub < 100)")
 
     # frame 0 brightness
-    r = run(["ffmpeg", "-v", "error", "-i", path, "-frames:v", "1", "-vf", "scale=64:-1,signalstats,metadata=print:key=lavfi.signalstats.YAVG", "-f", "null", "-"])
+    r = run(["ffmpeg", "-hide_banner", "-i", path, "-frames:v", "1", "-vf", "scale=64:-1,signalstats,metadata=print:key=lavfi.signalstats.YAVG", "-f", "null", "-"])
     m = re.search(r"YAVG=([\d.]+)", r.stderr + r.stdout)
     y0 = float(m.group(1)) if m else 0
     chk(y0 > 25, "frame 0", f"luma {y0:.0f}/255 (no black/fade-in opening)")
