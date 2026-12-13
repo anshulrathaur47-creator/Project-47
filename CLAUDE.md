@@ -16,7 +16,7 @@ Talk to the user in simple Hinglish (Hindi in Roman script mixed with English), 
 | `assets/sfx/` | Sound effects | |
 | `assets/images/` | Backgrounds, characters, overlays, AI images | |
 | `assets/fonts/` | Font files | |
-| `skills/` | Reusable editing recipes and scripts | Save a recipe when a style works well. |
+| `skills/` | **The one central folder for every skill** (261: our own + all vendored ones), catalogued in `skills/INDEX.md` | Add new skills here (see `skills/README.md`). `.claude/skills` is a link to it. |
 | `projects/<name>/` | One folder per video: script, previews, `notes.md` | All work-in-progress lives here. |
 | `exports/` | Final ready-to-post videos | Name: `YYYY-MM-DD_<project>_vN.mp4`. |
 | `reel/` | Earlier work, made before this layout existed (aviation explainer, lyric reel, animated story reel and their generator scripts) | Leave in place unless the user asks to move it into `projects/`. |
@@ -58,6 +58,9 @@ Learned from past feedback. Follow these unless the user says otherwise.
 - The container can't download from figma.com directly. Get AI images through the Figma connector's screenshot tool instead.
 
 ## Skills
+
+- **All skills live in `skills/`** (one folder; `.claude/skills` points to it). `skills/INDEX.md` lists them by job. `bash skills/setup.sh` (also run by `tools/setup.sh`) fetches the pinned repos and links everything into `~/.claude/skills`.
+- **`pro-editor` (load first for every reel):** researched pro rulebook (hook, 15-30 changes/min, shot variety, transitions, captions + safe zone x 65-900 / y 270-1250, easing, numbers, VO chain, colour, 3D look-dev, export, algorithm), a Remotion kit (`kit/ProKit.tsx`: transitions, word-by-word captions, counters, grain) and `scripts/qc.py` to check every export. Its table names the specialist skills (cinematography-director, cartoon-3d-short, kaomei-explainer-video, motionmaxxing, yt-script, soundexpert…) added 2026-12-13.
 
 - `watch` (`.claude/skills/watch/`): study a video (link or file) frame by frame and save its editing style as a new `style-<name>` skill. Use when the user says "watch", "learn this video" or "copy this style". Downloads from links need the site to be reachable (YouTube and Instagram are blocked here right now), so ask for the video file instead. Use `--lang hi` for Hindi.
 - `video-use` (`.claude/skills/video-use/`, from browser-use/video-use): edit raw footage by conversation, e.g. talking heads, vlogs, tutorials. It cuts filler words and dead air at word boundaries, colour grades, adds 30 ms audio fades, burns subtitles, adds animation overlays and checks its own render. Use it when the user drops raw clips and wants them edited. Transcription runs locally with Whisper (no ElevenLabs key needed). Put its `edit/` folder in `projects/<date>-<name>/edit` via `--edit-dir`, never inside `raw-videos/`. Always confirm the plan with the user before cutting.

@@ -19,3 +19,7 @@ Cloned from GitHub on 2026-11-24 (shallow), `.git` removed, showcase videos over
 | https://github.com/lemomo-ai/lemo-opuscar | 439b98a (2026-11-28) |
 | https://github.com/OpenMontageInc/OpenMontage | 2e003e6 (2026-11-28) |
 | https://github.com/wide-trace/open-higgsfield | b16a0ef (2026-09-17), added 2026-12-02 |
+
+## Pro-editor skill repos (added 2026-12-13)
+
+Not committed: `tools/external/fetch_pro_skills.sh` fetches them at the pinned commits listed in it (run by `skills/setup.sh`, which `tools/setup.sh` calls). Vetting notes and licences: `references/pro-editor-skill-repos.md`.
