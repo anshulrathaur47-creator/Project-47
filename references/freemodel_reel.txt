@@ -1,0 +1,8 @@
+Tum Claude ke liye har mahine paise bhar rahe ho? Aaj ke time reel ho ya website, Claude sab banata hai, bas subscription mehenga hai. Is setup se Claude free mein chalta hai. Har mahine 1 million tokens, bina card ke.
+
+[beech ka kuch hissa audio mein saaf nahi hai]
+
+Yaad rahe, ye bilkul free hai. Aise tools roz chahiye, to follow kar lo.
+
+---
+Reel caption ke hisaab se: FreeModel ek third-party API hai jo Claude Opus, Sonnet aur Fable jaise models free plan par deti hai — har mahine 1 million tokens, bina card ke. Free account banao, API key lo, aur apne Claude setup mein daal do. Tokens khatam hone par requests ruk jaati hain, koi surprise charge nahi. Ye Anthropic ki official service nahi hai, isliye personal ya private files is par mat bhejna.
