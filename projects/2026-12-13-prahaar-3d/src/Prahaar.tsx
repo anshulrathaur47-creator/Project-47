@@ -574,7 +574,7 @@ export const Prahaar: React.FC = () => {
       <EndCard t={t} frame={frame} />
       <Overlay t={t} frame={frame} subs={SUBS} grade={grade} rewind={rewind}
         cuts={[T.inside, T.few, T.gavel, T.hard, T.claim, T.minor, T.bayan, T.medical, T.saboot, T.witness, T.turning, T.jirah, T.saboot2, T.kahani]}
-        flashes={[T.court, T.kharij, T.photo, T.police, T.sawal, T.insaaf, T.outside]} end={END + 0.5} />
+        flashes={[T.court, T.kharij, T.photo, T.police, T.sawal, T.insaaf, T.outside]} end={DURATION / FPS} />
       <div style={{ position: "absolute", top: 150, right: 60, fontFamily: "'Noto Sans', sans-serif", fontWeight: 700, fontSize: 30, color: "rgba(255,255,255,0.9)", textShadow: "0 2px 8px rgba(0,0,0,0.8)" }}>@anshul_rathaur47</div>
     </AbsoluteFill>
   );
