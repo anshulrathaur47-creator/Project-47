@@ -1,6 +1,6 @@
-# skills
+# skills/ — the one central folder for every skill
 
-Reusable editing recipes and scripts: how to make a certain style of reel, render settings, step-by-step workflows.
-
-- One file or folder per recipe, e.g. `lyric-music-video.md` or `story-reel/`.
-- When a style works well, save it here so it can be repeated.
+- **INDEX.md**: all skills grouped by job (3D, music, sound, captions, motion graphics, growth, tooling, footage styles).
+- **setup.sh**: run once in a fresh container. It links the workspace repos, fetches the pro-editor repos at pinned commits, and links every skill into `~/.claude/skills`.
+- **build_index.py**: rebuilds INDEX.md after adding a skill.
+- **New skill:** make `skills/<name>/SKILL.md` here (our own), or vendor the repo into `tools/external/` and add a relative link `skills/<name> -> ../tools/external/<repo>/<path>`. Then run `setup.sh` and `build_index.py`.

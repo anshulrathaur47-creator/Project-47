@@ -124,3 +124,6 @@ if [ -d "$OH/node_modules/next" ]; then echo "already installed"; else (cd "$OH"
 
 log "Testing everything"
 bash tools/verify.sh
+
+log "Central skills folder (skills/): pro-editor repos at pinned commits + link every skill"
+bash "$ROOT/skills/setup.sh" 2>&1 | tail -2

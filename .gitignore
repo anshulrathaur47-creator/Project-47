@@ -96,3 +96,20 @@ projects/2026-12-13-prahaar-reel2/node_modules
 projects/2026-12-13-prahaar-reel2/build
 projects/2026-12-13-prahaar-reel2/out
 projects/2026-12-13-prahaar-reel2/cand
+
+# pro-editor skill repos: fetched at pinned commits by tools/external/fetch_pro_skills.sh (via skills/setup.sh)
+tools/external/Barty-Bart_motion-graphics/
+tools/external/EGSECDA_vocaloid-style-mv-pipeline/
+tools/external/EL4CTEO_blender-skills/
+tools/external/Jakeschincariol_youtube-agent-skill/
+tools/external/Tejashmakwana_motionmaxxing/
+tools/external/atomcut_soundexpert/
+tools/external/charlie947_motion-graphics-skills/
+tools/external/fahniazz_claude-shorts-skills/
+tools/external/heygen-com_hyperframes-community-skills/
+tools/external/iart-ai_motion-skills/
+tools/external/jayaprakash-pixel_cinematography-director/
+tools/external/kaomei_explainer-video/
+tools/external/kevinbadi_claude-motion-faceless-skills/
+tools/external/remi-kailli_blender-procedural-animation-skill/
+tools/external/wish-motion_skills/
