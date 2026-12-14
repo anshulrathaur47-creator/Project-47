@@ -687,7 +687,11 @@ def s8_party(t, T):
     k = eout(seg(t, 0.4, 1.2))
     bx, by = p["body"]
     my = lerp(-200, by - 20, k)
-    line(d, [(bx - 70, by - 135), (bx, my - 60), (bx + 70, by - 135)], hexc("#ff4f7b"), 22)
+    if k < 0.98:   # still falling: ribbon trails up off-screen, behind nothing
+        line(d, [(bx - 30, my - 60), (bx - 30, -100)], hexc("#ff4f7b"), 18)
+        line(d, [(bx + 30, my - 60), (bx + 30, -100)], hexc("#ff4f7b"), 18)
+    else:
+        line(d, [(bx - 70, by - 135), (bx, my - 60), (bx + 70, by - 135)], hexc("#ff4f7b"), 22)
     circ(d, bx, my + 10, 70, hexc("#ffd23f"))
     poly(d, star_pts(bx, my + 10, 46, 20), hexc("#ff9a00"), OUT, 3)
     # ribbon banner
@@ -939,7 +943,7 @@ def main():
     mix = os.path.join(HERE, "build", "mix.wav")
     cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
            "-i", mix, "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-maxrate", "14M", "-bufsize", "28M",
-           "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-af", "loudnorm=I=-16:TP=-1.5:LRA=11",
+           "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "48000",
            "-movflags", "+faststart", "-shortest", a.out]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     with Pool(4) as pool:
