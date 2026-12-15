@@ -103,7 +103,9 @@ export const transitionSet: H<'transition.set'> = (p, pl, ctx) => {
   const prev = prevNeighbour(track, clip);
   let d = pl.transition.duration ?? DEFAULT_TRANSITION_DURATION;
   if (!(d > 0)) fail('transition.set: duration must be > 0');
-  const maxD = 2 * Math.min(clip.duration, prev ? prev.duration : Infinity);
+  // Centred on the cut, the window takes d/2 from each side. Capping d at the shorter clip keeps
+  // back-to-back transition windows on the same clip from overlapping (d_in/2 + d_out/2 <= duration).
+  const maxD = Math.min(clip.duration, prev ? prev.duration : Infinity);
   if (d > maxD + EPS) { d = rt(maxD); ctx.warnings.push(`transition shortened to ${d.toFixed(2)}s to fit the clips`); }
   // Media handles: the incoming clip shows d/2 of source before its in-point, the outgoing d/2 after its out.
   if (clip.type === 'media' && clip.freezeAt === undefined && edgeLimits(p, clip).minStart > clip.start - d / 2 + EPS) ctx.warnings.push('incoming clip has no source handle before its in-point: first frame is held during the transition');

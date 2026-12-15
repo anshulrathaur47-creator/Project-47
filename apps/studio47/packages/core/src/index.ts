@@ -18,3 +18,4 @@ export * from './psf.ts';
 import type { Registries } from './registry.ts';
 /** Core registers no plugins; present for the uniform package contract (AGENTS.md rule 4). */
 export function registerAll(_reg: Registries): void { /* core ships no plugins */ }
+export * from './runtime.ts';

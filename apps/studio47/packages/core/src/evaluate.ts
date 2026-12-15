@@ -142,7 +142,8 @@ function compute(p: Project, t: Sec): RenderGraph {
  */
 export function evaluate(project: Project, t: Sec): RenderGraph {
   const fps = project.format.fps;
-  const frame = Math.max(0, toFrame(t, fps));
+  const f0 = toFrame(t, fps);
+  const frame = f0 > 0 ? f0 : 0; // negative and NaN times show frame 0
   let m = cache.get(project);
   if (!m) { m = new Map(); cache.set(project, m); }
   const hit = m.get(frame);

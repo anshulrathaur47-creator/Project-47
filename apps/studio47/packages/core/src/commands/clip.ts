@@ -6,7 +6,7 @@ import { shiftParam, mapClipParams, scaleParamTime } from '../params.ts';
 import {
   type Ctx, fail, locate, assertUnlocked, trackIndex, replaceTrack, setTrackClips, placeClip, compactMagnetic,
   compatibleKinds, trackEnd, sourceDuration, reframeClip, splitClipAt, shiftFrom, prevNeighbour, nextNeighbour, minDur,
-  updateClipIn, type PlaceModeT,
+  updateClipIn, regionFree, type PlaceModeT,
 } from './util.ts';
 
 type H<K extends keyof CommandPayloads> = (p: Project, payload: CommandPayloads[K], ctx: Ctx) => Project;
@@ -34,7 +34,7 @@ export function normalizeClip(p: Project, input: ClipInput, start: Sec, ctx: Ctx
       const src = sourceDuration(p, { type: 'media', assetId: a.id } as MediaClip);
       let dur = input.duration ?? (Number.isFinite(src) ? (src - inP) / speed : a.kind === 'image' ? 5 : NaN);
       if (!(dur > 0)) fail('media duration unknown: give clip.duration or probe the asset first');
-      if (Number.isFinite(src) && !input.freezeAt && inP + dur * speed > src + 1e-3) {
+      if (Number.isFinite(src) && input.freezeAt === undefined && inP + dur * speed > src + 1e-3) {
         const maxD = (src - inP) / speed;
         if (!(maxD > 0)) fail('media in-point is past the end of the asset');
         ctx.warnings.push(`clip ${id}: duration clamped to the source length (${maxD.toFixed(2)}s)`);
@@ -359,7 +359,14 @@ export const clipUpdate: H<'clip.update'> = (p, pl, ctx) => {
     for (const [k, v] of Object.entries(patch)) { if (v === undefined) delete n[k]; else n[k] = v; }
     return n as unknown as Clip;
   }, ctx);
-  if (pl.allowTiming) { const { ti } = locate(out, pl.id); return compactMagnetic(out, ti, ctx); }
+  if (pl.allowTiming && ('start' in patch || 'duration' in patch)) {
+    const { ti, clip, track } = locate(out, pl.id);
+    if (!(clip.start >= 0)) fail('clip.update: start must be >= 0');
+    if (!track.magnetic && !regionFree(track, clip.start, clipEnd(clip), new Set([clip.id]))) {
+      fail(`clip.update: ${clip.id} would overlap another clip on "${track.name}" (use clip.move / clip.trim)`);
+    }
+    return compactMagnetic(out, ti, ctx);
+  }
   return out;
 };
 
