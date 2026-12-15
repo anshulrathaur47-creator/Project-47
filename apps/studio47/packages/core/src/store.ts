@@ -2,6 +2,7 @@
 import { createStore, type StoreApi } from 'zustand/vanilla';
 import type { Command, CommandResult, EditorStore, Id, Project } from './model.ts';
 import { applyCommands, type ApplyOptions } from './apply.ts';
+import { newId as defaultNewId } from './project.ts';
 
 export interface HistoryEntry {
   label: string;
@@ -11,6 +12,8 @@ export interface HistoryEntry {
   before: Project;
   after: Project;
   cmds: Command[];
+  /** Ids generated while applying `cmds` (in order), so a replay (selective batch undo) recreates the same ids. */
+  ids: Id[];
   /** Clock time of the last command merged into this entry. */
   time: number;
 }
@@ -75,7 +78,14 @@ export function createEditorStore(initial: Project, opts: CreateStoreOptions = {
   const limit = opts.historyLimit ?? 200;
   const clock = opts.clock ?? (() => Date.now());
   const store = createStore<EditorState>()(() => ({ project: initial, revision: 0, past: [], future: [] }));
-  const apply = (p: Project, cmds: Command[]) => applyCommands(p, cmds, { now: opts.now ?? clock(), newId: opts.newId });
+  const freshId = opts.newId ?? defaultNewId;
+  /** Apply and record every generated id; `replayIds` are handed out first (selective undo replays). */
+  const apply = (p: Project, cmds: Command[], replayIds: Id[] = []) => {
+    const ids: Id[] = [];
+    let k = 0;
+    const newId = () => { const id = k < replayIds.length ? replayIds[k++] : freshId(); ids.push(id); return id; };
+    return { ...applyCommands(p, cmds, { now: opts.now ?? clock(), newId }), ids };
+  };
   const set = (patch: Partial<EditorState>) => {
     const s = store.getState();
     store.setState({ ...patch, revision: s.revision + 1 });
@@ -85,7 +95,7 @@ export function createEditorStore(initial: Project, opts: CreateStoreOptions = {
     const cmds = Array.isArray(cmd) ? cmd : [cmd];
     if (!cmds.length) return { ok: true, changedIds: [] };
     const s = store.getState();
-    const { project, result } = apply(s.project, cmds);
+    const { project, result, ids } = apply(s.project, cmds);
     if (!result.ok) { store.setState({ lastResult: result }); return result; }
     if (project === s.project) { store.setState({ lastResult: result }); return result; }
     if (dopts.skipHistory) { set({ project, lastResult: result }); return result; }
@@ -95,11 +105,11 @@ export function createEditorStore(initial: Project, opts: CreateStoreOptions = {
     const label = dopts.label ?? cmds[0].label ?? cmds[0].type;
     let past: HistoryEntry[];
     if (top && key && top.coalesceKey === key && now - top.time <= (dopts.coalesceMs ?? 1000) && top.batchId === dopts.batchId) {
-      past = [...s.past.slice(0, -1), { ...top, after: project, cmds: [...top.cmds, ...cmds], time: now }];
+      past = [...s.past.slice(0, -1), { ...top, after: project, cmds: [...top.cmds, ...cmds], ids: [...top.ids, ...ids], time: now }];
     } else if (top && dopts.batchId && top.batchId === dopts.batchId) {
-      past = [...s.past.slice(0, -1), { ...top, after: project, cmds: [...top.cmds, ...cmds], time: now }];
+      past = [...s.past.slice(0, -1), { ...top, after: project, cmds: [...top.cmds, ...cmds], ids: [...top.ids, ...ids], time: now }];
     } else {
-      past = [...s.past, { label, batchId: dopts.batchId, coalesceKey: key, before: s.project, after: project, cmds: [...cmds], time: now }];
+      past = [...s.past, { label, batchId: dopts.batchId, coalesceKey: key, before: s.project, after: project, cmds: [...cmds], ids, time: now }];
       if (past.length > limit) past = past.slice(past.length - limit);
     }
     set({ project, past, future: [], lastResult: result });
@@ -120,11 +130,12 @@ export function createEditorStore(initial: Project, opts: CreateStoreOptions = {
   }
 
   /**
-   * Revert every command of a batch. If the batch is the latest step this is a plain undo.
-   * Otherwise the project is rebuilt from the state before the batch by replaying every later step
-   * (selective undo) and the history is rewritten as if the batch never happened (redo is cleared).
-   * If a later step no longer applies without the batch, nothing changes and the error is kept in
-   * `lastResult`.
+   * Revert every command of a batch (all history entries carrying that batchId, even if other
+   * edits happened in between). If the batch is only the latest step this is a plain undo.
+   * Otherwise the project is rebuilt from the state before the batch's first entry by replaying
+   * every later non-batch step with the same generated ids (selective undo), and the history is
+   * rewritten as if the batch never happened (redo is cleared). If a later step no longer applies
+   * without the batch, nothing changes and the error is kept in `lastResult`.
    */
   function undoBatch(batchId: string) {
     const s = store.getState();
@@ -134,9 +145,10 @@ export function createEditorStore(initial: Project, opts: CreateStoreOptions = {
     let p = s.past[idx].before;
     const rebuilt: HistoryEntry[] = [];
     for (const e of s.past.slice(idx + 1)) {
-      const r = apply(p, e.cmds);
+      if (e.batchId === batchId) continue;
+      const r = apply(p, e.cmds, e.ids);
       if (!r.result.ok) { store.setState({ lastResult: { ok: false, changedIds: [], error: `cannot undo batch ${batchId}: ${r.result.error}` } }); return; }
-      rebuilt.push({ ...e, before: p, after: r.project });
+      rebuilt.push({ ...e, before: p, after: r.project, ids: r.ids });
       p = r.project;
     }
     set({ project: p, past: [...s.past.slice(0, idx), ...rebuilt], future: [], lastResult: { ok: true, changedIds: [] } });
