@@ -207,9 +207,9 @@ test('RNNoise denoise: −≥10 dB noise in pauses, speech kept, output aligned'
 test('analysis worker: beat120.wav → 120 BPM off the main thread', async (info) => {
   const client = createAudioWorker();
   try {
-    const pcm = await client.run({ op: 'decode', bytes: await fixture('beat120.wav') });
+    const pcm = await client.run('decode', { bytes: await fixture('beat120.wav') });
     let progress = 0;
-    const a = await client.run({ op: 'analyze', pcm }, { onProgress: (p) => { progress = p; } });
+    const a = await client.run('analyze', { pcm }, { onProgress: (p) => { progress = p; } });
     info(`bpm ${a.bpm}, ${a.beats.length} beats, ${a.downbeats.length} downbeats, LUFS ${a.loudnessLUFS?.toFixed(1)}, last progress ${progress}`);
     near(a.bpm!, 120, 1, 'bpm');
     assert(a.beats.length >= 15, 'beats');

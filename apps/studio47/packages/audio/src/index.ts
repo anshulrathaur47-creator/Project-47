@@ -34,7 +34,7 @@ export { detectFillers, fillerRanges, normalizeWord, HESITATIONS, DISCOURSE, typ
 export { cutSilencesPlan, cutSilencesCommands, cutFillersPlan, cutFillersCommands, beatSyncPlan, beatSyncSegments, beatMarkersCommands, mapRangeToTimeline,
   type ClipMapping, type CutSilencesOptions, type BeatSyncClip, type BeatSyncOptions } from './analysis/plans.ts';
 export { waveformPeaks } from './analysis/peaks.ts';
-export { AudioWorkerClient, createAudioWorker, pcmTransfer, type WorkerRequest, type WorkerResponse, type WorkerResult, type WorkerLike } from './analysis/protocol.ts';
+export { AudioWorkerClient, createAudioWorker, pcmTransfer, type WorkerRequest, type WorkerResponse, type WorkerResult, type WorkerLike, type WorkerPayload } from './analysis/protocol.ts';
 
 // denoise
 export { denoise, loadRnnoise, RNNOISE_RATE, RNNOISE_FRAME, RNNOISE_DELAY, type DenoiseOptions, type DenoiseResult } from './denoise/rnnoise.ts';

@@ -33,7 +33,9 @@ export interface WorkerLike {
 /** Transfer list for a PCM payload (copy the channels first if the caller still needs them). */
 export const pcmTransfer = (pcm: PcmAudio): Transferable[] => [...new Set(pcm.channels.map((c) => c.buffer as ArrayBuffer))];
 
-type Dist<T> = T extends unknown ? Omit<T, 'id'> : never;
+type Op = WorkerRequest['op'];
+/** Payload of a request without its id / op. */
+export type WorkerPayload<K extends Op> = Omit<Extract<WorkerRequest, { op: K }>, 'id' | 'op'>;
 
 /** Promise client for the analysis worker. */
 export class AudioWorkerClient {
@@ -43,9 +45,9 @@ export class AudioWorkerClient {
   /**
    * Run one request. PCM buffers are transferred (zero-copy) unless `copy` is true.
    */
-  run<K extends WorkerRequest['op']>(req: Dist<Extract<WorkerRequest, { op: K }>>, opts: { onProgress?: (p: number) => void; copy?: boolean; signal?: AbortSignal } = {}): Promise<WorkerResult[K]> {
+  run<K extends Op>(op: K, payload: WorkerPayload<K>, opts: { onProgress?: (p: number) => void; copy?: boolean; signal?: AbortSignal } = {}): Promise<WorkerResult[K]> {
     const id = this.next++;
-    let msg = { ...req, id } as WorkerRequest;
+    let msg = { ...payload, op, id } as WorkerRequest;
     if (opts.copy && 'pcm' in msg) msg = { ...msg, pcm: { sampleRate: msg.pcm.sampleRate, channels: msg.pcm.channels.map((c) => c.slice()) } };
     const transfer = 'pcm' in msg ? pcmTransfer(msg.pcm) : msg.op === 'decode' ? [msg.bytes] : [];
     return new Promise((resolve, reject) => {
