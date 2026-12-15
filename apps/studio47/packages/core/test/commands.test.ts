@@ -244,7 +244,7 @@ describe('clip.split', () => {
   it('divides text words and caption cues', () => {
     let p = ok(baseProject(), 'clip.add', { clip: { id: 't', type: 'text', text: 'a b c', words: words3, duration: 3 }, start: 0 });
     p = ok(p, 'clip.add', { clip: { id: 'cc', type: 'captions', duration: 2, cues: [{ text: 'x', startMs: 0, endMs: 1000 }, { text: 'y', startMs: 1000, endMs: 2000 }] }, trackId: 'O', start: 0 });
-    const s = ok(p, 'clip.split', { at: 1.5, newIds: ['t2', 'cc2'] });
+    const s = ok(p, 'clip.split', { at: 1.5, newIds: ['cc2', 't2'] /* track order: O (captions) is below T */ });
     expect(clip<TextClip>(s, 't').words).toEqual([{ w: 'a', t: 0, e: 1 }, { w: 'b', t: 1, e: 1.5 }]);
     expect(clip<TextClip>(s, 't').text).toBe('a b');
     expect(clip<TextClip>(s, 't2').words).toEqual([{ w: 'b', t: 0, e: 0.5 }, { w: 'c', t: 0.5, e: 1.5 }]);
@@ -348,11 +348,13 @@ describe('clip.move / remove / slip / slide', () => {
   });
   it('slide moves a clip between neighbours, keeping the total', () => {
     let p = twoClips();
-    p = ok(p, 'clip.add', { clip: { id: 'c', type: 'media', assetId: 'vid', in: 0, duration: 2 }, trackId: 'V', start: 8 });
+    p = ok(p, 'clip.add', { clip: { id: 'c', type: 'media', assetId: 'vid', in: 2, duration: 2 }, trackId: 'V', start: 8 });
     const q = ok(p, 'clip.slide', { id: 'b', delta: -1 });
     expect(trackClips(q, 'V').map((c) => [c.id, c.start, c.duration])).toEqual([['a', 0, 3], ['b', 3, 4], ['c', 7, 3]]);
     expect(media(q, 'b').in).toBe(2); // content of b unchanged
-    expect(media(q, 'c').in).toBe(-0 + 0 === 0 ? media(q, 'c').in : 0);
+    expect(media(q, 'c').in).toBe(1); // c's start was trimmed one second earlier
+    const blocked = applyCommand(ok(p, 'clip.slip', { id: 'c', delta: -2 }), { type: 'clip.slide', label: '', payload: { id: 'b', delta: -1 } });
+    expect(blocked.result.warnings?.[0]).toMatch(/slide clamped/); // c has no source before in=0
     expect(projectDuration(q)).toBe(10);
   });
 });
@@ -511,7 +513,7 @@ describe('ranges', () => {
     expect(trackClips(q, 'V').map((c) => [c.id, c.start, c.duration])).toEqual([['a', 0, 3], ['b', 3, 3]]);
     expect(media(q, 'b').in).toBe(3);
     const au = trackClips(q, 'A');
-    expect(au.map((c) => [c.start, c.duration, (c as MediaClip).in])).toEqual([[0, 3], [3, 3]].map(([s, d], i) => [s, d, i ? 5 : 0]));
+    expect(au.map((c) => [c.start, c.duration, (c as MediaClip).in])).toEqual([[0, 3, 0], [3, 3, 5]]);
     expect(q.markers.map((m) => [m.id, m.t])).toEqual([['after', 4]]);
     expect(projectDuration(q)).toBe(6);
     const noRipple = ok(p, 'deleteRange', { start: 3, end: 5, ripple: false, trackIds: ['V'] });
