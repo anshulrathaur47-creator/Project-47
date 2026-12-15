@@ -69,7 +69,14 @@ export class SecretStore {
     const enc = items[name];
     if (!enc) return null;
     if (!(await this.available())) throw codeError('ENCRYPTION_UNAVAILABLE', 'OS encryption is not available');
-    const { value, reEncrypt } = await this.decrypt(Buffer.from(enc, 'base64'));
+    let r: { value: string; reEncrypt: boolean };
+    try {
+      r = await this.decrypt(Buffer.from(enc, 'base64'));
+    } catch (e) {
+      // e.g. secrets.json copied from another Windows user/PC: DPAPI cannot decrypt it.
+      throw codeError('ENCRYPTION_UNAVAILABLE', `cannot decrypt secret ${name} (set it again): ${(e as Error).message}`);
+    }
+    const { value, reEncrypt } = r;
     // Key rotated / better backend available: store a fresh ciphertext.
     if (reEncrypt) await this.set(name, value);
     return value;

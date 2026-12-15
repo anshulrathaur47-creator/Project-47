@@ -5,11 +5,11 @@ import type {
   Hex, JSONSchema, RenderGraph, RenderLayer, ResolvedEffect, Registries,
 } from '@s47/core';
 import { createGL, Quad, watchContextLoss, type AnyCanvas } from './gl/context.ts';
-import { bindTarget, TargetPool, type RenderTarget } from './gl/fbo.ts';
+import { bindTarget, blit, screenTarget, setScissor, TargetPool, type Box, type RenderTarget } from './gl/fbo.ts';
 import { ShaderCache, UniformBinder, type Program } from './gl/shaderCache.ts';
 import { BLEND_FS, COPY_FS, FULLSCREEN_VS, PLACE_FS, PLACE_VS, pluginFragment } from './gl/shaders.ts';
 import { isImmutableSource, TexturePool, uploadSource } from './gl/texturePool.ts';
-import { BLEND_INDEX, type Accum, type BlendMode, type EffectInfo, type Placeable } from './engine.ts';
+import { BLEND_INDEX, FAST_BLENDS, type Accum, type BlendMode, type EffectInfo, type Placeable } from './engine.ts';
 import type { MatteProvider, MatteSource } from './layers/matte.ts';
 import { CanvasPool, DrawCache, makeCanvas, type Ctx2D } from './text2d.ts';
 import { renderMediaLayer } from './layers/media.ts';
@@ -33,6 +33,8 @@ export interface RenderCompositorOptions extends CompositorOptions {
   drawCacheBytes?: number;
   /** Called once per distinct warning (missing plugin, shader error, missing frame…). */
   onWarning?: (message: string) => void;
+  /** Called when the WebGL context is lost / restored (renders are skipped while lost). */
+  onContextChange?: (state: 'lost' | 'restored') => void;
 }
 
 /** Statistics of the last render. */
@@ -101,6 +103,7 @@ export class WebGLCompositor implements Compositor {
   private seenWarnings = new Set<string>();
   private queue: Promise<void> = Promise.resolve();
   private disposed = false;
+  private ownsCanvas: boolean;
   private unwatch: () => void;
   private uniformTex = new WeakMap<object, WebGLTexture>();
   private scratch: Ctx2D | null = null;
@@ -110,6 +113,7 @@ export class WebGLCompositor implements Compositor {
     this.opts = opts;
     this.width = Math.max(1, Math.round(opts.width));
     this.height = Math.max(1, Math.round(opts.height));
+    this.ownsCanvas = !opts.canvas;
     this.canvas = opts.canvas ?? makeCanvas(this.width, this.height);
     if (this.canvas.width !== this.width) this.canvas.width = this.width;
     if (this.canvas.height !== this.height) this.canvas.height = this.height;
@@ -144,10 +148,12 @@ export class WebGLCompositor implements Compositor {
     this.contextLost = true;
     this.slots.clear(); this.slotUse.clear(); this.top = null;
     this.drawCache?.clear(true); this.targets?.clear(true); this.textures?.clear(true); this.shaders?.reset(false);
+    try { this.opts.onContextChange?.('lost'); } catch { /* ignore */ }
   }
   private onRestored() {
     this.contextLost = false;
     this.initGL();
+    try { this.opts.onContextChange?.('restored'); } catch { /* ignore */ }
   }
 
   resize(width: number, height: number): void {
@@ -155,7 +161,7 @@ export class WebGLCompositor implements Compositor {
     if (width === this.width && height === this.height) return;
     this.width = width; this.height = height;
     this.canvas.width = width; this.canvas.height = height;
-    if (this.top) { this.targets.release(this.top.cur); this.targets.release(this.top.other); this.top = null; }
+    if (this.top) { this.targets.release(this.top.cur); this.top = null; }
     this.drawCache.clear();
     this.targets.trim(width, height);
   }
@@ -167,6 +173,8 @@ export class WebGLCompositor implements Compositor {
     if (!this.gl.isContextLost()) {
       for (const s of this.slots.values()) this.gl.deleteTexture(s.tex);
       this.drawCache.clear(); this.targets.clear(); this.textures.clear(); this.shaders.reset(true); this.quad.dispose();
+      // Free the GL context right away when we created the canvas (browsers cap live contexts at ~16).
+      if (this.ownsCanvas) this.gl.getExtension('WEBGL_lose_context')?.loseContext();
     }
     this.slots.clear();
     this.canvases.clear();
@@ -196,15 +204,24 @@ export class WebGLCompositor implements Compositor {
     this.graph = graph;
     this.renderNo++;
     const gl = this.gl;
-    if (!this.top) this.top = { cur: this.targets.acquire(this.width, this.height), other: this.targets.acquire(this.width, this.height) };
+    // With a preserved drawing buffer the frame is composited straight into the canvas (no
+    // accumulator texture, no present pass); otherwise into a texture that is then presented, so
+    // readPixels() keeps working after the browser swaps the canvas.
+    const direct = this.opts.preserveDrawingBuffer !== false;
+    if (!this.top || !!this.top.cur.screen !== direct || this.top.cur.w !== this.width || this.top.cur.h !== this.height) {
+      if (this.top) this.targets.release(this.top.cur);
+      this.top = { cur: direct ? screenTarget(this.width, this.height) : this.targets.acquire(this.width, this.height) };
+    }
     const acc = this.top;
     bindTarget(gl, acc.cur);
+    gl.disable(gl.SCISSOR_TEST);
     const [r, g, b, a] = this.bg;
     gl.clearColor(r * a, g * a, b * a, a);
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.clearColor(0, 0, 0, 0);
     this.renderStack(graph.layers, acc);
-    this.present(acc.cur);
+    if (!acc.cur.screen) this.present(acc.cur);
+    else gl.flush();
     this.gcSlots();
     this.frameMap.clear(); this.matteMap.clear();
     this.stats.drawCacheHits = this.drawCache.hits - h0; this.stats.drawCacheMisses = this.drawCache.misses - m0;
@@ -262,7 +279,7 @@ export class WebGLCompositor implements Compositor {
         }
       } catch (e) {
         this.warn(`${L.kind} layer failed: ${errMsg(e)}`);
-        this.gl.disable(this.gl.BLEND);
+        this.gl.disable(this.gl.BLEND); this.gl.disable(this.gl.SCISSOR_TEST);
       }
     }
   }
@@ -288,19 +305,30 @@ export class WebGLCompositor implements Compositor {
 
   /** @internal New sub-stack accumulator cleared to transparent. */
   newAccum(): Accum {
-    const acc = { cur: this.targets.acquire(this.width, this.height), other: this.targets.acquire(this.width, this.height) };
+    const acc = { cur: this.targets.acquire(this.width, this.height) };
     this.clearTarget(acc.cur);
     return acc;
   }
-  releaseAccum(acc: Accum) { this.targets.release(acc.cur); this.targets.release(acc.other); }
-  /** @internal Acquire a frame-sized target, cleared to transparent. */
-  acquireClear(): RenderTarget { const rt = this.targets.acquire(this.width, this.height); this.clearTarget(rt); return rt; }
-  clearTarget(rt: RenderTarget) {
+  releaseAccum(acc: Accum) { this.targets.release(acc.cur); }
+  /** @internal Acquire a frame-sized target, cleared to transparent (only inside `box` when given). */
+  acquireClear(box: Box | null = null): RenderTarget { const rt = this.targets.acquire(this.width, this.height); this.clearTarget(rt, box); return rt; }
+  clearTarget(rt: RenderTarget, box: Box | null = null) {
     const gl = this.gl;
     bindTarget(gl, rt);
+    setScissor(gl, box, rt.h);
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.disable(gl.SCISSOR_TEST);
   }
+  /** @internal Texture holding the current content of `rt` (blits the canvas when rt is the screen). Release with releaseReadable. */
+  readable(rt: RenderTarget, box: Box | null = null): RenderTarget {
+    if (!rt.screen) return rt;
+    const copy = this.targets.acquire(this.width, this.height);
+    blit(this.gl, rt, copy, box);
+    this.stats.passes++;
+    return copy;
+  }
+  releaseReadable(rt: RenderTarget, orig: RenderTarget) { if (rt !== orig) this.targets.release(rt); }
 
   /** @internal Upload a source into a per-clip texture slot (re-used across frames). */
   uploadToSlot(key: string, src: FrameSource | CanvasImageSource, mips: boolean): { tex: WebGLTexture; w: number; h: number } {
@@ -343,20 +371,31 @@ export class WebGLCompositor implements Compositor {
   placeBlended(p: Placeable, acc: Accum, blend: BlendMode, opacity: number) {
     const gl = this.gl;
     bindTarget(gl, acc.cur);
+    this.fixedBlend(blend);
+    this.place(p, 0, opacity);
+    gl.disable(gl.BLEND);
+  }
+  /** Enable GL blending reproducing `blend` for PREMULTIPLIED sources (normal / add / screen). */
+  private fixedBlend(blend: BlendMode) {
+    const gl = this.gl;
     gl.enable(gl.BLEND);
     gl.blendEquation(gl.FUNC_ADD);
     if (blend === 'add') gl.blendFuncSeparate(gl.ONE, gl.ONE, gl.ONE, gl.ONE);
     else if (blend === 'screen') gl.blendFuncSeparate(gl.ONE, gl.ONE_MINUS_SRC_COLOR, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     else gl.blendFuncSeparate(gl.ONE, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-    this.place(p, 0, opacity);
-    gl.disable(gl.BLEND);
   }
 
   /** @internal Copy/convert `src` into `dst` (no blending unless `blendOver`). */
   copy(src: WebGLTexture, dst: RenderTarget | null, conv: 0 | 1 | 2, blendOver = false, tint = 1) {
-    const gl = this.gl, prog = this.progCopy;
+    const gl = this.gl;
     bindTarget(gl, dst, this.width, this.height);
     if (blendOver) { gl.enable(gl.BLEND); gl.blendEquation(gl.FUNC_ADD); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); }
+    this.drawCopy(src, conv, tint);
+    if (blendOver) gl.disable(gl.BLEND);
+  }
+  /** Full-screen copy pass into the bound target with the current blend/scissor state. */
+  private drawCopy(src: WebGLTexture, conv: 0 | 1 | 2, tint: number) {
+    const gl = this.gl, prog = this.progCopy;
     gl.useProgram(prog.program);
     this.binder.begin();
     this.binder.set(prog, 'uTex', { texture: src });
@@ -364,25 +403,41 @@ export class WebGLCompositor implements Compositor {
     this.binder.set(prog, 'uTint', [tint, tint, tint, tint]);
     this.quad.draw();
     this.stats.passes++;
-    if (blendOver) gl.disable(gl.BLEND);
   }
 
-  /** @internal Blend a STRAIGHT-alpha layer target onto the accumulator with the shader blender. */
-  blendLayer(acc: Accum, layer: RenderTarget, blend: BlendMode, opacity: number, matte: RenderTarget | null, matteMode: 0 | 1 | 2) {
-    const gl = this.gl, prog = this.progBlend;
-    bindTarget(gl, acc.other);
+  /**
+   * @internal Composite a STRAIGHT-alpha layer target onto the accumulator, only inside `box`.
+   * normal/add/screen without a matte use GL blending (one pass); multiply/overlay and matted
+   * layers snapshot the destination box (blit) and run the shader blender into the accumulator.
+   */
+  blendLayer(acc: Accum, layer: RenderTarget, blend: BlendMode, opacity: number, matte: RenderTarget | null, matteMode: 0 | 1 | 2, box: Box | null = null) {
+    const gl = this.gl;
+    if (!matte && FAST_BLENDS.has(blend)) {
+      bindTarget(gl, acc.cur);
+      setScissor(gl, box, acc.cur.h);
+      this.fixedBlend(blend);
+      this.drawCopy(layer.tex, 2, opacity);
+      gl.disable(gl.BLEND); gl.disable(gl.SCISSOR_TEST);
+      return;
+    }
+    const snap = this.targets.acquire(this.width, this.height);
+    blit(gl, acc.cur, snap, box);
+    bindTarget(gl, acc.cur);
+    setScissor(gl, box, acc.cur.h);
+    const prog = this.progBlend;
     gl.useProgram(prog.program);
     const b = this.binder;
     b.begin();
-    b.set(prog, 'uDst', { texture: acc.cur.tex });
+    b.set(prog, 'uDst', { texture: snap.tex });
     b.set(prog, 'uLayer', { texture: layer.tex });
     b.set(prog, 'uMatte', { texture: (matte ?? layer).tex });
     b.set(prog, 'uMatteMode', matte ? matteMode : 0);
     b.set(prog, 'uBlend', BLEND_INDEX[blend]);
     b.set(prog, 'uOpacity', opacity);
     this.quad.draw();
-    this.stats.passes++;
-    const t = acc.cur; acc.cur = acc.other; acc.other = t;
+    this.stats.passes += 2;
+    gl.disable(gl.SCISSOR_TEST);
+    this.targets.release(snap);
   }
 
   /** @internal Run effect passes on a STRAIGHT-alpha target. Takes ownership of `input`; returns the output (caller releases it). */
@@ -404,6 +459,7 @@ export class WebGLCompositor implements Compositor {
         const out = this.targets.acquire(this.width, this.height);
         const gl = this.gl;
         bindTarget(gl, out);
+        setScissor(gl, info.box ?? null, out.h);
         gl.useProgram(prog.program);
         const b = this.binder;
         b.begin();
@@ -423,6 +479,7 @@ export class WebGLCompositor implements Compositor {
         b.set(prog, 'uPass', i);
         b.setAll(prog, uniforms);
         this.quad.draw();
+        gl.disable(gl.SCISSOR_TEST);
         this.stats.passes++;
         const prev = cur;
         cur = out;
@@ -478,13 +535,13 @@ export class WebGLCompositor implements Compositor {
 
   /**
    * Read the last rendered frame as RGBA bytes, rows top-to-bottom (render resolution). Reads the
-   * internal accumulator, so it works without preserveDrawingBuffer and in workers.
+   * canvas (preserved drawing buffer) or the internal accumulator, so it also works in workers.
    */
   readPixels(): Uint8Array {
     const gl = this.gl, w = this.width, h = this.height;
     const out = new Uint8Array(w * h * 4);
     if (!this.top || gl.isContextLost()) return out;
-    bindTarget(gl, this.top.cur);
+    bindTarget(gl, this.top.cur, w, h);
     const raw = new Uint8Array(w * h * 4);
     gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, raw);
     const row = w * 4;

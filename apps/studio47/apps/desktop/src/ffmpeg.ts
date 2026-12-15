@@ -119,11 +119,21 @@ export class Ffmpeg {
   async install(src: string): Promise<S47FfmpegInfo> {
     const st = await fs.promises.stat(src).catch(() => null);
     if (!st) throw codeError('NOT_FOUND', src);
+    let tmp: string | null = null;
+    try {
+      return await this.installFrom(src, st, (t) => { tmp = t; });
+    } finally {
+      if (tmp) await fs.promises.rm(tmp, { recursive: true, force: true }).catch(() => {});
+    }
+  }
+
+  private async installFrom(src: string, st: fs.Stats, setTmp: (t: string) => void): Promise<S47FfmpegInfo> {
     let folder = src;
     let tmp: string | null = null;
     if (st.isFile()) {
       if (!/\.zip$/i.test(src)) throw codeError('INVALID_ARG', 'pick the ffmpeg folder (or the .zip on Windows)');
       tmp = await fs.promises.mkdtemp(path.join(os.tmpdir(), 's47-ffmpeg-'));
+      setTmp(tmp);
       const tar = process.platform === 'win32' ? path.join(process.env.SystemRoot ?? 'C:\\Windows', 'System32', 'tar.exe') : 'unzip';
       const r = process.platform === 'win32'
         ? await exec(tar, ['-xf', src, '-C', tmp], 300_000)
@@ -144,7 +154,6 @@ export class Ffmpeg {
     }
     await fs.promises.rm(this.installDir, { recursive: true, force: true });
     await fs.promises.rename(staging, this.installDir);
-    if (tmp) await fs.promises.rm(tmp, { recursive: true, force: true });
     this.infoCache = null;
     this.encCache = null;
     const info = await this.available();

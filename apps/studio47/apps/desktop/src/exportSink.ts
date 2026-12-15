@@ -10,6 +10,15 @@ interface Sink { fh: fs.promises.FileHandle; part: string; final: string; bytes:
 
 const MAX_CHUNK = 64 * 1024 * 1024;
 
+/**
+ * Extensions an export may have. The renderer can pick any folder, so without this a
+ * compromised page could drop e.g. `x.bat` / `x.lnk` into the Startup folder.
+ */
+export const EXPORT_EXT = new Set([
+  'mp4', 'm4v', 'mov', 'webm', 'mkv', 'gif', 'm4a', 'mp3', 'wav', 'aac', 'flac', 'ogg', 'opus',
+  'png', 'jpg', 'jpeg', 'webp', 'srt', 'vtt', 'lrc', 'ass', 'txt', 'json', 'csv', 'xml', 'fcpxml', 'edl', 'otio', 'zip', 's47', 'pdf',
+]);
+
 export class ExportSinks {
   private sinks = new Map<string, Sink>();
   private seq = 0;
@@ -21,8 +30,12 @@ export class ExportSinks {
       || /[. ]$/.test(fileName) || isReservedWindowsName(fileName)) {
       throw codeError('INVALID_ARG', `bad export file name: ${String(fileName)}`);
     }
+    if (!EXPORT_EXT.has(path.extname(fileName).slice(1).toLowerCase())) {
+      throw codeError('INVALID_ARG', `export extension not allowed: ${fileName} (allowed: ${[...EXPORT_EXT].join(' ')})`);
+    }
     const targetDir = dir ? path.resolve(dir) : this.defaultDir();
     if (dir && !path.isAbsolute(dir)) throw codeError('INVALID_ARG', 'dir must be absolute');
+    if (process.platform === 'win32' && /^[\\/]{2}/.test(targetDir)) throw codeError('INVALID_ARG', 'network/device paths are not allowed');
     await fs.promises.mkdir(targetDir, { recursive: true });
     const final = uniquePath(targetDir, fileName, (p) => fs.existsSync(p) || fs.existsSync(p + '.part') || [...this.sinks.values()].some((s) => s.final === p));
     const part = final + '.part';

@@ -5,6 +5,7 @@
 import type { Word } from '@s47/core';
 import { normalizeToken } from './script.ts';
 import { urduToDevanagari } from './align/urduTranslit.ts';
+import { skeleton } from './align/skeleton.ts';
 
 export interface SignEntry {
   /** Sticker id (vector-drawn by `drawSticker` when known, else the emoji is drawn on a die-cut disc). */
@@ -120,6 +121,18 @@ function index(): Indexed[] {
   return (INDEX = out);
 }
 
+let SK_INDEX: Map<string, Indexed> | null = null;
+/** Consonant skeleton → entry for Devanagari stems (first entry wins on collisions). */
+function skeletonIndex(): Map<string, Indexed> {
+  if (SK_INDEX) return SK_INDEX;
+  const m = new Map<string, Indexed>();
+  for (const ix of [...index()].reverse()) if (ix.deva) { const sk = skeleton(ix.stem); if (sk.length >= 2) m.set(sk, ix); }
+  // entries earlier in SIGNS should win: rebuild in dictionary order
+  const ordered = new Map<string, Indexed>();
+  for (const e of SIGNS) for (const d of e.deva) { const sk = skeleton(d); const ix = m.get(sk); if (sk.length >= 2 && ix && !ordered.has(sk)) ordered.set(sk, { ...ix, entry: e, stem: normalizeToken(d) }); }
+  return (SK_INDEX = ordered);
+}
+
 export interface SignHit { id: string; emoji: string; label: string; stem: string }
 
 /**
@@ -129,7 +142,15 @@ export interface SignHit { id: string; emoji: string; label: string; stem: strin
  */
 export function findSign(word: string): SignHit | undefined {
   let w = word;
-  if (/[؀-ۿ]/.test(w)) w = urduToDevanagari(w);
+  if (/[؀-ۿ]/.test(w)) {
+    // Urdu does not write short vowels, so match on the consonant skeleton of the bare word first.
+    const sk = skeleton(w);
+    if (sk.length >= 2) {
+      const hit = skeletonIndex().get(sk);
+      if (hit) return { id: hit.entry.id, emoji: hit.entry.emoji, label: hit.entry.label, stem: hit.stem };
+    }
+    w = urduToDevanagari(w);
+  }
   const n = normalizeToken(w);
   if (!n || EXCLUDE.has(n)) return undefined;
   const isDeva = /[ऀ-ॿ]/.test(n);

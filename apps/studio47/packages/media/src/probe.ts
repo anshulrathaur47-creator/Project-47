@@ -60,7 +60,8 @@ export interface ProbeResult {
   channels?: number;
   /** Whether this browser can decode the primary video/audio track. */
   canDecode?: boolean;
-  /** Container start offset (first timestamp) in seconds; most files are 0. */
+  /** First timestamp in seconds: 0 for most files, slightly negative with AAC encoder priming, > 0 for some
+   *  MPEG-TS / trimmed files (source times are absolute, so the frame provider clamps to it). */
   startTime?: Sec;
 }
 
@@ -138,7 +139,7 @@ export async function probeMedia(src: MediaInput, opts: ProbeOptions = {}): Prom
     const tracks = [video, audio].filter((t) => !!t) as NonNullable<typeof video | typeof audio>[];
     const duration = await input.computeDuration(tracks);
     const startTime = await input.getFirstTimestamp(tracks).catch(() => 0);
-    const r: ProbeResult = { ...base, mimeType: mimeType ?? fmtMime, kind: video ? 'video' : 'audio', duration: Math.max(0, duration - Math.min(0, startTime)), hasAudio: !!audio, startTime };
+    const r: ProbeResult = { ...base, mimeType: mimeType ?? fmtMime, kind: video ? 'video' : 'audio', duration: Math.max(0, duration), hasAudio: !!audio, startTime };
     if (audio) {
       r.audioCodec = (await audio.getCodec()) ?? undefined;
       r.sampleRate = await audio.getSampleRate();

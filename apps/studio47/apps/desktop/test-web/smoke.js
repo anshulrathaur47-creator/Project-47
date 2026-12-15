@@ -5,6 +5,7 @@
   const q = new URLSearchParams(location.search);
   const media = q.get('media') || '';
   const asrDir = q.get('asr') || '';
+  const link = q.get('link') || '';
   const results = {};
   const fails = [];
   const check = (name, cond, detail) => { results[name] = detail ?? cond; if (!cond) fails.push(name); console.log(`${cond ? 'PASS' : 'FAIL'} ${name} ${JSON.stringify(detail ?? '')}`); };
@@ -102,6 +103,12 @@
         && r.headers.get('content-type') === 'audio/wav' && full.status === 200 && fullLen === st.size && bad.status === 416 && forbidden.status === 403,
       { status: r.status, contentRange: r.headers.get('content-range'), type: r.headers.get('content-type'), bytes: buf.byteLength, full: full.status, fullLen, rangeNotSatisfiable: bad.status, secretsJson: forbidden.status, fromUrl: api.media.fromUrl(url) === media });
     });
+    if (link) {
+      await step('media.symlinkIntoProfile', async () => {
+        const r = await fetch(api.media.toUrl(link));
+        check('media.symlinkIntoProfile', r.status === 403, { status: r.status });
+      });
+    }
     await step('mediaElement', async () => {
       const el = document.createElement('audio');
       el.preload = 'metadata';

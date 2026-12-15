@@ -34,6 +34,9 @@ const env = {
   S47_ALLOW_BASIC_TEXT_SECRETS: '1',
   ELECTRON_ENABLE_LOGGING: '0',
 };
+// A harmless-looking .txt symlink into the private profile: s47://media must still refuse it.
+env.S47_SMOKE_LINK = path.join(tmp, 'innocent.txt');
+fs.symlinkSync(path.join(env.S47_USER_DATA, 'secrets.json'), env.S47_SMOKE_LINK);
 let bin, args;
 if (packaged) {
   bin = path.join(root, 'release', 'linux-unpacked', 'studio47-desktop');

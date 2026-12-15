@@ -139,8 +139,13 @@ async function serveMedia(req: Request, url: URL): Promise<Response> {
   const file = mediaPathFromUrl(url);
   if (!file) return text(400, 'bad media url', cors);
   if (!MEDIA_EXT.has(path.extname(file).toLowerCase())) return text(403, 'file type not allowed', cors);
-  // Never serve the app's own private state (secrets, models) even if the extension matches.
-  if (isPrivatePath(file)) return text(403, 'forbidden', cors);
+  // Windows UNC / device paths (\\server\share, \\?\, \\.\) would make Windows send NTLM
+  // credentials to a remote host or open raw devices: local drives only.
+  if (process.platform === 'win32' && /^[\\/]{2}/.test(file)) return text(403, 'network paths are not served', cors);
+  // Never serve the app's own private state (secrets, models) even if the extension matches,
+  // also not through a symlink/junction that points into it.
+  const real = await fs.promises.realpath(file).catch(() => file);
+  if (isPrivatePath(file) || isPrivatePath(real)) return text(403, 'forbidden', cors);
   const st = await fs.promises.stat(file).catch(() => null);
   if (!st || !st.isFile()) return text(404, 'not found', cors);
   const size = st.size;
@@ -409,8 +414,9 @@ function registerIpc() {
 
     's47:models.status': () => models.status(),
     // The ASR process caches the loaded model: stop it (when idle) whenever the files change.
-    's47:models.download': (e, reqId, id) => job(reqId, (signal) => models.download(id, (p) => sendProgress(e.sender, reqId, p), signal).finally(stopAsrIfIdle)),
-    's47:models.import': (e, reqId, id, p) => job(reqId, (signal) => models.import(id, p, (pr) => sendProgress(e.sender, reqId, pr), signal).finally(stopAsrIfIdle)),
+    // Stopped before too: on Windows the asr/ folder cannot be renamed while a process has it open.
+    's47:models.download': (e, reqId, id) => job(reqId, (signal) => { stopAsrIfIdle(); return models.download(id, (p) => sendProgress(e.sender, reqId, p), signal).finally(stopAsrIfIdle); }),
+    's47:models.import': (e, reqId, id, p) => job(reqId, (signal) => { stopAsrIfIdle(); return models.import(id, p, (pr) => sendProgress(e.sender, reqId, pr), signal).finally(stopAsrIfIdle); }),
     's47:models.remove': async (_e, id) => { stopAsrIfIdle(); await models.remove(id); },
 
     's47:asr.transcribe': (e, reqId, req) => job(reqId, (signal) => transcribe(e.sender, reqId, req, signal)),
@@ -457,7 +463,10 @@ function createWindow() {
     return { action: 'deny' };
   });
   win.webContents.on('will-navigate', (ev, url) => { if (!url.startsWith(APP_ORIGIN + '/')) ev.preventDefault(); });
-  const query = SMOKE ? `?smoke=1&media=${encodeURIComponent(process.env.S47_SMOKE_MEDIA ?? '')}&asr=${encodeURIComponent(process.env.S47_SMOKE_ASR ?? '')}` : '';
+  // A reloaded/crashed page can never close its export sinks: release the handles and .part files.
+  win.webContents.on('did-navigate', () => { void sinks.abortAll(); });
+  win.webContents.on('render-process-gone', () => { void sinks.abortAll(); });
+  const query = SMOKE ? `?smoke=1&media=${encodeURIComponent(process.env.S47_SMOKE_MEDIA ?? '')}&asr=${encodeURIComponent(process.env.S47_SMOKE_ASR ?? '')}&link=${encodeURIComponent(process.env.S47_SMOKE_LINK ?? '')}` : '';
   void win.loadURL(`${APP_ORIGIN}/index.html${query}`);
   if (SMOKE) {
     win.webContents.on('console-message', (ev) => console.log(`[renderer] ${(ev as unknown as { message: string }).message}`));
@@ -499,6 +508,12 @@ if (!SMOKE && !app.requestSingleInstanceLock()) {
       bundledVad: bundledVad(),
     });
     ffmpeg = new Ffmpeg(userData(), resourcesDir());
+    // Offline-first: Chromium's spellchecker downloads hunspell dictionaries from
+    // redirector.gvt1.com at startup. The app never needs it.
+    try {
+      session.defaultSession.setSpellCheckerEnabled(false);
+      if (process.platform !== 'darwin') session.defaultSession.setSpellCheckerLanguages([]);
+    } catch { /* not fatal */ }
     session.defaultSession.setPermissionRequestHandler((_wc, permission, cb) => {
       cb(['clipboard-read', 'clipboard-sanitized-write', 'fullscreen', 'media'].includes(permission));
     });

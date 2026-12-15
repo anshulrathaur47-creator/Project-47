@@ -24,7 +24,7 @@ await build({
   outdir: tmp, bundle: true, platform: 'node', format: 'cjs', target: 'node22', external: ['electron', 'sherpa-onnx-node'], logLevel: 'warning',
 });
 const load = (n) => require(path.join(tmp, `${n}.js`));
-const { groupWords, padAndMerge, SAMPLE_RATE } = load('asr-core');
+const { groupWords, padAndMerge, parseWav, SAMPLE_RATE } = load('asr-core');
 const { parseRange } = load('httpRange');
 const { ExportSinks, isReservedWindowsName } = load('exportSink');
 const { SecretStore } = load('secrets');
@@ -104,6 +104,10 @@ eq('isReservedWindowsName', ['CON.mp4', 'aux', 'Con1.mp4', 'video.mp4'].map(isRe
   await rejects('sink rejects CON.mp4', sinks.create('CON.mp4'), /^INVALID_ARG/);
   await rejects('sink rejects trailing dot', sinks.create('x.mp4.'), /^INVALID_ARG/);
   await rejects('sink rejects relative dir', sinks.create('y.mp4', 'rel/dir'), /^INVALID_ARG/);
+  await rejects('sink rejects executable extension (.bat)', sinks.create('evil.bat'), /^INVALID_ARG: export extension/);
+  await rejects('sink rejects .lnk', sinks.create('x.LNK'), /^INVALID_ARG: export extension/);
+  await rejects('sink rejects no extension', sinks.create('noext'), /^INVALID_ARG: export extension/);
+  eq('sink accepts .srt/.json/.MP4', [await sinks.create('a.srt'), await sinks.create('b.json'), await sinks.create('c.MP4')].every((x) => /^sink_/.test(x)), true);
   // A failed write poisons the sink: close must not publish a file with a hole.
   const id3 = await sinks.create('broken.mp4');
   await sinks.write(id3, 0, Buffer.from('ok'));
@@ -139,6 +143,43 @@ eq('isReservedWindowsName', ['CON.mp4', 'aux', 'Con1.mp4', 'video.mp4'].map(isRe
   await rejects('secrets: no OS encryption -> ENCRYPTION_UNAVAILABLE (never plain text)', off.set('a', 'b'), /^ENCRYPTION_UNAVAILABLE/);
   eq('secrets: nothing written without encryption', fs.existsSync(path.join(tmp, 's2.json')), false);
   await rejects('secrets: bad name', st.set('../x', 'v'), /^INVALID_ARG/);
+  // Ciphertext from another user/PC (DPAPI cannot decrypt) -> coded error, not a raw crash.
+  const other = new SecretStore(file, { ...fake, decryptString: () => { throw new Error('Error while decrypting the ciphertext'); } });
+  await rejects('secrets: undecryptable -> ENCRYPTION_UNAVAILABLE', other.get('k3'), /^ENCRYPTION_UNAVAILABLE: cannot decrypt/);
+}
+
+/* ---- parseWav ----------------------------------------------------------------------- */
+{
+  const wav = (fmt, ch, rate, bits, align, frames) => {
+    const data = Buffer.alloc(frames * Math.max(align, 1));
+    const h = Buffer.alloc(44);
+    h.write('RIFF', 0); h.writeUInt32LE(36 + data.length, 4); h.write('WAVE', 8); h.write('fmt ', 12); h.writeUInt32LE(16, 16);
+    h.writeUInt16LE(fmt, 20); h.writeUInt16LE(ch, 22); h.writeUInt32LE(rate, 24); h.writeUInt32LE(rate * align, 28); h.writeUInt16LE(align, 32); h.writeUInt16LE(bits, 34);
+    h.write('data', 36); h.writeUInt32LE(data.length, 40);
+    return { buf: Buffer.concat([h, data]), data };
+  };
+  const ok = wav(1, 2, 48000, 16, 4, 10);
+  ok.data.writeInt16LE(16384, 0); ok.data.writeInt16LE(-16384, 2); ok.data.writeInt16LE(16384, 4); ok.data.writeInt16LE(16384, 6);
+  const okBuf = Buffer.concat([ok.buf.subarray(0, 44), ok.data]);
+  const r = parseWav(okBuf);
+  eq('parseWav stereo 16-bit -> mono average', [r.sampleRate, r.samples.length, r.samples[0], r.samples[1]], [48000, 10, 0, 0.5]);
+  let msg = '';
+  try { parseWav(wav(1, 1, 16000, 16, 0, 4).buf); } catch (e) { msg = e.message; }
+  eq('parseWav block align 0 -> INVALID_ARG (no infinite loop / crash)', /^INVALID_ARG: bad WAV header/.test(msg), true);
+  msg = '';
+  try { parseWav(wav(1, 0, 16000, 16, 2, 4).buf); } catch (e) { msg = e.message; }
+  eq('parseWav 0 channels -> INVALID_ARG', /^INVALID_ARG/.test(msg), true);
+}
+
+/* ---- ModelStore: a queued second download does not fetch again ---------------------- */
+{
+  const r = path.join(tmp, 'm-installed');
+  fs.mkdirSync(path.join(r, 'asr'), { recursive: true });
+  for (const f of ['model.int8.onnx', 'tokens.txt', 'silero_vad.onnx', 'installed.json']) fs.writeFileSync(path.join(r, 'asr', f), 'x');
+  let fetches = 0;
+  const st = new ModelStore({ root: r, fetch: async () => { fetches++; throw new Error('offline'); }, extractWorker: '/nonexistent' });
+  const res = await st.download('asr');
+  eq('models: download when installed -> no network, installed status', [res.installed, fetches], [true, 0]);
 }
 
 /* ---- ModelStore edge cases (tiny fake archive, local HTTP server) ------------------- */

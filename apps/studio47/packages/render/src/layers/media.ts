@@ -2,10 +2,11 @@
 import type { RenderLayer } from '@s47/core';
 import type { WebGLCompositor } from '../compositor.ts';
 import { blendMode, FAST_BLENDS, type Accum, type Placeable } from '../engine.ts';
-import { coverSize, layerMatrix, sanitizeCrop } from '../math.ts';
+import { coverSize, layerBox, layerMatrix, sanitizeCrop } from '../math.ts';
 import { sourceSize } from '../gl/texturePool.ts';
 import { uploadMatte } from './matte.ts';
-import { bindTarget, type RenderTarget } from '../gl/fbo.ts';
+import { setScissor, type RenderTarget } from '../gl/fbo.ts';
+import type { EffectHint } from '../engine.ts';
 
 type MediaLayer = Extract<RenderLayer, { kind: 'media' }>;
 
@@ -55,23 +56,32 @@ export function placeLayer(e: WebGLCompositor, p: Placeable, acc: Accum, o: Plac
     return;
   }
   const gl = e.gl;
-  let layer: RenderTarget = e.acquireClear();
+  // Every step is limited to the layer's screen box unless an effect may spread outside it.
+  const pointwise = o.effects.every((fx) => {
+    try { return !!(e.registries.effects.get(fx.effectId) as unknown as EffectHint).pointwise; } catch { return true; }
+  });
+  const box = pointwise ? layerBox(p.geom, e.width, e.height) : null;
+  if (box && (box[2] <= box[0] || box[3] <= box[1])) return; // entirely off-screen
+  let layer: RenderTarget = e.acquireClear(box);
+  setScissor(gl, box, layer.h);
   e.place(p, 1, 1);
+  gl.disable(gl.SCISSOR_TEST);
   let matteRT: RenderTarget | null = null;
   let matteTex: WebGLTexture | null = null;
   if (o.matte) {
     matteTex = e.textures.create(0, 0, false);
     const ms = o.matte.upload(matteTex);
-    matteRT = e.acquireClear();
+    matteRT = e.acquireClear(box);
     // The matte covers the UNCROPPED frame: sample it with the same crop, its own texel size.
+    setScissor(gl, box, matteRT.h);
     e.place({ tex: matteTex, srcW: ms.w, srcH: ms.h, crop: p.crop, geom: p.geom }, 2, 1);
+    gl.disable(gl.SCISSOR_TEST);
   }
   if (o.effects.length) {
     const seed = e.seedFor(o.clipId);
-    layer = e.runEffects(layer, o.effects, { clipId: o.clipId, seed, localT: o.localT, matte: matteRT, drawCtx: () => e.drawCtx(null, seed) });
+    layer = e.runEffects(layer, o.effects, { clipId: o.clipId, seed, localT: o.localT, matte: matteRT, box, drawCtx: () => e.drawCtx(null, seed) });
   }
-  bindTarget(gl, acc.other);
-  e.blendLayer(acc, layer, o.blend, o.opacity, matteRT, o.matte ? (o.matte.invert ? 2 : 1) : 0);
+  e.blendLayer(acc, layer, o.blend, o.opacity, matteRT, o.matte ? (o.matte.invert ? 2 : 1) : 0, box);
   e.targets.release(layer);
   if (matteRT) e.targets.release(matteRT);
   if (matteTex) { gl.deleteTexture(matteTex); e.textures.liveCount--; }

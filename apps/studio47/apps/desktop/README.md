@@ -49,6 +49,15 @@ S47_SKIP_WEB=1 bash scripts/build-win.sh               # Windows installers into
 - Chromium still tries `redirector.gvt1.com` once (component updater); it fails harmlessly offline.
 - The omnilingual model has no language switch; `lang` is a hint only. Urdu-script output on songs is handled by `@s47/text`.
 
+- Hardening from review: exports only accept media/subtitle/project extensions (no .bat/.lnk/.exe),
+  `s47://media` refuses UNC paths and symlinks into the profile, the spellchecker dictionary
+  download (redirector.gvt1.com) is off, export sinks are aborted when the page reloads or crashes.
+- `build-win.sh` fails if the web build fails, or if `apps/web` exists but has no `dist/`, unless
+  `S47_SKIP_WEB=1` / `S47_ALLOW_PLACEHOLDER=1`; it also checks that no ASR model and no Linux addon
+  are in the Windows build.
+- The ASR smoke's < 15 s limit holds with a warm disk cache (about 3 s). A cold first read of the
+  365 MB model on this container's disk takes about 17 s by itself.
+
 ## Manual Windows test checklist
 1. Install `Studio47 Setup 1.0.0.exe`: choose a folder, desktop + Start shortcuts appear, icon is the violet/pink 47 logo.
 2. App opens 1440x900, dark, resizes down to 360x640; placeholder (or real UI) loads from `s47://app/`, `crossOriginIsolated` true.
@@ -62,3 +71,5 @@ S47_SKIP_WEB=1 bash scripts/build-win.sh               # Windows installers into
 10. ffmpeg: install a BtbN win64-gpl-shared folder; `encoders()` lists `h264_nvenc`/`h264_qsv`/`h264_amf` only on matching GPUs; a run reports progress.
 11. Portable `Studio47 1.0.0.exe` runs without install and uses the same `%APPDATA%\Studio47`.
 12. Uninstall from Settings > Apps: program folder removed, user data kept.
+13. Transcribe once, then within 5 min re-import the model folder: the install must succeed (the ASR process is stopped first, so no locked `asr\` folder).
+14. Copy `secrets.json` to another Windows user: `secrets.get` rejects with `ENCRYPTION_UNAVAILABLE: cannot decrypt ...` (no crash); `s47://media/` with a `\\server\share\x.mp4` path gives 403.

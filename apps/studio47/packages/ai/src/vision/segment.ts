@@ -118,10 +118,9 @@ export function pickSegmenterModel(model: SegmenterModel, srcAspect = 9 / 16): A
   return 'selfie_segmenter';
 }
 
-/** Create a MediaPipe segmenter from local files (options: wasmBase, modelUrls, delegate). */
-export async function createSegmenterRunner(ctx: Pick<AiCtx, 'modelUrl'> | undefined, model: SegmenterModel = 'auto', srcAspect = 9 / 16, options: Record<string, unknown> = {}): Promise<SegmenterLike & { model: AiModelId }> {
+/** Create one MediaPipe segmenter for a catalog model id. */
+async function createRunnerFor(ctx: Pick<AiCtx, 'modelUrl'> | undefined, id: AiModelId, options: Record<string, unknown>): Promise<SegmenterLike & { model: AiModelId }> {
   const fileset = await loadFileset(await resolveWasmBase(ctx, options), options.useModule as boolean | undefined);
-  const id = pickSegmenterModel(model, srcAspect);
   const url = await resolveModelUrl(ctx, modelRef(id), options);
   const { task, delegate } = await createSegmenter(fileset, url, { delegate: (options.delegate as Delegate | 'auto' | undefined) ?? 'auto' });
   const labels = task.getLabels();
@@ -130,6 +129,48 @@ export async function createSegmenterRunner(ctx: Pick<AiCtx, 'modelUrl'> | undef
     segment: (image, tMs) => personMask(task.segmentForVideo(image as never, tMs), labels),
     close: () => task.close(),
   };
+}
+
+/**
+ * Runs two segmenters on the first `probeFrames` frames and keeps the one that finds more person
+ * (mean confidence), closing the other. Used by 'auto' on landscape sources: the landscape model
+ * is faster and sharper on real people but can miss stylised / 3D characters that the general
+ * selfie model still segments.
+ */
+export function probeSegmenters(primary: SegmenterLike & { model?: AiModelId }, makeSecondary: () => Promise<SegmenterLike & { model?: AiModelId }>, probeFrames = 3): SegmenterLike & { readonly model?: AiModelId; readonly decided: boolean } {
+  let secondary: (SegmenterLike & { model?: AiModelId }) | undefined;
+  let chosen: (SegmenterLike & { model?: AiModelId }) | undefined;
+  let n = 0, sa = 0, sb = 0;
+  const mean = (m: MaskFrame | null) => { if (!m) return 0; let s = 0; for (let i = 0; i < m.data.length; i++) s += m.data[i]; return m.data.length ? s / m.data.length : 0; };
+  const r = {
+    get model() { return (chosen ?? primary).model; },
+    get decided() { return !!chosen; },
+    delegate: primary.delegate,
+    async segment(image: Parameters<SegmenterLike['segment']>[0], tMs: number) {
+      if (chosen) return chosen.segment(image, tMs);
+      secondary ??= await makeSecondary();
+      const a = await primary.segment(image, tMs), b = await secondary.segment(image, tMs);
+      sa += mean(a); sb += mean(b);
+      if (++n >= probeFrames) {
+        chosen = sb > sa * 1.5 + 0.01 ? secondary : primary;
+        (chosen === primary ? secondary : primary).close?.();
+      }
+      return sb > sa * 1.5 + 0.01 ? b : a;
+    },
+    close() { if (chosen) chosen.close?.(); else { primary.close?.(); secondary?.close?.(); } },
+  };
+  return r;
+}
+
+/**
+ * Create a person segmenter from local files (options: wasmBase, modelUrls, delegate). `auto` uses
+ * the landscape model for landscape sources with the general selfie model as a probed fallback.
+ */
+export async function createSegmenterRunner(ctx: Pick<AiCtx, 'modelUrl'> | undefined, model: SegmenterModel = 'auto', srcAspect = 9 / 16, options: Record<string, unknown> = {}): Promise<SegmenterLike & { model?: AiModelId }> {
+  const id = pickSegmenterModel(model, srcAspect);
+  const primary = await createRunnerFor(ctx, id, options);
+  if (model !== 'auto' || id !== 'selfie_segmenter_landscape') return primary;
+  return probeSegmenters(primary, () => createRunnerFor(ctx, 'selfie_segmenter', options));
 }
 
 export interface SegmentRangeOptions {

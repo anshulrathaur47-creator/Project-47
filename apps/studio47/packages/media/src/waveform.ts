@@ -119,7 +119,10 @@ export async function decodeWaveform(src: MediaInput, opts: DecodeWaveformOption
   try {
     const track = await input.getPrimaryAudioTrack();
     if (!track) throw new Error('No audio track');
-    if (!(await track.canDecode())) throw new Error(`Cannot decode audio codec ${track.codec ?? 'unknown'}`);
+    if (!(await track.canDecode())) {
+      if (typeof OfflineAudioContext !== 'undefined') return await decodeWaveformWebAudio(src, opts);
+      throw new Error(`Cannot decode audio codec ${track.codec ?? 'unknown'}`);
+    }
     const sampleRate = await track.getSampleRate();
     const channels = await track.getNumberOfChannels();
     const duration = await track.computeDuration();
@@ -128,6 +131,8 @@ export async function decodeWaveform(src: MediaInput, opts: DecodeWaveformOption
     // Leading silence when the track starts late (keeps bucket times aligned to t = 0).
     if (first > 0) b.push(Array.from({ length: channels }, () => new Float32Array(Math.round(first * sampleRate))));
     const sink = new AudioSampleSink(track);
+    // Encoder priming (AAC) gives a slightly negative first timestamp: drop those samples so bucket 0 = t 0.
+    let skip = first < 0 ? Math.round(-first * sampleRate) : 0;
     let planes: Float32Array[] = [];
     for await (const s of sink.samples()) {
       try {
@@ -136,7 +141,10 @@ export async function decodeWaveform(src: MediaInput, opts: DecodeWaveformOption
         if (planes.length !== s.numberOfChannels || planes[0].length < n) planes = Array.from({ length: s.numberOfChannels }, () => new Float32Array(n));
         const view = planes.map((p) => (p.length === n ? p : p.subarray(0, n)));
         for (let c = 0; c < s.numberOfChannels; c++) s.copyTo(view[c], { planeIndex: c, format: 'f32-planar' });
-        b.push(view);
+        if (skip > 0) {
+          const k = Math.min(skip, n); skip -= k;
+          if (k < n) b.push(view.map((p) => p.subarray(k)));
+        } else b.push(view);
         if (opts.onProgress && duration > 0) opts.onProgress(Math.min(1, (s.timestamp + s.duration) / duration));
       } finally { s.close(); }
     }
@@ -144,6 +152,24 @@ export async function decodeWaveform(src: MediaInput, opts: DecodeWaveformOption
   } finally {
     input.dispose();
   }
+}
+
+/**
+ * Fallback for codecs WebCodecs cannot decode here: whole-file `decodeAudioData` (window scope only,
+ * reads the file into memory, resampled to the context rate). Used automatically by {@link decodeWaveform}.
+ */
+export async function decodeWaveformWebAudio(src: MediaInput, opts: DecodeWaveformOptions = {}): Promise<Peaks> {
+  let bytes: ArrayBuffer;
+  if (typeof Blob !== 'undefined' && src instanceof Blob) bytes = await src.arrayBuffer();
+  else if (typeof src === 'string' || src instanceof URL) bytes = await (await fetch(String(src))).arrayBuffer();
+  else if (src instanceof ArrayBuffer) bytes = src.slice(0);
+  else bytes = (src as Uint8Array).slice().buffer as ArrayBuffer;
+  const ctx = new OfflineAudioContext(1, 1, 48000);
+  const buf = await ctx.decodeAudioData(bytes);
+  if (opts.signal?.aborted) throw opts.signal.reason ?? new DOMException('Aborted', 'AbortError');
+  const p = computePeaks(Array.from({ length: buf.numberOfChannels }, (_, c) => buf.getChannelData(c)), buf.sampleRate, opts);
+  opts.onProgress?.(1);
+  return p;
 }
 
 // ---------------------------------------------------------------- cache

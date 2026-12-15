@@ -61,10 +61,11 @@ export async function generateThumbs(src: MediaInput, opts: ThumbOptions = {}): 
     const frames: ThumbFrame[] = [];
     let w = 0, h = 0;
     const times = thumbTimes(start, end, count);
+    let i = 0;
     for await (const wc of sink.canvasesAtTimestamps(times)) {
       if (opts.signal?.aborted) throw opts.signal.reason ?? new DOMException('Aborted', 'AbortError');
-      const t = times[frames.length];
-      if (!wc) continue;
+      const t = times[i++];
+      if (!wc) continue; // before the first frame / unreadable packet
       w = wc.canvas.width; h = wc.canvas.height;
       frames.push({ t, bitmap: await toBitmap(wc.canvas) });
     }

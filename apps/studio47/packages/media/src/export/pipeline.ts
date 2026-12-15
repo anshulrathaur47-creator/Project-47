@@ -10,7 +10,8 @@
  *
  * Encoder choice: {@link planVideoEncoder} ladder (prefer-hardware → no-preference → 16-aligned) and
  * {@link planAudioEncoder} (native AAC → WASM AAC → Opus). If no WebCodecs H.264 config works and
- * `ffmpeg` assets are provided, frames are rendered to JPEG and encoded by ffmpeg.wasm instead.
+ * `ffmpeg` assets are provided, frames are rendered to JPEG and encoded by ffmpeg.wasm instead
+ * (`@ffmpeg/ffmpeg` itself is only `import()`ed on that path, so it costs nothing otherwise).
  */
 import {
   AudioSample, AudioSampleSource, CanvasSource, Mp4OutputFormat, Output, StreamTarget, type Quality,
@@ -22,8 +23,8 @@ import {
 } from '@s47/core';
 import { planAudioEncoder, planVideoEncoder, type AudioEncodePlan, type CanEncodeAudioFn, type CanEncodeVideoFn, type VideoEncodePlan } from './capabilities.ts';
 import { sinkToWritableStream, type WritableSink } from './sink.ts';
-import { resolveExportSettings } from '../presets.ts';
-import type { FfmpegWasmAssets, PlanarAudio } from './ffmpegWasm.ts';
+import { fitBitrateToSize, resolveExportSettings } from '../presets.ts';
+import { encodeWithFfmpegWasm, type FfmpegWasmAssets, type PlanarAudio } from './ffmpegWasm.ts';
 
 export type ExportPhase = 'prepare' | 'audio' | 'video' | 'finalize' | 'done';
 export interface ExportProgress {
@@ -151,12 +152,15 @@ export const ExportPipeline = {
     const { project, signal } = o;
     const warnings: string[] = [];
     if (signal?.aborted) throw abortError(signal);
-    const settings = resolveExportSettings(project, o.preset);
-    const fps = settings.fps;
+    const resolved = resolveExportSettings(project, o.preset);
+    const fps = resolved.fps;
     const [r0, r1] = o.range ?? [0, projectDuration(project)];
     const nFrames = toFrame(Math.max(0, r1 - r0) + 1e-6, fps);
     if (nFrames <= 0) throw new Error('Export karne ke liye timeline khaali hai (duration 0).');
     const duration = nFrames / fps;
+    // Platform size caps (e.g. WhatsApp Status 16 MB): lower the bitrate up front instead of failing QC.
+    const settings = { ...resolved, ...fitBitrateToSize(resolved, duration, resolved.maxBytes) };
+    if (settings.videoBitrate < resolved.videoBitrate) warnings.push(`${resolved.maxBytes! / 1048576 | 0} MB limit ke liye bitrate ${(settings.videoBitrate / 1e6).toFixed(1)} Mbps kiya.`);
     if (settings.maxDuration && duration > settings.maxDuration + 1e-6) warnings.push(`Video ${duration.toFixed(1)} s ka hai; ${settings.preset} ki limit ${settings.maxDuration} s hai.`);
 
     let bytes = 0;
@@ -295,7 +299,6 @@ async function runFfmpeg(
   o: ExportRunOptions,
   x: { settings: ReturnType<typeof resolveExportSettings>; compositor: ReturnType<CompositorFactory>; nFrames: number; fps: number; r0: Sec; planes: Float32Array[] | null; duration: Sec; warnings: string[]; t0: number; report: (frame: number, fraction: number) => void },
 ): Promise<ExportResult> {
-  const { encodeWithFfmpegWasm } = await import('./ffmpegWasm.ts');
   x.warnings.push('WebCodecs H.264 encoder nahi mila; ffmpeg.wasm se export (slow) ho raha hai.');
   const { settings, compositor } = x;
   const snap = new OffscreenCanvas(settings.width, settings.height);

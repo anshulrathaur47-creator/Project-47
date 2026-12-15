@@ -6,7 +6,7 @@ import { stft } from './stft.ts';
 import { detectOnsets, type OnsetOptions } from './onset.ts';
 import { estimateTempo, type TempoOptions } from './tempo.ts';
 import { trackBeats, bpmFromBeats, type BeatTrackOptions } from './beatDP.ts';
-import { detectDownbeats } from './downbeat.ts';
+import { detectDownbeats, correctBeatPhase } from './downbeat.ts';
 import { detectSilences, type SilenceOptions, type SilenceRange } from './silence.ts';
 import { measureLoudness } from '../loudness/r128.ts';
 import { waveformPeaks } from './peaks.ts';
@@ -22,6 +22,8 @@ export interface AnalyzeOptions {
   silence?: SilenceOptions;
   /** Waveform peak buckets per second. Default 100. */
   peaksPerSecond?: number;
+  /** Move a grid locked on off-beat hi-hats onto the kicks (low-band check). Default true. */
+  phaseCorrection?: boolean;
   /** Beats per bar for downbeats. Default 4. */
   beatsPerBar?: number;
   /** Progress callback 0..1. */
@@ -67,7 +69,8 @@ export function analyzeAudio(input: AudioInput, sampleRate?: number, opts: Analy
     const on = detectOnsets(spec, opts.onset);
     out.onsets = on.onsets;
     const tempo = estimateTempo(on.envelope, on.frameTime, opts.tempo);
-    const beats = on.onsets.length >= 2 ? trackBeats(on.envelope, on.frameTime, tempo.periodFrames, opts.beat) : [];
+    let beats = on.onsets.length >= 2 ? trackBeats(on.envelope, on.frameTime, tempo.periodFrames, opts.beat) : [];
+    if (opts.phaseCorrection !== false) beats = correctBeatPhase(spec, beats, on.envelope).beats;
     out.beats = beats;
     const refined = opts.tempo?.tapBpm ? undefined : bpmFromBeats(beats);
     // trust the beat-grid fit when it agrees with the autocorrelation estimate (±4 %)

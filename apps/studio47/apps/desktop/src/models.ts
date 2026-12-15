@@ -126,6 +126,9 @@ export class ModelStore {
 
   private async downloadNow(onProgress: Progress, signal?: AbortSignal): Promise<S47ModelStatus> {
     if (signal?.aborted) throw new ModelError('CANCELLED', 'download cancelled');
+    // A second click (queued behind the first download) must not fetch 292 MB again.
+    // To force a fresh copy, remove() first.
+    if (this.asrPaths()) { onProgress({ phase: 'done' }); return (await this.status())[0]; }
     fs.mkdirSync(this.dl, { recursive: true });
     const archivePath = await this.fetchVerified(this.archive, onProgress, signal);
     let vadFile: string | null = null;

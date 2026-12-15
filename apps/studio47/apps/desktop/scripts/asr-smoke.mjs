@@ -80,6 +80,15 @@ const report = {
   wordsJson: outJson, text: res.text,
 };
 console.log(JSON.stringify(report, null, 1));
-const ok = deva.length >= 30 && monotonic && totalMs < 15000;
+// Resampling + stereo downmix path (LinearResampler): the same speech as a 44.1 kHz stereo float WAV.
+const wav44 = path.join(testDir, 'toba_vo_20s_44k_stereo.wav');
+if (!fs.existsSync(wav44)) execFileSync('ffmpeg', ['-hide_banner', '-v', 'error', '-y', '-i', wav, '-ac', '2', '-ar', '44100', '-c:a', 'pcm_f32le', wav44]);
+const pcm44 = await core.loadInput({ path: wav44 }, null);
+const res44 = await core.transcribePcm(engine, pcm44);
+const deva44 = res44.words.filter((w) => /[ऀ-ॿ]/.test(w.w)).length;
+const resampleOk = Math.abs(pcm44.length - pcm.length) <= 16 && deva44 >= 30 && Math.abs(res44.words.length - res.words.length) <= 3;
+console.log(JSON.stringify({ resample44kStereo: { samples16k: pcm44.length, expected: pcm.length, words: res44.words.length, devanagari: deva44, ok: resampleOk } }));
+
+const ok = deva.length >= 30 && monotonic && totalMs < 15000 && resampleOk;
 console.log(ok ? 'ASR SMOKE PASS' : 'ASR SMOKE FAIL');
 process.exit(ok ? 0 : 1);

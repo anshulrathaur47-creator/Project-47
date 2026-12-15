@@ -12,7 +12,7 @@ vec4 card(sampler2D tex, vec2 uv, float offY, float s, float radius, float dim) 
   if (radius > 0.0) {
     vec2 px = (local - 0.5) * uRes;               // card-local px from centre
     vec2 qd = abs(px) - (0.5 * uRes - radius);
-    float d = length(max(qd, 0.0)) - radius;       // rounded-rect SDF
+    float d = length(max(qd, 0.0)) + min(max(qd.x, qd.y), 0.0) - radius;  // exact rounded-rect SDF (negative inside)
     c *= 1.0 - smoothstep(-1.0, 1.0, d);
   }
   return vec4(c.rgb * (1.0 - dim), c.a);

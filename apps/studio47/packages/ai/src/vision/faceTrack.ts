@@ -14,7 +14,8 @@ export interface FaceSample { t: Sec; faces: FaceBox[] }
 
 /** Anything that turns an image into face boxes (MediaPipe-backed, or a stub in tests). */
 export interface FaceDetectorLike {
-  detect(image: TexImageSource | OffscreenCanvas | HTMLCanvasElement, tMs: number): FaceBox[];
+  /** May be sync (MediaPipe on this thread) or async (a vision-worker client). */
+  detect(image: TexImageSource | OffscreenCanvas | HTMLCanvasElement, tMs: number): FaceBox[] | Promise<FaceBox[]>;
   close?(): void;
 }
 
@@ -96,8 +97,8 @@ export async function trackFaces(sample: FrameSampler, detectors: { face: FaceDe
     const img = ds.draw(frame);
     const ms = Math.max(lastMs + 1, Math.round(t * 1000));
     lastMs = ms;
-    let faces = detectors.face.detect(img, ms);
-    if (!faces.length && detectors.pose) faces = detectors.pose.detect(img, ms);
+    let faces = await detectors.face.detect(img, ms);
+    if (!faces.length && detectors.pose) faces = await detectors.pose.detect(img, ms);
     out.push({ t, faces });
     o.onProgress?.((i + 1) / times.length);
   }

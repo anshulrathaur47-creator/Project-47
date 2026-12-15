@@ -105,3 +105,26 @@ export function layerMatrix(t: ResolvedTransform, layerW: number, layerH: number
   const ex = Math.min(1 / Math.max(1e-6, Math.abs(s) * lw), 0.5), ey = Math.min(1 / Math.max(1e-6, Math.abs(s) * lh), 0.5);
   return { mvp: m, expand: [ex, ey], axisAligned: !has3d && (t.rotation % 360) === 0 };
 }
+
+/**
+ * Screen-space bounding box (render px, top-left origin, [x0, y0, x1, y1)) of a placed layer,
+ * padded by `pad` px and clamped to the target. Null when the layer covers (nearly) the whole
+ * target or a corner is behind the perspective eye (no useful box); an empty box (x1 <= x0) when
+ * it is entirely off-screen.
+ */
+export function layerBox(g: LayerGeometry, targetW: number, targetH: number, pad = 2): [number, number, number, number] | null {
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const [u, v] of [[-g.expand[0], -g.expand[1]], [1 + g.expand[0], -g.expand[1]], [-g.expand[0], 1 + g.expand[1]], [1 + g.expand[0], 1 + g.expand[1]]]) {
+    const [cx, cy, , cw] = apply(g.mvp, u, v);
+    if (!(cw > 1e-6)) return null;
+    const px = (cx / cw + 1) / 2 * targetW, py = (1 - cy / cw) / 2 * targetH;
+    x0 = Math.min(x0, px); x1 = Math.max(x1, px); y0 = Math.min(y0, py); y1 = Math.max(y1, py);
+  }
+  const b: [number, number, number, number] = [
+    Math.max(0, Math.floor(x0 - pad)), Math.max(0, Math.floor(y0 - pad)),
+    Math.min(targetW, Math.ceil(x1 + pad)), Math.min(targetH, Math.ceil(y1 + pad)),
+  ];
+  if (b[2] <= b[0] || b[3] <= b[1]) return [0, 0, 0, 0];
+  if ((b[2] - b[0]) * (b[3] - b[1]) > 0.85 * targetW * targetH) return null;
+  return b;
+}

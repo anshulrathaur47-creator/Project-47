@@ -201,8 +201,8 @@ export interface S47MediaApi {
    * `Cross-Origin-Resource-Policy: cross-origin` + CORS headers so it works under COEP.
    * For safety it only serves files with media/font/subtitle/LUT extensions
    * (mp4 mov m4v mkv webm avi mp3 wav m4a aac flac ogg opus png jpg jpeg webp gif bmp
-   * svg ttf otf woff woff2 srt vtt lrc txt cube); other files, and the app's own secrets/models,
-   * give 403.
+   * svg ttf otf woff woff2 srt vtt lrc txt cube); other files, the app's own secrets/models
+   * (also through symlinks), and on Windows UNC/network paths (`\\server\share`) give 403.
    */
   toUrl(absPath: string): string;
 
@@ -223,8 +223,11 @@ export interface S47ExportApi {
    * Data goes to `<dir>/<fileName>.part` and is renamed on close.
    * If `<fileName>` already exists, ` (2)`, ` (3)`... is appended.
    * @param fileName e.g. '2026-12-15_toba_v3.mp4'. Rejected with `INVALID_ARG`: path separators,
-   *        `: * ? " < > |`, a leading dot, a trailing dot/space, Windows device names (CON, NUL, COM1...).
-   * @param dir target directory; default `<Videos>/Studio47` (created if needed).
+   *        `: * ? " < > |`, a leading dot, a trailing dot/space, Windows device names (CON, NUL, COM1...),
+   *        and any extension outside: mp4 m4v mov webm mkv gif m4a mp3 wav aac flac ogg opus png jpg
+   *        jpeg webp srt vtt lrc ass txt json csv xml fcpxml edl otio zip s47 pdf (case-insensitive).
+   * @param dir target directory (absolute; network/UNC paths are rejected on Windows);
+   *        default `<Videos>/Studio47` (created if needed).
    * @returns sinkId used by write/close/abort.
    */
   createExportSink(fileName: string, dir?: string): Promise<string>;
@@ -310,7 +313,8 @@ export interface S47ModelsApi {
   status(): Promise<S47ModelStatus[]>;
 
   /**
-   * Download and install a model into `userData/models/<id>`.
+   * Download and install a model into `userData/models/<id>`. If the model is already
+   * installed this resolves at once without network access (call `remove` first to re-download).
    * - Resumes a previous partial download with HTTP Range.
    * - Verifies size and sha256 of each file before extracting; a bad file is deleted
    *   and the call rejects with `MODEL_VERIFY_FAILED`.

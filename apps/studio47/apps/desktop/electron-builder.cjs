@@ -10,7 +10,11 @@ const fs = require('fs');
 const path = require('path');
 
 function webDist() {
-  if (process.env.S47_WEB_DIST) return path.resolve(process.env.S47_WEB_DIST);
+  if (process.env.S47_WEB_DIST) {
+    const d = path.resolve(process.env.S47_WEB_DIST);
+    if (!fs.existsSync(path.join(d, 'index.html'))) throw new Error(`S47_WEB_DIST=${d} has no index.html`);
+    return d;
+  }
   const real = path.resolve(__dirname, '..', 'web', 'dist');
   if (fs.existsSync(path.join(real, 'index.html'))) return real;
   console.warn('[electron-builder.config] ../web/dist not built: packaging the placeholder test-web/');

@@ -128,6 +128,9 @@ export function parseWav(buf: Buffer): Pcm {
   }
   if (!fmt || dataOff < 0) throw new AsrError('INVALID_ARG', 'WAV has no fmt/data chunk');
   const { format, channels, rate, bits, align } = fmt;
+  if (!channels || !rate || !bits || bits % 8 || align < channels * (bits / 8)) {
+    throw new AsrError('INVALID_ARG', `bad WAV header (channels ${channels}, rate ${rate}, bits ${bits}, align ${align})`);
+  }
   const bytesPer = bits / 8;
   const frames = Math.floor(dataLen / align);
   const out = new Float32Array(frames);
@@ -378,7 +381,7 @@ export async function transcribePcm(engine: AsrEngine, pcm: Float32Array, opts: 
     const segWords = groupWords(r.tokens ?? [], r.timestamps ?? [], base + seg.start / SAMPLE_RATE, base + seg.end / SAMPLE_RATE);
     // Keep global order monotonic across segment borders.
     const last = words[words.length - 1];
-    if (last && segWords[0] && segWords[0].t < last.t) segWords[0].t = last.t;
+    if (last && segWords[0] && segWords[0].t < last.t) { segWords[0].t = last.t; segWords[0].e = Math.max(segWords[0].e, last.t); }
     if (last && segWords[0] && last.e > segWords[0].t) last.e = segWords[0].t;
     words.push(...segWords);
     onProgress?.({ phase: 'transcribing', fraction: (i + 1) / segs.length, segment: i, segments: segs.length, words: segWords });

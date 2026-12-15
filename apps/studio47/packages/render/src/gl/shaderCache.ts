@@ -50,8 +50,9 @@ export function toUniformArray(v: unknown, n: number): number[] | null {
   if (typeof v === 'number') arr = Number.isFinite(v) ? [v] : null;
   else if (typeof v === 'boolean') arr = [v ? 1 : 0];
   else if (typeof v === 'string') {
-    if (isHexColor(v)) { const [r, g, b, a] = parseHex(v); arr = [r / 255, g / 255, b / 255, a]; }
-    else if (v.trim() !== '' && Number.isFinite(Number(v))) arr = [Number(v)];
+    const str: string = v;
+    if (isHexColor(str)) { const [r, g, b, a] = parseHex(str); arr = [r / 255, g / 255, b / 255, a]; }
+    else if ((str as string).trim() !== '' && Number.isFinite(Number(str))) arr = [Number(str)];
   } else if (Array.isArray(v) || ArrayBuffer.isView(v)) {
     const a = Array.from(v as ArrayLike<number>, Number);
     arr = a.every(Number.isFinite) ? a : null;
@@ -188,7 +189,8 @@ export class UniformBinder {
     if (u.size > 1) {
       const flat = toUniformArray(v, n * u.size);
       if (!flat) return false;
-      if (isIntType(u.type)) this.setIntV(u, n, Int32Array.from(flat, Math.round));
+      if (u.type === T.UINT) this.gl.uniform1uiv(u.loc, Uint32Array.from(flat, (x) => Math.max(0, Math.round(x))));
+      else if (isIntType(u.type)) this.setIntV(u, n, Int32Array.from(flat, Math.round));
       else this.setFloatV(u, n, new Float32Array(flat));
       return true;
     }
@@ -212,6 +214,7 @@ export class UniformBinder {
   }
   private setFloatV(u: UniformInfo, n: number, a: Float32Array) {
     const gl = this.gl;
+    if (u.type === T.FLOAT_MAT2) { gl.uniformMatrix2fv(u.loc, false, a); return; }
     if (n === 1) gl.uniform1fv(u.loc, a); else if (n === 2) gl.uniform2fv(u.loc, a); else if (n === 3) gl.uniform3fv(u.loc, a);
     else if (n === 4) gl.uniform4fv(u.loc, a); else if (n === 9) gl.uniformMatrix3fv(u.loc, false, a); else gl.uniformMatrix4fv(u.loc, false, a);
   }
