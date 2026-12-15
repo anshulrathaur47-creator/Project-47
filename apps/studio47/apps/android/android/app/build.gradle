@@ -1,0 +1,104 @@
+apply plugin: 'com.android.application'
+// Kotlin: AGP 9 compiles Kotlin sources itself ("built-in Kotlin"), no kotlin-android plugin needed.
+
+def androidxAppCompatVersion = rootProject.ext.androidxAppCompatVersion
+def androidxCoordinatorLayoutVersion = rootProject.ext.androidxCoordinatorLayoutVersion
+def coreSplashScreenVersion = rootProject.ext.coreSplashScreenVersion
+def junitVersion = rootProject.ext.junitVersion
+def androidxJunitVersion = rootProject.ext.androidxJunitVersion
+def androidxEspressoCoreVersion = rootProject.ext.androidxEspressoCoreVersion
+
+// ---- Studio47: version + signing ------------------------------------------------------
+// keystore.properties is never in git. Default location: ~/.s47/keystore.properties
+// (override with -Ps47.keystoreProperties=/path or env S47_KEYSTORE_PROPERTIES).
+def s47KsPropsPath = project.findProperty('s47.keystoreProperties') ?: System.getenv('S47_KEYSTORE_PROPERTIES') ?: "${System.getProperty('user.home')}/.s47/keystore.properties"
+def s47KsProps = new Properties()
+def s47KsFile = file(s47KsPropsPath)
+if (s47KsFile.exists()) { s47KsFile.withInputStream { s47KsProps.load(it) } }
+def s47VersionName = project.findProperty('s47.versionName') ?: '1.0.0'
+def s47VersionCode = (project.findProperty('s47.versionCode') ?: '1').toInteger()
+// arm64-v8a for phones; x86_64 only for emulator testing (-Ps47.abis=arm64-v8a,x86_64)
+def s47Abis = (project.findProperty('s47.abis') ?: 'arm64-v8a').split(',').collect { it.trim() }
+
+android {
+    namespace = "com.anshul.studio47"
+    compileSdk = rootProject.ext.compileSdkVersion
+    defaultConfig {
+        applicationId "com.anshul.studio47"
+        minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        versionCode s47VersionCode
+        versionName s47VersionName
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        ndk { abiFilters.addAll(s47Abis) }
+        aaptOptions {
+             // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
+             // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
+            ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+        }
+    }
+    signingConfigs {
+        release {
+            if (s47KsProps['storeFile']) {
+                storeFile file(s47KsProps['storeFile'])
+                storePassword s47KsProps['storePassword']
+                keyAlias s47KsProps['keyAlias']
+                keyPassword s47KsProps['keyPassword']
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            shrinkResources false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            // Signed by gradle only when keystore.properties exists; otherwise the build
+            // script signs app-release-unsigned.apk with zipalign + apksigner.
+            if (s47KsProps['storeFile']) { signingConfig signingConfigs.release }
+        }
+    }
+    packaging {
+        jniLibs {
+            // only libsherpa-onnx-jni.so + libonnxruntime.so are loaded; the C/C++ API libs are unused (~8 MB per ABI)
+            excludes += ['**/libsherpa-onnx-c-api.so', '**/libsherpa-onnx-cxx-api.so']
+            // store .so uncompressed + page aligned (loaded straight from the APK, faster install)
+            useLegacyPackaging = false
+        }
+        resources {
+            excludes += ['META-INF/LICENSE.md', 'META-INF/NOTICE.md', 'META-INF/DEPENDENCIES']
+        }
+    }
+    testOptions {
+        unitTests.returnDefaultValues = true
+        // opt-in slow test: S47_REAL_ARCHIVE=/path/omni.tar.bz2 ./gradlew testDebugUnitTest
+        unitTests.all { it.systemProperty 's47.realArchive', System.getenv('S47_REAL_ARCHIVE') ?: '' }
+    }
+}
+
+dependencies {
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+    // sherpa-onnx 2.0.4 (k2-fsa), copied by scripts/build-apk.sh (git-ignored, 58 MB)
+    implementation files('libs/sherpa-onnx-2.0.4.aar')
+    implementation "org.apache.commons:commons-compress:1.27.1"
+    implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
+    implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
+    implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
+    implementation "androidx.activity:activity:${rootProject.ext.androidxActivityVersion}"
+    implementation "androidx.webkit:webkit:${rootProject.ext.androidxWebkitVersion}"
+    implementation project(':capacitor-android')
+    testImplementation "junit:junit:$junitVersion"
+    testImplementation "org.json:json:20250517"
+    androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
+    androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
+}
+
+apply from: 'capacitor.build.gradle'
+
+try {
+    def servicesJSON = file('google-services.json')
+    if (servicesJSON.text) {
+        apply plugin: 'com.google.gms.google-services'
+    }
+} catch(Exception e) {
+    logger.info("google-services.json not found, google-services plugin not applied. Push Notifications won't work")
+}

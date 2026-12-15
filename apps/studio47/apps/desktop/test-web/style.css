@@ -1,0 +1,9 @@
+:root { color-scheme: dark; --bg: #0d0b14; --fg: #f3f0ff; --muted: #a59fc0; --accent: #c13bff; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg); font: 15px/1.5 system-ui, "Segoe UI", sans-serif; }
+main { max-width: 640px; margin: 0 auto; padding: 48px 16px; text-align: center; }
+h1 { margin: 12px 0 4px; font-size: 32px; background: linear-gradient(90deg, #7c3aed, #ec4899); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.sub { color: var(--muted); }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; text-align: left; margin-top: 32px; font-size: 13px; }
+dt { color: var(--muted); } dd { margin: 0; word-break: break-all; }
+code { color: var(--accent); }

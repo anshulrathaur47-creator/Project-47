@@ -38,7 +38,7 @@ export interface SherpaModelStatus {
   installed: boolean;
   /** silero_vad.onnx present. Without it audio is cut into fixed 28 s windows. */
   vad: boolean;
-  /** sha256 checked (download) or exact sizes matched (import) */
+  /** sha256 checked (download, or an imported .tar.bz2 whose sha256 matched) or exact sizes matched (import of loose files) */
   verified: boolean;
   state: SherpaModelState;
   /** bytes of the installed model files */
@@ -146,6 +146,8 @@ export type SherpaErrorCode =
   | 'BAD_ARCHIVE'
   | 'IMPORT_INCOMPLETE'
   | 'IMPORT_UNKNOWN'
+  /** model download got a non-2xx answer (e.g. HTTP_404); 4xx fail at once, 5xx after retries */
+  | `HTTP_${number}`
   | 'NO_AUDIO_TRACK'
   | 'BAD_ARGS'
   | 'OOM'
@@ -240,7 +242,12 @@ export interface S47FilesPlugin {
   /** Stream a picked document into app storage (default dir 'media'); emits copyProgress. */
   copyToApp(options: { uri: string; dir?: string; name?: string; id?: string }): Promise<S47AppFile>;
 
-  /** Export sink: open (truncate unless append), append base64 chunks, optional patch, close. */
+  /**
+   * Export sink: open (truncate unless append), append base64 chunks, optional patch, close.
+   * All sink calls (openWrite/appendChunk/writeAt/closeWrite/deleteFile) run natively on one
+   * thread in call order, so firing several appendChunk calls without awaiting each is safe.
+   * Names from JS or content providers are reduced to a base name; paths must stay inside app storage.
+   */
   openWrite(options: { path?: string; name?: string; append?: boolean }): Promise<{ path: string }>;
   appendChunk(options: { path: string; data: string }): Promise<{ written: number }>;
   writeAt(options: { path: string; position: number; data: string }): Promise<{ written: number }>;

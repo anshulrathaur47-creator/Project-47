@@ -1,0 +1,34 @@
+{
+  "name": "studio47-desktop",
+  "productName": "Studio47",
+  "version": "1.0.0",
+  "description": "Studio47: offline-first AI video editor (desktop)",
+  "author": "Anshul Rathaur",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "out/main.js",
+  "scripts": {
+    "postinstall": "node tools/patch-nsis.cjs && node tools/ensure-win-native.cjs",
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "icons": "node scripts/make-icons.mjs",
+    "start": "node scripts/build.mjs && electron .",
+    "asr-smoke": "node scripts/build.mjs && node scripts/asr-smoke.mjs",
+    "smoke": "node scripts/build.mjs && node scripts/electron-smoke.mjs",
+    "dist:win": "bash scripts/build-win.sh",
+    "test": "node scripts/build.mjs && node test/unit.mjs",
+    "models-test": "node scripts/build.mjs && node scripts/models-test.mjs"
+  },
+  "dependencies": {
+    "sherpa-onnx-node": "2.0.4"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0",
+    "esbuild": "0.28.2",
+    "tar-stream": "3.3.0",
+    "typescript": "6.0.3",
+    "unbzip2-stream": "1.4.3"
+  }
+}

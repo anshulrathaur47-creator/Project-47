@@ -1,0 +1,21 @@
+{
+  "name": "studio47-android",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Studio47 Android shell (Capacitor 9). Own npm project, not part of the root workspaces.",
+  "scripts": {
+    "build:debug": "bash scripts/build-apk.sh debug",
+    "build:release": "bash scripts/build-apk.sh release",
+    "test:unit": "cd android && ./gradlew testDebugUnitTest --no-daemon"
+  },
+  "dependencies": {
+    "@capacitor/android": "9.2.0",
+    "@capacitor/core": "9.2.0",
+    "@capacitor/filesystem": "9.0.0",
+    "@capacitor/share": "9.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "9.2.0",
+    "typescript": "6.0.3"
+  }
+}

@@ -149,7 +149,8 @@ export interface S47ProjectListEntry {
 export interface S47FsApi {
   /**
    * Read `projects/<id>/project.json` (or a named snapshot).
-   * @param id project id (`[A-Za-z0-9_-]{1,64}`).
+   * @param id project id (`[A-Za-z0-9_.-]{1,64}`, no leading/trailing dot, not a Windows device
+   *        name such as CON or NUL); anything else rejects with `INVALID_ARG`.
    * @param opts.snapshot read `projects/<id>/snapshots/<snapshot>.json` instead.
    * @returns the raw JSON text. Rejects with `NOT_FOUND` if missing.
    */
@@ -194,8 +195,9 @@ export interface S47MediaApi {
    * `<video src>` / `<img src>`: `s47://media/<encodeURIComponent(absPath)>`.
    * Synchronous and pure (no IPC).
    *
-   * The `s47://media/` handler supports `Range: bytes=a-b` (206 Partial Content,
-   * `Accept-Ranges: bytes`), sets the MIME type from the extension, and sends
+   * The `s47://media/` handler supports one `Range: bytes=a-b` / `bytes=a-` / `bytes=-n`
+   * (206 Partial Content with `Content-Range`, `Accept-Ranges: bytes`; 416 when unsatisfiable;
+   * multi-range or malformed headers are ignored and the whole file is sent with 200), sets the MIME type from the extension, and sends
    * `Cross-Origin-Resource-Policy: cross-origin` + CORS headers so it works under COEP.
    * For safety it only serves files with media/font/subtitle/LUT extensions
    * (mp4 mov m4v mkv webm avi mp3 wav m4a aac flac ogg opus png jpg jpeg webp gif bmp
@@ -220,7 +222,8 @@ export interface S47ExportApi {
    * Create a file for chunked, random-access writes (mediabunny StreamTarget).
    * Data goes to `<dir>/<fileName>.part` and is renamed on close.
    * If `<fileName>` already exists, ` (2)`, ` (3)`... is appended.
-   * @param fileName e.g. '2026-12-15_toba_v3.mp4' (path separators are rejected).
+   * @param fileName e.g. '2026-12-15_toba_v3.mp4'. Rejected with `INVALID_ARG`: path separators,
+   *        `: * ? " < > |`, a leading dot, a trailing dot/space, Windows device names (CON, NUL, COM1...).
    * @param dir target directory; default `<Videos>/Studio47` (created if needed).
    * @returns sinkId used by write/close/abort.
    */
@@ -228,11 +231,16 @@ export interface S47ExportApi {
 
   /**
    * Write `data` at byte offset `position` (pwrite). Writes may arrive out of order
-   * and may overwrite earlier bytes (mp4 moov/mdat patching). Keep chunks <= 16 MB.
+   * and may overwrite earlier bytes (mp4 moov/mdat patching). Chunks over 64 MB are rejected
+   * (`INVALID_ARG`); keep them <= 16 MB. A failed write rejects with `IO` and poisons the sink:
+   * later writes and `close` reject, so abort and redo the export.
    */
   write(sinkId: string, position: number, data: Uint8Array): Promise<void>;
 
-  /** fsync + close + rename `.part` to the final name. Resolves the final absolute path. */
+  /**
+   * Wait for pending writes, fsync, close and rename `.part` to the final name. Resolves the
+   * final absolute path. If any write failed, the partial file is deleted and this rejects with `IO`.
+   */
   close(sinkId: string): Promise<string>;
 
   /** Close and delete the partial file (export cancelled or failed). */
@@ -308,7 +316,8 @@ export interface S47ModelsApi {
    *   and the call rejects with `MODEL_VERIFY_FAILED`.
    * - Extracts the .tar.bz2 (Windows' built-in tar.exe if present, else pure JS).
    * Cancel with `models.cancel(reqId)`; the partial file is kept for resume.
-   * Network errors reject with `NETWORK`.
+   * Network errors (including no data for 60 s, or a server that resumes at the wrong offset)
+   * reject with `NETWORK`.
    */
   download(id: S47ModelId, onProgress?: (p: S47ModelProgress) => void): S47Job<S47ModelStatus>;
 
@@ -322,7 +331,10 @@ export interface S47ModelsApi {
    */
   import(id: S47ModelId, path: string, onProgress?: (p: S47ModelProgress) => void): S47Job<S47ModelStatus>;
 
-  /** Delete the installed model and any partial downloads. */
+  /**
+   * Delete the installed model and any partial downloads. download/import/remove run one at a
+   * time (a second call waits for the first).
+   */
   remove(id: S47ModelId): Promise<void>;
 
   /** Cancel a running download/import by request id. */
@@ -483,7 +495,7 @@ export interface S47FfmpegApi {
 export interface S47DesktopApi {
   /** Contract version; bump on breaking change. */
   readonly contractVersion: 1;
-  /** Static platform info (fetched once at preload time). */
+  /** Platform info (one IPC round-trip per call; the values do not change while the app runs, so cache it). */
   info(): Promise<S47PlatformInfo>;
   dialog: S47DialogApi;
   fs: S47FsApi;
