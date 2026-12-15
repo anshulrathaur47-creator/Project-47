@@ -248,19 +248,15 @@ export function springClosedForm(t: Sec, config: Partial<SpringConfig> = {}, fro
 export function measureSpring({ fps, config = {}, threshold = 0.005 }: { fps: number; config?: Partial<SpringConfig>; threshold?: number }): number {
   const c = { ...DEFAULT_SPRING, ...config };
   if (threshold === 0) throw new Error('measureSpring: threshold 0 never settles');
+  // Same algorithm as Remotion's measureSpring (incremental stepping gives identical states).
   let frame = 0;
-  let finishedFrame = 0;
-  // Step state incrementally (O(n)) instead of re-running springCalc per frame.
-  let st: SpringState = { lastTimestamp: 0, current: 0, toValue: 1, velocity: 0, prevPosition: 0 };
-  st = springAdvance(st, 0, c);
-  const done = (s: SpringState) => Math.abs(s.current - s.toValue) <= threshold;
-  while (!done(st) && frame < 100000) { frame++; st = springAdvance(st, (frame / fps) * 1000, c); }
-  finishedFrame = frame;
-  // Make sure it stays settled for 20 frames (Remotion checks the same).
-  for (let i = 0; i < 20; i++) {
+  let st: SpringState = springAdvance({ lastTimestamp: 0, current: 0, toValue: 1, velocity: 0, prevPosition: 0 }, 0, c);
+  const diff = () => Math.abs(st.current - st.toValue);
+  while (diff() >= threshold && frame < 100000) { frame++; st = springAdvance(st, (frame / fps) * 1000, c); }
+  let finishedFrame = frame;
+  for (let i = 0; i < 20 && frame < 100000; i++) {
     frame++; st = springAdvance(st, (frame / fps) * 1000, c);
-    if (!done(st)) { finishedFrame = frame; i = -1; }
-    if (frame > 100000) break;
+    if (diff() >= threshold) { i = 0; finishedFrame = frame + 1; }
   }
   return finishedFrame;
 }

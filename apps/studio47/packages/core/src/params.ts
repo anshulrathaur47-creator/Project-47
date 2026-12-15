@@ -83,13 +83,12 @@ export function resolveParam<T>(param: Param<T> | undefined, localT: Sec, fallba
 export function resolveParam<T>(param: Param<T> | undefined, localT: Sec, fallback?: T): T {
   if (param === undefined) return fallback as T;
   if (!isKeyframed<T>(param)) return param as T;
-  const kf = param.kf;
-  if (kf.length === 0) return fallback as T;
-  if (kf.length === 1 || localT <= kf[0].t) return kf[0].v;
-  const last = kf[kf.length - 1];
+  if (param.kf.length === 0) return fallback as T;
+  // Keyframes are kept sorted by commands; sort defensively if not.
+  const arr = isSorted(param.kf) ? param.kf : sortKeyframes(param.kf);
+  if (arr.length === 1 || localT <= arr[0].t) return arr[0].v;
+  const last = arr[arr.length - 1];
   if (localT >= last.t) return last.v;
-  // Binary search for the segment (keyframes are kept sorted by commands; sort defensively if not).
-  const arr = isSorted(kf) ? kf : sortKeyframes(kf);
   let lo = 0, hi = arr.length - 1;
   while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (arr[mid].t <= localT) lo = mid; else hi = mid; }
   const k0 = arr[lo], k1 = arr[hi];
@@ -114,39 +113,22 @@ export function resolveProps(props: Record<string, unknown> | undefined, localT:
 
 /**
  * Split a param at clip-local time `at` into the param for the left part (0..at) and the right part
- * (re-based so `at` becomes 0). Keyframed params get boundary keyframes holding the resolved value
- * so the animation is continuous across the split.
+ * (re-based so `at` becomes 0). Keyframes outside a part are KEPT (at t > duration or t < 0) so the
+ * curve, including its easing shape, stays exactly the same on both sides; trimming the clip back
+ * out later reveals the original animation, like a classic NLE.
  */
 export function splitParam<T>(p: Param<T>, at: Sec): [Param<T>, Param<T>] {
   if (!isKeyframed<T>(p)) return [p, p];
-  const kf = sortKeyframes(p.kf);
-  const vAt = resolveParam(p, at);
-  const segEase = easeAt(kf, at);
-  const left = kf.filter((k) => k.t < at - KF_EPS);
-  if (left.length < kf.length) left.push({ t: at, v: vAt, ease: segEase });
-  const right = kf.filter((k) => k.t > at + KF_EPS).map((k) => ({ ...k, t: k.t - at }));
-  const exact = kf.find((k) => Math.abs(k.t - at) <= KF_EPS);
-  if (right.length < kf.length) right.unshift({ t: 0, v: vAt, ease: exact ? exact.ease : segEase });
-  return [{ kf: left }, { kf: right }];
-}
-function easeAt<T>(kf: Keyframe<T>[], at: Sec): Easing {
-  let e: Easing = 'linear';
-  for (const k of kf) if (k.t <= at) e = k.ease;
-  return e;
+  return [p, shiftParam(p, -at)];
 }
 /** Shift all keyframe times by `delta` (used when trimming the in-edge). Static params are unchanged. */
 export function shiftParam<T>(p: Param<T>, delta: Sec): Param<T> {
-  if (!isKeyframed<T>(p)) return p;
-  return { kf: p.kf.map((k) => ({ ...k, t: k.t + delta })) };
+  if (!isKeyframed<T>(p) || Math.abs(delta) < 1e-12) return p;
+  return { kf: p.kf.map((k) => ({ ...k, t: Math.round((k.t + delta) * 1e6) / 1e6 })) };
 }
-/** Keep keyframes inside [0, duration] (plus boundary keys so values at the edges are unchanged). */
-export function trimParam<T>(p: Param<T>, start: Sec, duration: Sec): Param<T> {
-  if (!isKeyframed<T>(p)) return p;
-  let q: Param<T> = p;
-  if (start > 0) q = splitParam(q, start)[1];
-  else if (start < 0) q = shiftParam(q, -start);
-  if (isKeyframed<T>(q) && q.kf.some((k) => k.t > duration + KF_EPS)) q = splitParam(q, duration)[0];
-  return q;
+/** Re-base a param onto a new clip span starting `start` seconds into the old one (duration unused: keys are kept). */
+export function trimParam<T>(p: Param<T>, start: Sec, _duration: Sec): Param<T> {
+  return shiftParam(p, -start);
 }
 /** Scale keyframe times (used by speed changes that keep the source range). */
 export function scaleParamTime<T>(p: Param<T>, factor: number): Param<T> {

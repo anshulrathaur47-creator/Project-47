@@ -21,7 +21,9 @@
  *    rejects with an error whose message starts with `CANCELLED`.
  *  - Errors cross IPC as plain `Error`s. Their `message` starts with a stable
  *    upper-case code from {@link S47ErrorCode} followed by `: ` and a human message,
- *    e.g. `"MODEL_MISSING: ASR model is not installed"`.
+ *    e.g. `"MODEL_MISSING: ASR model is not installed"` (the preload strips Electron's
+ *    "Error invoking remote method ..." wrapper). Only `message` survives contextBridge, so
+ *    parse the code with `/^([A-Z_]+): /`.
  */
 import type { Word } from '@s47/core';
 
@@ -197,7 +199,8 @@ export interface S47MediaApi {
    * `Cross-Origin-Resource-Policy: cross-origin` + CORS headers so it works under COEP.
    * For safety it only serves files with media/font/subtitle/LUT extensions
    * (mp4 mov m4v mkv webm avi mp3 wav m4a aac flac ogg opus png jpg jpeg webp gif bmp
-   * svg ttf otf woff woff2 srt vtt lrc txt json cube); other files give 403.
+   * svg ttf otf woff woff2 srt vtt lrc txt cube); other files, and the app's own secrets/models,
+   * give 403.
    */
   toUrl(absPath: string): string;
 

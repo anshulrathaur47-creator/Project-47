@@ -120,18 +120,18 @@ $FF -f lavfi -i "testsrc2=s=640x360:r=30:d=2" -f lavfi -i "color=c=black:s=640x3
 echo '{"duration":5,"fps":30,"black":[[2.0,3.0]],"cuts":[2.0,3.0]}' > black1s.json
 
 echo "7/8 face_16x9.mp4 (5 s 640x360, frontal face travelling left → right) + face.json"
-# Pari close-up at 56-61 s of the Toba Toba 3D reel (1080x1920). Face box in the source ~ x 170-930, y 300-1060.
+# Pari close-up at 56-61 s of the Toba Toba 3D reel (1080x1920). Face box in the source ~ x 200-920, y 460-1200.
 # Background = the same frame blurred to 16:9; face = 760x760 crop scaled to 240x240 sliding x 20 → 380.
 $FF -ss 56.5 -t 5 -i "$FACESRC" -filter_complex \
-  "[0:v]fps=30,split[a][b];[a]crop=1080:608:0:300,scale=640:360,boxblur=20:2,eq=brightness=-0.08[bg];[b]crop=760:760:160:300,scale=240:240[fg];[bg][fg]overlay=x='20+360*t/5':y=60:shortest=1,format=yuv420p" \
+  "[0:v]fps=30,split[a][b];[a]crop=1080:608:0:1312,scale=640:360,boxblur=20:2,eq=brightness=-0.08[bg];[b]crop=760:760:160:440,scale=240:240[fg];[bg][fg]overlay=x='20+360*t/5':y=60:shortest=1,format=yuv420p" \
   -an -c:v libx264 -preset veryfast -crf 26 -g 30 -movflags +faststart -t 5 face_16x9.mp4
 python3 - <<'PY'
 import json
-# Face occupies roughly the middle 60% of the 240 px overlay square (eyes ~ 40% down).
+# Face (forehead to chin) fills ~76% x 88% of the 240 px overlay square.
 track = []
 for i in range(0, 151, 15):
     t = i / 30; x0 = 20 + 360 * t / 5
-    fx, fy, fw, fh = x0 + 0.2 * 240, 60 + 0.15 * 240, 0.6 * 240, 0.7 * 240
+    fx, fy, fw, fh = x0 + 0.12 * 240, 60 + 0.12 * 240, 0.76 * 240, 0.88 * 240
     track.append({'t': round(t, 3), 'box': {'x': round(fx / 640, 4), 'y': round(fy / 360, 4), 'w': round(fw / 640, 4), 'h': round(fh / 360, 4)}})
 json.dump({'duration': 5, 'fps': 30, 'note': 'approximate face box (normalised), face moves left to right', 'faceTrack': track}, open('face.json', 'w'), indent=1)
 PY
