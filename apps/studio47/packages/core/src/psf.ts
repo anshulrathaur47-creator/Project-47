@@ -134,23 +134,33 @@ function keyOf(line: string): string {
   if (line.startsWith('M ')) return 'M';
   return m ? `${m[1]}:${m[2]}` : line;
 }
+/** Parse PSF lines into entity key → { line, track } (clip lines remember the track they sit on). */
+function psfEntries(text: string): { key: string; line: string; track?: string }[] {
+  let track: string | undefined;
+  return text.split('\n').map((line) => {
+    const key = keyOf(line);
+    if (/^T\d+ /.test(line)) { track = key; return { key, line }; }
+    return key.startsWith('c:') ? { key, line, track } : { key, line };
+  });
+}
 /**
  * Diff two projects in PSF terms: `+ line` added, `- line` removed, `~ line` changed (new value),
- * keyed by entity id. Returns '' when nothing changed. Used for the assistant's diff card and to
- * send only what changed in follow-up turns.
+ * keyed by entity id. A clip that moved to another track is reported as changed with
+ * ` @t:<trackId>` appended. Returns '' when nothing changed. Used for the assistant's diff card
+ * and to send only what changed in follow-up turns.
  */
 export function psfDiff(a: Project | string, b: Project | string, opts: PsfOptions = {}): string {
-  const la = (typeof a === 'string' ? a : psf(a, opts)).split('\n');
-  const lb = (typeof b === 'string' ? b : psf(b, opts)).split('\n');
-  const ma = new Map(la.map((l) => [keyOf(l), l]));
-  const mb = new Map(lb.map((l) => [keyOf(l), l]));
+  const ea = psfEntries(typeof a === 'string' ? a : psf(a, opts));
+  const eb = psfEntries(typeof b === 'string' ? b : psf(b, opts));
+  const ma = new Map(ea.map((e) => [e.key, e]));
+  const mb = new Map(eb.map((e) => [e.key, e]));
   const out: string[] = [];
-  for (const l of lb) {
-    const k = keyOf(l);
-    const old = ma.get(k);
-    if (old === undefined) out.push(`+ ${l.trim()}`);
-    else if (old !== l) out.push(`~ ${l.trim()}`);
+  for (const e of eb) {
+    const old = ma.get(e.key);
+    const moved = !!old && old.track !== e.track;
+    if (old === undefined) out.push(`+ ${e.line.trim()}`);
+    else if (old.line !== e.line || moved) out.push(`~ ${e.line.trim()}${moved && e.track ? ` @${e.track}` : ''}`);
   }
-  for (const l of la) if (!mb.has(keyOf(l))) out.push(`- ${l.trim()}`);
+  for (const e of ea) if (!mb.has(e.key)) out.push(`- ${e.line.trim()}`);
   return out.join('\n');
 }

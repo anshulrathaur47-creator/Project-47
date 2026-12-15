@@ -129,3 +129,26 @@ describe('adversarial: store', () => {
     expect((media(q, 'r') as MediaClip).reverse).toBe(true);
   });
 });
+
+describe('adversarial: store skipHistory', () => {
+  it('changes applied with skipHistory survive undo and redo', () => {
+    const s = createEditorStore(baseProject(), { newId: sequentialIds('k') });
+    s.dispatch({ type: 'clip.add', label: 'add', payload: { clip: { id: 'c1', type: 'media', assetId: 'vid', duration: 2 }, trackId: 'V', start: 0 } });
+    s.dispatch({ type: 'analysis.set', label: 'an', payload: { assetId: 'vid', analysis: { bpm: 120 } } }, { skipHistory: true });
+    s.undo();
+    expect(s.get().analysis.vid?.bpm).toBe(120);
+    expect(s.get().tracks.find((t) => t.id === 'V')!.clips).toEqual([]);
+    s.redo();
+    expect(s.get().analysis.vid?.bpm).toBe(120);
+    expect(clip(s.get(), 'c1').duration).toBe(2);
+  });
+});
+
+describe('adversarial: auto placement', () => {
+  it('a clip that does not fit uses an existing compatible track before creating a new one', () => {
+    const p = ok(baseProject(), 'clip.add', { clip: { id: 'a', type: 'media', assetId: 'vid', duration: 2 }, trackId: 'V', start: 0 });
+    const q = ok(ok(p, 'clip.add', { clip: { id: 'b', type: 'media', assetId: 'vid', duration: 2 }, trackId: 'V', start: 2 }), 'clip.duplicate', { id: 'a', newId: 'd' });
+    expect(trackClips(q, 'O').map((c) => c.id)).toEqual(['d']);
+    expect(q.tracks.length).toBe(p.tracks.length);
+  });
+});

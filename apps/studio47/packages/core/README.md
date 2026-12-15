@@ -22,6 +22,16 @@ The data model, command set, editor store, evaluator and time maths that every o
 ## Tests
 `npm run test -w @s47/core` (vitest) and `npm run typecheck -w @s47/core`. `test/commands.test.ts` fails if any `COMMAND_TYPES` entry is not exercised.
 
+## Review notes (adversarial pass)
+- `transition.set` caps the duration at the shorter of the incoming clip and its touching previous clip, so two transitions on one clip never overlap.
+- Magnetic compaction moves linked followers on other tracks; a follower that would overlap is re-placed on a free compatible track (or a new one) with a warning.
+- `insertGap` leaves magnetic tracks unchanged (they hold no gaps). Range edits that change nothing return the same project object (no empty undo step).
+- `clip.update` with `allowTiming` refuses a start/duration patch that would overlap another clip.
+- `skipHistory` dispatches are re-applied after undo / redo / undoBatch, so non-undoable data (analysis) is never lost.
+- `psfDiff` reports a clip that changed track (`~ c:… @t:<track>`).
+- `interpolate` applies easing only inside the input range; extension outside is linear (Remotion applies the easing to the extended progress too).
+- A transition on a clip with no previous clip is still centred on its start, so at t = 0 it is already half done.
+
 ## Known limits
 - `spring()` is checked against its own closed form and hand-computed reference values (Remotion's algorithm is reproduced; the Remotion package itself is not installed here to compare against directly).
 - `undoBatch` of an older batch fails (and changes nothing) if a later edit depends on what the batch created; the error is in `store.store.getState().lastResult`.

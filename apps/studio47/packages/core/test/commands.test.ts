@@ -441,7 +441,7 @@ describe('text / captions / effects / transitions', () => {
     let q = ok(p, 'transition.set', { clipId: 'b', transition: { transitionId: 'whip', duration: 0.5 } });
     expect(clip(q, 'b').transitionIn).toEqual({ transitionId: 'whip', duration: 0.5, params: {}, sfx: 'auto' });
     const r = applyCommand(p, { type: 'transition.set', label: '', payload: { clipId: 'b', transition: { transitionId: 'iris', duration: 20 } } });
-    expect(clip(r.project, 'b').transitionIn!.duration).toBe(8);
+    expect(clip(r.project, 'b').transitionIn!.duration).toBe(4);
     expect(r.result.warnings!.join(' ')).toMatch(/shortened/);
     q = ok(q, 'transition.clear', { clipId: 'b' });
     expect(clip(q, 'b').transitionIn).toBeUndefined();

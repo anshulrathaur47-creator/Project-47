@@ -319,7 +319,7 @@ export function placeClip(p: Project, clip: Clip, ti: number, mode: PlaceModeT, 
     const order = [...proj.tracks.keys()].filter((i) => i !== ti).sort((a, b) => (a > ti ? 0 : 1) - (b > ti ? 0 : 1) || Math.abs(a - ti) - Math.abs(b - ti));
     const alt = order.find((i) => {
       const t = proj.tracks[i];
-      return !t.locked && !t.magnetic && t.kind === track.kind && regionFree(t, start, end);
+      return !t.locked && !t.magnetic && (t.kind === track.kind || isCompatible(proj, t, clip)) && t.kind !== 'adjustment' && regionFree(t, start, end);
     });
     if (alt !== undefined) ti = alt;
     else {

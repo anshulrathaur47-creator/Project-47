@@ -30,7 +30,11 @@ export interface DispatchOptions {
   coalesceMs?: number;
   /** Override the undo label (default: the first command's label). */
   label?: string;
-  /** Apply without recording history (e.g. loading analysis results that should not be undoable). */
+  /**
+   * Apply without recording history (e.g. loading analysis results that should not be undoable).
+   * Such changes survive undo / redo / undoBatch: they are re-applied (best effort, same ids) on top
+   * of the restored project. `replace()` forgets them.
+   */
   skipHistory?: boolean;
 }
 
@@ -86,6 +90,12 @@ export function createEditorStore(initial: Project, opts: CreateStoreOptions = {
     const newId = () => { const id = k < replayIds.length ? replayIds[k++] : freshId(); ids.push(id); return id; };
     return { ...applyCommands(p, cmds, { now: opts.now ?? clock(), newId }), ids };
   };
+  /** skipHistory dispatches, re-applied after undo / redo so they are never lost. */
+  let sticky: { cmds: Command[]; ids: Id[] }[] = [];
+  const withSticky = (p: Project): Project => {
+    for (const st of sticky) { const r = apply(p, st.cmds, st.ids); if (r.result.ok) p = r.project; }
+    return p;
+  };
   const set = (patch: Partial<EditorState>) => {
     const s = store.getState();
     store.setState({ ...patch, revision: s.revision + 1 });
@@ -98,7 +108,7 @@ export function createEditorStore(initial: Project, opts: CreateStoreOptions = {
     const { project, result, ids } = apply(s.project, cmds);
     if (!result.ok) { store.setState({ lastResult: result }); return result; }
     if (project === s.project) { store.setState({ lastResult: result }); return result; }
-    if (dopts.skipHistory) { set({ project, lastResult: result }); return result; }
+    if (dopts.skipHistory) { sticky = [...sticky, { cmds: [...cmds], ids }]; set({ project, lastResult: result }); return result; }
     const now = clock();
     const key = dopts.coalesce === true ? coalesceKeyFor(cmds) : typeof dopts.coalesce === 'string' ? dopts.coalesce : undefined;
     const top = s.past[s.past.length - 1];
@@ -120,13 +130,13 @@ export function createEditorStore(initial: Project, opts: CreateStoreOptions = {
     const s = store.getState();
     const e = s.past[s.past.length - 1];
     if (!e) return;
-    set({ project: e.before, past: s.past.slice(0, -1), future: [e, ...s.future] });
+    set({ project: withSticky(e.before), past: s.past.slice(0, -1), future: [e, ...s.future] });
   }
   function redo() {
     const s = store.getState();
     const e = s.future[0];
     if (!e) return;
-    set({ project: e.after, past: [...s.past, e], future: s.future.slice(1) });
+    set({ project: withSticky(e.after), past: [...s.past, e], future: s.future.slice(1) });
   }
 
   /**
@@ -151,7 +161,7 @@ export function createEditorStore(initial: Project, opts: CreateStoreOptions = {
       rebuilt.push({ ...e, before: p, after: r.project, ids: r.ids });
       p = r.project;
     }
-    set({ project: p, past: [...s.past.slice(0, idx), ...rebuilt], future: [], lastResult: { ok: true, changedIds: [] } });
+    set({ project: withSticky(p), past: [...s.past.slice(0, idx), ...rebuilt], future: [], lastResult: { ok: true, changedIds: [] } });
   }
 
   const subscribe = (fn: (p: Project) => void) => store.subscribe((st, prev) => { if (st.project !== prev.project) fn(st.project); });
@@ -167,7 +177,7 @@ export function createEditorStore(initial: Project, opts: CreateStoreOptions = {
       past: store.getState().past.map((e) => ({ label: e.label, batchId: e.batchId })),
       future: store.getState().future.map((e) => ({ label: e.label, batchId: e.batchId })),
     }),
-    replace: (p, o = {}) => set(o.keepHistory ? { project: p } : { project: p, past: [], future: [] }),
+    replace: (p, o = {}) => { if (!o.keepHistory) sticky = []; set(o.keepHistory ? { project: p } : { project: p, past: [], future: [] }); },
     batches: () => [...new Set(store.getState().past.map((e) => e.batchId).filter((b): b is string => !!b))],
   };
 }
