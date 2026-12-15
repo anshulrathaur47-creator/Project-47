@@ -1,5 +1,5 @@
 // deleteRange, deleteRanges, insertGap: time-range edits across tracks (silence cut, transcript edit).
-import type { Id, Project, Track } from '../model.ts';
+import type { Clip, Id, Project, Track } from '../model.ts';
 import type { CommandPayloads } from './types.ts';
 import { EPS, rt } from '../project.ts';
 import { type Ctx, fail, cutRegion, shiftFrom, splitCrossing, setTrackClips, withTracks, compactMagnetic } from './util.ts';
@@ -14,20 +14,31 @@ function targetTracks(p: Project, ids: Id[] | undefined): Set<Id> {
   return new Set(p.tracks.filter((t) => !t.locked).map((t) => t.id));
 }
 
+const sameList = <T>(a: readonly T[], b: readonly T[]) => a.length === b.length && a.every((x, i) => x === b[i]);
+/** Keep the original track object when its clips did not change (no-op edits keep identity). */
+function withClips(t: Track, clips: Clip[]): Track {
+  const sorted = setTrackClips(t, clips);
+  return sameList(sorted.clips, t.clips) ? t : sorted;
+}
+function mapTracks(p: Project, fn: (t: Track) => Track): Project {
+  const tracks = p.tracks.map(fn);
+  return sameList(tracks, p.tracks) ? p : withTracks(p, tracks);
+}
+
 function deleteOne(p: Project, start: number, end: number, tracks: Set<Id>, ripple: boolean, ctx: Ctx): Project {
   const len = rt(end - start);
-  const out = withTracks(p, p.tracks.map((t): Track => {
+  let res = mapTracks(p, (t): Track => {
     if (!tracks.has(t.id)) return t;
     let clips = cutRegion(t.clips, start, end, ctx);
     if (ripple) clips = shiftFrom(clips, end, -len, ctx);
-    ctx.changed.add(t.id);
-    return setTrackClips(t, clips);
-  }));
-  let res = out;
+    const out = withClips(t, clips);
+    if (out !== t) ctx.changed.add(t.id);
+    return out;
+  });
   if (ripple) {
     if (p.tracks.some((t) => t.locked && t.clips.some((c) => c.start + c.duration > start + EPS))) ctx.warnings.push('locked tracks were not rippled and may now be out of sync');
     const markers = p.markers.filter((m) => m.t < start - EPS || m.t >= end - EPS).map((m) => (m.t >= end - EPS ? { ...m, t: rt(m.t - len) } : m));
-    res = { ...res, markers };
+    if (!sameList(markers, p.markers)) res = { ...res, markers };
   }
   res.tracks.forEach((_, i) => { res = compactMagnetic(res, i, ctx); });
   return res;
@@ -67,11 +78,16 @@ export const insertGap: H<'insertGap'> = (p, pl, ctx) => {
   if (!(at >= 0)) fail('insertGap: at must be >= 0');
   if (!(d > 0)) fail('insertGap: duration must be > 0');
   const tracks = targetTracks(p, pl.trackIds);
-  const out = withTracks(p, p.tracks.map((t) => {
+  const out = mapTracks(p, (t) => {
     if (!tracks.has(t.id)) return t;
-    if (t.magnetic) ctx.warnings.push(`gap on magnetic track "${t.name}" closes again (magnetic tracks have no gaps)`);
-    ctx.changed.add(t.id);
-    return setTrackClips(t, shiftFrom(splitCrossing(t.clips, at, ctx), at, d, ctx));
-  }));
-  return { ...out, markers: p.markers.map((m) => (m.t >= at - EPS ? { ...m, t: rt(m.t + d) } : m)) };
+    if (t.magnetic) {
+      if (t.clips.some((c) => c.start + c.duration > at + EPS)) ctx.warnings.push(`magnetic track "${t.name}" has no gaps and was not changed`);
+      return t;
+    }
+    const n = withClips(t, shiftFrom(splitCrossing(t.clips, at, ctx), at, d, ctx));
+    if (n !== t) ctx.changed.add(t.id);
+    return n;
+  });
+  const markers = p.markers.map((m) => (m.t >= at - EPS ? { ...m, t: rt(m.t + d) } : m));
+  return sameList(markers, p.markers) ? out : { ...out, markers };
 };

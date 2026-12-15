@@ -242,23 +242,43 @@ export function compactMagnetic(p: Project, ti: number, ctx: Ctx): Project {
   const track = p.tracks[ti];
   if (!track.magnetic) return p;
   let cursor = 0;
+  let moved = false;
   const shifts = new Map<string, number>();
   const clips = sortClips(track.clips).map((c) => {
     const delta = rt(cursor - c.start);
     cursor = rt(cursor + c.duration);
     if (Math.abs(delta) < EPS) return c;
+    moved = true;
     ctx.changed.add(c.id);
     if (c.link) shifts.set(c.link, delta);
     return { ...c, start: rt(c.start + delta) };
   });
+  if (!moved) return p;
   let out = replaceTrack(p, ti, { ...track, clips });
-  if (shifts.size) {
-    out = withTracks(out, out.tracks.map((t, i) => i === ti || t.locked ? t : setTrackClips(t, t.clips.map((c) => {
+  if (!shifts.size) return out;
+  // Linked clips on other tracks follow their leader. A follower that would land on another clip is
+  // lifted off and re-placed (another free track of the same kind, or a new one), never overlapped.
+  const displaced: { clip: Clip; trackId: Id }[] = [];
+  out = withTracks(out, out.tracks.map((t, i) => {
+    if (i === ti || t.locked) return t;
+    const stay: Clip[] = [], followers: Clip[] = [];
+    for (const c of t.clips) {
       const d = c.link ? shifts.get(c.link) : undefined;
-      if (d === undefined) return c;
+      if (d === undefined) { stay.push(c); continue; }
       ctx.changed.add(c.id);
-      return { ...c, start: rt(Math.max(0, c.start + d)) };
-    }))));
+      followers.push({ ...c, start: rt(Math.max(0, c.start + d)) });
+    }
+    if (!followers.length) return t;
+    const kept: Track = { ...t, clips: stay };
+    for (const f of sortClips(followers)) {
+      if (regionFree(kept, f.start, clipEnd(f))) kept.clips = [...kept.clips, f];
+      else displaced.push({ clip: f, trackId: t.id });
+    }
+    return setTrackClips(t, kept.clips);
+  }));
+  for (const d of displaced) {
+    out = placeClip(out, d.clip, trackIndex(out, d.trackId), 'auto', ctx, false).project;
+    ctx.warnings.push(`linked clip ${d.clip.id} moved to another track to avoid an overlap`);
   }
   return out;
 }

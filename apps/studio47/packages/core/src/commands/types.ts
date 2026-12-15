@@ -142,7 +142,8 @@ export interface CommandPayloads {
   // ---------------------------------------------------------------- transitions
   /**
    * Set the transition into `clipId` (owned by the INCOMING clip). Centred on the cut: it runs from
-   * start - duration/2 to start + duration/2. Duration is clamped to fit both neighbours.
+   * start - duration/2 to start + duration/2. Duration is clamped to the shorter of the clip and its
+   * touching previous clip, so two transitions on one clip never overlap.
    */
   'transition.set': { clipId: Id; transition: Optional<TransitionInstance, 'duration' | 'params' | 'sfx'> };
   /** Remove the incoming transition of `clipId`. */
@@ -182,7 +183,7 @@ export interface CommandPayloads {
   'deleteRange': { start: Sec; end: Sec; trackIds?: Id[]; ripple?: boolean };
   /** Delete several ranges at once (processed last-to-first so earlier times stay valid). */
   'deleteRanges': { ranges: [Sec, Sec][]; trackIds?: Id[]; ripple?: boolean };
-  /** Insert empty time at `at` (clips crossing it are split), shifting later clips and markers right. */
+  /** Insert empty time at `at` (clips crossing it are split), shifting later clips and markers right. Magnetic tracks are left unchanged (they never hold gaps). */
   'insertGap': { at: Sec; duration: Sec; trackIds?: Id[] };
 }
 
