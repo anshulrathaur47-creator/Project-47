@@ -77,7 +77,9 @@ export interface ExportSettings { preset: string; width: number; height: number;
 
 // Commands (all mutations go through here)
 export interface Command { type: string; payload: unknown; label: string }
-export interface CommandResult { ok: boolean; changedIds: Id[]; warnings?: string[] }
+export interface CommandResult { ok: boolean; changedIds: Id[]; warnings?: string[];
+  /** Optional (added by WP01): error message when ok is false. */ error?: string;
+  /** Optional (added by WP01): ids of entities created by the command(s). */ createdIds?: Id[] }
 export interface EditorStore {
   get(): Project; dispatch(cmd: Command | Command[], opts?: { batchId?: string }): CommandResult;
   undo(): void; redo(): void; undoBatch(batchId: string): void; subscribe(fn: (p: Project) => void): () => void;

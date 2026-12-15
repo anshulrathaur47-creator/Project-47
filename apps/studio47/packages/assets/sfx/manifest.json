@@ -1,0 +1,4118 @@
+[
+ {
+  "id": "boom",
+  "file": "sfx/boom.ogg",
+  "duration": 1.6,
+  "tags": [
+   "boom",
+   "hit",
+   "impact",
+   "bass",
+   "drop",
+   "blast",
+   "dhamaka",
+   "dhamaaka",
+   "dhoom",
+   "dhishoom",
+   "dhad"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "studio-generated (tools/make_sfx.py: boom-hit.wav)"
+ },
+ {
+  "id": "camera-shutter",
+  "file": "sfx/camera-shutter.ogg",
+  "duration": 0.168,
+  "tags": [
+   "camera",
+   "shutter",
+   "photo",
+   "snap",
+   "click",
+   "tasveer",
+   "iris"
+  ],
+  "category": "transition",
+  "license": "CC0",
+  "source": "studio-generated (tools/make_sfx.py: camera-shutter.wav)"
+ },
+ {
+  "id": "ding",
+  "file": "sfx/ding.ogg",
+  "duration": 1.6,
+  "tags": [
+   "ding",
+   "bell",
+   "notification",
+   "correct",
+   "ghanti",
+   "sahi",
+   "tring"
+  ],
+  "category": "accent",
+  "license": "CC0",
+  "source": "studio-generated (tools/make_sfx.py: ding.wav)"
+ },
+ {
+  "id": "downlifter",
+  "file": "sfx/downlifter.ogg",
+  "duration": 1.78,
+  "tags": [
+   "downlifter",
+   "drop",
+   "fall",
+   "down",
+   "release",
+   "neeche",
+   "girna"
+  ],
+  "category": "riser",
+  "license": "CC0",
+  "source": "studio-generated (tools/make_sfx.py: downlifter.wav)"
+ },
+ {
+  "id": "footstep-carpet-0",
+  "file": "sfx/footstep-carpet-0.ogg",
+  "duration": 0.17,
+  "tags": [
+   "footstep",
+   "carpet",
+   "step",
+   "walk",
+   "kadam",
+   "chalna",
+   "pair",
+   "indoor",
+   "ghar"
+  ],
+  "category": "foley",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/footstep_carpet_000.ogg"
+ },
+ {
+  "id": "footstep-carpet-1",
+  "file": "sfx/footstep-carpet-1.ogg",
+  "duration": 0.145,
+  "tags": [
+   "footstep",
+   "carpet",
+   "step",
+   "walk",
+   "kadam",
+   "chalna",
+   "pair",
+   "indoor",
+   "ghar"
+  ],
+  "category": "foley",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/footstep_carpet_001.ogg"
+ },
+ {
+  "id": "footstep-carpet-2",
+  "file": "sfx/footstep-carpet-2.ogg",
+  "duration": 0.145,
+  "tags": [
+   "footstep",
+   "carpet",
+   "step",
+   "walk",
+   "kadam",
+   "chalna",
+   "pair",
+   "indoor",
+   "ghar"
+  ],
+  "category": "foley",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/footstep_carpet_002.ogg"
+ },
+ {
+  "id": "footstep-carpet-3",
+  "file": "sfx/footstep-carpet-3.ogg",
+  "duration": 0.145,
+  "tags": [
+   "footstep",
+   "carpet",
+   "step",
+   "walk",
+   "kadam",
+   "chalna",
+   "pair",
+   "indoor",
+   "ghar"
+  ],
+  "category": "foley",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/footstep_carpet_003.ogg"
+ },
+ {
+  "id": "footstep-carpet-4",
+  "file": "sfx/footstep-carpet-4.ogg",
+  "duration": 0.145,
+  "tags": [
+   "footstep",
+   "carpet",
+   "step",
+   "walk",
+   "kadam",
+   "chalna",
+   "pair",
+   "indoor",
+   "ghar"
+  ],
+  "category": "foley",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/footstep_carpet_004.ogg"
+ },
+ {
+  "id": "footstep-concrete-0",
+  "file": "sfx/footstep-concrete-0.ogg",
+  "duration": 0.106,
+  "tags": [
+   "footstep",
+   "concrete",
+   "step",
+   "walk",
+   "kadam",
+   "chalna",
+   "pair",
+   "road",
+   "sadak"
+  ],
+  "category": "foley",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/footstep_concrete_000.ogg"
+ },
+ {
+  "id": "footstep-concrete-1",
+  "file": "sfx/footstep-concrete-1.ogg",
+  "duration": 0.108,
+  "tags": [
+   "footstep",
+   "concrete",
+   "step",
+   "walk",
+   "kadam",
+   "chalna",
+   "pair",
+   "road",
+   "sadak"
+  ],
+  "category": "foley",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/footstep_concrete_001.ogg"
+ },
+ {
+  "id": "footstep-concrete-2",
+  "file": "sfx/footstep-concrete-2.ogg",
+  "duration": 0.113,
+  "tags": [
+   "footstep",
+   "concrete",
+   "step",
+   "walk",
+   "kadam",
+   "chalna",
+   "pair",
+   "road",
+   "sadak"
+  ],
+  "category": "foley",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/footstep_concrete_002.ogg"
+ },
+ {
+  "id": "footstep-concrete-3",
+  "file": "sfx/footstep-concrete-3.ogg",
+  "duration": 0.111,
+  "tags": [
+   "footstep",
+   "concrete",
+   "step",
+   "walk",
+   "kadam",
+   "chalna",
+   "pair",
+   "road",
+   "sadak"
+  ],
+  "category": "foley",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/footstep_concrete_003.ogg"
+ },
+ {
+  "id": "footstep-concrete-4",
+  "file": "sfx/footstep-concrete-4.ogg",
+  "duration": 0.114,
+  "tags": [
+   "footstep",
+   "concrete",
+   "step",
+   "walk",
+   "kadam",
+   "chalna",
+   "pair",
+   "road",
+   "sadak"
+  ],
+  "category": "foley",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/footstep_concrete_004.ogg"
+ },
+ {
+  "id": "footstep-grass-0",
+  "file": "sfx/footstep-grass-0.ogg",
+  "duration": 0.187,
+  "tags": [
+   "footstep",
+   "grass",
+   "step",
+   "walk",
+   "kadam",
+   "chalna",
+   "pair",
+   "ghaas",
+   "park"
+  ],
+  "category": "foley",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/footstep_grass_000.ogg"
+ },
+ {
+  "id": "footstep-grass-1",
+  "file": "sfx/footstep-grass-1.ogg",
+  "duration": 0.674,
+  "tags": [
+   "footstep",
+   "grass",
+   "step",
+   "walk",
+   "kadam",
+   "chalna",
+   "pair",
+   "ghaas",
+   "park"
+  ],
+  "category": "foley",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/footstep_grass_001.ogg"
+ },
+ {
+  "id": "footstep-grass-2",
+  "file": "sfx/footstep-grass-2.ogg",
+  "duration": 0.18,
+  "tags": [
+   "footstep",
+   "grass",
+   "step",
+   "walk",
+   "kadam",
+   "chalna",
+   "pair",
+   "ghaas",
+   "park"
+  ],
+  "category": "foley",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/footstep_grass_002.ogg"
+ },
+ {
+  "id": "footstep-grass-3",
+  "file": "sfx/footstep-grass-3.ogg",
+  "duration": 0.663,
+  "tags": [
+   "footstep",
+   "grass",
+   "step",
+   "walk",
+   "kadam",
+   "chalna",
+   "pair",
+   "ghaas",
+   "park"
+  ],
+  "category": "foley",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/footstep_grass_003.ogg"
+ },
+ {
+  "id": "footstep-grass-4",
+  "file": "sfx/footstep-grass-4.ogg",
+  "duration": 0.59,
+  "tags": [
+   "footstep",
+   "grass",
+   "step",
+   "walk",
+   "kadam",
+   "chalna",
+   "pair",
+   "ghaas",
+   "park"
+  ],
+  "category": "foley",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/footstep_grass_004.ogg"
+ },
+ {
+  "id": "footstep-snow-0",
+  "file": "sfx/footstep-snow-0.ogg",
+  "duration": 0.201,
+  "tags": [
+   "footstep",
+   "snow",
+   "step",
+   "walk",
+   "kadam",
+   "chalna",
+   "pair",
+   "baraf"
+  ],
+  "category": "foley",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/footstep_snow_000.ogg"
+ },
+ {
+  "id": "footstep-snow-1",
+  "file": "sfx/footstep-snow-1.ogg",
+  "duration": 0.211,
+  "tags": [
+   "footstep",
+   "snow",
+   "step",
+   "walk",
+   "kadam",
+   "chalna",
+   "pair",
+   "baraf"
+  ],
+  "category": "foley",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/footstep_snow_001.ogg"
+ },
+ {
+  "id": "footstep-snow-2",
+  "file": "sfx/footstep-snow-2.ogg",
+  "duration": 0.374,
+  "tags": [
+   "footstep",
+   "snow",
+   "step",
+   "walk",
+   "kadam",
+   "chalna",
+   "pair",
+   "baraf"
+  ],
+  "category": "foley",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/footstep_snow_002.ogg"
+ },
+ {
+  "id": "footstep-snow-3",
+  "file": "sfx/footstep-snow-3.ogg",
+  "duration": 0.374,
+  "tags": [
+   "footstep",
+   "snow",
+   "step",
+   "walk",
+   "kadam",
+   "chalna",
+   "pair",
+   "baraf"
+  ],
+  "category": "foley",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/footstep_snow_003.ogg"
+ },
+ {
+  "id": "footstep-snow-4",
+  "file": "sfx/footstep-snow-4.ogg",
+  "duration": 0.374,
+  "tags": [
+   "footstep",
+   "snow",
+   "step",
+   "walk",
+   "kadam",
+   "chalna",
+   "pair",
+   "baraf"
+  ],
+  "category": "foley",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/footstep_snow_004.ogg"
+ },
+ {
+  "id": "footstep-wood-0",
+  "file": "sfx/footstep-wood-0.ogg",
+  "duration": 0.274,
+  "tags": [
+   "footstep",
+   "wood",
+   "step",
+   "walk",
+   "kadam",
+   "chalna",
+   "pair",
+   "knock",
+   "lakdi",
+   "thak"
+  ],
+  "category": "foley",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/footstep_wood_000.ogg"
+ },
+ {
+  "id": "footstep-wood-1",
+  "file": "sfx/footstep-wood-1.ogg",
+  "duration": 0.252,
+  "tags": [
+   "footstep",
+   "wood",
+   "step",
+   "walk",
+   "kadam",
+   "chalna",
+   "pair",
+   "knock",
+   "lakdi",
+   "thak"
+  ],
+  "category": "foley",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/footstep_wood_001.ogg"
+ },
+ {
+  "id": "footstep-wood-2",
+  "file": "sfx/footstep-wood-2.ogg",
+  "duration": 0.251,
+  "tags": [
+   "footstep",
+   "wood",
+   "step",
+   "walk",
+   "kadam",
+   "chalna",
+   "pair",
+   "knock",
+   "lakdi",
+   "thak"
+  ],
+  "category": "foley",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/footstep_wood_002.ogg"
+ },
+ {
+  "id": "footstep-wood-3",
+  "file": "sfx/footstep-wood-3.ogg",
+  "duration": 0.252,
+  "tags": [
+   "footstep",
+   "wood",
+   "step",
+   "walk",
+   "kadam",
+   "chalna",
+   "pair",
+   "knock",
+   "lakdi",
+   "thak"
+  ],
+  "category": "foley",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/footstep_wood_003.ogg"
+ },
+ {
+  "id": "footstep-wood-4",
+  "file": "sfx/footstep-wood-4.ogg",
+  "duration": 0.248,
+  "tags": [
+   "footstep",
+   "wood",
+   "step",
+   "walk",
+   "kadam",
+   "chalna",
+   "pair",
+   "knock",
+   "lakdi",
+   "thak"
+  ],
+  "category": "foley",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/footstep_wood_004.ogg"
+ },
+ {
+  "id": "glitch",
+  "file": "sfx/glitch.ogg",
+  "duration": 0.574,
+  "tags": [
+   "glitch",
+   "digital",
+   "error",
+   "static",
+   "tech",
+   "kharab",
+   "gadbad"
+  ],
+  "category": "transition",
+  "license": "CC0",
+  "source": "studio-generated (tools/make_sfx.py: glitch.wav)"
+ },
+ {
+  "id": "heart-break",
+  "file": "sfx/heart-break.ogg",
+  "duration": 1.2,
+  "tags": [
+   "heart",
+   "break",
+   "heartbreak",
+   "sad",
+   "crack",
+   "dil",
+   "toota",
+   "dard",
+   "dukh"
+  ],
+  "category": "emotion",
+  "license": "CC0",
+  "source": "studio-generated (tools/make_sfx.py: heart-break.wav)"
+ },
+ {
+  "id": "heartbeat",
+  "file": "sfx/heartbeat.ogg",
+  "duration": 3.259,
+  "tags": [
+   "heartbeat",
+   "heart",
+   "pulse",
+   "tension",
+   "dil",
+   "dhadkan",
+   "dhak-dhak"
+  ],
+  "category": "emotion",
+  "license": "CC0",
+  "source": "studio-generated (tools/make_sfx.py: heartbeat.wav)"
+ },
+ {
+  "id": "impact-bell-heavy-0",
+  "file": "sfx/impact-bell-heavy-0.ogg",
+  "duration": 1.216,
+  "tags": [
+   "impact",
+   "bell",
+   "heavy",
+   "hit",
+   "takkar",
+   "ding",
+   "ghanti",
+   "mandir",
+   "bhaari"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_bell_heavy_000.ogg"
+ },
+ {
+  "id": "impact-bell-heavy-1",
+  "file": "sfx/impact-bell-heavy-1.ogg",
+  "duration": 1.453,
+  "tags": [
+   "impact",
+   "bell",
+   "heavy",
+   "hit",
+   "takkar",
+   "ding",
+   "ghanti",
+   "mandir",
+   "bhaari"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_bell_heavy_001.ogg"
+ },
+ {
+  "id": "impact-bell-heavy-2",
+  "file": "sfx/impact-bell-heavy-2.ogg",
+  "duration": 0.697,
+  "tags": [
+   "impact",
+   "bell",
+   "heavy",
+   "hit",
+   "takkar",
+   "ding",
+   "ghanti",
+   "mandir",
+   "bhaari"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_bell_heavy_002.ogg"
+ },
+ {
+  "id": "impact-bell-heavy-3",
+  "file": "sfx/impact-bell-heavy-3.ogg",
+  "duration": 0.654,
+  "tags": [
+   "impact",
+   "bell",
+   "heavy",
+   "hit",
+   "takkar",
+   "ding",
+   "ghanti",
+   "mandir",
+   "bhaari"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_bell_heavy_003.ogg"
+ },
+ {
+  "id": "impact-bell-heavy-4",
+  "file": "sfx/impact-bell-heavy-4.ogg",
+  "duration": 0.302,
+  "tags": [
+   "impact",
+   "bell",
+   "heavy",
+   "hit",
+   "takkar",
+   "ding",
+   "ghanti",
+   "mandir",
+   "bhaari"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_bell_heavy_004.ogg"
+ },
+ {
+  "id": "impact-generic-light-0",
+  "file": "sfx/impact-generic-light-0.ogg",
+  "duration": 0.164,
+  "tags": [
+   "impact",
+   "generic",
+   "light",
+   "hit",
+   "takkar",
+   "tap",
+   "halka"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_generic_light_000.ogg"
+ },
+ {
+  "id": "impact-generic-light-1",
+  "file": "sfx/impact-generic-light-1.ogg",
+  "duration": 0.118,
+  "tags": [
+   "impact",
+   "generic",
+   "light",
+   "hit",
+   "takkar",
+   "tap",
+   "halka"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_generic_light_001.ogg"
+ },
+ {
+  "id": "impact-generic-light-2",
+  "file": "sfx/impact-generic-light-2.ogg",
+  "duration": 0.164,
+  "tags": [
+   "impact",
+   "generic",
+   "light",
+   "hit",
+   "takkar",
+   "tap",
+   "halka"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_generic_light_002.ogg"
+ },
+ {
+  "id": "impact-generic-light-3",
+  "file": "sfx/impact-generic-light-3.ogg",
+  "duration": 0.138,
+  "tags": [
+   "impact",
+   "generic",
+   "light",
+   "hit",
+   "takkar",
+   "tap",
+   "halka"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_generic_light_003.ogg"
+ },
+ {
+  "id": "impact-generic-light-4",
+  "file": "sfx/impact-generic-light-4.ogg",
+  "duration": 0.14,
+  "tags": [
+   "impact",
+   "generic",
+   "light",
+   "hit",
+   "takkar",
+   "tap",
+   "halka"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_generic_light_004.ogg"
+ },
+ {
+  "id": "impact-glass-heavy-0",
+  "file": "sfx/impact-glass-heavy-0.ogg",
+  "duration": 0.241,
+  "tags": [
+   "impact",
+   "glass",
+   "heavy",
+   "hit",
+   "takkar",
+   "shatter",
+   "kaanch",
+   "toota",
+   "bhaari"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_glass_heavy_000.ogg"
+ },
+ {
+  "id": "impact-glass-heavy-1",
+  "file": "sfx/impact-glass-heavy-1.ogg",
+  "duration": 0.429,
+  "tags": [
+   "impact",
+   "glass",
+   "heavy",
+   "hit",
+   "takkar",
+   "shatter",
+   "kaanch",
+   "toota",
+   "bhaari"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_glass_heavy_001.ogg"
+ },
+ {
+  "id": "impact-glass-heavy-2",
+  "file": "sfx/impact-glass-heavy-2.ogg",
+  "duration": 0.247,
+  "tags": [
+   "impact",
+   "glass",
+   "heavy",
+   "hit",
+   "takkar",
+   "shatter",
+   "kaanch",
+   "toota",
+   "bhaari"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_glass_heavy_002.ogg"
+ },
+ {
+  "id": "impact-glass-heavy-3",
+  "file": "sfx/impact-glass-heavy-3.ogg",
+  "duration": 0.172,
+  "tags": [
+   "impact",
+   "glass",
+   "heavy",
+   "hit",
+   "takkar",
+   "shatter",
+   "kaanch",
+   "toota",
+   "bhaari"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_glass_heavy_003.ogg"
+ },
+ {
+  "id": "impact-glass-heavy-4",
+  "file": "sfx/impact-glass-heavy-4.ogg",
+  "duration": 0.399,
+  "tags": [
+   "impact",
+   "glass",
+   "heavy",
+   "hit",
+   "takkar",
+   "shatter",
+   "kaanch",
+   "toota",
+   "bhaari"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_glass_heavy_004.ogg"
+ },
+ {
+  "id": "impact-glass-light-0",
+  "file": "sfx/impact-glass-light-0.ogg",
+  "duration": 0.158,
+  "tags": [
+   "impact",
+   "glass",
+   "light",
+   "hit",
+   "takkar",
+   "shatter",
+   "kaanch",
+   "toota",
+   "halka"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_glass_light_000.ogg"
+ },
+ {
+  "id": "impact-glass-light-1",
+  "file": "sfx/impact-glass-light-1.ogg",
+  "duration": 0.21,
+  "tags": [
+   "impact",
+   "glass",
+   "light",
+   "hit",
+   "takkar",
+   "shatter",
+   "kaanch",
+   "toota",
+   "halka"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_glass_light_001.ogg"
+ },
+ {
+  "id": "impact-glass-light-2",
+  "file": "sfx/impact-glass-light-2.ogg",
+  "duration": 0.21,
+  "tags": [
+   "impact",
+   "glass",
+   "light",
+   "hit",
+   "takkar",
+   "shatter",
+   "kaanch",
+   "toota",
+   "halka"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_glass_light_002.ogg"
+ },
+ {
+  "id": "impact-glass-light-3",
+  "file": "sfx/impact-glass-light-3.ogg",
+  "duration": 0.21,
+  "tags": [
+   "impact",
+   "glass",
+   "light",
+   "hit",
+   "takkar",
+   "shatter",
+   "kaanch",
+   "toota",
+   "halka"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_glass_light_003.ogg"
+ },
+ {
+  "id": "impact-glass-light-4",
+  "file": "sfx/impact-glass-light-4.ogg",
+  "duration": 0.164,
+  "tags": [
+   "impact",
+   "glass",
+   "light",
+   "hit",
+   "takkar",
+   "shatter",
+   "kaanch",
+   "toota",
+   "halka"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_glass_light_004.ogg"
+ },
+ {
+  "id": "impact-glass-medium-0",
+  "file": "sfx/impact-glass-medium-0.ogg",
+  "duration": 0.543,
+  "tags": [
+   "impact",
+   "glass",
+   "medium",
+   "hit",
+   "takkar",
+   "shatter",
+   "kaanch",
+   "toota"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_glass_medium_000.ogg"
+ },
+ {
+  "id": "impact-glass-medium-1",
+  "file": "sfx/impact-glass-medium-1.ogg",
+  "duration": 0.543,
+  "tags": [
+   "impact",
+   "glass",
+   "medium",
+   "hit",
+   "takkar",
+   "shatter",
+   "kaanch",
+   "toota"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_glass_medium_001.ogg"
+ },
+ {
+  "id": "impact-glass-medium-2",
+  "file": "sfx/impact-glass-medium-2.ogg",
+  "duration": 0.543,
+  "tags": [
+   "impact",
+   "glass",
+   "medium",
+   "hit",
+   "takkar",
+   "shatter",
+   "kaanch",
+   "toota"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_glass_medium_002.ogg"
+ },
+ {
+  "id": "impact-glass-medium-3",
+  "file": "sfx/impact-glass-medium-3.ogg",
+  "duration": 0.543,
+  "tags": [
+   "impact",
+   "glass",
+   "medium",
+   "hit",
+   "takkar",
+   "shatter",
+   "kaanch",
+   "toota"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_glass_medium_003.ogg"
+ },
+ {
+  "id": "impact-glass-medium-4",
+  "file": "sfx/impact-glass-medium-4.ogg",
+  "duration": 0.543,
+  "tags": [
+   "impact",
+   "glass",
+   "medium",
+   "hit",
+   "takkar",
+   "shatter",
+   "kaanch",
+   "toota"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_glass_medium_004.ogg"
+ },
+ {
+  "id": "impact-metal-heavy-0",
+  "file": "sfx/impact-metal-heavy-0.ogg",
+  "duration": 0.168,
+  "tags": [
+   "impact",
+   "metal",
+   "heavy",
+   "hit",
+   "takkar",
+   "clang",
+   "loha",
+   "bhaari"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_metal_heavy_000.ogg"
+ },
+ {
+  "id": "impact-metal-heavy-1",
+  "file": "sfx/impact-metal-heavy-1.ogg",
+  "duration": 0.359,
+  "tags": [
+   "impact",
+   "metal",
+   "heavy",
+   "hit",
+   "takkar",
+   "clang",
+   "loha",
+   "bhaari"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_metal_heavy_001.ogg"
+ },
+ {
+  "id": "impact-metal-heavy-2",
+  "file": "sfx/impact-metal-heavy-2.ogg",
+  "duration": 0.117,
+  "tags": [
+   "impact",
+   "metal",
+   "heavy",
+   "hit",
+   "takkar",
+   "clang",
+   "loha",
+   "bhaari"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_metal_heavy_002.ogg"
+ },
+ {
+  "id": "impact-metal-heavy-3",
+  "file": "sfx/impact-metal-heavy-3.ogg",
+  "duration": 0.207,
+  "tags": [
+   "impact",
+   "metal",
+   "heavy",
+   "hit",
+   "takkar",
+   "clang",
+   "loha",
+   "bhaari"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_metal_heavy_003.ogg"
+ },
+ {
+  "id": "impact-metal-heavy-4",
+  "file": "sfx/impact-metal-heavy-4.ogg",
+  "duration": 0.134,
+  "tags": [
+   "impact",
+   "metal",
+   "heavy",
+   "hit",
+   "takkar",
+   "clang",
+   "loha",
+   "bhaari"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_metal_heavy_004.ogg"
+ },
+ {
+  "id": "impact-metal-light-0",
+  "file": "sfx/impact-metal-light-0.ogg",
+  "duration": 0.253,
+  "tags": [
+   "impact",
+   "metal",
+   "light",
+   "hit",
+   "takkar",
+   "clang",
+   "loha",
+   "halka"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_metal_light_000.ogg"
+ },
+ {
+  "id": "impact-metal-light-1",
+  "file": "sfx/impact-metal-light-1.ogg",
+  "duration": 0.252,
+  "tags": [
+   "impact",
+   "metal",
+   "light",
+   "hit",
+   "takkar",
+   "clang",
+   "loha",
+   "halka"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_metal_light_001.ogg"
+ },
+ {
+  "id": "impact-metal-light-2",
+  "file": "sfx/impact-metal-light-2.ogg",
+  "duration": 0.234,
+  "tags": [
+   "impact",
+   "metal",
+   "light",
+   "hit",
+   "takkar",
+   "clang",
+   "loha",
+   "halka"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_metal_light_002.ogg"
+ },
+ {
+  "id": "impact-metal-light-3",
+  "file": "sfx/impact-metal-light-3.ogg",
+  "duration": 0.324,
+  "tags": [
+   "impact",
+   "metal",
+   "light",
+   "hit",
+   "takkar",
+   "clang",
+   "loha",
+   "halka"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_metal_light_003.ogg"
+ },
+ {
+  "id": "impact-metal-light-4",
+  "file": "sfx/impact-metal-light-4.ogg",
+  "duration": 0.213,
+  "tags": [
+   "impact",
+   "metal",
+   "light",
+   "hit",
+   "takkar",
+   "clang",
+   "loha",
+   "halka"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_metal_light_004.ogg"
+ },
+ {
+  "id": "impact-metal-medium-0",
+  "file": "sfx/impact-metal-medium-0.ogg",
+  "duration": 0.272,
+  "tags": [
+   "impact",
+   "metal",
+   "medium",
+   "hit",
+   "takkar",
+   "clang",
+   "loha"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_metal_medium_000.ogg"
+ },
+ {
+  "id": "impact-metal-medium-1",
+  "file": "sfx/impact-metal-medium-1.ogg",
+  "duration": 0.144,
+  "tags": [
+   "impact",
+   "metal",
+   "medium",
+   "hit",
+   "takkar",
+   "clang",
+   "loha"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_metal_medium_001.ogg"
+ },
+ {
+  "id": "impact-metal-medium-2",
+  "file": "sfx/impact-metal-medium-2.ogg",
+  "duration": 0.119,
+  "tags": [
+   "impact",
+   "metal",
+   "medium",
+   "hit",
+   "takkar",
+   "clang",
+   "loha"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_metal_medium_002.ogg"
+ },
+ {
+  "id": "impact-metal-medium-3",
+  "file": "sfx/impact-metal-medium-3.ogg",
+  "duration": 0.254,
+  "tags": [
+   "impact",
+   "metal",
+   "medium",
+   "hit",
+   "takkar",
+   "clang",
+   "loha"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_metal_medium_003.ogg"
+ },
+ {
+  "id": "impact-metal-medium-4",
+  "file": "sfx/impact-metal-medium-4.ogg",
+  "duration": 0.109,
+  "tags": [
+   "impact",
+   "metal",
+   "medium",
+   "hit",
+   "takkar",
+   "clang",
+   "loha"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_metal_medium_004.ogg"
+ },
+ {
+  "id": "impact-mining-0",
+  "file": "sfx/impact-mining-0.ogg",
+  "duration": 0.643,
+  "tags": [
+   "impact",
+   "mining",
+   "hit",
+   "takkar",
+   "pickaxe",
+   "rock",
+   "pathar"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_mining_000.ogg"
+ },
+ {
+  "id": "impact-mining-1",
+  "file": "sfx/impact-mining-1.ogg",
+  "duration": 0.589,
+  "tags": [
+   "impact",
+   "mining",
+   "hit",
+   "takkar",
+   "pickaxe",
+   "rock",
+   "pathar"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_mining_001.ogg"
+ },
+ {
+  "id": "impact-mining-2",
+  "file": "sfx/impact-mining-2.ogg",
+  "duration": 0.541,
+  "tags": [
+   "impact",
+   "mining",
+   "hit",
+   "takkar",
+   "pickaxe",
+   "rock",
+   "pathar"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_mining_002.ogg"
+ },
+ {
+  "id": "impact-mining-3",
+  "file": "sfx/impact-mining-3.ogg",
+  "duration": 0.656,
+  "tags": [
+   "impact",
+   "mining",
+   "hit",
+   "takkar",
+   "pickaxe",
+   "rock",
+   "pathar"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_mining_003.ogg"
+ },
+ {
+  "id": "impact-mining-4",
+  "file": "sfx/impact-mining-4.ogg",
+  "duration": 0.62,
+  "tags": [
+   "impact",
+   "mining",
+   "hit",
+   "takkar",
+   "pickaxe",
+   "rock",
+   "pathar"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_mining_004.ogg"
+ },
+ {
+  "id": "impact-plank-medium-0",
+  "file": "sfx/impact-plank-medium-0.ogg",
+  "duration": 0.396,
+  "tags": [
+   "impact",
+   "plank",
+   "medium",
+   "hit",
+   "takkar",
+   "wood",
+   "lakdi",
+   "thak"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_plank_medium_000.ogg"
+ },
+ {
+  "id": "impact-plank-medium-1",
+  "file": "sfx/impact-plank-medium-1.ogg",
+  "duration": 0.425,
+  "tags": [
+   "impact",
+   "plank",
+   "medium",
+   "hit",
+   "takkar",
+   "wood",
+   "lakdi",
+   "thak"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_plank_medium_001.ogg"
+ },
+ {
+  "id": "impact-plank-medium-2",
+  "file": "sfx/impact-plank-medium-2.ogg",
+  "duration": 0.438,
+  "tags": [
+   "impact",
+   "plank",
+   "medium",
+   "hit",
+   "takkar",
+   "wood",
+   "lakdi",
+   "thak"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_plank_medium_002.ogg"
+ },
+ {
+  "id": "impact-plank-medium-3",
+  "file": "sfx/impact-plank-medium-3.ogg",
+  "duration": 0.442,
+  "tags": [
+   "impact",
+   "plank",
+   "medium",
+   "hit",
+   "takkar",
+   "wood",
+   "lakdi",
+   "thak"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_plank_medium_003.ogg"
+ },
+ {
+  "id": "impact-plank-medium-4",
+  "file": "sfx/impact-plank-medium-4.ogg",
+  "duration": 0.416,
+  "tags": [
+   "impact",
+   "plank",
+   "medium",
+   "hit",
+   "takkar",
+   "wood",
+   "lakdi",
+   "thak"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_plank_medium_004.ogg"
+ },
+ {
+  "id": "impact-plate-heavy-0",
+  "file": "sfx/impact-plate-heavy-0.ogg",
+  "duration": 0.489,
+  "tags": [
+   "impact",
+   "plate",
+   "heavy",
+   "hit",
+   "takkar",
+   "dish",
+   "clang",
+   "bartan",
+   "bhaari"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_plate_heavy_000.ogg"
+ },
+ {
+  "id": "impact-plate-heavy-1",
+  "file": "sfx/impact-plate-heavy-1.ogg",
+  "duration": 0.352,
+  "tags": [
+   "impact",
+   "plate",
+   "heavy",
+   "hit",
+   "takkar",
+   "dish",
+   "clang",
+   "bartan",
+   "bhaari"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_plate_heavy_001.ogg"
+ },
+ {
+  "id": "impact-plate-heavy-2",
+  "file": "sfx/impact-plate-heavy-2.ogg",
+  "duration": 0.494,
+  "tags": [
+   "impact",
+   "plate",
+   "heavy",
+   "hit",
+   "takkar",
+   "dish",
+   "clang",
+   "bartan",
+   "bhaari"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_plate_heavy_002.ogg"
+ },
+ {
+  "id": "impact-plate-heavy-3",
+  "file": "sfx/impact-plate-heavy-3.ogg",
+  "duration": 0.347,
+  "tags": [
+   "impact",
+   "plate",
+   "heavy",
+   "hit",
+   "takkar",
+   "dish",
+   "clang",
+   "bartan",
+   "bhaari"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_plate_heavy_003.ogg"
+ },
+ {
+  "id": "impact-plate-heavy-4",
+  "file": "sfx/impact-plate-heavy-4.ogg",
+  "duration": 0.559,
+  "tags": [
+   "impact",
+   "plate",
+   "heavy",
+   "hit",
+   "takkar",
+   "dish",
+   "clang",
+   "bartan",
+   "bhaari"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_plate_heavy_004.ogg"
+ },
+ {
+  "id": "impact-plate-light-0",
+  "file": "sfx/impact-plate-light-0.ogg",
+  "duration": 0.5,
+  "tags": [
+   "impact",
+   "plate",
+   "light",
+   "hit",
+   "takkar",
+   "dish",
+   "clang",
+   "bartan",
+   "halka"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_plate_light_000.ogg"
+ },
+ {
+  "id": "impact-plate-light-1",
+  "file": "sfx/impact-plate-light-1.ogg",
+  "duration": 0.609,
+  "tags": [
+   "impact",
+   "plate",
+   "light",
+   "hit",
+   "takkar",
+   "dish",
+   "clang",
+   "bartan",
+   "halka"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_plate_light_001.ogg"
+ },
+ {
+  "id": "impact-plate-light-2",
+  "file": "sfx/impact-plate-light-2.ogg",
+  "duration": 0.454,
+  "tags": [
+   "impact",
+   "plate",
+   "light",
+   "hit",
+   "takkar",
+   "dish",
+   "clang",
+   "bartan",
+   "halka"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_plate_light_002.ogg"
+ },
+ {
+  "id": "impact-plate-light-3",
+  "file": "sfx/impact-plate-light-3.ogg",
+  "duration": 0.501,
+  "tags": [
+   "impact",
+   "plate",
+   "light",
+   "hit",
+   "takkar",
+   "dish",
+   "clang",
+   "bartan",
+   "halka"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_plate_light_003.ogg"
+ },
+ {
+  "id": "impact-plate-light-4",
+  "file": "sfx/impact-plate-light-4.ogg",
+  "duration": 0.583,
+  "tags": [
+   "impact",
+   "plate",
+   "light",
+   "hit",
+   "takkar",
+   "dish",
+   "clang",
+   "bartan",
+   "halka"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_plate_light_004.ogg"
+ },
+ {
+  "id": "impact-plate-medium-0",
+  "file": "sfx/impact-plate-medium-0.ogg",
+  "duration": 0.533,
+  "tags": [
+   "impact",
+   "plate",
+   "medium",
+   "hit",
+   "takkar",
+   "dish",
+   "clang",
+   "bartan"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_plate_medium_000.ogg"
+ },
+ {
+  "id": "impact-plate-medium-1",
+  "file": "sfx/impact-plate-medium-1.ogg",
+  "duration": 0.616,
+  "tags": [
+   "impact",
+   "plate",
+   "medium",
+   "hit",
+   "takkar",
+   "dish",
+   "clang",
+   "bartan"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_plate_medium_001.ogg"
+ },
+ {
+  "id": "impact-plate-medium-2",
+  "file": "sfx/impact-plate-medium-2.ogg",
+  "duration": 0.515,
+  "tags": [
+   "impact",
+   "plate",
+   "medium",
+   "hit",
+   "takkar",
+   "dish",
+   "clang",
+   "bartan"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_plate_medium_002.ogg"
+ },
+ {
+  "id": "impact-plate-medium-3",
+  "file": "sfx/impact-plate-medium-3.ogg",
+  "duration": 0.597,
+  "tags": [
+   "impact",
+   "plate",
+   "medium",
+   "hit",
+   "takkar",
+   "dish",
+   "clang",
+   "bartan"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_plate_medium_003.ogg"
+ },
+ {
+  "id": "impact-plate-medium-4",
+  "file": "sfx/impact-plate-medium-4.ogg",
+  "duration": 0.534,
+  "tags": [
+   "impact",
+   "plate",
+   "medium",
+   "hit",
+   "takkar",
+   "dish",
+   "clang",
+   "bartan"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_plate_medium_004.ogg"
+ },
+ {
+  "id": "impact-punch-heavy-0",
+  "file": "sfx/impact-punch-heavy-0.ogg",
+  "duration": 0.528,
+  "tags": [
+   "impact",
+   "punch",
+   "heavy",
+   "hit",
+   "takkar",
+   "fight",
+   "maar",
+   "mukka",
+   "dhishoom",
+   "bhaari"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_punch_heavy_000.ogg"
+ },
+ {
+  "id": "impact-punch-heavy-1",
+  "file": "sfx/impact-punch-heavy-1.ogg",
+  "duration": 0.444,
+  "tags": [
+   "impact",
+   "punch",
+   "heavy",
+   "hit",
+   "takkar",
+   "fight",
+   "maar",
+   "mukka",
+   "dhishoom",
+   "bhaari"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_punch_heavy_001.ogg"
+ },
+ {
+  "id": "impact-punch-heavy-2",
+  "file": "sfx/impact-punch-heavy-2.ogg",
+  "duration": 0.394,
+  "tags": [
+   "impact",
+   "punch",
+   "heavy",
+   "hit",
+   "takkar",
+   "fight",
+   "maar",
+   "mukka",
+   "dhishoom",
+   "bhaari"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_punch_heavy_002.ogg"
+ },
+ {
+  "id": "impact-punch-heavy-3",
+  "file": "sfx/impact-punch-heavy-3.ogg",
+  "duration": 0.396,
+  "tags": [
+   "impact",
+   "punch",
+   "heavy",
+   "hit",
+   "takkar",
+   "fight",
+   "maar",
+   "mukka",
+   "dhishoom",
+   "bhaari"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_punch_heavy_003.ogg"
+ },
+ {
+  "id": "impact-punch-heavy-4",
+  "file": "sfx/impact-punch-heavy-4.ogg",
+  "duration": 0.448,
+  "tags": [
+   "impact",
+   "punch",
+   "heavy",
+   "hit",
+   "takkar",
+   "fight",
+   "maar",
+   "mukka",
+   "dhishoom",
+   "bhaari"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_punch_heavy_004.ogg"
+ },
+ {
+  "id": "impact-punch-medium-0",
+  "file": "sfx/impact-punch-medium-0.ogg",
+  "duration": 0.311,
+  "tags": [
+   "impact",
+   "punch",
+   "medium",
+   "hit",
+   "takkar",
+   "fight",
+   "maar",
+   "mukka",
+   "dhishoom"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_punch_medium_000.ogg"
+ },
+ {
+  "id": "impact-punch-medium-1",
+  "file": "sfx/impact-punch-medium-1.ogg",
+  "duration": 0.298,
+  "tags": [
+   "impact",
+   "punch",
+   "medium",
+   "hit",
+   "takkar",
+   "fight",
+   "maar",
+   "mukka",
+   "dhishoom"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_punch_medium_001.ogg"
+ },
+ {
+  "id": "impact-punch-medium-2",
+  "file": "sfx/impact-punch-medium-2.ogg",
+  "duration": 0.38,
+  "tags": [
+   "impact",
+   "punch",
+   "medium",
+   "hit",
+   "takkar",
+   "fight",
+   "maar",
+   "mukka",
+   "dhishoom"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_punch_medium_002.ogg"
+ },
+ {
+  "id": "impact-punch-medium-3",
+  "file": "sfx/impact-punch-medium-3.ogg",
+  "duration": 0.325,
+  "tags": [
+   "impact",
+   "punch",
+   "medium",
+   "hit",
+   "takkar",
+   "fight",
+   "maar",
+   "mukka",
+   "dhishoom"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_punch_medium_003.ogg"
+ },
+ {
+  "id": "impact-punch-medium-4",
+  "file": "sfx/impact-punch-medium-4.ogg",
+  "duration": 0.382,
+  "tags": [
+   "impact",
+   "punch",
+   "medium",
+   "hit",
+   "takkar",
+   "fight",
+   "maar",
+   "mukka",
+   "dhishoom"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_punch_medium_004.ogg"
+ },
+ {
+  "id": "impact-soft-heavy-0",
+  "file": "sfx/impact-soft-heavy-0.ogg",
+  "duration": 0.53,
+  "tags": [
+   "impact",
+   "soft",
+   "heavy",
+   "hit",
+   "takkar",
+   "thud",
+   "dhap",
+   "bhaari"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_soft_heavy_000.ogg"
+ },
+ {
+  "id": "impact-soft-heavy-1",
+  "file": "sfx/impact-soft-heavy-1.ogg",
+  "duration": 0.572,
+  "tags": [
+   "impact",
+   "soft",
+   "heavy",
+   "hit",
+   "takkar",
+   "thud",
+   "dhap",
+   "bhaari"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_soft_heavy_001.ogg"
+ },
+ {
+  "id": "impact-soft-heavy-2",
+  "file": "sfx/impact-soft-heavy-2.ogg",
+  "duration": 0.572,
+  "tags": [
+   "impact",
+   "soft",
+   "heavy",
+   "hit",
+   "takkar",
+   "thud",
+   "dhap",
+   "bhaari"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_soft_heavy_002.ogg"
+ },
+ {
+  "id": "impact-soft-heavy-3",
+  "file": "sfx/impact-soft-heavy-3.ogg",
+  "duration": 0.544,
+  "tags": [
+   "impact",
+   "soft",
+   "heavy",
+   "hit",
+   "takkar",
+   "thud",
+   "dhap",
+   "bhaari"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_soft_heavy_003.ogg"
+ },
+ {
+  "id": "impact-soft-heavy-4",
+  "file": "sfx/impact-soft-heavy-4.ogg",
+  "duration": 0.501,
+  "tags": [
+   "impact",
+   "soft",
+   "heavy",
+   "hit",
+   "takkar",
+   "thud",
+   "dhap",
+   "bhaari"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_soft_heavy_004.ogg"
+ },
+ {
+  "id": "impact-soft-medium-0",
+  "file": "sfx/impact-soft-medium-0.ogg",
+  "duration": 0.118,
+  "tags": [
+   "impact",
+   "soft",
+   "medium",
+   "hit",
+   "takkar",
+   "thud",
+   "dhap"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_soft_medium_000.ogg"
+ },
+ {
+  "id": "impact-soft-medium-1",
+  "file": "sfx/impact-soft-medium-1.ogg",
+  "duration": 0.183,
+  "tags": [
+   "impact",
+   "soft",
+   "medium",
+   "hit",
+   "takkar",
+   "thud",
+   "dhap"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_soft_medium_001.ogg"
+ },
+ {
+  "id": "impact-soft-medium-2",
+  "file": "sfx/impact-soft-medium-2.ogg",
+  "duration": 0.134,
+  "tags": [
+   "impact",
+   "soft",
+   "medium",
+   "hit",
+   "takkar",
+   "thud",
+   "dhap"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_soft_medium_002.ogg"
+ },
+ {
+  "id": "impact-soft-medium-3",
+  "file": "sfx/impact-soft-medium-3.ogg",
+  "duration": 0.14,
+  "tags": [
+   "impact",
+   "soft",
+   "medium",
+   "hit",
+   "takkar",
+   "thud",
+   "dhap"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_soft_medium_003.ogg"
+ },
+ {
+  "id": "impact-soft-medium-4",
+  "file": "sfx/impact-soft-medium-4.ogg",
+  "duration": 0.147,
+  "tags": [
+   "impact",
+   "soft",
+   "medium",
+   "hit",
+   "takkar",
+   "thud",
+   "dhap"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_soft_medium_004.ogg"
+ },
+ {
+  "id": "impact-tin-medium-0",
+  "file": "sfx/impact-tin-medium-0.ogg",
+  "duration": 0.159,
+  "tags": [
+   "impact",
+   "tin",
+   "medium",
+   "hit",
+   "takkar",
+   "can",
+   "clang",
+   "dabba"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_tin_medium_000.ogg"
+ },
+ {
+  "id": "impact-tin-medium-1",
+  "file": "sfx/impact-tin-medium-1.ogg",
+  "duration": 0.174,
+  "tags": [
+   "impact",
+   "tin",
+   "medium",
+   "hit",
+   "takkar",
+   "can",
+   "clang",
+   "dabba"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_tin_medium_001.ogg"
+ },
+ {
+  "id": "impact-tin-medium-2",
+  "file": "sfx/impact-tin-medium-2.ogg",
+  "duration": 0.134,
+  "tags": [
+   "impact",
+   "tin",
+   "medium",
+   "hit",
+   "takkar",
+   "can",
+   "clang",
+   "dabba"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_tin_medium_002.ogg"
+ },
+ {
+  "id": "impact-tin-medium-3",
+  "file": "sfx/impact-tin-medium-3.ogg",
+  "duration": 0.214,
+  "tags": [
+   "impact",
+   "tin",
+   "medium",
+   "hit",
+   "takkar",
+   "can",
+   "clang",
+   "dabba"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_tin_medium_003.ogg"
+ },
+ {
+  "id": "impact-tin-medium-4",
+  "file": "sfx/impact-tin-medium-4.ogg",
+  "duration": 0.205,
+  "tags": [
+   "impact",
+   "tin",
+   "medium",
+   "hit",
+   "takkar",
+   "can",
+   "clang",
+   "dabba"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_tin_medium_004.ogg"
+ },
+ {
+  "id": "impact-wood-heavy-0",
+  "file": "sfx/impact-wood-heavy-0.ogg",
+  "duration": 0.313,
+  "tags": [
+   "impact",
+   "wood",
+   "heavy",
+   "hit",
+   "takkar",
+   "knock",
+   "lakdi",
+   "thak",
+   "bhaari"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_wood_heavy_000.ogg"
+ },
+ {
+  "id": "impact-wood-heavy-1",
+  "file": "sfx/impact-wood-heavy-1.ogg",
+  "duration": 0.313,
+  "tags": [
+   "impact",
+   "wood",
+   "heavy",
+   "hit",
+   "takkar",
+   "knock",
+   "lakdi",
+   "thak",
+   "bhaari"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_wood_heavy_001.ogg"
+ },
+ {
+  "id": "impact-wood-heavy-2",
+  "file": "sfx/impact-wood-heavy-2.ogg",
+  "duration": 0.313,
+  "tags": [
+   "impact",
+   "wood",
+   "heavy",
+   "hit",
+   "takkar",
+   "knock",
+   "lakdi",
+   "thak",
+   "bhaari"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_wood_heavy_002.ogg"
+ },
+ {
+  "id": "impact-wood-heavy-3",
+  "file": "sfx/impact-wood-heavy-3.ogg",
+  "duration": 0.313,
+  "tags": [
+   "impact",
+   "wood",
+   "heavy",
+   "hit",
+   "takkar",
+   "knock",
+   "lakdi",
+   "thak",
+   "bhaari"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_wood_heavy_003.ogg"
+ },
+ {
+  "id": "impact-wood-heavy-4",
+  "file": "sfx/impact-wood-heavy-4.ogg",
+  "duration": 0.313,
+  "tags": [
+   "impact",
+   "wood",
+   "heavy",
+   "hit",
+   "takkar",
+   "knock",
+   "lakdi",
+   "thak",
+   "bhaari"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_wood_heavy_004.ogg"
+ },
+ {
+  "id": "impact-wood-light-0",
+  "file": "sfx/impact-wood-light-0.ogg",
+  "duration": 0.137,
+  "tags": [
+   "impact",
+   "wood",
+   "light",
+   "hit",
+   "takkar",
+   "knock",
+   "lakdi",
+   "thak",
+   "halka"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_wood_light_000.ogg"
+ },
+ {
+  "id": "impact-wood-light-1",
+  "file": "sfx/impact-wood-light-1.ogg",
+  "duration": 0.266,
+  "tags": [
+   "impact",
+   "wood",
+   "light",
+   "hit",
+   "takkar",
+   "knock",
+   "lakdi",
+   "thak",
+   "halka"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_wood_light_001.ogg"
+ },
+ {
+  "id": "impact-wood-light-2",
+  "file": "sfx/impact-wood-light-2.ogg",
+  "duration": 0.146,
+  "tags": [
+   "impact",
+   "wood",
+   "light",
+   "hit",
+   "takkar",
+   "knock",
+   "lakdi",
+   "thak",
+   "halka"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_wood_light_002.ogg"
+ },
+ {
+  "id": "impact-wood-light-3",
+  "file": "sfx/impact-wood-light-3.ogg",
+  "duration": 0.266,
+  "tags": [
+   "impact",
+   "wood",
+   "light",
+   "hit",
+   "takkar",
+   "knock",
+   "lakdi",
+   "thak",
+   "halka"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_wood_light_003.ogg"
+ },
+ {
+  "id": "impact-wood-light-4",
+  "file": "sfx/impact-wood-light-4.ogg",
+  "duration": 0.266,
+  "tags": [
+   "impact",
+   "wood",
+   "light",
+   "hit",
+   "takkar",
+   "knock",
+   "lakdi",
+   "thak",
+   "halka"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_wood_light_004.ogg"
+ },
+ {
+  "id": "impact-wood-medium-0",
+  "file": "sfx/impact-wood-medium-0.ogg",
+  "duration": 0.333,
+  "tags": [
+   "impact",
+   "wood",
+   "medium",
+   "hit",
+   "takkar",
+   "knock",
+   "lakdi",
+   "thak"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_wood_medium_000.ogg"
+ },
+ {
+  "id": "impact-wood-medium-1",
+  "file": "sfx/impact-wood-medium-1.ogg",
+  "duration": 0.333,
+  "tags": [
+   "impact",
+   "wood",
+   "medium",
+   "hit",
+   "takkar",
+   "knock",
+   "lakdi",
+   "thak"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_wood_medium_001.ogg"
+ },
+ {
+  "id": "impact-wood-medium-2",
+  "file": "sfx/impact-wood-medium-2.ogg",
+  "duration": 0.333,
+  "tags": [
+   "impact",
+   "wood",
+   "medium",
+   "hit",
+   "takkar",
+   "knock",
+   "lakdi",
+   "thak"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_wood_medium_002.ogg"
+ },
+ {
+  "id": "impact-wood-medium-3",
+  "file": "sfx/impact-wood-medium-3.ogg",
+  "duration": 0.333,
+  "tags": [
+   "impact",
+   "wood",
+   "medium",
+   "hit",
+   "takkar",
+   "knock",
+   "lakdi",
+   "thak"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_wood_medium_003.ogg"
+ },
+ {
+  "id": "impact-wood-medium-4",
+  "file": "sfx/impact-wood-medium-4.ogg",
+  "duration": 0.333,
+  "tags": [
+   "impact",
+   "wood",
+   "medium",
+   "hit",
+   "takkar",
+   "knock",
+   "lakdi",
+   "thak"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "Kenney \"Impact Sounds\" (kenney.nl), CC0 1.0: impact/impact_wood_medium_004.ogg"
+ },
+ {
+  "id": "key-click",
+  "file": "sfx/key-click.ogg",
+  "duration": 0.073,
+  "tags": [
+   "click",
+   "key",
+   "keyboard",
+   "tick",
+   "tap",
+   "button",
+   "terminal",
+   "khatak"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "studio-generated (tools/make_sfx.py: click.wav)"
+ },
+ {
+  "id": "pop",
+  "file": "sfx/pop.ogg",
+  "duration": 0.18,
+  "tags": [
+   "pop",
+   "bubble",
+   "pop-in",
+   "flash",
+   "tap",
+   "phat",
+   "sticker"
+  ],
+  "category": "accent",
+  "license": "CC0",
+  "source": "studio-generated (tools/make_sfx.py: pop.wav)"
+ },
+ {
+  "id": "punch-hit",
+  "file": "sfx/punch-hit.ogg",
+  "duration": 0.5,
+  "tags": [
+   "punch",
+   "hit",
+   "impact",
+   "fight",
+   "maar",
+   "mukka",
+   "ghoonsa",
+   "dhishoom"
+  ],
+  "category": "impact",
+  "license": "CC0",
+  "source": "studio-generated (tools/make_sfx.py: punch-hit.wav)"
+ },
+ {
+  "id": "rain-loop",
+  "file": "sfx/rain-loop.ogg",
+  "duration": 12,
+  "tags": [
+   "rain",
+   "loop",
+   "ambience",
+   "weather",
+   "storm",
+   "baarish",
+   "barish",
+   "paani",
+   "mausam"
+  ],
+  "category": "ambience",
+  "loop": true,
+  "license": "CC0",
+  "source": "studio-generated (tools/make_sfx.py: rain-loop.wav)"
+ },
+ {
+  "id": "riser",
+  "file": "sfx/riser.ogg",
+  "duration": 2.067,
+  "tags": [
+   "riser",
+   "build",
+   "buildup",
+   "tension",
+   "rise",
+   "suspense",
+   "upar",
+   "chadhna"
+  ],
+  "category": "riser",
+  "license": "CC0",
+  "source": "studio-generated (tools/make_sfx.py: riser.wav)"
+ },
+ {
+  "id": "sparkle",
+  "file": "sfx/sparkle.ogg",
+  "duration": 0.975,
+  "tags": [
+   "sparkle",
+   "magic",
+   "twinkle",
+   "shine",
+   "glitter",
+   "chamak",
+   "jadoo",
+   "chamatkar"
+  ],
+  "category": "accent",
+  "license": "CC0",
+  "source": "studio-generated (tools/make_sfx.py: sparkle.wav)"
+ },
+ {
+  "id": "swoosh-reverse",
+  "file": "sfx/swoosh-reverse.ogg",
+  "duration": 0.584,
+  "tags": [
+   "swoosh",
+   "reverse",
+   "whoosh",
+   "suck",
+   "ulta",
+   "light-leak",
+   "transition"
+  ],
+  "category": "transition",
+  "license": "CC0",
+  "source": "studio-generated (tools/make_sfx.py: swoosh-reverse.wav)"
+ },
+ {
+  "id": "typing",
+  "file": "sfx/typing.ogg",
+  "duration": 2.814,
+  "tags": [
+   "typing",
+   "keyboard",
+   "type",
+   "keys",
+   "computer",
+   "likhna",
+   "terminal"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "studio-generated (tools/make_sfx.py: typing.wav)"
+ },
+ {
+  "id": "ui-back-1",
+  "file": "sfx/ui-back-1.ogg",
+  "duration": 0.068,
+  "tags": [
+   "back",
+   "ui",
+   "button",
+   "peeche"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/back_001.ogg"
+ },
+ {
+  "id": "ui-back-2",
+  "file": "sfx/ui-back-2.ogg",
+  "duration": 0.091,
+  "tags": [
+   "back",
+   "ui",
+   "button",
+   "peeche"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/back_002.ogg"
+ },
+ {
+  "id": "ui-back-3",
+  "file": "sfx/ui-back-3.ogg",
+  "duration": 0.094,
+  "tags": [
+   "back",
+   "ui",
+   "button",
+   "peeche"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/back_003.ogg"
+ },
+ {
+  "id": "ui-back-4",
+  "file": "sfx/ui-back-4.ogg",
+  "duration": 0.094,
+  "tags": [
+   "back",
+   "ui",
+   "button",
+   "peeche"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/back_004.ogg"
+ },
+ {
+  "id": "ui-bong-1",
+  "file": "sfx/ui-bong-1.ogg",
+  "duration": 0.132,
+  "tags": [
+   "bong",
+   "bell",
+   "ghanti"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/bong_001.ogg"
+ },
+ {
+  "id": "ui-click-1",
+  "file": "sfx/ui-click-1.ogg",
+  "duration": 0.114,
+  "tags": [
+   "click",
+   "tap",
+   "button",
+   "ui"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/click_001.ogg"
+ },
+ {
+  "id": "ui-click-2",
+  "file": "sfx/ui-click-2.ogg",
+  "duration": 0.012,
+  "tags": [
+   "click",
+   "tap",
+   "button",
+   "ui"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/click_002.ogg"
+ },
+ {
+  "id": "ui-click-3",
+  "file": "sfx/ui-click-3.ogg",
+  "duration": 0.019,
+  "tags": [
+   "click",
+   "tap",
+   "button",
+   "ui"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/click_003.ogg"
+ },
+ {
+  "id": "ui-click-4",
+  "file": "sfx/ui-click-4.ogg",
+  "duration": 0.022,
+  "tags": [
+   "click",
+   "tap",
+   "button",
+   "ui"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/click_004.ogg"
+ },
+ {
+  "id": "ui-click-5",
+  "file": "sfx/ui-click-5.ogg",
+  "duration": 0.019,
+  "tags": [
+   "click",
+   "tap",
+   "button",
+   "ui"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/click_005.ogg"
+ },
+ {
+  "id": "ui-close-1",
+  "file": "sfx/ui-close-1.ogg",
+  "duration": 0.148,
+  "tags": [
+   "close",
+   "ui",
+   "band"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/close_001.ogg"
+ },
+ {
+  "id": "ui-close-2",
+  "file": "sfx/ui-close-2.ogg",
+  "duration": 0.327,
+  "tags": [
+   "close",
+   "ui",
+   "band"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/close_002.ogg"
+ },
+ {
+  "id": "ui-close-3",
+  "file": "sfx/ui-close-3.ogg",
+  "duration": 0.327,
+  "tags": [
+   "close",
+   "ui",
+   "band"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/close_003.ogg"
+ },
+ {
+  "id": "ui-close-4",
+  "file": "sfx/ui-close-4.ogg",
+  "duration": 0.334,
+  "tags": [
+   "close",
+   "ui",
+   "band"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/close_004.ogg"
+ },
+ {
+  "id": "ui-confirmation-1",
+  "file": "sfx/ui-confirmation-1.ogg",
+  "duration": 0.294,
+  "tags": [
+   "confirmation",
+   "success",
+   "done",
+   "ok",
+   "sahi",
+   "ho-gaya"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/confirmation_001.ogg"
+ },
+ {
+  "id": "ui-confirmation-2",
+  "file": "sfx/ui-confirmation-2.ogg",
+  "duration": 0.553,
+  "tags": [
+   "confirmation",
+   "success",
+   "done",
+   "ok",
+   "sahi",
+   "ho-gaya"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/confirmation_002.ogg"
+ },
+ {
+  "id": "ui-confirmation-3",
+  "file": "sfx/ui-confirmation-3.ogg",
+  "duration": 0.324,
+  "tags": [
+   "confirmation",
+   "success",
+   "done",
+   "ok",
+   "sahi",
+   "ho-gaya"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/confirmation_003.ogg"
+ },
+ {
+  "id": "ui-confirmation-4",
+  "file": "sfx/ui-confirmation-4.ogg",
+  "duration": 0.501,
+  "tags": [
+   "confirmation",
+   "success",
+   "done",
+   "ok",
+   "sahi",
+   "ho-gaya"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/confirmation_004.ogg"
+ },
+ {
+  "id": "ui-drop-1",
+  "file": "sfx/ui-drop-1.ogg",
+  "duration": 0.132,
+  "tags": [
+   "drop",
+   "ui",
+   "gira"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/drop_001.ogg"
+ },
+ {
+  "id": "ui-drop-2",
+  "file": "sfx/ui-drop-2.ogg",
+  "duration": 0.202,
+  "tags": [
+   "drop",
+   "ui",
+   "gira"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/drop_002.ogg"
+ },
+ {
+  "id": "ui-drop-3",
+  "file": "sfx/ui-drop-3.ogg",
+  "duration": 0.199,
+  "tags": [
+   "drop",
+   "ui",
+   "gira"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/drop_003.ogg"
+ },
+ {
+  "id": "ui-drop-4",
+  "file": "sfx/ui-drop-4.ogg",
+  "duration": 0.294,
+  "tags": [
+   "drop",
+   "ui",
+   "gira"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/drop_004.ogg"
+ },
+ {
+  "id": "ui-error-1",
+  "file": "sfx/ui-error-1.ogg",
+  "duration": 0.173,
+  "tags": [
+   "error",
+   "wrong",
+   "fail",
+   "galat"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/error_001.ogg"
+ },
+ {
+  "id": "ui-error-2",
+  "file": "sfx/ui-error-2.ogg",
+  "duration": 0.166,
+  "tags": [
+   "error",
+   "wrong",
+   "fail",
+   "galat"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/error_002.ogg"
+ },
+ {
+  "id": "ui-error-3",
+  "file": "sfx/ui-error-3.ogg",
+  "duration": 0.381,
+  "tags": [
+   "error",
+   "wrong",
+   "fail",
+   "galat"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/error_003.ogg"
+ },
+ {
+  "id": "ui-error-4",
+  "file": "sfx/ui-error-4.ogg",
+  "duration": 0.105,
+  "tags": [
+   "error",
+   "wrong",
+   "fail",
+   "galat"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/error_004.ogg"
+ },
+ {
+  "id": "ui-error-5",
+  "file": "sfx/ui-error-5.ogg",
+  "duration": 0.204,
+  "tags": [
+   "error",
+   "wrong",
+   "fail",
+   "galat"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/error_005.ogg"
+ },
+ {
+  "id": "ui-error-6",
+  "file": "sfx/ui-error-6.ogg",
+  "duration": 0.262,
+  "tags": [
+   "error",
+   "wrong",
+   "fail",
+   "galat"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/error_006.ogg"
+ },
+ {
+  "id": "ui-error-7",
+  "file": "sfx/ui-error-7.ogg",
+  "duration": 0.205,
+  "tags": [
+   "error",
+   "wrong",
+   "fail",
+   "galat"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/error_007.ogg"
+ },
+ {
+  "id": "ui-error-8",
+  "file": "sfx/ui-error-8.ogg",
+  "duration": 0.139,
+  "tags": [
+   "error",
+   "wrong",
+   "fail",
+   "galat"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/error_008.ogg"
+ },
+ {
+  "id": "ui-glass-1",
+  "file": "sfx/ui-glass-1.ogg",
+  "duration": 0.286,
+  "tags": [
+   "glass",
+   "shatter",
+   "kaanch",
+   "toota"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/glass_001.ogg"
+ },
+ {
+  "id": "ui-glass-2",
+  "file": "sfx/ui-glass-2.ogg",
+  "duration": 0.129,
+  "tags": [
+   "glass",
+   "shatter",
+   "kaanch",
+   "toota"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/glass_002.ogg"
+ },
+ {
+  "id": "ui-glass-3",
+  "file": "sfx/ui-glass-3.ogg",
+  "duration": 0.126,
+  "tags": [
+   "glass",
+   "shatter",
+   "kaanch",
+   "toota"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/glass_003.ogg"
+ },
+ {
+  "id": "ui-glass-4",
+  "file": "sfx/ui-glass-4.ogg",
+  "duration": 0.679,
+  "tags": [
+   "glass",
+   "shatter",
+   "kaanch",
+   "toota"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/glass_004.ogg"
+ },
+ {
+  "id": "ui-glass-5",
+  "file": "sfx/ui-glass-5.ogg",
+  "duration": 0.094,
+  "tags": [
+   "glass",
+   "shatter",
+   "kaanch",
+   "toota"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/glass_005.ogg"
+ },
+ {
+  "id": "ui-glass-6",
+  "file": "sfx/ui-glass-6.ogg",
+  "duration": 0.094,
+  "tags": [
+   "glass",
+   "shatter",
+   "kaanch",
+   "toota"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/glass_006.ogg"
+ },
+ {
+  "id": "ui-glitch-1",
+  "file": "sfx/ui-glitch-1.ogg",
+  "duration": 0.025,
+  "tags": [
+   "glitch",
+   "digital",
+   "error",
+   "kharab"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/glitch_001.ogg"
+ },
+ {
+  "id": "ui-glitch-2",
+  "file": "sfx/ui-glitch-2.ogg",
+  "duration": 0.034,
+  "tags": [
+   "glitch",
+   "digital",
+   "error",
+   "kharab"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/glitch_002.ogg"
+ },
+ {
+  "id": "ui-glitch-3",
+  "file": "sfx/ui-glitch-3.ogg",
+  "duration": 0.012,
+  "tags": [
+   "glitch",
+   "digital",
+   "error",
+   "kharab"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/glitch_003.ogg"
+ },
+ {
+  "id": "ui-glitch-4",
+  "file": "sfx/ui-glitch-4.ogg",
+  "duration": 0.028,
+  "tags": [
+   "glitch",
+   "digital",
+   "error",
+   "kharab"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/glitch_004.ogg"
+ },
+ {
+  "id": "ui-maximize-1",
+  "file": "sfx/ui-maximize-1.ogg",
+  "duration": 0.261,
+  "tags": [
+   "maximize",
+   "open",
+   "ui",
+   "bada"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/maximize_001.ogg"
+ },
+ {
+  "id": "ui-maximize-2",
+  "file": "sfx/ui-maximize-2.ogg",
+  "duration": 0.258,
+  "tags": [
+   "maximize",
+   "open",
+   "ui",
+   "bada"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/maximize_002.ogg"
+ },
+ {
+  "id": "ui-maximize-3",
+  "file": "sfx/ui-maximize-3.ogg",
+  "duration": 0.212,
+  "tags": [
+   "maximize",
+   "open",
+   "ui",
+   "bada"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/maximize_003.ogg"
+ },
+ {
+  "id": "ui-maximize-4",
+  "file": "sfx/ui-maximize-4.ogg",
+  "duration": 0.417,
+  "tags": [
+   "maximize",
+   "open",
+   "ui",
+   "bada"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/maximize_004.ogg"
+ },
+ {
+  "id": "ui-maximize-5",
+  "file": "sfx/ui-maximize-5.ogg",
+  "duration": 0.523,
+  "tags": [
+   "maximize",
+   "open",
+   "ui",
+   "bada"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/maximize_005.ogg"
+ },
+ {
+  "id": "ui-maximize-6",
+  "file": "sfx/ui-maximize-6.ogg",
+  "duration": 0.388,
+  "tags": [
+   "maximize",
+   "open",
+   "ui",
+   "bada"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/maximize_006.ogg"
+ },
+ {
+  "id": "ui-maximize-7",
+  "file": "sfx/ui-maximize-7.ogg",
+  "duration": 0.193,
+  "tags": [
+   "maximize",
+   "open",
+   "ui",
+   "bada"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/maximize_007.ogg"
+ },
+ {
+  "id": "ui-maximize-8",
+  "file": "sfx/ui-maximize-8.ogg",
+  "duration": 0.24,
+  "tags": [
+   "maximize",
+   "open",
+   "ui",
+   "bada"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/maximize_008.ogg"
+ },
+ {
+  "id": "ui-maximize-9",
+  "file": "sfx/ui-maximize-9.ogg",
+  "duration": 0.228,
+  "tags": [
+   "maximize",
+   "open",
+   "ui",
+   "bada"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/maximize_009.ogg"
+ },
+ {
+  "id": "ui-minimize-1",
+  "file": "sfx/ui-minimize-1.ogg",
+  "duration": 0.271,
+  "tags": [
+   "minimize",
+   "close",
+   "ui",
+   "chhota"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/minimize_001.ogg"
+ },
+ {
+  "id": "ui-minimize-2",
+  "file": "sfx/ui-minimize-2.ogg",
+  "duration": 0.283,
+  "tags": [
+   "minimize",
+   "close",
+   "ui",
+   "chhota"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/minimize_002.ogg"
+ },
+ {
+  "id": "ui-minimize-3",
+  "file": "sfx/ui-minimize-3.ogg",
+  "duration": 0.222,
+  "tags": [
+   "minimize",
+   "close",
+   "ui",
+   "chhota"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/minimize_003.ogg"
+ },
+ {
+  "id": "ui-minimize-4",
+  "file": "sfx/ui-minimize-4.ogg",
+  "duration": 0.431,
+  "tags": [
+   "minimize",
+   "close",
+   "ui",
+   "chhota"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/minimize_004.ogg"
+ },
+ {
+  "id": "ui-minimize-5",
+  "file": "sfx/ui-minimize-5.ogg",
+  "duration": 0.543,
+  "tags": [
+   "minimize",
+   "close",
+   "ui",
+   "chhota"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/minimize_005.ogg"
+ },
+ {
+  "id": "ui-minimize-6",
+  "file": "sfx/ui-minimize-6.ogg",
+  "duration": 0.376,
+  "tags": [
+   "minimize",
+   "close",
+   "ui",
+   "chhota"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/minimize_006.ogg"
+ },
+ {
+  "id": "ui-minimize-7",
+  "file": "sfx/ui-minimize-7.ogg",
+  "duration": 0.185,
+  "tags": [
+   "minimize",
+   "close",
+   "ui",
+   "chhota"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/minimize_007.ogg"
+ },
+ {
+  "id": "ui-minimize-8",
+  "file": "sfx/ui-minimize-8.ogg",
+  "duration": 0.237,
+  "tags": [
+   "minimize",
+   "close",
+   "ui",
+   "chhota"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/minimize_008.ogg"
+ },
+ {
+  "id": "ui-minimize-9",
+  "file": "sfx/ui-minimize-9.ogg",
+  "duration": 0.233,
+  "tags": [
+   "minimize",
+   "close",
+   "ui",
+   "chhota"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/minimize_009.ogg"
+ },
+ {
+  "id": "ui-open-1",
+  "file": "sfx/ui-open-1.ogg",
+  "duration": 0.148,
+  "tags": [
+   "open",
+   "ui",
+   "khol"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/open_001.ogg"
+ },
+ {
+  "id": "ui-open-2",
+  "file": "sfx/ui-open-2.ogg",
+  "duration": 0.316,
+  "tags": [
+   "open",
+   "ui",
+   "khol"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/open_002.ogg"
+ },
+ {
+  "id": "ui-open-3",
+  "file": "sfx/ui-open-3.ogg",
+  "duration": 0.316,
+  "tags": [
+   "open",
+   "ui",
+   "khol"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/open_003.ogg"
+ },
+ {
+  "id": "ui-open-4",
+  "file": "sfx/ui-open-4.ogg",
+  "duration": 0.325,
+  "tags": [
+   "open",
+   "ui",
+   "khol"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/open_004.ogg"
+ },
+ {
+  "id": "ui-pluck-1",
+  "file": "sfx/ui-pluck-1.ogg",
+  "duration": 0.112,
+  "tags": [
+   "pluck",
+   "string",
+   "note"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/pluck_001.ogg"
+ },
+ {
+  "id": "ui-pluck-2",
+  "file": "sfx/ui-pluck-2.ogg",
+  "duration": 0.145,
+  "tags": [
+   "pluck",
+   "string",
+   "note"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/pluck_002.ogg"
+ },
+ {
+  "id": "ui-question-1",
+  "file": "sfx/ui-question-1.ogg",
+  "duration": 0.501,
+  "tags": [
+   "question",
+   "sawaal",
+   "kya",
+   "hmm"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/question_001.ogg"
+ },
+ {
+  "id": "ui-question-2",
+  "file": "sfx/ui-question-2.ogg",
+  "duration": 0.338,
+  "tags": [
+   "question",
+   "sawaal",
+   "kya",
+   "hmm"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/question_002.ogg"
+ },
+ {
+  "id": "ui-question-3",
+  "file": "sfx/ui-question-3.ogg",
+  "duration": 0.341,
+  "tags": [
+   "question",
+   "sawaal",
+   "kya",
+   "hmm"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/question_003.ogg"
+ },
+ {
+  "id": "ui-question-4",
+  "file": "sfx/ui-question-4.ogg",
+  "duration": 0.338,
+  "tags": [
+   "question",
+   "sawaal",
+   "kya",
+   "hmm"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/question_004.ogg"
+ },
+ {
+  "id": "ui-scratch-1",
+  "file": "sfx/ui-scratch-1.ogg",
+  "duration": 0.154,
+  "tags": [
+   "scratch",
+   "record",
+   "khrr"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/scratch_001.ogg"
+ },
+ {
+  "id": "ui-scratch-2",
+  "file": "sfx/ui-scratch-2.ogg",
+  "duration": 0.154,
+  "tags": [
+   "scratch",
+   "record",
+   "khrr"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/scratch_002.ogg"
+ },
+ {
+  "id": "ui-scratch-3",
+  "file": "sfx/ui-scratch-3.ogg",
+  "duration": 0.125,
+  "tags": [
+   "scratch",
+   "record",
+   "khrr"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/scratch_003.ogg"
+ },
+ {
+  "id": "ui-scratch-4",
+  "file": "sfx/ui-scratch-4.ogg",
+  "duration": 0.324,
+  "tags": [
+   "scratch",
+   "record",
+   "khrr"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/scratch_004.ogg"
+ },
+ {
+  "id": "ui-scratch-5",
+  "file": "sfx/ui-scratch-5.ogg",
+  "duration": 0.338,
+  "tags": [
+   "scratch",
+   "record",
+   "khrr"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/scratch_005.ogg"
+ },
+ {
+  "id": "ui-scroll-1",
+  "file": "sfx/ui-scroll-1.ogg",
+  "duration": 0.99,
+  "tags": [
+   "scroll",
+   "ui",
+   "list"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/scroll_001.ogg"
+ },
+ {
+  "id": "ui-scroll-2",
+  "file": "sfx/ui-scroll-2.ogg",
+  "duration": 1.009,
+  "tags": [
+   "scroll",
+   "ui",
+   "list"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/scroll_002.ogg"
+ },
+ {
+  "id": "ui-scroll-3",
+  "file": "sfx/ui-scroll-3.ogg",
+  "duration": 1.009,
+  "tags": [
+   "scroll",
+   "ui",
+   "list"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/scroll_003.ogg"
+ },
+ {
+  "id": "ui-scroll-4",
+  "file": "sfx/ui-scroll-4.ogg",
+  "duration": 0.99,
+  "tags": [
+   "scroll",
+   "ui",
+   "list"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/scroll_004.ogg"
+ },
+ {
+  "id": "ui-scroll-5",
+  "file": "sfx/ui-scroll-5.ogg",
+  "duration": 0.99,
+  "tags": [
+   "scroll",
+   "ui",
+   "list"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/scroll_005.ogg"
+ },
+ {
+  "id": "ui-select-1",
+  "file": "sfx/ui-select-1.ogg",
+  "duration": 0.062,
+  "tags": [
+   "select",
+   "ui",
+   "chuno"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/select_001.ogg"
+ },
+ {
+  "id": "ui-select-2",
+  "file": "sfx/ui-select-2.ogg",
+  "duration": 0.062,
+  "tags": [
+   "select",
+   "ui",
+   "chuno"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/select_002.ogg"
+ },
+ {
+  "id": "ui-select-3",
+  "file": "sfx/ui-select-3.ogg",
+  "duration": 0.247,
+  "tags": [
+   "select",
+   "ui",
+   "chuno"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/select_003.ogg"
+ },
+ {
+  "id": "ui-select-4",
+  "file": "sfx/ui-select-4.ogg",
+  "duration": 0.243,
+  "tags": [
+   "select",
+   "ui",
+   "chuno"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/select_004.ogg"
+ },
+ {
+  "id": "ui-select-5",
+  "file": "sfx/ui-select-5.ogg",
+  "duration": 0.248,
+  "tags": [
+   "select",
+   "ui",
+   "chuno"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/select_005.ogg"
+ },
+ {
+  "id": "ui-select-6",
+  "file": "sfx/ui-select-6.ogg",
+  "duration": 0.241,
+  "tags": [
+   "select",
+   "ui",
+   "chuno"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/select_006.ogg"
+ },
+ {
+  "id": "ui-select-7",
+  "file": "sfx/ui-select-7.ogg",
+  "duration": 0.06,
+  "tags": [
+   "select",
+   "ui",
+   "chuno"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/select_007.ogg"
+ },
+ {
+  "id": "ui-select-8",
+  "file": "sfx/ui-select-8.ogg",
+  "duration": 0.06,
+  "tags": [
+   "select",
+   "ui",
+   "chuno"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/select_008.ogg"
+ },
+ {
+  "id": "ui-switch-1",
+  "file": "sfx/ui-switch-1.ogg",
+  "duration": 0.162,
+  "tags": [
+   "switch",
+   "toggle",
+   "ui"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/switch_001.ogg"
+ },
+ {
+  "id": "ui-switch-2",
+  "file": "sfx/ui-switch-2.ogg",
+  "duration": 0.167,
+  "tags": [
+   "switch",
+   "toggle",
+   "ui"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/switch_002.ogg"
+ },
+ {
+  "id": "ui-switch-3",
+  "file": "sfx/ui-switch-3.ogg",
+  "duration": 0.242,
+  "tags": [
+   "switch",
+   "toggle",
+   "ui"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/switch_003.ogg"
+ },
+ {
+  "id": "ui-switch-4",
+  "file": "sfx/ui-switch-4.ogg",
+  "duration": 0.18,
+  "tags": [
+   "switch",
+   "toggle",
+   "ui"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/switch_004.ogg"
+ },
+ {
+  "id": "ui-switch-5",
+  "file": "sfx/ui-switch-5.ogg",
+  "duration": 0.18,
+  "tags": [
+   "switch",
+   "toggle",
+   "ui"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/switch_005.ogg"
+ },
+ {
+  "id": "ui-switch-6",
+  "file": "sfx/ui-switch-6.ogg",
+  "duration": 0.164,
+  "tags": [
+   "switch",
+   "toggle",
+   "ui"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/switch_006.ogg"
+ },
+ {
+  "id": "ui-switch-7",
+  "file": "sfx/ui-switch-7.ogg",
+  "duration": 0.169,
+  "tags": [
+   "switch",
+   "toggle",
+   "ui"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/switch_007.ogg"
+ },
+ {
+  "id": "ui-tick-1",
+  "file": "sfx/ui-tick-1.ogg",
+  "duration": 0.041,
+  "tags": [
+   "tick",
+   "clock",
+   "ghadi",
+   "tik"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/tick_001.ogg"
+ },
+ {
+  "id": "ui-tick-2",
+  "file": "sfx/ui-tick-2.ogg",
+  "duration": 0.023,
+  "tags": [
+   "tick",
+   "clock",
+   "ghadi",
+   "tik"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/tick_002.ogg"
+ },
+ {
+  "id": "ui-tick-4",
+  "file": "sfx/ui-tick-4.ogg",
+  "duration": 0.054,
+  "tags": [
+   "tick",
+   "clock",
+   "ghadi",
+   "tik"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/tick_004.ogg"
+ },
+ {
+  "id": "ui-toggle-1",
+  "file": "sfx/ui-toggle-1.ogg",
+  "duration": 0.132,
+  "tags": [
+   "toggle",
+   "switch",
+   "ui"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/toggle_001.ogg"
+ },
+ {
+  "id": "ui-toggle-2",
+  "file": "sfx/ui-toggle-2.ogg",
+  "duration": 0.128,
+  "tags": [
+   "toggle",
+   "switch",
+   "ui"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/toggle_002.ogg"
+ },
+ {
+  "id": "ui-toggle-3",
+  "file": "sfx/ui-toggle-3.ogg",
+  "duration": 0.131,
+  "tags": [
+   "toggle",
+   "switch",
+   "ui"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/toggle_003.ogg"
+ },
+ {
+  "id": "ui-toggle-4",
+  "file": "sfx/ui-toggle-4.ogg",
+  "duration": 0.074,
+  "tags": [
+   "toggle",
+   "switch",
+   "ui"
+  ],
+  "category": "ui",
+  "license": "CC0",
+  "source": "Kenney \"Interface Sounds\" (kenney.nl), CC0 1.0: interface/toggle_004.ogg"
+ },
+ {
+  "id": "whip-pan",
+  "file": "sfx/whip-pan.ogg",
+  "duration": 0.443,
+  "tags": [
+   "whip",
+   "pan",
+   "whoosh",
+   "fast",
+   "swish",
+   "jhatka",
+   "transition"
+  ],
+  "category": "transition",
+  "license": "CC0",
+  "source": "studio-generated (tools/make_sfx.py: whip-pan.wav)"
+ },
+ {
+  "id": "whoosh-deep",
+  "file": "sfx/whoosh-deep.ogg",
+  "duration": 0.963,
+  "tags": [
+   "whoosh",
+   "deep",
+   "bass",
+   "zoom",
+   "swoosh",
+   "hawa",
+   "transition"
+  ],
+  "category": "transition",
+  "license": "CC0",
+  "source": "studio-generated (tools/make_sfx.py: whoosh-deep.wav)"
+ },
+ {
+  "id": "whoosh-fast",
+  "file": "sfx/whoosh-fast.ogg",
+  "duration": 0.339,
+  "tags": [
+   "whoosh",
+   "fast",
+   "quick",
+   "swish",
+   "swoosh",
+   "tez",
+   "hawa",
+   "transition"
+  ],
+  "category": "transition",
+  "license": "CC0",
+  "source": "studio-generated (tools/make_sfx.py: whoosh-fast.wav)"
+ },
+ {
+  "id": "whoosh-soft",
+  "file": "sfx/whoosh-soft.ogg",
+  "duration": 0.773,
+  "tags": [
+   "whoosh",
+   "soft",
+   "gentle",
+   "swipe",
+   "swoosh",
+   "halka",
+   "hawa",
+   "transition"
+  ],
+  "category": "transition",
+  "license": "CC0",
+  "source": "studio-generated (tools/make_sfx.py: whoosh-soft.wav)"
+ },
+ {
+  "id": "wind-loop",
+  "file": "sfx/wind-loop.ogg",
+  "duration": 12,
+  "tags": [
+   "wind",
+   "loop",
+   "ambience",
+   "air",
+   "storm",
+   "hawa",
+   "aandhi",
+   "toofan"
+  ],
+  "category": "ambience",
+  "loop": true,
+  "license": "CC0",
+  "source": "studio-generated (tools/make_sfx.py: wind-loop.wav)"
+ }
+]

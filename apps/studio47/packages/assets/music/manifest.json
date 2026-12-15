@@ -1,0 +1,63 @@
+[
+ {
+  "id": "lofi-chill",
+  "title": "Lofi chill",
+  "file": "music/lofi-chill.ogg",
+  "bpm": 82,
+  "mood": "chill",
+  "duration": 24.415,
+  "tags": [
+   "lofi",
+   "chill",
+   "calm",
+   "study",
+   "relax",
+   "sukoon",
+   "aaram"
+  ],
+  "loop": true,
+  "license": "CC0",
+  "source": "studio-generated (tools/make_sfx.py: lofi-chill-82bpm.mp3)"
+ },
+ {
+  "id": "masti-upbeat",
+  "title": "Masti upbeat",
+  "file": "music/masti-upbeat.ogg",
+  "bpm": 120,
+  "mood": "upbeat",
+  "duration": 25,
+  "tags": [
+   "upbeat",
+   "happy",
+   "fun",
+   "energetic",
+   "masti",
+   "khushi",
+   "dance",
+   "party"
+  ],
+  "loop": true,
+  "license": "CC0",
+  "source": "studio-generated (tools/make_sfx.py: masti-upbeat-120bpm.mp3)"
+ },
+ {
+  "id": "sad-piano",
+  "title": "Sad piano",
+  "file": "music/sad-piano.ogg",
+  "bpm": 70,
+  "mood": "sad",
+  "duration": 30.429,
+  "tags": [
+   "sad",
+   "piano",
+   "emotional",
+   "slow",
+   "dukh",
+   "udaas",
+   "dard"
+  ],
+  "loop": true,
+  "license": "CC0",
+  "source": "studio-generated (tools/make_sfx.py: sad-piano-70bpm.mp3)"
+ }
+]

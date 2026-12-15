@@ -1,0 +1,109 @@
+{
+  "handle": "@anshul_rathaur47",
+  "handleRule": "Put the handle on every export. The Media Times .live branding is only for news reels.",
+  "colors": [
+    {
+      "name": "lyric-key",
+      "hex": "#FFD23F",
+      "use": "key words in Devanagari lyric captions"
+    },
+    {
+      "name": "white",
+      "hex": "#FFFFFF",
+      "use": "caption text"
+    },
+    {
+      "name": "ink",
+      "hex": "#0B0B0F",
+      "use": "caption stroke, dark backgrounds"
+    },
+    {
+      "name": "spotify-accent",
+      "hex": "#FF4F9A",
+      "use": "default accent of the spotify-lyrics template"
+    },
+    {
+      "name": "marker-yellow",
+      "hex": "#F5E663",
+      "use": "highlighter marker behind key words"
+    },
+    {
+      "name": "phone-wall-bg",
+      "hex": "#07061A",
+      "use": "phone-wall night background"
+    },
+    {
+      "name": "phone-wall-violet",
+      "hex": "#8B5CF6",
+      "use": "phone-wall gradients and chips"
+    },
+    {
+      "name": "phone-wall-pink",
+      "hex": "#EC4899",
+      "use": "phone-wall glow and bloom"
+    },
+    {
+      "name": "phone-wall-yellow",
+      "hex": "#FFD84D",
+      "use": "phone-wall caption marker on key words"
+    }
+  ],
+  "fonts": {
+    "devanagari": "Noto Sans Devanagari",
+    "devanagariAlt": [
+      "Mukta",
+      "Baloo 2",
+      "Rozha One",
+      "Kalam",
+      "Noto Serif Devanagari"
+    ],
+    "caption": "Poppins",
+    "captionWeight": 900,
+    "ui": "Inter",
+    "handle": "Inter Tight"
+  },
+  "watermark": {
+    "text": "@anshul_rathaur47",
+    "font": "Inter Tight",
+    "weight": 700,
+    "opacity": 0.85,
+    "position": "top-right",
+    "marginPx": 48
+  },
+  "news": {
+    "name": "The Media Times .live",
+    "tagline": "24x7",
+    "logo": "brand/media-times-logo.jpg",
+    "onlyFor": "news reels (news-desk template)",
+    "endCard": "ऐसी ही ख़बरों के लिए फॉलो करें",
+    "ticker": "ताज़ा ख़बर",
+    "colors": [
+      {
+        "name": "red",
+        "hex": "#C8101E",
+        "use": "logo red, straps, tag, ticker label"
+      },
+      {
+        "name": "deep-red",
+        "hex": "#8C0A0E",
+        "use": "backgrounds, sting and end card"
+      },
+      {
+        "name": "dark",
+        "hex": "#160A0C",
+        "use": "ticker strip, date tag"
+      },
+      {
+        "name": "gold",
+        "hex": "#FFD66E",
+        "use": "headline highlight"
+      },
+      {
+        "name": "white",
+        "hex": "#FFFFFF",
+        "use": "text"
+      }
+    ],
+    "layout": "logo bug top-right on every shot, logo sting at the start, logo end card; place/date tag top-left; red ticker above Instagram's caption area"
+  }
+}

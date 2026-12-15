@@ -1,0 +1,39 @@
+{
+  "fonts": {
+    "manifest": "fonts/fonts.json",
+    "families": 33,
+    "files": 52,
+    "bytes": 2136452,
+    "licenses": "fonts/OFL-LICENSES.md"
+  },
+  "sfx": {
+    "manifest": "sfx/manifest.json",
+    "files": 250,
+    "bytes": 440085,
+    "seconds": 114,
+    "license": "CC0"
+  },
+  "music": {
+    "manifest": "music/manifest.json",
+    "files": 3,
+    "bytes": 807712,
+    "license": "CC0"
+  },
+  "brand": {
+    "manifest": "brand/brand.json",
+    "bytes": 75525
+  },
+  "skills": {
+    "index": "skills/skills-index.json",
+    "text": "skills/skill-index.txt",
+    "skills": 261,
+    "docs": 233,
+    "bytes": 1656589,
+    "licenses": "skills/LICENSES.md"
+  },
+  "models": {
+    "catalog": "models.catalog.json",
+    "entries": 10,
+    "bundledBytes": 10909656
+  }
+}

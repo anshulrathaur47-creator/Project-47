@@ -1,5 +1,5 @@
 // Studio47 plugin registries. FROZEN CONTRACT (see BRIEF.md §2.3).
-import type { Id, Sec, Hex, Rect, Word, Caption, AssetAnalysis, Project, Command, Asset, MediaRef, ProjectDefaults, Easing } from './model';
+import type { Id, Sec, Hex, Rect, Word, Caption, AssetAnalysis, Project, Command, Asset, MediaRef, ProjectDefaults, Easing } from './model.ts';
 
 /** Minimal JSON-schema subset used to auto-generate inspector forms and to validate assistant tool input. */
 export interface JSONSchema {

@@ -1,0 +1,155 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio47 preview</title>
+<style>
+@font-face{font-family:Inter;src:url(fonts/inter-latin-wght-normal.woff2);font-weight:100 900}
+@font-face{font-family:PoppinsB;src:url(fonts/poppins-latin-900-normal.woff2);font-weight:900}
+@font-face{font-family:Deva;src:url(fonts/noto-sans-devanagari-devanagari-wght-normal.woff2);font-weight:100 900}
+:root{--bg:#0d0a14;--p1:#15111f;--p2:#1c1729;--p3:#262037;--line:#2f2842;--tx:#ece8f6;--mu:#9a90b3;--ac:#b46bff;--ac2:#ff4f9a;--y:#ffd23f;--g:#3dff8f}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font:13px Inter,Deva,sans-serif;height:100vh;overflow:hidden}
+.top{height:52px;display:flex;align-items:center;gap:14px;padding:0 16px;border-bottom:1px solid var(--line);background:var(--p1)}
+.logo{display:flex;align-items:center;gap:8px;font:900 17px PoppinsB}
+.logo i{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--ac),var(--ac2));display:grid;place-items:center;font-style:normal;font-size:11px}
+.pname{color:var(--mu)}.pname b{color:var(--tx);font-weight:600}
+.sp{flex:1}
+.chip{padding:6px 10px;border-radius:8px;background:var(--p3);color:var(--mu);font-size:12px;display:flex;gap:6px;align-items:center}
+.chip.on{color:var(--g)}
+.btn{padding:8px 16px;border-radius:9px;border:0;font:700 13px Inter;color:#fff;background:linear-gradient(135deg,var(--ac),var(--ac2))}
+.ghost{background:var(--p3);color:var(--tx);font-weight:500}
+.main{display:grid;grid-template-rows:100%;grid-template-columns:64px 300px 1fr 340px;overflow:hidden;height:calc(100vh - 52px - 300px)}
+.rail{background:var(--p1);border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;padding-top:10px;gap:4px}
+.ri{width:52px;padding:8px 0;border-radius:10px;text-align:center;color:var(--mu);font-size:10px}
+.ri b{display:block;font-size:18px;margin-bottom:2px}
+.ri.on{background:var(--p3);color:var(--tx)}
+.panel{background:var(--p2);border-right:1px solid var(--line);padding:14px;overflow:hidden}
+h3{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mu);margin:4px 0 10px;font-weight:600}
+.search{background:var(--p3);border-radius:9px;padding:9px 12px;color:var(--mu);margin-bottom:12px}
+.tpl{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{border-radius:12px;overflow:hidden;background:var(--p3);position:relative}
+.card .th{aspect-ratio:9/12;display:grid;place-items:center;font-weight:800;text-align:center;padding:8px}
+.card .nm{padding:7px 9px;font-size:11.5px;font-weight:600}
+.card .nm span{display:block;color:var(--mu);font-weight:400;font-size:10.5px}
+.badge{position:absolute;top:6px;left:6px;font-size:9px;padding:2px 6px;border-radius:5px;background:#000a;color:var(--y);font-weight:700}
+.stage{min-height:0;overflow:hidden;display:flex;align-items:center;justify-content:center;position:relative;background:radial-gradient(circle at 50% 40%,#1d1530,#0d0a14)}
+.player{height:calc(100% - 84px);margin-bottom:50px;aspect-ratio:9/16;border-radius:14px;overflow:hidden;position:relative;box-shadow:0 20px 60px #000c}
+.player img{width:100%;height:100%;object-fit:cover}
+.safe{position:absolute;inset:0;pointer-events:none}
+.safe .t{position:absolute;left:0;right:0;top:0;height:11.5%;border-bottom:1px dashed #ff4f9a99;background:#ff4f9a12}
+.safe .b{position:absolute;left:0;right:0;bottom:0;height:21.9%;border-top:1px dashed #ff4f9a99;background:#ff4f9a12}
+.safe .r{position:absolute;right:0;top:11.5%;bottom:21.9%;width:12%;border-left:1px dashed #ff4f9a66}
+.facebox{position:absolute;left:8%;top:30%;width:20%;height:13%;border:2px solid var(--g);border-radius:6px}
+.facebox:after{content:"face • auto-reframe";position:absolute;top:-17px;left:0;font-size:9px;color:var(--g);white-space:nowrap}
+.ctrl{position:absolute;bottom:14px;display:flex;gap:10px;align-items:center;background:var(--p2);padding:7px 14px;border-radius:12px;border:1px solid var(--line)}
+.ctrl .tc{font:600 13px Inter;font-variant-numeric:tabular-nums}
+.pb{width:34px;height:34px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font-size:13px}
+.side{background:var(--p2);display:flex;flex-direction:column}
+.tabs{display:flex;border-bottom:1px solid var(--line)}
+.tabs div{flex:1;text-align:center;padding:11px 0;color:var(--mu);font-weight:600}
+.tabs .on{color:var(--tx);border-bottom:2px solid var(--ac)}
+.chat{flex:1;padding:12px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.msg{padding:9px 11px;border-radius:12px;line-height:1.45;max-width:92%}
+.me{align-self:flex-end;background:linear-gradient(135deg,#6b3bff,#b46bff)}
+.ai{background:var(--p3)}
+.ops{margin-top:7px;display:flex;flex-direction:column;gap:4px}
+.op{font-size:11px;background:#0d0a14;padding:5px 8px;border-radius:7px;color:var(--mu)}
+.op b{color:var(--g);font-weight:600}
+.diff{display:flex;gap:6px;margin-top:8px}
+.diff span{font-size:11px;padding:5px 9px;border-radius:7px;background:var(--p1)}
+.inp{margin:12px;background:var(--p3);border-radius:11px;padding:11px;color:var(--mu);display:flex;justify-content:space-between}
+.cost{font-size:10.5px;color:var(--mu);padding:0 14px 10px;display:flex;justify-content:space-between}
+.tl{height:300px;background:var(--p1);border-top:1px solid var(--line);display:grid;grid-template-columns:150px 1fr}
+.tools{grid-column:1/3;height:40px;display:flex;align-items:center;gap:8px;padding:0 12px;border-bottom:1px solid var(--line)}
+.tb{padding:5px 10px;border-radius:7px;background:var(--p3);font-size:12px;color:var(--tx)}
+.tb.ai{background:#2a1d40;color:#d7b8ff}
+.heads div{height:43px;display:flex;align-items:center;padding:0 12px;gap:8px;color:var(--mu);border-bottom:1px solid #1d1829;font-size:12px}
+.ruler{height:22px!important}
+.lanes{position:relative;overflow:hidden}
+.lane{height:43px;border-bottom:1px solid #1d1829;position:relative}
+.lane.ruler{height:22px;font-size:10px;color:var(--mu)}
+.lane.ruler span{position:absolute;top:5px}
+.clip{position:absolute;top:5px;bottom:5px;border-radius:7px;overflow:hidden;display:flex}
+.vid{background:#3b2a63;border:1px solid #7a5cd6}
+.vid img{height:100%;opacity:.95}
+.cap{background:#5a4a12;border:1px solid var(--y);padding:0 6px;align-items:center;font:600 11.5px Deva;color:#fff;white-space:nowrap}
+.cap em{color:var(--y);font-style:normal}
+.txt{background:#5c1d3f;border:1px solid var(--ac2);align-items:center;padding:0 8px;font-size:11px}
+.aud{background:#1c2d3d;border:1px solid #4aa3ff;align-items:center}
+.aud img{width:100%;height:80%;filter:hue-rotate(-60deg)}
+.sfx{background:#1d3b2c;border:1px solid var(--g);font-size:10px;align-items:center;padding:0 5px;color:#bfffd8}
+.tr{position:absolute;top:2px;width:22px;height:22px;margin-left:-11px;border-radius:6px;background:linear-gradient(135deg,var(--ac),var(--ac2));font-size:11px;display:grid;place-items:center;z-index:3;box-shadow:0 0 0 2px var(--p1)}
+.beat{position:absolute;top:22px;bottom:0;width:1px;background:#ffd23f30}
+.ph{position:absolute;top:0;bottom:0;width:2px;background:#fff;left:38.5%;z-index:5}
+.ph:before{content:"";position:absolute;top:0;left:-6px;border:7px solid transparent;border-top:9px solid #fff}
+</style></head><body>
+<div class="top">
+ <div class="logo"><i>▶47</i>Studio47</div>
+ <div class="pname">Project: <b>Toba Toba aur Bhayankar Pari</b> · 9:16 · 30fps</div>
+ <div class="sp"></div>
+ <div class="chip on">● Offline AI ready</div>
+ <div class="chip">☁ Claude: online</div>
+ <div class="chip">↶ ↷</div>
+ <button class="btn ghost">Preview ½</button>
+ <button class="btn">Export MP4 ⤓</button>
+</div>
+<div class="main">
+ <div class="rail">
+  <div class="ri"><b>🎞</b>Media</div><div class="ri on"><b>✦</b>Templates</div><div class="ri"><b>Aa</b>Captions</div>
+  <div class="ri"><b>⇄</b>Transitions</div><div class="ri"><b>◐</b>Color</div><div class="ri"><b>♫</b>Audio</div>
+  <div class="ri"><b>🧠</b>AI Tools</div><div class="ri"><b>⚙</b>Settings</div>
+ </div>
+ <div class="panel">
+  <h3>Templates · 150 skills se</h3>
+  <div class="search">🔍 "gaane ke lyrics word by word"…</div>
+  <div class="tpl">
+   <div class="card"><div class="badge">DEFAULT</div><div class="th" style="background:linear-gradient(#2b1a4d,#120c22);font:800 17px Deva">दिल <span style="color:var(--y)">टूटा</span><br><small style="font-size:20px">💔</small></div><div class="nm">Lyric Story<span>Devanagari word-by-word</span></div></div>
+   <div class="card"><div class="th" style="background:linear-gradient(#1e3d2f,#0b1a14)"><div style="width:70%;height:50%;border-radius:10px;background:#ffffff18;font-size:10px;padding:6px">▶ Now playing<br><b style="color:#ff4f9a;font-size:13px">ऐ दिल</b><br>▂▅▇▃▆▂</div></div><div class="nm">Spotify Lyrics<span>beat bars + glow</span></div></div>
+   <div class="card"><div class="th" style="background:#111;font:900 20px Montserrat,Inter;color:#fff">HALO <span style="color:#FFE14D">CUT</span></div><div class="nm">Halo Cut<span>talking head</span></div></div>
+   <div class="card"><div class="th" style="background:#0b1020;font:900 22px Inter;color:#fff;-webkit-text-stroke:1px #000">BOLD<br><span style="color:#3CFF5A">BOUNCE</span></div><div class="nm">Bold Bounce<span>2 words + emoji</span></div></div>
+   <div class="card"><div class="th" style="background:linear-gradient(135deg,#3b1260,#ff4f9a);font:900 15px PoppinsB">PHONE<br>WALL</div><div class="nm">Phone Wall<span>AI tool promo</span></div></div>
+   <div class="card"><div class="th" style="background:#0e1b2e;color:#fff;font:800 13px Inter"><span style="background:#D7141A;padding:2px 6px;border-radius:3px">LIVE</span><br>NEWS DESK</div><div class="nm">News Desk<span>ticker + lower third</span></div></div>
+  </div>
+ </div>
+ <div class="stage">
+  <div class="player"><img src="frame.jpg"><div class="safe"><div class="t"></div><div class="b"></div><div class="r"></div></div><div class="facebox"></div></div>
+  <div class="ctrl"><span>⏮</span><div class="pb">▶</div><span>⏭</span><span class="tc">00:33.10 / 01:51.60</span><span style="color:var(--mu)">| safe-zone ✓</span></div>
+ </div>
+ <div class="side">
+  <div class="tabs"><div class="on">✦ Claude Assistant</div><div>Inspector</div></div>
+  <div class="chat">
+   <div class="msg me">Is reel me har beat pe cut lagao, transitions alag-alag rakho aur "थप्पड़" pe slap sticker daal do</div>
+   <div class="msg ai">Ho gaya! 112 BPM detect hua, 18 cuts beats pe snap kiye. Transitions repeat nahi honge.
+    <div class="ops"><div class="op"><b>beat_sync</b> · every 2 beats · 18 cuts</div><div class="op"><b>add_transition</b> · whip, iris, cube-flip, glitch… + SFX</div><div class="op"><b>add_text</b> · sticker "💥" @ 33.4s on थप्पड़</div></div>
+    <div class="diff"><span>✓ Apply</span><span>↶ Undo AI turn</span></div>
+   </div>
+   <div class="msg me">Captions ka color thoda golden kar do</div>
+  </div>
+  <div class="cost"><span>Model: Opus 5.5 · cache hit 94%</span><span>Is mahine: $0.42</span></div>
+  <div class="inp"><span>Hinglish me bolo kya edit karna hai…</span><span>🎙 ➤</span></div>
+ </div>
+</div>
+<div class="tl">
+ <div class="tools"><span class="tb">✂ Split</span><span class="tb">⇤ Trim</span><span class="tb">🧲 Snap: beats</span><span class="tb ai">🧠 Auto captions (offline)</span><span class="tb ai">🔇 Silence cut</span><span class="tb ai">🥁 Beat sync</span><span class="tb ai">🎯 Reframe 9:16</span><span class="tb ai">🧍 BG remove</span><span class="sp" style="flex:1"></span><span class="tb">− zoom +</span></div>
+ <div class="heads"><div class="ruler"></div><div>🎞 Video</div><div>Aa Captions</div><div>✦ Overlay</div><div>🔊 SFX</div><div>🎙 VO / Music</div></div>
+ <div class="lanes" id="lanes">
+  <div class="lane ruler" id="ruler"></div>
+  <div class="lane" id="v"></div>
+  <div class="lane" id="c"></div>
+  <div class="lane" id="o"><div class="clip txt" style="left:1%;width:97%">@anshul_rathaur47 · handle</div><div class="clip txt" style="left:37.6%;width:4%;background:#7a2a10;border-color:#ff8a3d">💥</div></div>
+  <div class="lane" id="s"></div>
+  <div class="lane"><div class="clip aud" style="left:0;width:99%"><img src="wave.png"></div></div>
+  <div class="ph"></div>
+ </div>
+</div>
+<script>
+const L=document.getElementById('lanes'),v=document.getElementById('v'),c=document.getElementById('c'),s=document.getElementById('s'),r=document.getElementById('ruler');
+for(let i=0;i<=11;i++){const sp=document.createElement('span');sp.style.left=(i*9)+'%';sp.textContent=Math.floor(i*10/60)+':'+String(i*10%60).padStart(2,'0');r.appendChild(sp)}
+const cuts=[0,7,15,22,30,38.5,46,55,63,71,80,89,99];const trs=['⇢','◎','⬚','⚡','⇡','✺','⇢','◎','⬚','⚡','⇡','✺'];
+for(let i=0;i<cuts.length-1;i++){const d=document.createElement('div');d.className='clip vid';d.style.left=cuts[i]+'%';d.style.width=(cuts[i+1]-cuts[i]-.3)+'%';d.innerHTML=`<img src="th${i}.jpg"><img src="th${i}.jpg"><img src="th${i}.jpg">`;v.appendChild(d);
+ if(i){const t=document.createElement('div');t.className='tr';t.style.left=cuts[i]+'%';t.textContent=trs[i];v.appendChild(t);
+ const f=document.createElement('div');f.className='clip sfx';f.style.left=(cuts[i]-1)+'%';f.style.width='3%';f.textContent=['whip','iris','cube','glitch','swipe','zoom'][i%6];s.appendChild(f)}}
+const words=['एक','वक़्त','था','जब','<em>परी</em>','का','<em>महल</em>','गुस्से','से','<em>लाल</em>','<em>थप्पड़</em>','मारा','<em>दिल</em>','टूटा','फिर','<em>माफ़ी</em>','मिली'];
+words.forEach((w,i)=>{const d=document.createElement('div');d.className='clip cap';d.style.left=(i*5.8+.5)+'%';d.style.width='5.3%';d.innerHTML=w;c.appendChild(d)});
+for(let i=0;i<60;i++){const b=document.createElement('div');b.className='beat';b.style.left=(i*1.66)+'%';L.appendChild(b)}
+</script>
+</body></html>
