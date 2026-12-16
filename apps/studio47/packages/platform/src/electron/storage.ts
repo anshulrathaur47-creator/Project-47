@@ -9,7 +9,8 @@
  *   through the export-sink IPC, so it survives restarts.
  * - Exports: positional writes over IPC into `<Videos>/Studio47/<name>.part`, renamed on close.
  */
-import { parseProject, serializeProject, type MediaRef, type Project } from '@s47/core';
+import { serializeProject, type MediaRef, type Project } from '@s47/core';
+import { parseStoredProject } from '../projects.ts';
 import type { S47DesktopApi, S47PlatformInfo } from '../ipc-contract.ts';
 import { PlatformError, fromIpcError } from '../errors.ts';
 import { createSink } from '../sink.ts';
@@ -105,7 +106,7 @@ export function createElectronStorage(api: S47DesktopApi, opts: ElectronStorageO
       assertSafeId(id);
       if (o.snapshot) assertSnapshotName(o.snapshot);
       const json = await ipc(() => api.fs.readProjectJson(id, o.snapshot ? { snapshot: o.snapshot } : undefined));
-      return parseProject(json);
+      return parseStoredProject(json, o.snapshot ? `Snapshot ${o.snapshot}` : "Project");
     },
 
     async writeProject(p: Project, o: WriteProjectOptions = {}) {
@@ -156,7 +157,9 @@ export function createElectronStorage(api: S47DesktopApi, opts: ElectronStorageO
         const st = await ipc(() => api.media.stat(src.uri));
         if (!st) throw new PlatformError('NOT_FOUND', `File nahi mili: ${baseName(src.uri)}`);
         o.onProgress?.(st.size, st.size);
-        return { scheme: 'file', path: src.uri };
+        const ref: MediaRef = { scheme: 'file', path: src.uri };
+        try { await cache.set(`media-index:${await fingerprintMedia(readableFor(src.uri))}`, src.uri); } catch { /* index is best effort */ }
+        return ref;
       }
       const file = src as File;
       const fp = await fingerprintMedia(file);
@@ -207,6 +210,12 @@ export function createElectronStorage(api: S47DesktopApi, opts: ElectronStorageO
       // may be shared by several projects through the fingerprint index).
       if (ref.scheme === 'opfs') return opfsDelete(ref.path);
       return false;
+    },
+
+    async findByFingerprint(fp: string) {
+      const known = await cache.get<string>(`media-index:${fp}`).catch(() => undefined);
+      if (!known) return null;
+      return (await ipc(() => api.media.stat(known)).catch(() => null)) ? { scheme: 'file', path: known } : null;
     },
 
     async createExportSink(name: string, o: ExportSinkOptions = {}): Promise<WritableSink> {

@@ -1,14 +1,18 @@
 // whip: fast whip-pan. Both clips ride one strip (gap uGap between them) that slides by 1+gap frames with a
-// quint in-out, smeared by a 1D Gaussian motion blur (up to 64 taps) that follows the speed, a small
+// quint in-out (the gap and the corners exposed by the tilt are filled with mirrored edge pixels, so the frame
+// stays opaque and no black bar or dark fringe shows through the blur), smeared by a 1D Gaussian motion blur (up to 64 taps) that follows the speed, a small
 // speed-driven tilt and light streaks. Ported from ui-explainer-reel / phone-wall-reel `whip`.
 uniform int uDirection;   // 0 left, 1 right, 2 up, 3 down: the way the picture travels
 uniform float uBlur;      // 0..2 motion blur amount (1 = house look, ~75 px sigma at 1080 wide)
-uniform float uGap;       // 0..0.5 dark gap between the clips in frame widths (0.2 = 1.2 W travel)
+uniform float uGap;       // 0..0.5 extra travel between the clips in frame widths (0.2 = 1.2 W travel), mirror-filled
 uniform float uStreaks;   // 0..1 speed streak overlay
 uniform float uTilt;      // degrees of speed tilt at peak speed
 
 vec4 strip(vec2 uv, vec2 a, float travel, float e) {
-  return fromAt(uv - a * travel * e) + toAt(uv - a * travel * (e - 1.0));
+  vec2 uf = uv - a * travel * e;                  // outgoing-frame coordinates
+  float s = dot(uf - 0.5, -a) + 0.5;              // along the travel axis; the incoming clip sits at s > travel
+  // seam in the middle of the gap: each side is filled by its own clip, mirrored past the frame edge
+  return s < 0.5 * (1.0 + travel) ? fromMirror(uf) : toMirror(uf + a * travel);
 }
 
 void main() {

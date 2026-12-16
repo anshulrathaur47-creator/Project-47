@@ -25,7 +25,8 @@ export type PlatformErrorCode =
   | 'BAD_ARCHIVE'
   | 'PERMISSION_DENIED'
   | 'SHARE_FAILED'
-  | 'OOM';
+  | 'OOM'
+  | 'CORRUPT';
 
 const DEFAULT_MESSAGES: Record<PlatformErrorCode, string> = {
   UNSUPPORTED: 'Ye feature is device/browser par available nahi hai.',
@@ -50,6 +51,7 @@ const DEFAULT_MESSAGES: Record<PlatformErrorCode, string> = {
   PERMISSION_DENIED: 'Permission nahi mili.',
   SHARE_FAILED: 'Share nahi ho paya.',
   OOM: 'Memory kam pad gayi. Chhota clip try karo.',
+  CORRUPT: 'Project file kharab hai. Crash recovery ya purana snapshot try karo.',
 };
 
 export class PlatformError extends Error {

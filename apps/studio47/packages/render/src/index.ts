@@ -26,7 +26,9 @@ export {
 } from './gl/shaders.ts';
 export { toUniformArray, paramToUniform, uName } from './gl/shaderCache.ts';
 export { layerMatrix, coverSize, sanitizeCrop, perspectiveFor, type LayerGeometry } from './math.ts';
-export { drawKey, propsSignature, type DrawCacheHint } from './text2d.ts';
+export { drawKey, drawGroup, propsSignature, DrawCache, type DrawCacheHint } from './text2d.ts';
+export { trackBounds, BoundsTracker, isTransparent, type DeviceBox } from './drawBounds.ts';
+export { TEX_BUCKET, type DrawEntry } from './layers/draw.ts';
 export { BLEND_INDEX, blendMode, type BlendMode } from './engine.ts';
 
 /**

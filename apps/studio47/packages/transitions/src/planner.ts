@@ -48,7 +48,7 @@ export interface PlanOptions {
 
 /** What happened to one input cut. */
 export interface PlannedCut {
-  /** Index into the input `cutTimes`. */
+  /** Index into the caller's `cutTimes` (items themselves are in time order). */
   index: number;
   /** Cut time after snapping. */
   t: Sec;
@@ -56,7 +56,7 @@ export interface PlannedCut {
   original: Sec;
   /** The beat it snapped to, if any. */
   beat?: Sec;
-  /** The transition, or null for a hard cut (closer than `minGap`). */
+  /** The transition, or null for a hard cut (closer than `minGap`, a duplicate time, or at/after `timelineEnd`). */
   instance: TransitionInstance | null;
 }
 
@@ -68,7 +68,7 @@ export interface PlannedCut {
 export type TransitionPlan = TransitionInstance[] & {
   /** Adjusted times of the cuts that got a transition, aligned with the array elements. */
   cuts: Sec[];
-  /** Adjusted times of ALL input cuts, aligned with the input. */
+  /** Adjusted times of all valid input cuts in time order, aligned with `items` (use `items[k].index` to map back). */
   allCuts: Sec[];
   /** One entry per input cut. */
   items: PlannedCut[];
@@ -143,15 +143,22 @@ export function planKinds(opts: Pick<PlanOptions, 'cycle' | 'maxKinds' | 'seed'>
 export function planTransitions(cutTimes: readonly Sec[], beats: readonly Sec[] = [], opts: PlanOptions = {}): TransitionPlan {
   const warnings: string[] = [];
   const minGap = Math.max(0, opts.minGap ?? 0);
-  const input = cutTimes.filter((t) => Number.isFinite(t) && t >= 0);
-  if (input.length !== cutTimes.length) warnings.push('negative or invalid cut times were ignored');
-  const sorted = [...input].sort((a, b) => a - b);
+  // keep each cut's index in the caller's array (items[].index), then sort by time (stable)
+  const valid = cutTimes.map((t, index) => ({ t, index })).filter((c) => Number.isFinite(c.t) && c.t >= 0);
+  if (valid.length !== cutTimes.length) warnings.push('negative or invalid cut times were ignored');
+  valid.sort((a, b) => a.t - b.t || a.index - b.index);
+  const sorted = valid.map((c) => c.t);
 
   const snapOpt = opts.snapToBeats ?? beats.length > 0;
   const snapped = snapOpt && beats.length
     ? snapCuts(sorted, beats, { ...(typeof snapOpt === 'object' ? snapOpt : {}), downbeats: opts.downbeats, minSpacing: minGap })
     : { cuts: [...sorted], beats: sorted.map(() => undefined) };
   const cuts = snapped.cuts;
+  const end = opts.timelineEnd !== undefined && Number.isFinite(opts.timelineEnd) ? opts.timelineEnd : Infinity;
+  const SAME = 1e-6;
+  // distinct neighbour cut times (duplicates collapse), used to fit lengths so windows never overlap
+  const prevDistinct = (i: number): Sec => { for (let j = i - 1; j >= 0; j--) if (cuts[i] - cuts[j] > SAME) return cuts[j]; return 0; };
+  const nextDistinct = (i: number): Sec => { for (let j = i + 1; j < cuts.length; j++) if (cuts[j] - cuts[i] > SAME) return cuts[j]; return end; };
 
   const kinds = planKinds(opts);
   if (kinds.length < 2) warnings.push(`only one transition kind (${kinds[0]}): it repeats on every cut`);
@@ -165,8 +172,10 @@ export function planTransitions(cutTimes: readonly Sec[], beats: readonly Sec[] 
   let n = 0;
   for (let i = 0; i < cuts.length; i++) {
     const t = cuts[i];
-    const item: PlannedCut = { index: i, t, original: sorted[i], instance: null, ...(snapped.beats[i] !== undefined ? { beat: snapped.beats[i] } : {}) };
+    const item: PlannedCut = { index: valid[i].index, t, original: sorted[i], instance: null, ...(snapped.beats[i] !== undefined ? { beat: snapped.beats[i] } : {}) };
     items.push(item);
+    if (i > 0 && t - cuts[i - 1] <= SAME) { warnings.push(`cut ${valid[i].index} at ${t.toFixed(3)}s: duplicate cut time, ignored`); continue; }
+    if (t >= end - MIN_DURATION / 2) { warnings.push(`cut ${valid[i].index} at ${t.toFixed(3)}s: at or past the timeline end, no transition`); continue; }
     if (minGap > 0 && t - prevT < minGap - 1e-9) continue;
 
     // choose the kind
@@ -182,13 +191,11 @@ export function planTransitions(cutTimes: readonly Sec[], beats: readonly Sec[] 
     lastUsed.set(id, n);
 
     // length: fit between neighbours so windows (cut ± d/2) never overlap
-    const prevCut = i > 0 ? cuts[i - 1] : 0;
-    const nextCut = i + 1 < cuts.length ? cuts[i + 1] : opts.timelineEnd ?? Infinity;
-    const room = Math.min(t - prevCut, nextCut - t);
+    const room = Math.min(t - prevDistinct(i), nextDistinct(i) - t);
     let d = durationFor(id, opts);
     if (d > room) {
       d = Math.max(MIN_DURATION, Math.floor(room * 0.98 * 1000) / 1000);
-      warnings.push(`cut ${i} at ${t.toFixed(3)}s: ${id} shortened to ${d.toFixed(3)}s to fit`);
+      warnings.push(`cut ${valid[i].index} at ${t.toFixed(3)}s: ${id} shortened to ${d.toFixed(3)}s to fit`);
     }
 
     // params: alternate direction-like params, per-instance pattern seed, user overrides

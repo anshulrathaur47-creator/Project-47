@@ -161,7 +161,10 @@ function tryLayout(ctx: Ctx2D, words: readonly string[], o: LayoutOptions, fit: 
     ms.push({ i, text, font, spacing, w: m.w, ascent: m.ascent, descent: m.descent, deva });
   });
   ctx.font = fontString(o.font, size);
-  const space = measure(ctx, ' ', ctx.font).w * (o.wordGap ?? 1);
+  // Display faces such as Bangers ship a very narrow space glyph, and Devanagari words set in a Latin
+  // primary font get a cramped gap (Devanagari ink overhangs its advance): keep the gap at least
+  // 0.26 em, 0.32 em when the block has Devanagari.
+  const space = Math.max(measure(ctx, ' ', ctx.font).w, size * (ms.some((m) => m.deva) ? 0.32 : 0.26)) * (o.wordGap ?? 1);
   // greedy wrap
   const rows: M[][] = [];
   let row: M[] = [], rowW = 0;

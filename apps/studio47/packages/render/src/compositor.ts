@@ -14,7 +14,7 @@ import { BLEND_INDEX, FAST_BLENDS, type Accum, type BlendMode, type EffectInfo, 
 import type { MatteProvider, MatteSource } from './layers/matte.ts';
 import { CanvasPool, DrawCache, makeCanvas, type Ctx2D } from './text2d.ts';
 import { renderMediaLayer } from './layers/media.ts';
-import { renderDrawLayer, drawLayerFonts } from './layers/draw.ts';
+import { renderDrawLayer, drawLayerFonts, type DrawEntry } from './layers/draw.ts';
 import { renderTransitionLayer } from './layers/transition.ts';
 import { renderAdjustmentLayer } from './layers/adjustment.ts';
 
@@ -80,7 +80,7 @@ export class WebGLCompositor implements Compositor {
   /** @internal */ binder!: UniformBinder;
   /** @internal */ textures!: TexturePool;
   /** @internal */ targets!: TargetPool;
-  /** @internal */ drawCache!: DrawCache;
+  /** @internal */ drawCache!: DrawCache<DrawEntry>;
   /** @internal */ canvases = new CanvasPool();
   /** @internal */ readonly opts: RenderCompositorOptions;
   /** @internal */ registries: Registries;
@@ -136,7 +136,7 @@ export class WebGLCompositor implements Compositor {
     this.textures = new TexturePool(gl);
     this.targets = new TargetPool(gl, this.textures);
     this.binder = new UniformBinder(gl, (v) => this.resolveUniformTexture(v));
-    this.drawCache = new DrawCache(this.opts.drawCacheBytes ?? 64 * 1024 * 1024, (t) => this.textures.release(t));
+    this.drawCache = new DrawCache<DrawEntry>(this.opts.drawCacheBytes ?? 64 * 1024 * 1024, (d) => { if (d.tex) this.textures.release(d.tex); });
     this.uniformTex = new WeakMap();
     this.progPlace = this.shaders.get(PLACE_VS, PLACE_FS);
     this.progCopy = this.shaders.get(FULLSCREEN_VS, COPY_FS);
@@ -148,7 +148,7 @@ export class WebGLCompositor implements Compositor {
   private onLost() {
     this.contextLost = true;
     this.slots.clear(); this.slotUse.clear(); this.top = null;
-    this.drawCache?.clear(true); this.targets?.clear(true); this.textures?.clear(true); this.shaders?.reset(false);
+    this.drawCache?.clear(true); this.targets?.clear(true); this.textures?.clear(true); this.shaders?.reset(false); this.binder?.resetDummies(true);
     try { this.opts.onContextChange?.('lost'); } catch { /* ignore */ }
   }
   private onRestored() {
@@ -173,7 +173,7 @@ export class WebGLCompositor implements Compositor {
     this.unwatch();
     if (!this.gl.isContextLost()) {
       for (const s of this.slots.values()) this.gl.deleteTexture(s.tex);
-      this.drawCache.clear(); this.targets.clear(); this.textures.clear(); this.shaders.reset(true); this.quad.dispose();
+      this.drawCache.clear(); this.targets.clear(); this.textures.clear(); this.shaders.reset(true); this.binder.resetDummies(false); this.quad.dispose();
       // Free the GL context right away when we created the canvas (browsers cap live contexts at ~16).
       if (this.ownsCanvas) this.gl.getExtension('WEBGL_lose_context')?.loseContext();
     }
@@ -479,7 +479,8 @@ export class WebGLCompositor implements Compositor {
         b.set(prog, 'uRenderScale', this.scaleX);
         b.set(prog, 'uSeed', (info.seed % 100000) / 100000);
         b.set(prog, 'uPass', i);
-        b.setAll(prog, uniforms);
+        b.setAll(prog, uniforms, plugin.schema);
+        b.finish(prog);
         this.quad.draw();
         gl.disable(gl.SCISSOR_TEST);
         this.stats.passes++;

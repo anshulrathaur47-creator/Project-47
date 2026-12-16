@@ -96,3 +96,21 @@ export function uploadSource(gl: WebGL2RenderingContext, tex: WebGLTexture, src:
   } else gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
   return { w, h };
 }
+
+/**
+ * Upload the device-px region [x0, y0, x0 + w, y0 + h) of a canvas into the top-left corner of
+ * `tex` (which must already have storage of at least w×h), premultiplied, row 0 = region top.
+ * Uses WebGL2's UNPACK_SKIP_PIXELS / UNPACK_SKIP_ROWS sub-rectangle upload from a DOM source.
+ */
+export function uploadRegion(gl: WebGL2RenderingContext, tex: WebGLTexture, src: TexImageSource, x0: number, y0: number, w: number, h: number) {
+  gl.bindTexture(gl.TEXTURE_2D, tex);
+  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+  gl.pixelStorei(gl.UNPACK_SKIP_PIXELS, x0);
+  gl.pixelStorei(gl.UNPACK_SKIP_ROWS, y0);
+  gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, src);
+  gl.pixelStorei(gl.UNPACK_SKIP_PIXELS, 0);
+  gl.pixelStorei(gl.UNPACK_SKIP_ROWS, 0);
+  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+}

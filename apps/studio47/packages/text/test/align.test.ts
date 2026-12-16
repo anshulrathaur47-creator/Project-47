@@ -54,7 +54,7 @@ describe('lyric aligner', () => {
   }
 
   it('aligns the Roman-script version of the same VO to Devanagari ASR', () => {
-    const script = lyrics.split('# script')[1].split('\n').filter((l) => l.trim()).slice(0, 4);
+    const script = lyrics.split('# script')[1].split('\n').filter((l: string) => l.trim()).slice(0, 4);
     const res = alignLyrics(script, gold);
     expect(res.coverage).toBeGreaterThan(0.75);
     const find = (w: string) => res.words.find((x) => x.w.toLowerCase().startsWith(w));

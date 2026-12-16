@@ -2,7 +2,8 @@
  * Web/dev StorageAdapter: IndexedDB for projects, snapshots, journal, KV and secrets; OPFS for
  * media copies and exports (IndexedDB Blobs, then memory, as fallbacks).
  */
-import { parseProject, serializeProject, type MediaRef, type Project } from '@s47/core';
+import { serializeProject, type MediaRef, type Project } from '@s47/core';
+import { parseStoredProject } from '../projects.ts';
 import { PlatformError, fromDomError } from '../errors.ts';
 import { createSink, memorySinkBackend } from '../sink.ts';
 import type {
@@ -87,7 +88,7 @@ export async function createWebStorage(opts: WebStorageOptions = {}): Promise<We
         json = (await db.get('projects', id))?.json;
       }
       if (json === undefined) throw new PlatformError('NOT_FOUND', o.snapshot ? `Snapshot ${o.snapshot} nahi mila.` : 'Project nahi mila.');
-      return parseProject(json);
+      return parseStoredProject(json, o.snapshot ? `Snapshot ${o.snapshot}` : "Project");
     },
 
     async writeProject(p: Project, o: WriteProjectOptions = {}) {
@@ -231,6 +232,12 @@ export async function createWebStorage(opts: WebStorageOptions = {}): Promise<We
       for (const row of await tx.store.getAll()) if (row.ref.scheme === ref.scheme && row.ref.path === ref.path) await tx.store.delete(row.fingerprint);
       await tx.done;
       return ok;
+    },
+
+    async findByFingerprint(fp: string) {
+      const row = await db.get('mediaIndex', fp).catch(() => undefined);
+      if (!row) return null;
+      return (await adapter.statMedia(row.ref)) ? row.ref : null;
     },
 
     async createExportSink(name: string, o: ExportSinkOptions = {}): Promise<WritableSink> {

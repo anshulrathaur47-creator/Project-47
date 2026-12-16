@@ -47,7 +47,7 @@ export class AudioWorkerClient {
    */
   run<K extends Op>(op: K, payload: WorkerPayload<K>, opts: { onProgress?: (p: number) => void; copy?: boolean; signal?: AbortSignal } = {}): Promise<WorkerResult[K]> {
     const id = this.next++;
-    let msg = { ...payload, op, id } as WorkerRequest;
+    let msg = { ...payload, op, id } as unknown as WorkerRequest;
     if (opts.copy && 'pcm' in msg) msg = { ...msg, pcm: { sampleRate: msg.pcm.sampleRate, channels: msg.pcm.channels.map((c) => c.slice()) } };
     const transfer = 'pcm' in msg ? pcmTransfer(msg.pcm) : msg.op === 'decode' ? [msg.bytes] : [];
     return new Promise((resolve, reject) => {

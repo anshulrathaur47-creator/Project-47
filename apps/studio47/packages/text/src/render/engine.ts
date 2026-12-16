@@ -252,7 +252,7 @@ function wordAnimState(anim: WordAnim, since: Sec, dur: Sec, s: number, size: nu
     case 'fade': r.a = Easings.easeOut(p); break;
     case 'pop': r.k = interpolate(since, [0, dur * 0.6, dur], [0.4, 1.12, 1], { easing: Easings.easeOut, extrapolateRight: 'clamp' }); r.a = clamp(p * 3, 0, 1); break;
     case 'overshoot': r.k = interpolate(since, [0, 0.11, 0.18], [0, 1.15, 1], { easing: Easings.easeOut, extrapolateRight: 'clamp' }); r.a = clamp(since / 0.04, 0, 1); break;
-    case 'spring': r.k = springIn(since, 380, 13); r.a = clamp(p * 4, 0, 1); break;
+    case 'spring': r.k = springIn(since, 380, 18); r.a = clamp(p * 4, 0, 1); break;
     case 'bounce': r.k = 0.3 + 0.7 * springIn(since, 260, 9); r.dy = (1 - springIn(since, 260, 9)) * -size * 0.5; r.a = clamp(p * 4, 0, 1); break;
     case 'maskUp': { const e = Easings.easeOut(p); r.mask = 1 - e; break; }
     case 'blurIn': r.a = Easings.easeOut(p); r.blur = (1 - Easings.easeOut(p)) * 14 * s; r.k = 1.08 - 0.08 * Easings.easeOut(p); break;

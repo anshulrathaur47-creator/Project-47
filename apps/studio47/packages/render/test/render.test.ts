@@ -3,7 +3,8 @@ import { createProject, type Project, type RenderGraph, type ResolvedTransform }
 import { apply, coverSize, layerMatrix, sanitizeCrop } from '../src/math.ts';
 import { paramToUniform, toUniformArray, uName } from '../src/gl/shaderCache.ts';
 import { isFullShader, normalizeFullShader, pluginFragment } from '../src/gl/shaders.ts';
-import { DrawCache, drawKey, propsSignature } from '../src/text2d.ts';
+import { DrawCache, drawGroup, drawKey, propsSignature } from '../src/text2d.ts';
+import { BoundsTracker, isTransparent, trackBounds } from '../src/drawBounds.ts';
 import { Player, safeZoneRects } from '../src/player.ts';
 import { blendMode } from '../src/engine.ts';
 import { withSchemaDefaults, parseBackground } from '../src/compositor.ts';
@@ -140,6 +141,87 @@ describe('draw cache', () => {
   });
 });
 
+describe('draw cache groups', () => {
+  it('keeps at most groupCap entries per clip/page/props group', () => {
+    const evicted: string[] = [];
+    const c = new DrawCache<string>(1e9, (v) => evicted.push(v), 2);
+    const base = { pluginKind: 'element', pluginId: 'e', clipId: 'c', page: 0, fps: 30, width: 540, height: 960, props: {} };
+    for (let f = 0; f < 5; f++) { const k = { ...base, localT: f / 30 }; c.set(drawKey(k), 'f' + f, 10, drawGroup(k)); }
+    expect(c.size).toBe(2);
+    expect(evicted).toEqual(['f0', 'f1', 'f2']);
+    expect(drawGroup({ ...base, localT: 0 })).toBe(drawGroup({ ...base, localT: 3 }));
+    c.set('other', 'o', 10, 'g2');               // other groups are untouched
+    expect(c.size).toBe(3);
+  });
+});
+
+/** Minimal 2D-context double: affine transform, measureText, shadow/filter state. */
+class FakeCtx {
+  m = { a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 };
+  filter = 'none'; shadowBlur = 0; shadowOffsetX = 0; shadowOffsetY = 0; shadowColor = 'rgba(0, 0, 0, 0)';
+  lineWidth = 1; lineJoin = 'round'; lineCap = 'butt'; miterLimit = 10; font = '10px x';
+  calls: string[] = [];
+  getTransform() { return { ...this.m }; }
+  setTransform(a: number, b: number, c: number, d: number, e: number, f: number) { this.m = { a, b, c, d, e, f }; }
+  measureText(t: string) { return { actualBoundingBoxLeft: 0, actualBoundingBoxRight: 10 * t.length, actualBoundingBoxAscent: 8, actualBoundingBoxDescent: 2, width: 10 * t.length }; }
+}
+for (const k of ['beginPath', 'moveTo', 'lineTo', 'quadraticCurveTo', 'bezierCurveTo', 'arcTo', 'rect', 'roundRect', 'arc', 'ellipse', 'fill', 'stroke', 'fillRect', 'strokeRect', 'fillText', 'strokeText', 'drawImage', 'putImageData', 'reset', 'drawFocusIfNeeded'])
+  (FakeCtx.prototype as unknown as Record<string, unknown>)[k] = function (this: FakeCtx) { this.calls.push(k); };
+
+describe('draw bounds tracker', () => {
+  const mk = () => { const c = new FakeCtx(); return { c, T: trackBounds(c as never) }; };
+  it('passes calls through and is idempotent per context', () => {
+    const { c, T } = mk();
+    expect(trackBounds(c as never)).toBe(T);
+    (c as never as CanvasRenderingContext2D).fillRect(10, 20, 30, 40);
+    expect(c.calls).toEqual(['fillRect']);
+    expect(T.result(1000, 1000, 0)).toEqual([9, 19, 41, 61]);
+  });
+  it('transforms paths, grows strokes and shadows, and clamps', () => {
+    const { c, T } = mk();
+    const x = c as never as CanvasRenderingContext2D;
+    c.setTransform(0.5, 0, 0, 0.5, 0, 0);                      // half-res preview
+    x.beginPath(); x.arc(100, 100, 50, 0, 6); x.fill();
+    expect(T.result(1000, 1000, 0)).toEqual([24, 24, 76, 76]);
+    T.reset(); x.beginPath(); x.moveTo(0, 0); x.lineTo(100, 0); c.lineWidth = 10; x.stroke();
+    const [, y0, , y1] = T.result(1000, 1000, 0)!;
+    expect(y0).toBeLessThanOrEqual(-0) ; expect(y1).toBeGreaterThanOrEqual(3);
+    T.reset(); c.setTransform(1, 0, 0, 1, 0, 0); c.shadowColor = 'rgba(0, 0, 0, 0.5)'; c.shadowBlur = 5; c.shadowOffsetX = 20;
+    x.fillRect(100, 100, 10, 10);
+    expect(T.result(1000, 1000, 0)).toEqual([99, 88, 142, 122]);
+    T.reset(); c.shadowBlur = 0; c.shadowOffsetX = 0;
+    x.fillRect(-50, 990, 100, 100);
+    expect(T.result(1000, 1000, 2)).toEqual([0, 987, 53, 1000]);
+  });
+  it('rotations use the transformed hull; text uses measured bounds', () => {
+    const { c, T } = mk();
+    const x = c as never as CanvasRenderingContext2D;
+    const a = Math.PI / 4; c.setTransform(Math.cos(a), Math.sin(a), -Math.sin(a), Math.cos(a), 500, 500);
+    x.fillRect(-10, -10, 20, 20);
+    const [x0, , x1] = T.result(1000, 1000, 0)!;
+    expect(x1 - x0).toBeGreaterThanOrEqual(28); expect(x1 - x0).toBeLessThanOrEqual(33);
+    T.reset(); c.setTransform(1, 0, 0, 1, 0, 0);
+    x.fillText('abc', 100, 100);
+    const b = T.result(1000, 1000, 0)!;
+    expect(b[0]).toBeLessThanOrEqual(100); expect(b[2]).toBeGreaterThanOrEqual(130); expect(b[1]).toBeLessThanOrEqual(92); expect(b[3]).toBeGreaterThanOrEqual(102);
+  });
+  it('unknown extents (filter, Path2D, unsized image) mean the whole canvas; nothing painted is empty', () => {
+    const { c, T } = mk();
+    const x = c as never as CanvasRenderingContext2D;
+    expect(T.result(100, 100)).toEqual([0, 0, 0, 0]);
+    c.filter = 'blur(4px)'; x.fillRect(0, 0, 1, 1);
+    expect(T.result(100, 100)).toBeNull();
+    T.reset(); c.filter = 'none'; x.fill({} as Path2D);
+    expect(T.result(100, 100)).toBeNull();
+    T.reset(); x.drawImage({} as CanvasImageSource, 0, 0);
+    expect(T.result(100, 100)).toBeNull();
+    T.reset(); x.drawImage({ width: 10, height: 5 } as CanvasImageSource, 3, 4);
+    expect(T.result(100, 100, 0)).toEqual([2, 3, 14, 10]);
+    expect(isTransparent('rgba(0, 0, 0, 0)') && !isTransparent('rgba(0, 0, 0, 0.5)') && isTransparent('transparent')).toBe(true);
+    expect(new BoundsTracker().result(10, 10)).toEqual([0, 0, 0, 0]);
+  });
+});
+
 describe('safe zones', () => {
   it('scales the 1080x1920 zones to the overlay', () => {
     const r = safeZoneRects(540, 960);
@@ -271,7 +353,7 @@ describe('worker plumbing', () => {
     expect(Array.from(matteBytes(new Float32Array([0, 0.5, 1, 2])))).toEqual([0, 128, 255, 255]);
   });
   it('index exports the public API and a no-op registerAll', () => {
-    for (const k of ['createCompositor', 'WebGLCompositor', 'Player', 'createRenderer', 'serveRenderWorker', 'RenderWorkerClient', 'registerAll', 'checkShader'])
+    for (const k of ['createCompositor', 'WebGLCompositor', 'Player', 'createRenderer', 'serveRenderWorker', 'RenderWorkerClient', 'registerAll', 'checkShader', 'trackBounds', 'DrawCache'])
       expect(typeof (api as Record<string, unknown>)[k]).toBe('function');
     expect(() => api.registerAll({} as never)).not.toThrow();
   });

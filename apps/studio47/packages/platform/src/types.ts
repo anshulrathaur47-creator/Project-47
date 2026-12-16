@@ -200,6 +200,11 @@ export interface StorageAdapter {
   statMedia(ref: MediaRef): Promise<MediaStat | null>;
   /** Delete media that the app owns (OPFS / app storage copies). Refs to user files are left alone. */
   deleteMedia?(ref: MediaRef): Promise<boolean>;
+  /**
+   * Look up media imported earlier by its `s1:` fingerprint (see `fingerprintMedia`). Returns a ref
+   * that still exists, or null. Used for automatic relinking and to dedupe re-imports.
+   */
+  findByFingerprint?(fingerprint: string): Promise<MediaRef | null>;
 
   /** Chunked writer for an export. */
   createExportSink(name: string, opts?: ExportSinkOptions): Promise<WritableSink>;
@@ -310,6 +315,12 @@ export interface NativeBridge {
   share(ref: MediaRef, opts?: { title?: string; text?: string }): Promise<void>;
   /** Android: copy into the gallery (Movies/Studio47). */
   saveToGallery?(ref: MediaRef, opts?: { name?: string; album?: string }): Promise<void>;
+  /**
+   * Native file picker (Android SAF / desktop Open dialog). Returns refs to the picked files without
+   * copying them; pass each to `storage.importMedia`. Resolves `[]` when the user cancels.
+   * Missing on the web (use `<input type=file>` and pass the `File`s instead).
+   */
+  pickMedia?(opts?: { kinds?: ('video' | 'audio' | 'image')[]; multiple?: boolean }): Promise<NativeUri[]>;
 }
 
 /** Everything the app needs from the host platform. */

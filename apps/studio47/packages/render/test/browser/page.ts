@@ -63,11 +63,68 @@ const caption: CaptionStyle & { cacheBucket: number } = { id: 'test-cap', name: 
   paginate: () => [],
   draw(c, page, _t, props) { drawCalls++; const x = c.ctx2d; x.fillStyle = String(props.color); x.fillRect(0, 1300, c.width, 300); x.fillStyle = '#000'; x.font = '120px sans-serif'; x.fillText(page.text, 100, 1500); } };
 
+// Exercises every op the bounds tracker sees: shadowed stroked text, rotated paths, arcs, curves,
+// images (3/5/9-arg), strokeRect with miter joins. Rendered with bounds 'auto' and 'full' → identical.
+const sticker = new OffscreenCanvas(40, 30); { const x = sticker.getContext('2d')!; x.fillStyle = '#00ffaa'; x.fillRect(0, 0, 40, 30); }
+const zooDraw: ElementPlugin['draw'] = (c, t) => {
+  const x = c.ctx2d;
+  x.save();
+  x.shadowColor = 'rgba(0,0,0,0.8)'; x.shadowBlur = 12; x.shadowOffsetX = 6; x.shadowOffsetY = 9;
+  x.font = 'bold 140px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+  x.lineWidth = 14; x.strokeStyle = '#ff00ff'; x.lineJoin = 'round';
+  x.strokeText('वक्त Wg', 540, 380); x.fillStyle = '#ffffff'; x.fillText('वक्त Wg', 540, 380);
+  x.restore();
+  x.save(); x.translate(300, 900); x.rotate(0.4 + t); x.fillStyle = '#ff8800';
+  x.beginPath(); x.roundRect(-150, -60, 300, 120, 30); x.fill(); x.restore();
+  x.beginPath(); x.arc(820, 1200, 90, 0, Math.PI * 1.5); x.lineWidth = 20; x.strokeStyle = '#33aaff'; x.stroke();
+  x.beginPath(); x.moveTo(100, 1500); x.bezierCurveTo(200, 1300, 500, 1700, 700, 1450); x.quadraticCurveTo(800, 1350, 950, 1600);
+  x.lineWidth = 8; x.strokeStyle = '#ffff00'; x.stroke();
+  x.drawImage(sticker, 60, 120); x.drawImage(sticker, 900, 100, 120, 90); x.drawImage(sticker, 0, 0, 20, 15, 480, 1750, 100, 75);
+  x.lineJoin = 'miter'; x.lineWidth = 10; x.strokeStyle = '#ff2222'; x.strokeRect(700, 600, 200, 150);
+};
+const zoo: ElementPlugin = { id: 'test-zoo', name: 'Zoo', schema: {}, defaults: {}, draw: zooDraw };
+const zooFull: ElementPlugin & { bounds: 'full' } = { id: 'test-zoo-full', name: 'ZooFull', schema: {}, defaults: {}, draw: zooDraw, bounds: 'full' };
+// Small caption-like box: bounds tracking must make it cheap and exact.
+const small: ElementPlugin = { id: 'test-small', name: 'Small', schema: {}, defaults: {},
+  draw(c) { const x = c.ctx2d; x.fillStyle = '#ffffff'; x.font = 'bold 90px sans-serif'; x.fillText('Hi', 480, 1400); } };
+
+// sampler3D effects: one binds a WebGLTexture LUT built on c.gl (like @s47/effects' LUT effect),
+// one declares a sampler3D it never sets (must not trigger a sampler-type conflict on unit 0).
+let lutTex: WebGLTexture | null = null;
+const lut3d: Effect = { id: 'test-lut', name: 'Lut', category: 'color', schema: {},
+  passes: [{ shader: `#version 300 es
+precision highp float; precision highp sampler3D;
+in vec2 vUv; out vec4 outColor; uniform sampler2D uTex; uniform sampler3D uLut;
+void main() { vec4 c = texture(uTex, vUv); vec3 uvw = c.rgb * 0.5 + 0.25; outColor = vec4(texture(uLut, uvw).rgb, c.a); }`,
+  uniforms: (_p, c) => {
+    if (!lutTex) {
+      const gl = c.gl; lutTex = gl.createTexture()!;
+      gl.bindTexture(gl.TEXTURE_3D, lutTex);
+      // 2³ LUT mapping (r,g,b) → (b,r,g)
+      const d = new Uint8Array(8 * 4);
+      for (let b = 0; b < 2; b++) for (let g = 0; g < 2; g++) for (let r = 0; r < 2; r++) { const i = ((b * 2 + g) * 2 + r) * 4; d.set([b * 255, r * 255, g * 255, 255], i); }
+      gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+      gl.texImage3D(gl.TEXTURE_3D, 0, gl.RGBA8, 2, 2, 2, 0, gl.RGBA, gl.UNSIGNED_BYTE, d);
+      gl.texParameteri(gl.TEXTURE_3D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_3D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      for (const w of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T, gl.TEXTURE_WRAP_R]) gl.texParameteri(gl.TEXTURE_3D, w, gl.CLAMP_TO_EDGE);
+      gl.bindTexture(gl.TEXTURE_3D, null);
+    }
+    return { uLut: lutTex };
+  } }] };
+const unset3d: Effect = { id: 'test-unset3d', name: 'Unset3d', category: 'color', schema: {},
+  passes: [{ shader: `uniform highp sampler3D uNever; uniform float uUse;
+vec4 effect(vec2 uv) { vec4 c = getColor(uv); if (uUse > 0.5) c.rgb = texture(uNever, vec3(uv, 0.5)).rgb; return c; }`, uniforms: () => ({ use: 0 }) }] };
+// Transition params honour an explicit schema `uniform` name (as @s47/transitions declares).
+const named: Transition = { id: 'test-named', name: 'Named', defaultDuration: 0.5, sfx: [],
+  schema: { properties: { tint: { type: 'string', format: 'color', default: '#000000', uniform: 'uTintColor' } } },
+  shader: `uniform vec3 uTintColor;
+vec4 transition(vec2 uv) { return vec4(uTintColor, 1.0) * step(0.0, progress) + vec4(uSeed / 1000.0 * 0.0); }` };
+
 function registries(): Registries {
   const r = createRegistries();
-  r.effects.register(invert); r.effects.register(tint2);
+  r.effects.register(invert); r.effects.register(tint2); r.effects.register(lut3d); r.effects.register(unset3d); r.transitions.register(named);
   r.transitions.register(crossfade); r.transitions.register(wipe); r.transitions.register(broken);
-  r.elements.register(label); r.elements.register(box); r.captionStyles.register(caption);
+  r.elements.register(label); r.elements.register(box); r.elements.register(zoo); r.elements.register(zooFull); r.elements.register(small); r.captionStyles.register(caption);
   return r;
 }
 function comp(extra: Partial<RenderCompositorOptions> = {}, w = W, h = H): WebGLCompositor {
@@ -202,6 +259,26 @@ async function run() {
     c.dispose();
   });
 
+  await test('sampler3D: WebGLTexture LUT from uniforms(), unset sampler3D gets a dummy', async () => {
+    const c = comp();
+    await c.render(graph([media('red', { effects: [{ id: 'l', effectId: 'test-lut', params: {} }] })]));
+    const v = px(c.readPixels(), W, 50, 50);
+    // red (1,0,0) → uvw (.75,.25,.25) = the centre of texel (1,0,0) of the 2³ swap LUT → (b,r,g) = (0,1,0)
+    assert(near(v, [0, 255, 0, 255], 3), 'lut ' + v);
+    await c.render(graph([media('blue', { effects: [{ id: 'u', effectId: 'test-unset3d', params: {} }] })]));
+    assert(near(px(c.readPixels(), W, 50, 50), [0, 0, 255, 255]), 'unset 3d sampler pass-through ' + px(c.readPixels(), W, 50, 50));
+    const err = c.gl.getError();
+    assert(err === 0, 'gl error ' + err);
+    c.dispose();
+  });
+
+  await test('transition: schema `uniform` names and seed', async () => {
+    const c = comp();
+    await c.render(graph([{ kind: 'transition', transitionId: 'test-named', progress: 0.5, params: { tint: '#00ff00', clipId: 'x' }, from: [media('red')], to: [media('blue')] }]));
+    assert(near(px(c.readPixels(), W, 50, 50), [0, 255, 0, 255]), 'named uniform ' + px(c.readPixels(), W, 50, 50));
+    c.dispose();
+  });
+
   await test('adjustment layer affects only layers below it', async () => {
     const c = comp();
     await c.render(graph([
@@ -253,6 +330,32 @@ async function run() {
     const v = px(c.readPixels(), 540, 300, 750);
     assert(near(v, [0, 43, 255, 255], 2), 'inverted yellow ' + v);
     c.dispose();
+  });
+
+  await test('draw bounds: auto-tracked box renders identically to full frame', async () => {
+    const out: string[] = [];
+    for (const [w, h, tr] of [[540, 960, {}], [270, 480, { scale: 0.8, rotation: 12, x: 0.45 }], [540, 960, { rotY: 25, anchorX: 0.3 }]] as const) {
+      const c = comp({}, w, h);
+      const run = async (id: string) => { await c.render(graph([media('grey'), drawL(id, {}, { transform: { ...T, ...tr }, opacity: 0.9 })])); return c.readPixels(); };
+      const a = await run('test-zoo'), b = await run('test-zoo-full');
+      let diff = 0, maxd = 0;
+      for (let i = 0; i < a.length; i++) { const d = Math.abs(a[i] - b[i]); if (d) { diff++; maxd = Math.max(maxd, d); } }
+      // Identity placement is byte-exact. Transformed placement resamples the same texels through a
+      // differently-sized texture, so bilinear weights may round differently (a few levels); any
+      // clipping of painted content would show up as large differences.
+      const identity = Object.keys(tr).length === 0;
+      assert(identity ? diff === 0 : maxd <= 8, `${w}x${h} ${JSON.stringify(tr)}: ${diff} bytes differ (max ${maxd})`);
+      c.dispose();
+      out.push(`${w}x${h} ${identity ? 'exact' : 'max diff ' + maxd}`);
+    }
+    // the tracked box of a small caption is small
+    const c = comp({}, 540, 960);
+    await c.render(graph([drawL('test-small')]));
+    const entries = [...(c.drawCache as unknown as { map: Map<string, { v: { box: number[] } }> }).map.values()];
+    const bx = entries[0].v.box;
+    assert((bx[2] - bx[0]) * (bx[3] - bx[1]) < 0.05 * 540 * 960, 'small box ' + bx);
+    c.dispose();
+    return out.join(', ') + ` small box ${bx}`;
   });
 
   await test('matte layer: person / invert-person', async () => {

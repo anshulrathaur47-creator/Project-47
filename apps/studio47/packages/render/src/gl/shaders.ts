@@ -175,7 +175,7 @@ uniform vec2 uRes;
 uniform vec2 uTexel;
 uniform float uTime;
 uniform float uRenderScale;
-uniform float uSeed;
+uniform float uSeed;          // per-instance seed, integer-valued 0..999
 #define progress uProgress
 #define ratio (uRes.x / uRes.y)
 vec4 getFromColor(vec2 uv) { return texture(uFrom, uv); }

@@ -3,7 +3,12 @@
 uniform int uDirection;   // 0 left, 1 right, 2 up, 3 down: the way the picture travels
 uniform float uBlur;      // 0..2 motion blur amount
 
-vec4 strip(vec2 uv, vec2 a, float e) { return fromAt(uv - a * e) + toAt(uv - a * (e - 1.0)); }
+// Contiguous strip; blur taps and pixels past the strip ends read mirrored edges, so the frame edges stay
+// opaque instead of fading to transparent black under the blur.
+vec4 strip(vec2 uv, vec2 a, float e) {
+  vec2 uf = uv - a * e;
+  return dot(uf - 0.5, -a) + 0.5 < 1.0 ? fromMirror(uf) : toMirror(uf + a);
+}
 
 void main() {
   float p = uProgress;

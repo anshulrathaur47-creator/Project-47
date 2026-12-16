@@ -23,6 +23,7 @@ let failed = 0;
 try {
   const page = await browser.newPage();
   page.on('console', (m) => { if (m.type() === 'error') console.error('[page]', m.text()); });
+  page.on('requestfinished', async (r) => { const s = (await r.response())?.status(); if (s >= 400) console.error('[http]', s, r.url()); });
   page.on('pageerror', (e) => console.error('[pageerror]', e.message));
   const t0 = Date.now();
   await page.goto(url);

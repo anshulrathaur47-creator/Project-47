@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import type { Word } from '@s47/core';
 import { SIGNS, findSign, annotateSigns, devanagariToUrdu, VECTOR_STICKERS } from '../src/index.ts';
 
 describe('sign dictionary', () => {
@@ -22,7 +23,7 @@ describe('sign dictionary', () => {
     for (const w of ['आगे', 'और', 'the', 'है', 'तो', 'range', 'darling']) expect(findSign(w)).toBeUndefined();
   });
   it('annotates words', () => {
-    const out = annotateSigns([{ w: 'मेरा', t: 0, e: 1 }, { w: 'दिल', t: 1, e: 2 }]);
+    const out = annotateSigns<Word>([{ w: 'मेरा', t: 0, e: 1 }, { w: 'दिल', t: 1, e: 2 }]);
     expect(out[1].sign).toBe('heart');
     expect(out[0].sign).toBeUndefined();
   });

@@ -166,7 +166,8 @@ export class ShaderCache {
 export class UniformBinder {
   private unit = 0;
   constructor(private gl: WebGL2RenderingContext, private resolveTexture: (v: unknown) => WebGLTexture | null) {}
-  begin() { this.unit = 0; }
+  private bound = new Set<string>();
+  begin() { this.unit = 0; this.bound.clear(); }
 
   /** Set uniform `name` if the program has it. Returns true when set. */
   set(p: Program, name: string, v: unknown): boolean {
@@ -182,6 +183,7 @@ export class UniformBinder {
       gl.activeTexture(gl.TEXTURE0 + unit);
       gl.bindTexture(target, tex);
       gl.uniform1i(u.loc, unit);
+      this.bound.add(name);
       return true;
     }
     const n = componentCount(u.type);
@@ -204,13 +206,60 @@ export class UniformBinder {
     else this.setFloatV(u, n, new Float32Array(a));
     return true;
   }
-  /** Set every entry of a record, trying `name` then `uName` (amount → uAmount). */
+  /**
+   * Set every entry of a record. Names tried in order: the schema property's explicit `uniform`
+   * name (duck-typed extension used by @s47/transitions), `name` itself, then `uName(name)`
+   * (amount → uAmount).
+   */
   setAll(p: Program, values: Record<string, unknown>, schema?: JSONSchema) {
     for (const [k, raw] of Object.entries(values)) {
       const v = paramToUniform(k, raw, schema);
       if (v === undefined) continue;
+      const explicit = schema?.properties?.[k]?.uniform;
+      if (typeof explicit === 'string' && this.set(p, explicit, v)) continue;
       if (!this.set(p, k, v)) this.set(p, uName(k), v);
     }
+  }
+  /**
+   * Bind a 1×1 (×1) transparent dummy to every sampler uniform of `p` not set since `begin()`.
+   * An unset sampler3D / sampler2DArray would otherwise default to unit 0 next to a sampler2D,
+   * which is a GL draw error ("two samplers of different types on one unit").
+   */
+  finish(p: Program) {
+    for (const [name, u] of p.uniforms) {
+      if (!isSamplerType(u.type) || this.bound.has(name)) continue;
+      const gl = this.gl;
+      const target = u.type === T.SAMPLER_3D ? gl.TEXTURE_3D : u.type === 0x8DC1 ? gl.TEXTURE_2D_ARRAY : gl.TEXTURE_2D;
+      const unit = this.unit++;
+      gl.activeTexture(gl.TEXTURE0 + unit);
+      gl.bindTexture(target, this.dummy(target, u.type));
+      gl.uniform1i(u.loc, unit);
+    }
+    this.gl.activeTexture(this.gl.TEXTURE0);
+  }
+  private dummies = new Map<string, WebGLTexture>();
+  private dummy(target: number, type: number): WebGLTexture {
+    const key = target + ':' + type;
+    let t = this.dummies.get(key);
+    if (t) return t;
+    const gl = this.gl;
+    t = gl.createTexture()!;
+    gl.bindTexture(target, t);
+    const isInt = type === 0x8DCA, isUint = type === 0x8DD2;
+    const [internal, format, ty, data] = isInt ? [gl.RGBA8I, gl.RGBA_INTEGER, gl.BYTE, new Int8Array(4)] as const
+      : isUint ? [gl.RGBA8UI, gl.RGBA_INTEGER, gl.UNSIGNED_BYTE, new Uint8Array(4)] as const
+      : [gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4)] as const;
+    if (target === gl.TEXTURE_2D) gl.texImage2D(target, 0, internal, 1, 1, 0, format, ty, data);
+    else gl.texImage3D(target, 0, internal, 1, 1, 1, 0, format, ty, data);
+    gl.texParameteri(target, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+    gl.texParameteri(target, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+    this.dummies.set(key, t);
+    return t;
+  }
+  /** Forget dummy textures (context lost) or delete them. */
+  resetDummies(lost: boolean) {
+    if (!lost) for (const t of this.dummies.values()) this.gl.deleteTexture(t);
+    this.dummies.clear();
   }
   private setFloatV(u: UniformInfo, n: number, a: Float32Array) {
     const gl = this.gl;

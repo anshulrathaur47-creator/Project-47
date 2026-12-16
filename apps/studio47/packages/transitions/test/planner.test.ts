@@ -107,6 +107,30 @@ describe('planTransitions', () => {
     expect(p.warnings.join()).toMatch(/ignored/);
   });
 
+  it('items[].index points into the ORIGINAL cutTimes; allCuts is aligned with items (sorted)', () => {
+    const input = [3, NaN, 1, -2, 2];
+    const p = planTransitions(input, []);
+    expect(p.items.map((it) => it.index)).toEqual([2, 4, 0]);
+    for (const it of p.items) expect(input[it.index]).toBe(it.original);
+    expect(p.allCuts).toEqual(p.items.map((it) => it.t));
+  });
+
+  it('duplicate cut times give one transition, not two stacked 1-frame ones', () => {
+    const p = planTransitions([1, 2, 2, 3], []);
+    expect(p).toHaveLength(3);
+    expect(p.cuts).toEqual([1, 2, 3]);
+    for (const tr of p) expect(tr.duration).toBeGreaterThan(0.3);
+    expect(p.warnings.join()).toMatch(/duplicate/);
+    noConsecutiveRepeat(p.map((x) => x.transitionId));
+  });
+
+  it('a cut at or past timelineEnd gets no transition window past the end', () => {
+    const p = planTransitions([1, 2], [], { timelineEnd: 2 });
+    expect(p.items[1].instance).toBeNull();
+    expect(p).toHaveLength(1);
+    expect(p.warnings.join()).toMatch(/timeline end/);
+  });
+
   it('JSON of a plan is a plain TransitionInstance[]', () => {
     const plan = planTransitions([1, 2], []);
     const j = JSON.parse(JSON.stringify(plan));

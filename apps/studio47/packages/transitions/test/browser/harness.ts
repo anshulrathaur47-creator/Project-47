@@ -242,6 +242,22 @@ async function run(sfxBase: string): Promise<HarnessResult> {
   const glitchSeedsDiffer = meanAbs(g1, g2) > 0.005;
   if (!glitchSeedsDiffer) errors.push('glitch: different seeds give the same pattern');
 
+  // regression: opaque inputs must give an opaque frame (no transparent gap / dark blur fringe at the frame
+  // edges). cube-flip and swipe-up deliberately reveal what is under the track around the cube / cards.
+  const SEE_THROUGH = new Set(['cube-flip', 'swipe-up']);
+  for (const t of TRANSITIONS) {
+    const prog = progs.get(t.id); if (!prog || SEE_THROUGH.has(t.id)) continue;
+    for (const variant of [{}, { direction: 'right' }, { direction: 'up' }, { direction: 'down' }]) {
+      if ('direction' in variant && !t.uniforms.some((u) => u.param === 'direction')) continue;
+      for (const p of [0.1, 0.25, 0.4, 0.5, 0.6, 0.75, 0.9]) {
+        const px = G.draw(prog, transitionUniforms(t, { clipId: 'k', ...variant }, p, W, H));
+        let minA = 255, lowA = 0;
+        for (let i = 3; i < px.length; i += 4) { if (px[i] < minA) minA = px[i]; if (px[i] < 250) lowA++; }
+        if (minA < 250) { errors.push(`${t.id} ${JSON.stringify(variant)} p=${p}: not opaque (min alpha ${minA}, ${lowA} px)`); break; }
+      }
+    }
+  }
+
   // regression: swipe-up with no shrink/dim/blur must not darken the card interior (rounded-rect SDF sign)
   {
     const st = TRANSITIONS.find((x) => x.id === 'swipe-up')!;

@@ -98,7 +98,7 @@ export const TRANSITIONS: readonly TransitionDef[] = [
     description: 'Tez whip-pan: dono clips ek strip pe slide, directional motion blur + streaks.',
     params: {
       direction: choice('Direction', DIR4, 'left', 'The way the picture travels.'),
-      blur: num('Motion blur', 1, 0, 2), gap: num('Gap', 0.2, 0, 0.5, 0.01, 'Dark gap between clips (frame widths).'),
+      blur: num('Motion blur', 1, 0, 2), gap: num('Gap', 0.2, 0, 0.5, 0.01, 'Extra travel between the clips (frame widths), filled with mirrored edges.'),
       streaks: num('Streaks', 0.5, 0, 1), tilt: num('Tilt (deg)', 2.2, 0, 8, 0.1),
     },
     cues: [{ sfx: 'whip-pan', at: 0.5, align: 'peak', gain: 0.45 }],

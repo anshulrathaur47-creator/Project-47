@@ -11,7 +11,7 @@ interface StyleResult {
   inBox: number; total: number; bottomZone: number; bottomNonBlack: number; rightZone: number; ms: number; png?: string;
 }
 
-const sampleWords = (text: string, step = 0.13): Word[] => text.split(' ').map((w, i) => ({ w, t: 0.02 + i * step, e: 0.02 + i * step + step * 0.92 }));
+const sampleWords = (text: string, step = 0.13): Word[] => text.split(' ').map((w, i) => ({ w, t: 0.3 + i * step, e: 0.3 + i * step + step * 0.92 }));
 const MIXED = 'इक वक्त था जब dil से hanste the और दर्द छुपा था';
 const KEYS = new Set(['वक्त', 'दर्द']);
 

@@ -21,7 +21,7 @@ The 14 v1 transitions of BRIEF §1.5 as core `Transition` plugins (GLSL ES 3.00)
 ## Transitions
 | id | len | look | auto SFX |
 |---|---|---|---|
-| whip | 0.42 | strip slide 1+gap widths, quint, 1D Gaussian blur up to 64 taps, speed tilt, streaks; L/R/U/D | whip-pan (peak on cut) |
+| whip | 0.42 | strip slide 1+gap widths (gap and tilt corners mirror-filled, always opaque), quint, 1D Gaussian blur up to 64 taps, speed tilt, streaks; L/R/U/D | whip-pan (peak on cut) |
 | zoom-through | 0.55 | outgoing zooms 1→3.2 with radial blur, bloom flash, incoming lands with back overshoot ~1.06 | whoosh-deep (peak on cut) + boom |
 | cube-flip | 0.62 | ray-cast cube rotateY 90°, perspective 1200 px, face shading, 7-sample temporal motion blur | whoosh-fast |
 | swipe-up | 0.45 | feed swipe: cards shrink, round corners, dim, vertical motion blur | whoosh-soft |
@@ -38,7 +38,9 @@ The 14 v1 transitions of BRIEF §1.5 as core `Transition` plugins (GLSL ES 3.00)
 
 ## Planner
 `planTransitions(cutTimes, beats, opts)` returns `TransitionInstance[]` (fits `TemplateApi.planTransitions`).
-It also has non-enumerable `cuts`, `allCuts` (adjusted cut times), `items`, `kinds` and `warnings`.
+It also has non-enumerable `cuts` (adjusted times of the planned cuts), `allCuts` (adjusted times of every valid
+cut, in time order, aligned with `items`), `items` (`index` maps back into the caller's `cutTimes`), `kinds` and
+`warnings`. Duplicate cut times and cuts at or past `timelineEnd` get no transition (with a warning).
 - **Options:** `cycle` (default TR_CYCLE), `maxKinds`, `minGap` (closer cuts become hard cuts), `seed`,
   `order` ('cycle' | 'shuffle'), `snapToBeats` (`{tolerance=0.12, preferDownbeats}`), `downbeats`,
   `durations` (a number or a per-id map), `durationScale`, `timelineEnd`, `params`, `sfx`.
@@ -66,12 +68,13 @@ it because it falls outside the window, so the compositor or a template applies 
 
 ## Tests
 - `npm run test -w @s47/transitions`: planner properties over 50 cuts, beat snap, apply via core store and evaluate, schema/uniform contract, SFX cue offsets, CPU references.
-- `npm run test:browser -w @s47/transitions`: real Chromium (SwiftShader WebGL2). Every shader compiles and links, and every schema uniform is active. Diff at p=0 and p=1 is under 1% (exact for flash-white and dip-black). Mid-transition must differ from both endpoints. CPU matches GPU within 2.5/255. Output is deterministic and glitch seeds differ. The swipe-up card interior is checked against a regression. SFX peaks are measured. Writes `test/out/contact-sheet.png` and `test/out/browser-report.json`.
+- `npm run test:browser -w @s47/transitions`: real Chromium (SwiftShader WebGL2). Every shader compiles and links, and every schema uniform is active. Diff at p=0 and p=1 is under 1% (exact for flash-white and dip-black). Mid-transition must differ from both endpoints. CPU matches GPU within 2.5/255. Output is deterministic and glitch seeds differ. The swipe-up card interior is checked against a regression. Every transition except cube-flip and swipe-up must stay fully opaque mid-move for all directions (catches transparent gaps and dark blur fringes at the frame edges). SFX peaks are measured. Writes `test/out/contact-sheet.png` and `test/out/browser-report.json`.
 
 ## Known limits
 - `shaders.ts` loads GLSL with Vite `?raw` imports. A non-Vite bundler needs a raw-text loader for `.glsl`.
 - Some effects run in the compositor, not the shader: the settle wobble, and drawing the cube-flip's
-  black surround over a background. The cube shows transparent black around it.
+  black surround over a background. The cube (cube-flip) and the area around the shrunken cards (swipe-up)
+  are transparent, so the lower tracks or the canvas background show through, as a feed swipe would.
 - Heavy shaders (whip / swipe-up up to 64 taps, cube-flip 7 samples, zoom-through 24 radial taps) have
   to be timed on real mobile GPUs. If they are too slow, lower the `blur` / `motionBlur` params in a
   "lite" preview mode.

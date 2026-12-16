@@ -1,5 +1,5 @@
 // `transition` layers: render from/to sub-stacks into targets, then run the transition shader.
-import { easingFn } from '@s47/core';
+import { easingFn, hashString } from '@s47/core';
 import type { RenderLayer, Transition } from '@s47/core';
 import type { WebGLCompositor } from '../compositor.ts';
 import { withSchemaDefaults } from '../compositor.ts';
@@ -10,7 +10,7 @@ import { FALLBACK_TRANSITION, FULLSCREEN_VS, pluginFragment } from '../gl/shader
 type TransitionLayer = Extract<RenderLayer, { kind: 'transition' }>;
 
 /** Params the evaluator adds for bookkeeping; never sent as uniforms. */
-const RESERVED = new Set(['sfx', 'clipId']);
+const RESERVED = new Set(['sfx', 'clipId', 'seed']);
 
 export function renderTransitionLayer(e: WebGLCompositor, L: TransitionLayer, acc: Accum) {
   let plugin: Transition | undefined;
@@ -42,14 +42,24 @@ export function renderTransitionLayer(e: WebGLCompositor, L: TransitionLayer, ac
   b.set(prog, 'uTexel', [1 / e.width, 1 / e.height]);
   b.set(prog, 'uTime', e.graph.t);
   b.set(prog, 'uRenderScale', e.scaleX);
-  const clipId = typeof L.params.clipId === 'string' ? L.params.clipId : L.transitionId;
-  b.set(prog, 'uSeed', (e.seedFor(clipId) % 100000) / 100000);
+  b.set(prog, 'uSeed', transitionSeed(L.params, L.transitionId));
   const params: Record<string, unknown> = {};
   for (const [k, v] of Object.entries(withSchemaDefaults(plugin?.schema, L.params))) if (!RESERVED.has(k)) params[k] = v;
   b.setAll(prog, params, plugin?.schema);
+  b.finish(prog);
   e.quad.draw();
   e.stats.passes++;
   e.releaseAccum(from); e.releaseAccum(to);
   e.copy(out.tex, acc.cur, 0, true);                      // premultiplied over
   e.targets.release(out);
+}
+
+/**
+ * Transition `uSeed`, an integer-valued float in 0..999 (matches @s47/transitions): `params.seed`
+ * when it is a number, else a hash of `params.clipId` (core evaluate adds the incoming clip id),
+ * else a hash of the transition id.
+ */
+export function transitionSeed(params: Record<string, unknown>, fallbackId: string): number {
+  if (typeof params.seed === 'number' && Number.isFinite(params.seed)) return Math.abs(Math.floor(params.seed)) % 1000;
+  return hashString(typeof params.clipId === 'string' ? params.clipId : fallbackId) % 1000;
 }
