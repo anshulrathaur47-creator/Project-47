@@ -2,6 +2,7 @@ import React from "react";
 import { AbsoluteFill, Img, staticFile } from "remotion";
 import { DAY3_SCENES } from "./day3";
 import { DAY4_SCENES } from "./day4";
+import { MUSE_SCENES } from "./muse";
 import { Bg, C, Chip, DISPLAY, Glass, HEAVY, Icon, MONO, Phone, ReelScreen, Stamp, back, clamp, eOut, eio, k01, pop, rise, typed } from "./ui";
 
 // Scene components for the "phone wall" reel. Each gets lt = seconds since its scene start (negative while it flies in).
@@ -441,5 +442,6 @@ export const SCENES: Record<string, { C: React.FC<SceneProps>; sfx: Cue[] }> = {
   features: { C: Features, sfx: featuresSfx }, screenshot: { C: Screenshot, sfx: screenshotSfx }, daily: { C: Daily, sfx: dailySfx }, cta: { C: Cta, sfx: ctaSfx },
   ...DAY3_SCENES,
   ...DAY4_SCENES,
+  ...MUSE_SCENES,
 };
 export { Bg };

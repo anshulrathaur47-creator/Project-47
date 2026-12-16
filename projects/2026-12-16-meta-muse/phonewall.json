@@ -1,0 +1,245 @@
+{
+ "name": "2026-12-16_meta-muse_v1",
+ "handle": "@anshul_rathaur47",
+ "vo": "assets/music/2026-12-16_meta_muse_vo.mp3",
+ "music": "",
+ "sfx": false,
+ "lines": [
+  {
+   "at": [
+    0.0,
+    2.8
+   ],
+   "roman": "Bhai, ab *AI* sirf | sawaalon ke *jawab* nahi dega,"
+  },
+  {
+   "at": [
+    2.82,
+    5.7
+   ],
+   "roman": "ab woh aapke saare *kaam* | *khud* kar ke dega,"
+  },
+  {
+   "at": [
+    5.78,
+    8.1
+   ],
+   "roman": "kyunki *Meta* ka | personal *AI agent*"
+  },
+  {
+   "at": [
+    8.1,
+    10.06
+   ],
+   "roman": "*Muse* ab *India* mein | launch ho gaya hai."
+  },
+  {
+   "at": [
+    10.5,
+    12.58
+   ],
+   "roman": "Abhi tak hum chatbots se | sirf *ideas* lete the,"
+  },
+  {
+   "at": [
+    12.7,
+    13.85
+   ],
+   "roman": "par *Muse* alag hai."
+  },
+  {
+   "at": [
+    13.92,
+    17.2
+   ],
+   "roman": "Yeh seedha aapke *iOS* | aur *WhatsApp* par | kaam karta hai,"
+  },
+  {
+   "at": [
+    17.24,
+    20.08
+   ],
+   "roman": "aur woh bhi *background* mein, | chahe aap app | band hi kyun na kar do."
+  },
+  {
+   "at": [
+    20.6,
+    24.16
+   ],
+   "roman": "*Khana* mangwana ho | ya *grocery*, | *movie tickets* book karni ho | ya *travel*,"
+  },
+  {
+   "at": [
+    24.16,
+    25.6
+   ],
+   "roman": "Muse launch par hi"
+  },
+  {
+   "at": [
+    25.66,
+    30.5
+   ],
+   "roman": "*Zomato*, *Swiggy*, | *Blinkit*, *BigBasket*, | *BookMyShow*, *MakeMyTrip*"
+  },
+  {
+   "at": [
+    30.58,
+    34.42
+   ],
+   "roman": "aur *Urban Company* jaise | *20 se zyada* | Indian brands se | connect hota hai."
+  },
+  {
+   "at": [
+    34.93,
+    37.4
+   ],
+   "roman": "Bas normal baat ki tarah | bolo ki aapko kya chahiye,"
+  },
+  {
+   "at": [
+    37.52,
+    42.6
+   ],
+   "roman": "Muse khud *options* | *compare* karega, | *forms* bharega, | aur aapka *cart* ya booking | *ready* kar dega."
+  },
+  {
+   "at": [
+    42.68,
+    47.0
+   ],
+   "roman": "Aur *tension* bilkul mat lo, | koi bhi *email* bhejne ya | *purchase* final | karne se pehle"
+  },
+  {
+   "at": [
+    47.0,
+    48.7
+   ],
+   "roman": "yeh hamesha aapki | *approval* maangta hai."
+  },
+  {
+   "at": [
+    48.74,
+    53.1
+   ],
+   "roman": "Sabse badhiya baat? | Iska basic plan | bilkul *free* hai,"
+  },
+  {
+   "at": [
+    53.16,
+    57.2
+   ],
+   "roman": "aur heavy users ke liye | *1,799 rupaye* | per month se | paid plans bhi hain."
+  },
+  {
+   "at": [
+    57.3,
+    61.6
+   ],
+   "roman": "Toh der kis baat ki? | Abhi *iOS* ya *WhatsApp* par | Meta ka *Muse* try karo,"
+  },
+  {
+   "at": [
+    61.86,
+    64.1
+   ],
+   "roman": "aur apne daily kaam | *AI* ke bharose | chhod do."
+  }
+ ],
+ "scenes": [
+  {
+   "start": 0,
+   "kind": "mhook"
+  },
+  {
+   "start": 2.82,
+   "kind": "mdoes",
+   "tr": "whip"
+  },
+  {
+   "start": 5.78,
+   "kind": "mlaunch",
+   "tr": "zoom"
+  },
+  {
+   "start": 10.3,
+   "kind": "mold",
+   "tr": "push"
+  },
+  {
+   "start": 12.6,
+   "kind": "mdiff",
+   "tr": "flash"
+  },
+  {
+   "start": 13.92,
+   "kind": "mwhere",
+   "tr": "whip"
+  },
+  {
+   "start": 17.24,
+   "kind": "mbg",
+   "tr": "push"
+  },
+  {
+   "start": 20.5,
+   "kind": "mtasks",
+   "tr": "zoom"
+  },
+  {
+   "start": 24.16,
+   "kind": "mbrands",
+   "tr": "whip"
+  },
+  {
+   "start": 31.6,
+   "kind": "mtwenty",
+   "tr": "flash"
+  },
+  {
+   "start": 34.9,
+   "kind": "mtalk",
+   "tr": "push"
+  },
+  {
+   "start": 37.6,
+   "kind": "mcompare",
+   "tr": "whip"
+  },
+  {
+   "start": 40.0,
+   "kind": "mforms",
+   "tr": "push"
+  },
+  {
+   "start": 41.3,
+   "kind": "mcart",
+   "tr": "zoom"
+  },
+  {
+   "start": 42.68,
+   "kind": "msafe",
+   "tr": "whip"
+  },
+  {
+   "start": 45.2,
+   "kind": "mapprove",
+   "tr": "push"
+  },
+  {
+   "start": 48.74,
+   "kind": "mfree",
+   "tr": "zoom"
+  },
+  {
+   "start": 53.16,
+   "kind": "mpaid",
+   "tr": "whip"
+  },
+  {
+   "start": 57.3,
+   "kind": "mcta",
+   "tr": "flash"
+  }
+ ]
+}

@@ -9,7 +9,7 @@ export type Word = { t: string; s: number; e: number; k?: boolean };
 export type Phrase = { words: Word[] };
 export type Tr = "whip" | "push" | "zoom" | "flash";
 export type Scene = { start: number; kind: string; tr?: Tr };
-export type Spec = { handle: string; duration: number; vo?: string; music?: string; musicVol?: number; phrases: Phrase[]; scenes: Scene[] };
+export type Spec = { handle: string; duration: number; vo?: string; music?: string; musicVol?: number; sfx?: boolean; phrases: Phrase[]; scenes: Scene[] };
 
 const FPS = 30;
 const LEN: Record<Tr, number> = { whip: 0.42, push: 0.46, zoom: 0.5, flash: 0.3 };
@@ -120,7 +120,7 @@ export const Reel: React.FC<Spec> = (spec) => {
       <div style={{ position: "absolute", left: 0, right: 0, top: 1520, textAlign: "center", fontFamily: HEAVY, fontWeight: 700, fontSize: 28, letterSpacing: 1, color: "rgba(255,255,255,0.5)" }}>{spec.handle}</div>
       {spec.vo ? <Audio src={staticFile(spec.vo)} /> : null}
       {spec.music ? <Audio src={staticFile(spec.music)} volume={spec.musicVol ?? 0.07} loop /> : null}
-      {cues.map((c, i) => (
+      {(spec.sfx === false ? [] : cues).map((c, i) => (
         <Sequence key={i} from={Math.max(0, Math.round(c.at * FPS))} durationInFrames={c.dur ? Math.max(1, Math.round(c.dur * FPS)) : undefined}>
           <Audio src={staticFile(`sfx/${c.f}.wav`)} volume={c.vol} loop={c.f === "typing"} />
         </Sequence>

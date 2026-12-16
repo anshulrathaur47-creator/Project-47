@@ -73,7 +73,7 @@ def main():
     shutil.copy(vo, os.path.join(HERE, "public", vo_pub))
     dur = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", vo]).decode())
     spec = {"handle": script.get("handle", "@anshul_rathaur47"), "duration": round(dur + 1.2, 2), "vo": vo_pub,
-            "music": script.get("music", "music/upbeat.mp3"), "musicVol": script.get("musicVol", 0.06),
+            "music": script.get("music", "music/upbeat.mp3") or None, "musicVol": script.get("musicVol", 0.06), "sfx": script.get("sfx", True),
             "phrases": build(script), "scenes": script["scenes"]}
     sp = os.path.join(work, "phonewall.spec.json")
     json.dump(spec, open(sp, "w"), ensure_ascii=False, indent=1)
