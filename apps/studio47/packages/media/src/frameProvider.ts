@@ -325,9 +325,10 @@ export class MediaFrameProvider implements FrameProvider {
   }
 
   private toFrame(st: VideoState, s: VideoSample): FrameSource {
-    if (st.rotation === 0) return s.toVideoFrame();
-    const w = s.displayWidth, h = s.displayHeight;
-    const rw = st.rotation % 180 ? h : w, rh = st.rotation % 180 ? w : h;
+    if (st.rotation === 0 && !s.rotation && !s.flip) return s.toVideoFrame();
+    // displayWidth/displayHeight already include rotation and flip (mediabunny ≥ 1.60), and
+    // drawWithFit applies the sample's own rotation + flip: the canvas is the upright display size.
+    const rw = s.displayWidth, rh = s.displayHeight;
     // Reuse a ring of HELD_FRAMES + 1 canvases: the frame returned now stays intact for as long as a
     // VideoFrame would (the next HELD_FRAMES calls), without allocating 8 MB per exported frame.
     const slot = st.rotNext++ % (HELD_FRAMES + 1);
@@ -336,7 +337,7 @@ export class MediaFrameProvider implements FrameProvider {
     else if (c.width !== rw || c.height !== rh) { c.width = rw; c.height = rh; }
     const ctx = c.getContext('2d')!;
     ctx.clearRect(0, 0, rw, rh);
-    s.drawWithFit(ctx, { fit: 'fill', rotation: st.rotation });
+    s.drawWithFit(ctx, { fit: 'fill' });
     return c;
   }
 

@@ -13,7 +13,9 @@ import {
   ClipDetector, checkSafeZones, checkHandle, PeakBuilder, computePeaks, downsamplePeaks, peaksToBuffer, peaksFromBuffer, peakIndexAt,
   WaveformCache, thumbTimes, conformPlanar, encodeWav, loadFfmpegWasm, pickNativeEncoder, nativeTranscodeArgs, parseFfmpegProgress,
   rateControlArgs, exposeWorker, RpcClient, inputName, readRange, inputSize, registerAll, assetFromProbe,
+  exportEvalProject, isVfrTimestamps,
 } from '../src/index.ts';
+import { evaluate } from '@s47/core';
 
 const FIX = join(dirname(fileURLToPath(import.meta.url)), '../../../fixtures');
 
@@ -365,5 +367,26 @@ describe('worker RPC', () => {
     await expect(pr).rejects.toMatchObject({ name: 'AbortError' });
     await new Promise((r) => setTimeout(r, 50));
     expect(sawAbort).toBe(true);
+  });
+});
+
+describe('review fixes', () => {
+  it('exportEvalProject: a 60 fps export of a 30 fps project evaluates every frame at its own time', () => {
+    const p = createProject({ name: 'fps', now: 0, newId: sequentialIds('f') });
+    expect(p.format.fps).toBe(30);
+    expect(evaluate(p, 1 / 60).t).toBe(0); // core snaps to the project fps: the bug the helper avoids
+    const v = exportEvalProject(p, 60);
+    expect(evaluate(v, 1 / 60).t).toBeCloseTo(1 / 60, 9);
+    expect(exportEvalProject(p, 30)).toBe(p); // same object → shares the editor's evaluate cache
+    expect(p.format.fps).toBe(30); // never mutates the project
+  });
+  it('isVfrTimestamps: CFR with a 1 ms timescale is not VFR; real VFR is', () => {
+    const ms = Array.from({ length: 120 }, (_, i) => Math.round((i * 1000) / 30) / 1000); // 33/33/34 ms
+    expect(isVfrTimestamps(ms)).toBe(false);
+    const exact = Array.from({ length: 120 }, (_, i) => i / 30);
+    expect(isVfrTimestamps(exact)).toBe(false);
+    const vfr = exact.map((t, i) => (i > 60 ? t + (i - 60) / 60 : t)); // drops to 20 fps mid-way
+    expect(isVfrTimestamps(vfr)).toBe(true);
+    expect(isVfrTimestamps([0, 1 / 30])).toBe(false);
   });
 });

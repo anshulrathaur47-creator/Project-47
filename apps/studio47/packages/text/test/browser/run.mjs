@@ -52,12 +52,13 @@ try {
   check(Math.abs(sh.ratio - 1) < 0.02, `वक्त canvas width ${sh.canvasW} vs DOM ${sh.domW}`);
   check(sh.canvasW < sh.unshapedW * 0.92, `वक्त looks unshaped: ${sh.canvasW} vs per-codepoint ${sh.unshapedW}`);
   check(sh.ink > 500, 'वक्त rendered no ink');
-  const ALLOW_BLACK_BARS = new Set(['cinematic-phone']);
+  // news-desk's ticker is a full-width strip by design; everything else stays left of the right 130 px.
+  const FULL_WIDTH = new Set(['news-desk']);
   for (const s of r.results) {
     check(s.box !== null, `${s.id}: no caption box`);
     check(s.inBox > 400, `${s.id}: only ${s.inBox} px inside the caption box`);
-    if (ALLOW_BLACK_BARS.has(s.id)) check(s.bottomNonBlack === 0, `${s.id}: ${s.bottomNonBlack} non-bar px in IG bottom zone`);
-    else check(s.bottomZone === 0, `${s.id}: ${s.bottomZone} px in IG bottom 420 px`);
+    check(s.bottomZone === 0, `${s.id}: ${s.bottomZone} px in IG bottom 420 px`);
+    if (!FULL_WIDTH.has(s.id)) check(s.rightZone === 0, `${s.id}: ${s.rightZone} px in the right 130 px strip`);
     if (s.box) {
       check(s.box.y + s.box.h <= 1500 + 0.5, `${s.id}: box bottom ${s.box.y + s.box.h} below the safe line`);
       check(s.box.y >= 220 - 0.5, `${s.id}: box top ${s.box.y} above the safe line`);

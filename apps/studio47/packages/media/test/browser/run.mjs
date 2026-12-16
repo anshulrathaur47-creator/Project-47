@@ -34,6 +34,8 @@ await build({
   worker: { format: 'es' },
 });
 log('bundled');
+// Rotated fixture (display matrix 90°) generated from cuts.mp4 next to the bundle (no new binary fixture in git).
+execFileSync('ffmpeg', ['-v', 'error', '-y', '-display_rotation', '90', '-i', join(FIX, 'cuts.mp4'), '-c', 'copy', join(DIST, 'rot90.mp4')]);
 
 // ---------------------------------------------------------------- server (static + Range)
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.wasm': 'application/wasm', '.mp4': 'video/mp4', '.wav': 'audio/wav', '.json': 'application/json', '.css': 'text/css' };
@@ -211,6 +213,28 @@ if (want('frameProvider')) {
     check('image asset → ImageBitmap (green), missing → null', r.image.isBitmap && ig[1] > 240 && ig[0] < 10 && r.image.missing === null);
     console.log('  stats:', JSON.stringify(r.stats));
   }
+}
+
+// ---- rotated source
+if (want('rotated')) {
+  const r = await run('rotated');
+  if (r) {
+    const ROT = rawFrames(join(DIST, 'rot90.mp4'), 90, 160); // ffmpeg autorotates
+    const best = (rgb) => { const d = ROT.map((f) => mad(f, rgb)); const b = d.indexOf(Math.min(...d)); return { b, d: d.map((x) => +x.toFixed(1)) }; };
+    check('rotated probe: display 360x640, rotation 90/270', r.probe.width === 360 && r.probe.height === 640 && (r.probe.rotation === 90 || r.probe.rotation === 270), JSON.stringify(r.probe));
+    check('rotated export frame upright 360x640', r.exportDims[0] === 360 && r.exportDims[1] === 640, JSON.stringify(r.exportDims));
+    const e = best(fromB64(r.export)), h = best(fromB64(r.heldIntact)), p = best(fromB64(r.preview));
+    const ok = (m, k) => m.d[k] <= m.d[m.b] + 0.25 && m.d[k] < 16;
+    check('rotated export frame #17 matches ffmpeg (autorotated)', ok(e, 17) && e.b === 17, `best=#${e.b} d17=${e.d[17]}`);
+    check('rotated export: frame held 5 calls ago still intact (#12)', ok(h, 12) && h.b === 12, `best=#${h.b} d12=${h.d[12]}`);
+    check('rotated preview frame upright and matches #20', r.previewDims[0] === 360 && r.previewDims[1] === 640 && ok(p, 20), `dims=${r.previewDims} best=#${p.b} d20=${p.d[20]}`);
+  }
+}
+
+// ---- export fps ≠ project fps
+if (want('exportFps60')) {
+  const r = await run('exportFps60');
+  if (r) check('60 fps preset on a 30 fps project: every frame evaluated at its own time (no duplicates)', r.frames === 30 && r.distinctTimes === 30, JSON.stringify(r));
 }
 
 // ---- thumbs

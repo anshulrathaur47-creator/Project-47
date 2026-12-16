@@ -338,6 +338,8 @@ export function drawCaption(spec: StyleSpec, c: DrawCtx, page: Caption, localT: 
   const ctx = c.ctx2d as Ctx2D;
   if (!ctx || !page) return;
   requestFonts(c, spec.fonts);
+  const userFont = props.font;
+  if (typeof userFont === 'string' && userFont && !spec.fonts.includes(userFont)) requestFonts(c, [userFont]);
   const sc = prepareScene(spec, c, page, localT, props);
   if (!sc) return;
   const { box, s, W, pt, left } = sc;
@@ -367,9 +369,21 @@ export function drawCaption(spec: StyleSpec, c: DrawCtx, page: Caption, localT: 
   ctx.restore();
 }
 
+/**
+ * Reveal used for a frame: CaptionClip.mode 'line' and 'karaoke' show the whole page at once
+ * (karaoke then sweeps the fill); 'word' (the default) keeps the style's own reveal.
+ */
+export function revealFor(spec: StyleSpec, props: Props): Reveal {
+  const mode = props.mode;
+  if ((mode === 'line' || mode === 'karaoke') && (spec.reveal === 'word' || spec.reveal === 'type')) return 'page';
+  return spec.reveal;
+}
+/** Karaoke fill is on for the style or when the caption clip is in 'karaoke' mode. */
+export const karaokeFor = (spec: StyleSpec, props: Props): boolean => !!spec.karaoke || props.mode === 'karaoke';
+
 function drawWords(sc: Scene): void {
   const { ctx, spec, props, layout, s } = sc;
-  const reveal = spec.reveal;
+  const reveal = revealFor(spec, props);
   const animDur = spec.animDur ?? 0.12;
   const activeScale = num(props, 'activeScale', spec.activeScale ?? 1);
   const upcoming = num(props, 'upcomingOpacity', 0.4);
@@ -456,7 +470,7 @@ export function paintText(sc: Scene, wp: WordPaint, draw: (mode: 'fill' | 'strok
     draw('stroke');
     ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
   }
-  const karaoke = spec.karaoke && !wp.key;
+  const karaoke = karaokeFor(spec, sc.props) && !wp.key;
   if (karaoke) {
     const base = wp.st.done ? sc.activeColor : sc.color;
     ctx.fillStyle = base; draw('fill');

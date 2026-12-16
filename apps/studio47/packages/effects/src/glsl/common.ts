@@ -99,9 +99,12 @@ vec4 premul(vec4 c) { return vec4(c.rgb * c.a, c.a); }
 vec4 unpremul(vec4 c) { return c.a > 1e-5 ? vec4(c.rgb / c.a, c.a) : vec4(0.0); }
 `;
 
-/** Build a complete fragment shader: header + extra uniform declarations + library + body (with main). */
+/**
+ * Build a complete fragment shader: header + library + extra declarations + body (with main).
+ * The library comes first so declarations may include helper functions that use it.
+ */
 export function frag(decls: string, body: string): string {
-  return `${HEADER}${decls}\n${LIB}\n${body}\n`;
+  return `${HEADER}${LIB}\n${decls}\n${body}\n`;
 }
 
 /** Vertex shader matching the renderer's full-screen pass (unit quad 0..1, attribute aPos). */

@@ -51,12 +51,16 @@ export function renderPlanPcm(plan: MixPlan, sources: Map<string, PcmAudio> | Re
       stems[v.trackId] ??= { sampleRate: sr, channels: Array.from({ length: nch }, () => new Float32Array(len)) };
       out = stems[v.trackId].channels;
     }
-    renderVoice(v, src, out, sr, r0, tg, (trackPan.get(v.trackId) ?? 0) + v.pan);
+    renderVoice(v, src, out, sr, r0, tg, Math.max(-1, Math.min(1, (trackPan.get(v.trackId) ?? 0) + v.pan)));
   }
   if (opts.stems) for (const s of Object.values(stems)) s.channels.forEach((ch, c) => { const m = mix.channels[c]; for (let i = 0; i < len; i++) m[i] += ch[i]; });
   return { mix, stems: opts.stems ? stems : undefined, missing };
 }
 
+/**
+ * Mix one voice into `out`. `pan` is the voice's effective pan (clip pan + track pan, clamped),
+ * applied with StereoPannerNode's laws exactly as the WebAudio graph's single per-voice panner.
+ */
 function renderVoice(v: MixVoice, src: PcmAudio, out: Float32Array[], sr: number, r0: Sec, gain: number, pan: number): void {
   const len = out[0].length;
   const i0 = Math.max(0, Math.ceil((v.start - r0) * sr - 1e-9));
@@ -67,6 +71,7 @@ function renderVoice(v: MixVoice, src: PcmAudio, out: Float32Array[], sr: number
   const stereoSrc = src.channels.length >= 2;
   const [pl, pr] = pan !== 0 && !stereoSrc ? panGainsMono(pan) : [1, 1];
   const [a, b, c2, d] = stereoPanMatrix(pan);
+  const put = (l: number, r: number, i: number) => { out[0][i] += l; out[1][i] += r; };
   // envelope walk
   const env = v.envelope;
   let k = 0;
@@ -92,11 +97,11 @@ function renderVoice(v: MixVoice, src: PcmAudio, out: Float32Array[], sr: number
       out[0][i] += (s / src.channels.length) * g;
     } else if (stereoSrc) {
       const l = hermiteAt(src.channels[0], pos), r = hermiteAt(src.channels[1], pos);
-      if (pan === 0) { out[0][i] += l * g; out[1][i] += r * g; }
-      else { out[0][i] += (l * a + r * b) * g; out[1][i] += (l * c2 + r * d) * g; } // StereoPannerNode stereo law
+      if (pan === 0) put(l * g, r * g, i);
+      else put((l * a + r * b) * g, (l * c2 + r * d) * g, i); // StereoPannerNode stereo law
     } else {
       const m = hermiteAt(src.channels[0], pos) * g;
-      out[0][i] += m * pl; out[1][i] += m * pr;
+      put(m * pl, m * pr, i);
     }
   }
 }

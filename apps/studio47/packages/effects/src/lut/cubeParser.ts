@@ -19,7 +19,8 @@ export interface CubeLut {
 }
 
 export class CubeParseError extends Error {
-  constructor(message: string, public line?: number) { super(line ? `.cube line ${line}: ${message}` : `.cube: ${message}`); }
+  readonly line?: number;
+  constructor(message: string, line?: number) { super(line ? `.cube line ${line}: ${message}` : `.cube: ${message}`); this.name = 'CubeParseError'; this.line = line; }
 }
 
 /** Largest axis size accepted (65 is the common max; 129 would be 6.5 MB of floats). */

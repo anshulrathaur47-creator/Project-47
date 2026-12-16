@@ -106,7 +106,7 @@ export function createLutEffect(store: LutStore = lutStore, id = 'lut'): S47Effe
         // Unknown LUT: pass-through rather than a broken frame. A tiny identity LUT is still bound so
         // the sampler3D never shares texture unit 0 with uTex (a GL draw error).
         if (!r) {
-          const out: Record<string, unknown> = { uLutSize: 0, uIntensity: 0 };
+          const out: Record<string, unknown> = { uLutSize: 0, uIntensity: 0, uDomainMin: [0, 0, 0], uDomainMax: [1, 1, 1] };
           if (hasGl(c?.gl)) out.uLut = textureFromSpec(c.gl, 'lut:identity2', () => lutTextureSpec(buildCube(2, (r1, g1, b1) => [r1, g1, b1]), 'lut:identity2'));
           return out;
         }

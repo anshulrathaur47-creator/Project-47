@@ -1,5 +1,5 @@
 // Silence detection (BRIEF §1.7): 20 ms RMS frames (10 ms hop), hysteresis — enter below
-// max(−45 dBFS, noiseFloor + 6 dB), leave above −40 dBFS (kept ≥ 5 dB above the entry level) —
+// max(−45 dBFS, min(−35, noiseFloor + 6 dB)), leave above −40 dBFS (kept ≥ 5 dB above the entry level) —
 // minimum length 350 ms, 80 ms padding kept next to speech, edges snapped to zero crossings.
 import type { Sec } from '@s47/core';
 import { nearestZeroCrossing, percentile } from '../dsp/util.ts';
@@ -15,6 +15,12 @@ export interface SilenceOptions {
   exitDb?: number;
   /** Margin above the adaptive noise floor for entering silence (dB). Default 6. */
   floorMarginDb?: number;
+  /**
+   * Upper bound of the adapted entry threshold (dBFS). Default −35. Audio with no real pauses
+   * (continuous music, dense speech) has a "noise floor" that is really programme level; without
+   * this cap quiet but audible passages would be cut as silence.
+   */
+  maxEnterDb?: number;
   /** Minimum silence length (s). Default 0.35. */
   minDuration?: Sec;
   /** Audio kept on each side next to speech (s). Default 0.08. */
@@ -65,7 +71,8 @@ export function detectSilences(x: Float32Array, sampleRate: number, opts: Silenc
   const hop = Math.max(1, Math.round((opts.hop ?? 0.01) * sampleRate));
   const levels = rmsLevels(x, frame, hop);
   const noiseFloorDb = Math.max(-100, percentile(levels, 10));
-  const enterDb = Math.max(opts.enterDb ?? -45, noiseFloorDb + (opts.floorMarginDb ?? 6));
+  const baseEnter = opts.enterDb ?? -45;
+  const enterDb = Math.max(baseEnter, Math.min(opts.maxEnterDb ?? -35, noiseFloorDb + (opts.floorMarginDb ?? 6)));
   const exitDb = Math.max(opts.exitDb ?? -40, enterDb + 5);
   const minDur = opts.minDuration ?? 0.35, pad = opts.pad ?? 0.08;
   const snap = Math.round((opts.snapRadius ?? 0.005) * sampleRate);

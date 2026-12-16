@@ -86,6 +86,8 @@ export interface Autosaver {
   flush(): Promise<void>;
   /** True while changes are not yet saved for real. */
   readonly dirty: boolean;
+  /** Resolves once every write already started (journal or save) has finished. Does not start new ones. */
+  idle(): Promise<void>;
   /** Stop timers. With `flush` (default true) pending changes are saved first. */
   dispose(opts?: { flush?: boolean }): Promise<void>;
 }
@@ -146,6 +148,7 @@ export function createAutosaver(storage: StorageAdapter, opts: AutosaverOptions 
       savedRef = p;
       journalRef = p;
     },
+    idle() { return chain; },
     async flush() {
       if (journalTimer) { clearTimeout(journalTimer); journalTimer = null; }
       if (saveTimer) { clearTimeout(saveTimer); saveTimer = null; }

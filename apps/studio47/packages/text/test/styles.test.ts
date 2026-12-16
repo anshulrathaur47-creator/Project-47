@@ -2,12 +2,14 @@ import { describe, expect, it } from 'vitest';
 import type { Caption, DrawCtx, Registries } from '@s47/core';
 import { createRegistries } from '@s47/core';
 import { fontFamilies, sfxById } from '@s47/assets';
+import { letterboxBar } from '../src/styles/captionStyles.ts';
 import { registerAll, allStyles, CAPTION_STYLE_IDS, TEXT_STYLE_IDS, getStyle, captionClipCues, makePaginate, captionBox, CAPTION_STYLE_SPECS, fontsAvailable } from '../src/index.ts';
 
 /** Minimal recording 2D context (node has no canvas): enough to run every draw path. */
 function mockCtx() {
   const calls: { name: string; args: unknown[] }[] = [];
   const state: Record<string, unknown> = { font: '10px sans-serif', globalAlpha: 1, letterSpacing: '0px' };
+  const fonts = new Set<string>();
   const stack: Record<string, unknown>[] = [];
   const grad = { addColorStop() {} };
   const target: Record<string, unknown> = {
@@ -25,10 +27,10 @@ function mockCtx() {
       if (k in state) return state[k];
       return (...args: unknown[]) => { calls.push({ name: k, args }); };
     },
-    set(_t, k: string, v) { state[k] = v; return true; },
+    set(_t, k: string, v) { if (k === 'font') fonts.add(String(v)); state[k] = v; return true; },
     has(t, k) { return k in t || k in state || k === 'letterSpacing'; },
   });
-  return { ctx: ctx as unknown as OffscreenCanvasRenderingContext2D, calls, stack };
+  return { ctx: ctx as unknown as OffscreenCanvasRenderingContext2D, calls, stack, fonts };
 }
 
 function drawCtx(ctx: OffscreenCanvasRenderingContext2D, faceBox?: DrawCtx['faceBox']): DrawCtx {
@@ -108,5 +110,58 @@ describe('draw (mock canvas)', () => {
       s.draw(drawCtx(ctx), { text: '', startMs: 0, endMs: 1000 }, 0.5, s.defaults);
       s.draw(drawCtx(ctx), { text: 'Title\nsub line', startMs: 0, endMs: 3000, words: [] }, 1, s.defaults);
     }
+  });
+});
+
+describe('review fixes', () => {
+  const families = (font: string) => [...font.matchAll(/"([^"]+)"/g)].map((m) => m[1]).filter((f) => !/Emoji/.test(f));
+  it('every family a style paints with is listed in style.fonts (so the compositor loads it)', () => {
+    const devaPage: Caption = { ...page, words: page.words!.map((w) => ({ ...w, key: true })) };
+    for (const s of allStyles()) {
+      const used = new Set<string>();
+      for (const pg of [page, devaPage]) for (const t of [0.1, 0.5, 1.0]) {
+        const { ctx, fonts } = mockCtx();
+        s.draw(drawCtx(ctx), pg, t, { ...s.defaults, cues: [pg], cueIndex: 0, location: 'Jaipur', date: 'x' });
+        for (const f of fonts) for (const fam of families(f)) used.add(fam);
+      }
+      const missing = [...used].filter((f) => !s.fonts.includes(f));
+      expect(missing, s.id).toEqual([]);
+    }
+  });
+  it('the inspector font prop is requested from the FontLoader', () => {
+    const asked: string[] = [];
+    const { ctx } = mockCtx();
+    const dc = { ...drawCtx(ctx), fonts: { ensure: (f: string) => { asked.push(f); return Promise.resolve(); }, isLoaded: () => false } };
+    getStyle('halo-cut')!.draw(dc, page, 0.5, { font: 'Poppins' });
+    expect(asked).toContain('Poppins');
+  });
+  it("CaptionClip.mode 'line' / 'karaoke' show the whole page; 'word' keeps the word-by-word reveal", () => {
+    const style = getStyle('lyric-devanagari')!;
+    const drawn = (mode: string) => {
+      const { ctx, calls } = mockCtx();
+      style.draw(drawCtx(ctx), page, 0.35, { ...style.defaults, mode, nextLine: false, stickers: false });
+      return new Set(calls.filter((c) => c.name === 'fillText').map((c) => c.args[0]));
+    };
+    expect(drawn('word').has('Pagal')).toBe(false);
+    expect(drawn('line').has('Pagal')).toBe(true);
+    expect(drawn('karaoke').has('Pagal')).toBe(true);
+  });
+  it('the handle watermark never jumps away from a face', () => {
+    const style = getStyle('handle-watermark')! as ReturnType<typeof getStyle> & { spec: Parameters<typeof captionBox>[0] };
+    const { ctx } = mockCtx();
+    const wm: Caption = { text: '@anshul_rathaur47', startMs: 0, endMs: 3000, words: [] };
+    const a = captionBox(style.spec, drawCtx(ctx), wm, 1, style.defaults)!;
+    const b = captionBox(style.spec, drawCtx(ctx, { x: 0, y: 0, w: 1, h: 0.4 }), wm, 1, style.defaults)!;
+    expect(b.y).toBe(a.y);
+  });
+  it('cinematic-phone paints no letterbox by default; letterboxBar follows the reference convention', () => {
+    const style = getStyle('cinematic-phone')!;
+    const { ctx, calls } = mockCtx();
+    style.draw(drawCtx(ctx), page, 0.5, style.defaults);
+    expect(calls.some((c) => c.name === 'fillRect' && c.args[2] === 1080)).toBe(false);
+    expect(letterboxBar(0, 1080, 1920)).toBe(0);
+    expect(letterboxBar(0.14, 1080, 1920)).toBeCloseTo(268.8, 5);
+    expect(letterboxBar(2.39, 1920, 1080)).toBeCloseTo((1080 - 1920 / 2.39) / 2, 5);
+    expect(letterboxBar(2.39, 1080, 1920)).toBeLessThanOrEqual(1920 * 0.45);
   });
 });

@@ -55,10 +55,13 @@ const lowerThird: StyleSpec = {
 /** Small @handle pill (house style: on every export). Empty text uses the brand handle. */
 const handleWatermark: StyleSpec = {
   id: 'handle-watermark', name: 'Handle Watermark', tags: ['handle', 'watermark', 'brand'],
-  fonts: ['Inter Tight'],
+  fonts: ['Inter Tight', 'Noto Sans Devanagari'],
   font: { family: 'Inter Tight', weight: 700, size: 30 },
   lineHeight: 1.2, maxLines: 1, pad: [22, 10], anchor: 'right', widthFrac: 0.6,
-  schema: { pill: S.color('Pill', '#000000'), pillOpacity: S.num('Pill opacity', 0.35, 0, 1, 0.05), opacity: S.num('Opacity', brand.watermark.opacity, 0.1, 1, 0.05) },
+  schema: {
+    // A watermark stays put: never jump away from a face like captions do.
+    faceDodge: S.bool('Move away from face', false),
+    pill: S.color('Pill', '#000000'), pillOpacity: S.num('Pill opacity', 0.35, 0, 1, 0.05), opacity: S.num('Opacity', brand.watermark.opacity, 0.1, 1, 0.05) },
   paginate: single, reveal: 'page', wordAnim: 'none', colorActive: false, exitFade: 0,
   background(sc) {
     const { ctx, box, s } = sc;

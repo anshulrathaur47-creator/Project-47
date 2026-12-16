@@ -4,7 +4,7 @@
 //
 // Graph per voice: AudioBufferSourceNode (playbackRate = clip speed; reversed clips read a cached
 // reversed buffer) → GainNode (envelope: clip gain keyframes × fades × crossfades × ducking)
-// → [StereoPannerNode] → track GainNode (track gain, mute / solo) → [track panner] → master
+// → [StereoPannerNode: clip pan + track pan] → track GainNode (track gain, mute / solo) → master
 // GainNode → AnalyserNode (meter) → destination.
 //
 // Pitch: speed changes are varispeed (AudioBufferSourceNode.playbackRate), so pitch follows speed
@@ -92,16 +92,20 @@ export interface ScheduledMix {
   stop(when?: number): void;
 }
 
-export interface TrackNodes { gain: GainNode; panner?: StereoPannerNode }
+export interface TrackNodes { gain: GainNode; /** Track pan, folded into each voice panner. */ pan: number }
 
-/** Create a gain (+ panner) node per plan track feeding `dest`. */
+/**
+ * Create a gain node per plan track feeding `dest`. Track pan is not a second panner on the bus
+ * (two cascaded StereoPannerNodes would pan mono and stereo voices by different laws); it is
+ * added to each voice's own pan, so the graph matches `renderPlanPcm` exactly.
+ */
 export function createTrackNodes(ctx: BaseAudioContext, plan: MixPlan, dest: AudioNode): Map<Id, TrackNodes> {
   const out = new Map<Id, TrackNodes>();
   for (const t of plan.tracks) {
     const gain = ctx.createGain();
     gain.gain.value = t.audible ? dbToGain(t.gainDb) : 0;
-    if (t.pan !== 0) { const panner = ctx.createStereoPanner(); panner.pan.value = t.pan; gain.connect(panner).connect(dest); out.set(t.id, { gain, panner }); }
-    else { gain.connect(dest); out.set(t.id, { gain }); }
+    gain.connect(dest);
+    out.set(t.id, { gain, pan: t.pan });
   }
   return out;
 }
@@ -113,20 +117,25 @@ export function createTrackNodes(ctx: BaseAudioContext, plan: MixPlan, dest: Aud
  */
 export function scheduleVoices(ctx: BaseAudioContext, plan: MixPlan, buffers: Map<string, AudioBuffer>, trackNodes: Map<Id, TrackNodes>, fromT: Sec, ctxStart: number, cache: AudioDecodeCache, untilT: Sec = plan.range[1]): ScheduledMix {
   const sources: AudioScheduledSourceNode[] = [];
+  const chains: AudioNode[][] = [];
   for (const v of plan.voices) {
-    const node = scheduleVoice(ctx, v, buffers.get(v.key), trackNodes.get(v.trackId)?.gain, fromT, ctxStart, cache, untilT);
-    if (node) sources.push(node);
+    const tn = trackNodes.get(v.trackId);
+    const r = scheduleVoice(ctx, v, buffers.get(v.key), tn?.gain, fromT, ctxStart, cache, untilT, tn?.pan ?? 0);
+    if (r) { sources.push(r.node); chains.push(r.chain); }
   }
   return {
     sources,
     stop(when?: number) {
-      for (const s of sources) { try { s.stop(when ?? 0); } catch { /* already stopped */ } try { s.disconnect(); } catch { /* ignore */ } }
-      sources.length = 0;
+      for (const s of sources) { try { s.stop(when ?? 0); } catch { /* already stopped */ } }
+      // release every per-voice node (source, gain, panner) so a long preview session does not
+      // accumulate nodes still wired into the track buses
+      for (const chain of chains) for (const n of chain) { try { n.disconnect(); } catch { /* ignore */ } }
+      sources.length = 0; chains.length = 0;
     },
   };
 }
 
-function scheduleVoice(ctx: BaseAudioContext, v: MixVoice, buf: AudioBuffer | undefined, dest: AudioNode | undefined, fromT: Sec, ctxStart: number, cache: AudioDecodeCache, untilT: Sec): AudioBufferSourceNode | null {
+function scheduleVoice(ctx: BaseAudioContext, v: MixVoice, buf: AudioBuffer | undefined, dest: AudioNode | undefined, fromT: Sec, ctxStart: number, cache: AudioDecodeCache, untilT: Sec, trackPan = 0): { node: AudioBufferSourceNode; chain: AudioNode[] } | null {
   if (!buf || !dest) return null;
   const playFrom = Math.max(v.start, fromT), playTo = Math.min(v.end, untilT);
   if (playTo <= playFrom + 1e-6) return null;
@@ -143,11 +152,15 @@ function scheduleVoice(ctx: BaseAudioContext, v: MixVoice, buf: AudioBuffer | un
   const g = ctx.createGain();
   scheduleEnvelope(g.gain, v.envelope, fromT, ctxStart, playFrom, playTo);
   node.connect(g);
-  if (v.pan !== 0) { const p = ctx.createStereoPanner(); p.pan.value = v.pan; g.connect(p).connect(dest); }
+  const chain: AudioNode[] = [node, g];
+  const pan = Math.max(-1, Math.min(1, v.pan + trackPan));
+  if (pan !== 0) { const p = ctx.createStereoPanner(); p.pan.value = pan; g.connect(p).connect(dest); chain.push(p); }
   else g.connect(dest);
+  // a voice that finishes on its own unhooks its chain from the track bus
+  node.onended = () => { for (const n of chain) { try { n.disconnect(); } catch { /* ignore */ } } };
   node.start(Math.max(0, when), offset);
   node.stop(ctxStart + (playTo - fromT));
-  return node;
+  return { node, chain };
 }
 
 // ------------------------------------------------------------------------------------------
@@ -285,7 +298,7 @@ class LiveMixImpl implements LiveMix {
 
   async load(project: Project): Promise<void> {
     const prep = await prepareMix(this.context, project, { ...this.opts, cache: this.cache }, { includeInaudible: true });
-    for (const n of this.trackNodes.values()) { n.gain.disconnect(); n.panner?.disconnect(); }
+    for (const n of this.trackNodes.values()) n.gain.disconnect();
     this.plan = prep.plan;
     this.buffers = prep.buffers;
     this.trackNodes = createTrackNodes(this.context, this.plan, this.output);
@@ -367,7 +380,7 @@ class LiveMixImpl implements LiveMix {
 
   dispose(): void {
     this.halt(); this.isPlaying = false;
-    for (const n of this.trackNodes.values()) { n.gain.disconnect(); n.panner?.disconnect(); }
+    for (const n of this.trackNodes.values()) n.gain.disconnect();
     this.output.disconnect(); this.analyser.disconnect();
   }
 }

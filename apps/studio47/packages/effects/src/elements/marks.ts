@@ -242,7 +242,7 @@ export const arrowElement = defineElement({
       }
     });
   },
-  cues: (p) => [{ t: num(p.delay, 0), sfxId: 'whoosh', gain: 0.35 }],
+  cues: (p) => [{ t: num(p.delay, 0), sfxId: 'whoosh-fast', gain: 0.35 }],
 });
 
 // ------------------------------------------------------------------ scribble
@@ -319,5 +319,5 @@ export const scribbleElement = defineElement({
       }
     });
   },
-  cues: (p): SfxCue[] => [{ t: num(p.delay, 0), sfxId: 'whoosh', gain: 0.25 }],
+  cues: (p): SfxCue[] => [{ t: num(p.delay, 0), sfxId: 'whoosh-soft', gain: 0.25 }],
 });

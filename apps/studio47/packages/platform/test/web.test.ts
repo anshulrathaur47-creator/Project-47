@@ -21,7 +21,7 @@ function project(name = 'Toba reel', at = 1000): Project {
   return { ...p, id: `p${++n}`, createdAt: at, updatedAt: at };
 }
 function edit(p: Project, name: string, at: number): Project {
-  return applyCommand(p, cmd('project.rename', { name }), { now: at }).project;
+  return applyCommand(p, cmd('project.setName', { name }), { now: at }).project;
 }
 
 describe('web storage: projects', () => {
@@ -191,7 +191,7 @@ describe('web storage: KV, media, export sink', () => {
 
 describe('autosaver', () => {
   it('journals quickly, saves after the debounce, never writes stale state', async () => {
-    vi.useFakeTimers();
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] });
     try {
       const s = await storage();
       const writes: string[] = [];
@@ -203,6 +203,7 @@ describe('autosaver', () => {
       expect(saver.dirty).toBe(false);
       p = edit(p, 'b', 2000); saver.notify(p);
       await vi.advanceTimersByTimeAsync(300);
+      await saver.idle();
       expect((await s.readJournal(p.id))?.updatedAt).toBe(2000);
       p = edit(p, 'c', 3000); saver.notify(p);
       await vi.advanceTimersByTimeAsync(1000);
@@ -210,6 +211,7 @@ describe('autosaver', () => {
       p = edit(p, 'd', 4000); saver.notify(p);
       await vi.advanceTimersByTimeAsync(1600);
       expect(writes).toEqual(['d']);
+      await saver.idle();
       expect(saver.dirty).toBe(false);
       expect(await s.readJournal(p.id)).toBeNull();
       p = edit(p, 'e', 5000); saver.notify(p);

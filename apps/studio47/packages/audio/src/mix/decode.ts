@@ -59,6 +59,7 @@ export class AudioDecodeCache {
   private reversedMap = new WeakMap<AudioBuffer, AudioBuffer>();
   private clock = 0;
   private synthKeys = new Set<string>();
+  private failed = new Map<string, string>();
   private bytes = 0;
   constructor(readonly maxBytes = 768 * 1024 * 1024) {}
 
@@ -69,10 +70,13 @@ export class AudioDecodeCache {
     this.map.set(key, e);
     try {
       const buf = await e.promise;
-      if (!buf) { this.map.delete(key); return null; }
-      e.bytes = buf.length * buf.numberOfChannels * 4;
-      this.bytes += e.bytes;
-      this.evict(key);
+      const live = this.map.get(key) === e; // deleted / cleared while decoding → don't account it
+      if (!buf) { if (live) this.map.delete(key); return null; }
+      if (live) {
+        e.bytes = buf.length * buf.numberOfChannels * 4;
+        this.bytes += e.bytes;
+        this.evict(key);
+      }
       return buf;
     } catch (err) {
       if (this.map.get(key) === e) this.map.delete(key);
@@ -92,7 +96,17 @@ export class AudioDecodeCache {
 
   /** Decoded audio of a project asset at `ctx.sampleRate`. */
   async asset(ctx: DecodeTarget, assetId: Id, sources: AudioSourceResolver): Promise<AudioBuffer> {
-    const buf = await this.getOrLoad(`a:${assetId}@${ctx.sampleRate}`, async () => ctx.decodeAudioData(await toArrayBuffer(await sources.assetBlob(assetId))));
+    const key = `a:${assetId}@${ctx.sampleRate}`;
+    // A file whose audio cannot be decoded (e.g. a video without an audio track) is remembered, so
+    // live re-plans do not fetch and re-decode a large video on every edit. Fetch errors are not
+    // remembered (they may be transient); `delete(assetId)` / `clear()` forget failures too.
+    const failed = this.failed.get(key);
+    if (failed) throw new Error(failed);
+    const buf = await this.getOrLoad(key, async () => {
+      const bytes = await toArrayBuffer(await sources.assetBlob(assetId));
+      try { return await ctx.decodeAudioData(bytes); }
+      catch (err) { this.failed.set(key, `could not decode audio of asset ${assetId}: ${(err as Error)?.message ?? err}`); throw err; }
+    });
     if (!buf) throw new Error(`could not decode asset ${assetId}`);
     return buf;
   }
@@ -140,8 +154,9 @@ export class AudioDecodeCache {
   /** Forget one asset (all sample rates), e.g. after relinking media. */
   delete(assetId: Id): void {
     for (const [k, e] of this.map) if (k.startsWith(`a:${assetId}@`)) { this.bytes -= e.bytes; this.map.delete(k); }
+    for (const k of [...this.failed.keys()]) if (k.startsWith(`a:${assetId}@`)) this.failed.delete(k);
   }
-  clear(): void { this.map.clear(); this.bytes = 0; }
+  clear(): void { this.map.clear(); this.failed.clear(); this.bytes = 0; }
   get size(): number { return this.map.size; }
   get usedBytes(): number { return this.bytes; }
 }

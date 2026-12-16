@@ -113,19 +113,37 @@ function subCost(a: string, b: string): number {
   return 1;
 }
 
+// Reused DP rows: the aligner calls this millions of times on long scripts, so no per-call allocation.
+let rowA = new Float64Array(64), rowB = new Float64Array(64);
+
 /** Weighted Levenshtein distance between two skeletons (weak chars cheap to insert/delete). */
 export function skeletonDistance(a: string, b: string): number {
   const n = a.length, m = b.length;
-  let prev = new Float64Array(m + 1), cur = new Float64Array(m + 1);
+  if (rowA.length < m + 1) { rowA = new Float64Array(2 * (m + 1)); rowB = new Float64Array(2 * (m + 1)); }
+  let prev = rowA, cur = rowB;
+  prev[0] = 0;
   for (let j = 1; j <= m; j++) prev[j] = prev[j - 1] + charWeight(b[j - 1]);
   for (let i = 1; i <= n; i++) {
-    cur[0] = prev[0] + charWeight(a[i - 1]);
+    const ai = a[i - 1], wa = charWeight(ai);
+    cur[0] = prev[0] + wa;
     for (let j = 1; j <= m; j++) {
-      cur[j] = Math.min(prev[j] + charWeight(a[i - 1]), cur[j - 1] + charWeight(b[j - 1]), prev[j - 1] + subCost(a[i - 1], b[j - 1]));
+      const bj = b[j - 1];
+      cur[j] = Math.min(prev[j] + wa, cur[j - 1] + charWeight(bj), prev[j - 1] + subCost(ai, bj));
     }
-    [prev, cur] = [cur, prev];
+    const t = prev; prev = cur; cur = t;
   }
   return prev[m];
+}
+
+/**
+ * Upper bound of `skeletonSimilarity` from the skeleton weights alone. Every edit operation changes
+ * the weight difference by at most 1.5x its cost (the cheapest weak/strong substitution, a NEAR pair
+ * such as K/H, costs 0.4 for a 0.6 weight change), so distance >= |wa - wb| / 1.5.
+ */
+export function similarityUpperBound(wa: number, wb: number): number {
+  const den = Math.max(wa, wb);
+  if (den === 0) return 0.5;
+  return Math.max(0, 1 - Math.abs(wa - wb) / 1.5 / den);
 }
 
 /**

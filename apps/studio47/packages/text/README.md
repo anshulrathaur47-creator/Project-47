@@ -34,12 +34,15 @@ style.draw(drawCtx, pages[i], localT, { ...style.defaults, cues: pages, cueIndex
 ## Tests
 
 - `npm run test -w @s47/text`: Vitest (aligner ≥ 95 % within ±0.15 s with 30 % Urdu-script tokens and deletions over several seeds, format round trips, pagination rules, placement/face dodge, registry/schema/fonts/SFX ids, mock-canvas draw of every style).
-- `npm run test:browser -w @s47/text`: Vite build + Playwright (preinstalled Chromium). Renders every style at t = 0.5 on a 1080x1920 OffscreenCanvas with the bundled woff2 fonts, checks ink inside the caption box, nothing in the IG bottom 420 px, the box inside the safe lines, and `वक्त` shaping (canvas width vs DOM width within 2 %, narrower than the unshaped code points). Writes `test/out/contact-sheet.png` and `test/out/styles/<id>.png` (git-ignored).
+- `npm run test:browser -w @s47/text`: Vite build + Playwright (preinstalled Chromium). Renders every style at t = 0.5 on a 1080x1920 OffscreenCanvas with the bundled woff2 fonts, checks ink inside the caption box, nothing in the IG bottom 420 px, nothing in the right 130 px strip (except the full-width news ticker), the box inside the safe lines, and `वक्त` shaping (canvas width vs DOM width within 2 %, narrower than the unshaped code points). Writes `test/out/contact-sheet.png` and `test/out/styles/<id>.png` (git-ignored).
 - `npm run typecheck -w @s47/text`.
 
 ## Known limits
 
-- `cinematic-phone` draws full-width letterbox bars, so it intentionally paints the bottom zone (black only; the test checks that).
+- `cinematic-phone` letterbox bars are off by default (`letterbox` prop: > 1 = window ratio, < 1 = bar fraction of the height, like the reference finish). A caption layer is only drawn while a cue is on screen, so bars painted by the style would vanish in every silence; templates should use the `letterbox` finishing effect for permanent bars.
+- Caption-layer extras that live outside the text (news-desk ticker, letterbox, stickers) also disappear between cues for the same reason.
+- `CaptionClip.mode`: `'word'` keeps each style's own reveal; `'line'` and `'karaoke'` show the whole page at once (`'karaoke'` also turns on the fill sweep).
+- `CaptionStyle.cues(page)` has no props in the frozen contract, so SFX cues always use the style defaults.
 - `news-desk`'s ticker spans the full width, including the right 130 px strip, by design.
 - Sign stickers are vector drawings plus colour emoji; emoji look depends on the platform's emoji font (Noto Color Emoji on Android/Chromium).
 - The aligner works on words; it does not re-time sub-word syllables for melisma (a held syllable keeps its ASR word end).

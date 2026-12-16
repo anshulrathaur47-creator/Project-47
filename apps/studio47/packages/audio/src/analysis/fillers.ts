@@ -109,8 +109,9 @@ export function fillerRanges(words: Word[], hits: FillerHit[], bridge: Sec = 0.1
     const lastIdx = words.findIndex((w, k) => k >= h.index && Math.abs(w.e - h.end) < 1e-9);
     const prevEnd = h.index > 0 ? words[h.index - 1].e : -Infinity;
     const nextStart = lastIdx >= 0 && lastIdx + 1 < words.length ? words[lastIdx + 1].t : Infinity;
-    const a = Math.max(h.start - bridge, prevEnd + Math.max(0, (h.start - prevEnd) / 2));
-    const b = Math.min(h.end + bridge, nextStart - Math.max(0, (nextStart - h.end) / 2));
+    // no neighbour (first / last word): extend by the full bridge (Infinity arithmetic would give NaN)
+    const a = Number.isFinite(prevEnd) ? Math.max(h.start - bridge, prevEnd + Math.max(0, (h.start - prevEnd) / 2)) : h.start - bridge;
+    const b = Number.isFinite(nextStart) ? Math.min(h.end + bridge, nextStart - Math.max(0, (nextStart - h.end) / 2)) : h.end + bridge;
     return [Math.max(0, Math.min(a, h.start)), Math.max(b, h.end)] as [Sec, Sec];
   });
 }

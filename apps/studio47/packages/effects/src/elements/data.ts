@@ -111,7 +111,8 @@ export const barsElement = defineElement({
         const y = -H / 2 + top + i * rowH + rowH / 2;
         const g = springAt(t, 0.3 + i * st, { damping: 16, stiffness: 120, mass: 1 });
         const frac = clamp01(Math.abs(b.value) / max);
-        const bw = Math.max(0, (W - 360) * frac * g);
+        const track = W - 450; // leaves room for the value label on the right
+        const bw = Math.max(0, track * frac * g);
         ctx.globalAlpha = baseA * clamp01(g * 2);
         setFont(ctx, 600, 40, fam);
         ctx.fillStyle = css(p.text, '#fff');
@@ -119,7 +120,7 @@ export const barsElement = defineElement({
         ctx.fillText(fitLabel(ctx, b.label, 230), -W / 2 + 50, y);
         const x0 = -W / 2 + 290;
         ctx.fillStyle = 'rgba(255,255,255,0.08)';
-        rrect(ctx, x0, y - 30, W - 360, 60, 30); ctx.fill();
+        rrect(ctx, x0, y - 30, track, 60, 30); ctx.fill();
         const col = b.color ?? (i === 0 ? css(p.highlight, '#ffd43d') : css(p.color, '#3dff8f'));
         const grad = ctx.createLinearGradient(x0, 0, x0 + bw, 0);
         grad.addColorStop(0, rgba(col.startsWith('#') ? col : '#3dff8f', 0.75)); grad.addColorStop(1, col);

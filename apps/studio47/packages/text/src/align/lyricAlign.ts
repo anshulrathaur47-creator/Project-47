@@ -10,7 +10,7 @@
 // words the ASR dropped.
 import type { Line, Sec, Word } from '@s47/core';
 import { clusterCount, stripPunct } from '../script.ts';
-import { skeleton, skeletonSimilarity } from './skeleton.ts';
+import { skeleton, skeletonSimilarity, skeletonWeight, similarityUpperBound } from './skeleton.ts';
 
 /** A lyric word with its timing source. */
 export interface AlignedWord extends Word {
@@ -62,6 +62,10 @@ export function parseLyricLines(text: string | string[], opts: AlignOptions = {}
 }
 
 const gain = (sim: number) => 2 * sim - 1;
+/** Minimum skeleton similarity for a 1↔2 / 2↔1 merge. */
+const MERGE_MIN = 0.6;
+/** A merge is only tried when one of its pieces already resembles the other side this much. */
+const PIECE_MIN = 0.2;
 
 /**
  * Align lyric/script text to ASR words.
@@ -93,15 +97,38 @@ export function alignLyrics(lyrics: string | string[], asr: readonly Word[], opt
     const score = new Float64Array((n + 1) * W).fill(-Infinity);
     const back = new Uint8Array((n + 1) * W);
     const SKIP = -0.15, MERGE = -0.12;
-    const full = n * m <= 4_000_000;
-    const band = Math.max(60, Math.ceil(0.15 * Math.max(n, m)));
+    const full = n * m <= 600_000;
+    const band = Math.max(120, Math.ceil(0.2 * Math.max(n, m)));
     const inBand = (i: number, j: number) => full || Math.abs(j - (i * m) / n) <= band;
     score[0] = 0;
-    const simCache = new Map<number, number>();
-    const sim11 = (i: number, j: number) => {
-      const k = i * W + j;
-      let v = simCache.get(k);
-      if (v === undefined) { v = skeletonSimilarity(toks[i].sk, ask[j]); simCache.set(k, v); }
+    // 1:1 similarities are cached per pair of DISTINCT skeletons (lyrics and speech repeat a lot),
+    // and pairs whose weights alone rule out a match are skipped without an edit distance.
+    const intern = new Map<string, number>();
+    const idOf = (sk: string) => { let v = intern.get(sk); if (v === undefined) { v = intern.size; intern.set(sk, v); } return v; };
+    const lid = toks.map((t) => idOf(t.sk)), aid = ask.map((sk) => idOf(sk));
+    const U = intern.size;
+    const uw = new Float64Array(U);
+    for (const [sk, id] of intern) uw[id] = skeletonWeight(sk);
+    const useMatrix = U * U <= 4_000_000;
+    const simMat = useMatrix ? new Float32Array(U * U).fill(-1) : null;
+    const simMap = useMatrix ? null : new Map<number, number>();
+    const skOf: string[] = new Array(U);
+    for (const [sk, id] of intern) skOf[id] = sk;
+    const simIds = (a: number, b: number): number => {
+      const k = a * U + b;
+      const c = simMat ? simMat[k] : (simMap!.get(k) ?? -1);
+      if (c >= 0) return c;
+      const v = similarityUpperBound(uw[a], uw[b]) < minSim ? 0 : skeletonSimilarity(skOf[a], skOf[b]);
+      if (simMat) simMat[k] = v; else simMap!.set(k, v);
+      return v;
+    };
+    const sim11 = (i: number, j: number) => simIds(lid[i], aid[j]);
+    const aw = ask.map((sk) => uw[idOf(sk)]), lw = toks.map((t) => uw[idOf(t.sk)]);
+    /** Similarity of a 1↔2 or 2↔1 merge, or 0 when the weights rule out reaching `MERGE_MIN`. */
+    const mergeCache = new Map<number, number>();
+    const simMerge = (key: number, a: string, wa: number, b: string, wb: number) => {
+      let v = mergeCache.get(key);
+      if (v === undefined) { v = similarityUpperBound(wa, wb) < MERGE_MIN ? 0 : skeletonSimilarity(a, b); mergeCache.set(key, v); }
       return v;
     };
     for (let i = 0; i <= n; i++) {
@@ -115,13 +142,13 @@ export function alignLyrics(lyrics: string | string[], asr: readonly Word[], opt
         }
         if (i > 0) { const v = at(i - 1, j) + SKIP; if (v > best) { best = v; arg = 2; } }
         if (j > 0) { const v = at(i, j - 1) + SKIP; if (v > best) { best = v; arg = 3; } }
-        if (i > 0 && j > 1) { // one lyric word ↔ two ASR words (ASR split it)
-          const s = skeletonSimilarity(toks[i - 1].sk, ask[j - 2] + ask[j - 1]);
-          if (s >= 0.6) { const v = at(i - 1, j - 2) + gain(s) + MERGE; if (v > best) { best = v; arg = 4; } }
+        if (i > 0 && j > 1 && at(i - 1, j - 2) > -Infinity && Math.max(sim11(i - 1, j - 2), sim11(i - 1, j - 1)) >= PIECE_MIN) { // one lyric word ↔ two ASR words (ASR split it)
+          const s = simMerge((lid[i - 1] * U + aid[j - 2]) * U + aid[j - 1], toks[i - 1].sk, lw[i - 1], ask[j - 2] + ask[j - 1], aw[j - 2] + aw[j - 1]);
+          if (s >= MERGE_MIN) { const v = at(i - 1, j - 2) + gain(s) + MERGE; if (v > best) { best = v; arg = 4; } }
         }
-        if (i > 1 && j > 0) { // two lyric words ↔ one ASR word (ASR joined them)
-          const s = skeletonSimilarity(toks[i - 2].sk + toks[i - 1].sk, ask[j - 1]);
-          if (s >= 0.6) { const v = at(i - 2, j - 1) + gain(s) + MERGE; if (v > best) { best = v; arg = 5; } }
+        if (i > 1 && j > 0 && at(i - 2, j - 1) > -Infinity && Math.max(sim11(i - 2, j - 1), sim11(i - 1, j - 1)) >= PIECE_MIN) { // two lyric words ↔ one ASR word (ASR joined them)
+          const s = simMerge(-((lid[i - 2] * U + lid[i - 1]) * U + aid[j - 1]) - 1, toks[i - 2].sk + toks[i - 1].sk, lw[i - 2] + lw[i - 1], ask[j - 1], aw[j - 1]);
+          if (s >= MERGE_MIN) { const v = at(i - 2, j - 1) + gain(s) + MERGE; if (v > best) { best = v; arg = 5; } }
         }
         score[i * W + j] = best; back[i * W + j] = arg;
       }

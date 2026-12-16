@@ -64,6 +64,19 @@ const NEGATIVES = new Set(['nahi', 'nahin', 'nai', 'no', 'not', 'never', 'mat', 
   'नहीं', 'नही', 'मत', 'ना', 'गलत', 'ग़लत', 'कभी-नहीं'].map(normalizeToken));
 
 // ------------------------------------------------------------------ 1. lyric-devanagari (song reels default)
+const normLine = (x: string) => x.replace(/[^\p{L}\p{M}\p{N}]+/gu, '');
+const lineCountCache = new WeakMap<readonly Caption[], Map<string, number>>();
+/** How often each (normalised) line occurs in a cue list: repeated lines are the chorus. Cached per list. */
+function lineCounts(cues: readonly Caption[]): Map<string, number> {
+  let m = lineCountCache.get(cues);
+  if (!m) {
+    m = new Map();
+    for (const q of cues) { const k = normLine(q.text); m.set(k, (m.get(k) ?? 0) + 1); }
+    lineCountCache.set(cues, m);
+  }
+  return m;
+}
+
 const lyricDevanagari: StyleSpec = {
   id: 'lyric-devanagari', name: 'Lyric Devanagari', tags: ['song', 'lyrics', 'hindi', 'default'],
   fonts: ['Noto Sans Devanagari'],
@@ -81,8 +94,7 @@ const lyricDevanagari: StyleSpec = {
     const pulse = num(sc.props, 'beatPulse', 1.04);
     if (pulse <= 1) return 1;
     const cues = Array.isArray(sc.props.cues) ? (sc.props.cues as Caption[]) : [];
-    const norm = (x: string) => x.replace(/[^\p{L}\p{M}\p{N}]+/gu, '');
-    const chorus = sc.props.chorus === true || cues.filter((q) => norm(q.text) === norm(sc.page.text)).length >= 2;
+    const chorus = sc.props.chorus === true || (lineCounts(cues).get(normLine(sc.page.text)) ?? 0) >= 2;
     if (!chorus) return 1;
     const beats = Array.isArray(sc.props.beats) ? (sc.props.beats as number[]) : [];
     let last = -Infinity;
@@ -208,11 +220,13 @@ const chaosStack: StyleSpec = {
     inFrame(sc, () => {
     ctx.globalAlpha *= clamp((0.9 - pt) / 0.3, 0, 1);
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    // Emojis fly out of the block centre onto an ellipse just OUTSIDE the stacked words (left, top
+    // corner, right), so they frame the text instead of covering it.
+    const rx = sc.box.w / 2 + 70 * s, ry = sc.box.h / 2 + 40 * s;
     for (let k = 0; k < 3; k++) {
-      const ang = -Math.PI / 2 + (k - 1) * 1.1 + (rnd() - 0.5) * 0.5;
-      const dist = (sc.box.w * 0.45 + 60 * s) * p;
-      const x = clamp(cx + Math.cos(ang) * dist, sc.box.safe.left + 50 * s, sc.box.safe.right - 50 * s);
-      const y = clamp(cy + Math.sin(ang) * dist * 0.8, sc.box.safe.top + 50 * s, sc.box.safe.bottom - 50 * s);
+      const ang = [Math.PI + 0.3, Math.PI * 1.5, Math.PI * 2 - 0.3][k] + (rnd() - 0.5) * 0.3;
+      const x = clamp(cx + Math.cos(ang) * rx * p, sc.box.safe.left + 50 * s, sc.box.safe.right - 50 * s);
+      const y = clamp(cy + Math.sin(ang) * ry * p, sc.box.safe.top + 50 * s, sc.box.safe.bottom - 50 * s);
       ctx.font = `${Math.round(90 * s * (0.6 + 0.4 * p))}px ${EMOJI_FONT}`;
       ctx.fillText(em[k], x, y);
     }
@@ -235,7 +249,7 @@ const minimalMono: StyleSpec = {
 // ------------------------------------------------------------------ 6. stacked-lowercase (reel-editor)
 const stackedLowercase: StyleSpec = {
   id: 'stacked-lowercase', name: 'Stacked Lowercase', tags: ['talking-head', 'reel-editor', 'stacked'],
-  fonts: ['Inter Tight', 'Instrument Serif', 'Noto Sans Devanagari'],
+  fonts: ['Inter Tight', 'Instrument Serif', 'Noto Sans Devanagari', 'Noto Serif Devanagari'],
   font: { family: 'Inter Tight', weight: 700, size: 66 },
   keyFont: (p) => ({ family: 'Instrument Serif', weight: 400, size: num(p, 'size', 66) * 1.3, italic: true, deva: 'Noto Serif Devanagari' }),
   transform: 'lower', letterSpacing: -0.02, lineHeight: 1.04, maxLines: 3, widthFrac: 0.62,
@@ -499,7 +513,7 @@ const newsDesk: StyleSpec = {
   font: { family: 'Roboto Condensed', weight: 800, size: 50 },
   lineHeight: 1.22, maxLines: 2, pad: [34, 18], anchor: 'left', align: 'left', widthFrac: 0.94, reserveBottom: TICKER_H + 18, bleed: 26,
   schema: {
-    box: S.color('Box', '#0E1B2E'), ticker: S.text('Ticker text', 'ताज़ा ख़बर • Breaking updates every hour • Follow for more'),
+    box: S.color('Box', '#0E1B2E'), ticker: S.text('Ticker text', 'Breaking updates every hour • Follow for more'),
     tickerSpeed: S.num('Ticker speed (px/s)', 120, 20, 400, 5), live: S.bool('LIVE chip', true),
     channel: S.text('Channel', brand.news.name),
   },
@@ -532,6 +546,8 @@ const newsDesk: StyleSpec = {
     const h = (TICKER_H * sc.H) / 1920;
     const y = sc.box.safe.bottom + (18 * sc.H) / 1920;
     ctx.save();
+    // The ticker is a fixed strip: undo the page's slide-in and keep it opaque during page fades.
+    if (sc.base) ctx.setTransform(sc.base);
     ctx.globalAlpha = 1;
     ctx.fillStyle = '#160A0C'; ctx.fillRect(0, y, sc.W, h);
     const label = brand.news.ticker;
@@ -638,7 +654,7 @@ const neonMarquee: StyleSpec = {
 // ------------------------------------------------------------------ 16. glass-ribbon
 const glassRibbon: StyleSpec = {
   id: 'glass-ribbon', name: 'Glass Ribbon', tags: ['glass', 'premium', 'gradient'],
-  fonts: ['Inter', 'Instrument Serif', 'Noto Sans Devanagari'],
+  fonts: ['Inter', 'Instrument Serif', 'Noto Sans Devanagari', 'Noto Serif Devanagari'],
   font: { family: 'Inter', weight: 600, size: 58 },
   keyFont: (p) => ({ family: 'Instrument Serif', weight: 400, size: num(p, 'size', 58) * 1.2, italic: true, deva: 'Noto Serif Devanagari' }),
   letterSpacing: -0.015, lineHeight: 1.18, maxLines: 2, pad: [46, 30], bleed: 50,
@@ -826,25 +842,39 @@ const docReal: StyleSpec = {
 const cinematicPhone: StyleSpec = {
   id: 'cinematic-phone', name: 'Cinematic Phone', tags: ['cinematic', 'film', 'letterbox'],
   fonts: ['Cormorant Garamond', 'Noto Serif Devanagari'],
-  font: { family: 'Cormorant Garamond', weight: 500, size: 48, deva: 'Noto Serif Devanagari' },
+  // Quiet italic serif subtitles (the reference theme's `.cph-cap` is italic Cormorant 500 48 px).
+  font: { family: 'Cormorant Garamond', weight: 500, size: 48, deva: 'Noto Serif Devanagari', italic: true },
   letterSpacing: 0.02, lineHeight: 1.3, maxLines: 2, widthFrac: 0.86,
-  schema: { letterbox: S.num('Letterbox ratio (0 = off)', 2.39, 0, 3, 0.01), shadow: S.num('Shadow blur', 10, 0, 60, 1) },
+  schema: {
+    // Same convention as the reference finish: a value > 1 is a window aspect ratio (2.39 → bars of
+    // (H − W/2.39)/2), a value < 1 is the bar height as a fraction of the frame (0.14 = the
+    // reference theme). Off by default: a caption layer only paints while a cue is on screen, so
+    // bars drawn here would vanish in every silence. Use the `letterbox` finishing effect for
+    // permanent bars and turn this on only for continuous captions.
+    letterbox: S.num('Letterbox (ratio > 1 or bar fraction < 1; 0 = off)', 0, 0, 3, 0.01),
+    shadow: S.num('Shadow blur', 10, 0, 60, 1),
+  },
   paginate: { minWords: 1, maxWords: 9, maxChars: 48, byLine: true, pauseBreak: 0.6 },
   reveal: 'page', wordAnim: 'none', colorActive: false, pageAnim: 'fade', pageAnimDur: 0.35, exitFade: 0.25,
   background(sc) {
-    const ratio = num(sc.props, 'letterbox', 2.39);
-    if (!(ratio > 0)) return;
-    const winH = sc.W / ratio;
-    const bar = Math.max(0, (sc.H - winH) / 2);
+    const bar = letterboxBar(num(sc.props, 'letterbox', 0), sc.W, sc.H);
     if (bar <= 0) return;
     const { ctx } = sc;
     ctx.save();
+    if (sc.base) ctx.setTransform(sc.base);
     ctx.globalAlpha = 1;
     ctx.fillStyle = '#000000';
     ctx.fillRect(0, 0, sc.W, bar); ctx.fillRect(0, sc.H - bar, sc.W, bar);
     ctx.restore();
   },
 };
+
+/** Letterbox bar height (px): `v` > 1 is a window ratio, 0 < `v` < 1 a fraction of the height. */
+export function letterboxBar(v: number, W: number, H: number): number {
+  if (!(v > 0)) return 0;
+  const bar = v < 1 ? H * v : (H - W / v) / 2;
+  return Math.max(0, Math.min(H * 0.45, bar));
+}
 
 // ------------------------------------------------------------------ 23. clean (SRT parity)
 const clean: StyleSpec = {

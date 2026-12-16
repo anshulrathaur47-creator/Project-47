@@ -3,7 +3,7 @@
 Studio47's audio engine (BRIEF §1.7, WP08): the WebAudio mix graph for live preview and export, ducking, EBU R128 loudness, true-peak limiting, beat / onset / tempo / downbeat / silence / filler analysis, RNNoise denoise, a deterministic SFX + music-bed synth (port of the user's `make_sfx.py`) and a search wrapper over the `@s47/assets` SFX and music library. UI-free, no side effects on import (the RNNoise wasm and the analysis worker load lazily). Depends only on `@s47/core` and `@s47/assets`.
 
 ## Modules
-- `mix/plan.ts`: `planMix(project)` turns `core.evaluateAudio` segments into voices (source window, speed, reverse, gain envelope = clip gain keyframes × fades × track gain) and tracks (gain, pan, mute/solo, role). 30 ms fades are added automatically at every cut (not at an untrimmed file start/end); transitions become equal-power crossfades on source handles.
+- `mix/plan.ts`: `planMix(project)` builds voices with the same semantics as `core.evaluateAudio` (muted/solo tracks, freeze frames, `hasAudio`): source window, speed, reverse, and a gain envelope = clip gain keyframes × fades × crossfades × ducking (track gain is applied on the track bus) and tracks (gain, pan, mute/solo, role). 30 ms fades are added automatically at every cut (not at an untrimmed file start/end); transitions become equal-power crossfades on source handles.
 - `mix/graph.ts`:
   - `buildOfflineMix(project, {sources, cues, sampleRate, range})` is the core `AudioMixer`. It renders an `OfflineAudioContext`, then runs the master chain (normalise to the project loudness target, then the −1 dBTP limiter). `renderOfflineMix` also returns the plan and the master report. `createAudioMixer(defaults)` returns an `AudioMixer` object.
   - `buildLiveMix(ctx, project, opts)` builds the same node graph on a live `AudioContext` with `play / pause / seek / stop`, mute/solo/gain updates, a meter and an `ended` callback.
@@ -18,7 +18,7 @@ Studio47's audio engine (BRIEF §1.7, WP08): the WebAudio mix graph for live pre
   - `tempo` (autocorrelation over 60–180 BPM with a log-normal tempo prior, harmonic reinforcement, octave check and confidence)
   - `beatDP` (Ellis 2007 dynamic programming)
   - `downbeat` (low-band < 150 Hz energy phase every 4 beats)
-  - `silence` (20 ms RMS, enter < max(−45, floor + 6) dBFS, exit −40, min 350 ms, pad 80 ms, zero-crossing snap)
+  - `silence` (20 ms RMS, enter < max(−45, min(−35, floor + 6)) dBFS (the cap stops continuous music or dense speech from having quiet passages cut), exit −40, min 350 ms, pad 80 ms, zero-crossing snap)
   - `fillers` (um, uh, umm, aaa, hmm, matlab, haan, like, basically, toh, Devanagari forms, elongations; discourse words only when isolated by pauses)
   - `analyzeAudio`, which returns {beats, downbeats, bpm, onsets, silences, loudnessLUFS, peaks}
   - `plans.ts`: `cutSilencesPlan` / `cutSilencesCommands` (ripple `deleteRanges`, mapped through clip speed, offset and reverse), `cutFillersPlan`, `beatSyncPlan`, `beatMarkersCommands`
@@ -57,5 +57,8 @@ Speed is varispeed: `AudioBufferSourceNode.playbackRate`, and the PCM reference 
 - Speed changes shift pitch; there is no pitch-preserving time stretch yet (phase vocoder or WSOLA is future work).
 - Ducking uses a VAD or ASR words, not a true per-sample compressor sidechain. It is computed before playback, so live edits to the VO need a re-plan (`buildLiveMix` rebuilds on project change).
 - Tempo is limited to 60–180 BPM, and constant tempo is assumed (one DP grid). Use tap tempo for octave errors and songs whose tempo drifts.
+- Ducking follows the speech track's mute state at plan time. Muting or unmuting the VO live in the preview changes its level at once, but the music keeps the old duck curve until `LiveMix.update(project)` re-plans.
+- Loudness normalisation measures the rendered range. A partial (`range`) export is normalised on its own, so its gain can differ from a full export's. Pass `master: false` or `master: { targetLufs: false }` for range previews that must match the full mix level.
+- Track pan (an optional `pan` on the track) is added to each clip's pan and applied by one StereoPannerNode per voice, not by a second panner on the track bus. This keeps the WebAudio graph and `renderPlanPcm` identical.
 - RNNoise runs offline only, on the main thread or in the worker. It is not a real-time AudioWorklet.
 - GTCRN enhancement, stems export and vocal separation are later work (L in BRIEF).

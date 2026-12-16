@@ -103,3 +103,22 @@ describe('skeletons and transliteration', () => {
     expect(devanagariToRoman('प्यार')).toBe('pyaar');
   });
 });
+
+describe('aligner performance', () => {
+  it('aligns a 1500-word script with Urdu drift in well under 2 s', () => {
+    const vocab = ['दिल', 'वक्त', 'प्यार', 'सपना', 'रास्ता', 'घर', 'माँ', 'दोस्त', 'बारिश', 'चाँद', 'सूरज', 'आग', 'पैसा', 'हँसी', 'रोना', 'गुस्सा', 'तोबा', 'जब', 'था', 'इक',
+      'कहानी', 'ज़िंदगी', 'मोहब्बत', 'नज़र', 'शहर', 'गली', 'मंज़िल', 'सफ़र', 'याद', 'बात'];
+    const N = 1500;
+    const words: string[] = [];
+    for (let k = 0; k < N; k++) words.push(vocab[(k * 7 + (k >> 3) + ((k * k) % 11)) % vocab.length]);
+    const lyr: string[] = [];
+    for (let k = 0; k < N; k += 6) lyr.push(words.slice(k, k + 6).join(' '));
+    const asr = words.map((w, k) => ({ w: k % 3 === 0 ? devanagariToUrdu(w) : w, t: k * 0.4, e: k * 0.4 + 0.3 })).filter((_, k) => k % 17 !== 5);
+    const t0 = performance.now();
+    const r = alignLyrics(lyr.join('\n'), asr);
+    const ms = performance.now() - t0;
+    expect(ms).toBeLessThan(2000);
+    const good = r.words.filter((w, k) => Math.abs(w.t - k * 0.4) <= 0.15).length;
+    expect(good / N).toBeGreaterThanOrEqual(0.95);
+  });
+});

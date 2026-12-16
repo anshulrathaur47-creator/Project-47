@@ -94,6 +94,21 @@ test('speed, reverse, crossfade: WebAudio graph matches the PCM reference', asyn
   assert(maxErr < 0.02, 'samples match (WebAudio linear vs Hermite interpolation at 1.5×)');
 });
 
+test('pan: clip pan + track pan (mono and stereo sources) match the PCM reference', async (info) => {
+  const p = project();
+  asset(p, 'm', 2); asset(p, 's', 2);
+  track(p, 'tm', 'Mono', [{ assetId: 'm', start: 0, duration: 2, meta: { pan: -0.4 } }], { pan: -0.3 } as Partial<Track>);
+  track(p, 'ts', 'Stereo', [{ assetId: 's', start: 0, duration: 2, meta: { pan: 0.5 } }], { pan: 0.2 } as Partial<Track>);
+  const files = { m: { sampleRate: SR, channels: [tone(440, 2, 0.3)] }, s: { sampleRate: SR, channels: [tone(660, 2, 0.3), tone(880, 2, 0.2)] } };
+  const res = await renderOfflineMix(p, { sources: resolver(files), cues: [], master: false, ducking: false, cache: new AudioDecodeCache() });
+  const ref = renderPlanPcm(res.plan, files, { sampleRate: SR }).mix;
+  let maxErr = 0;
+  for (let c = 0; c < 2; c++) { const a = res.buffer.getChannelData(c), b = ref.channels[c]; for (let i = 0; i < a.length; i++) maxErr = Math.max(maxErr, Math.abs(a[i] - b[i])); }
+  const l = rmsDb(res.buffer.getChannelData(0), SR, 0.5, 1.5), r = rmsDb(res.buffer.getChannelData(1), SR, 0.5, 1.5);
+  info(`max |graph − PCM| = ${maxErr.toExponential(2)}, L ${l.toFixed(2)} dB, R ${r.toFixed(2)} dB`);
+  assert(maxErr < 1e-4, 'graph and PCM reference pan identically');
+});
+
 test('ducking in the WebAudio export: music −12 dB under VO words', async (info) => {
   const p = project();
   asset(p, 'm', 6); asset(p, 'vo', 6);

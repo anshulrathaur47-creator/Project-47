@@ -16,7 +16,7 @@ export interface DuckingOptions {
   attack?: Sec;
   /** Ramp up time after speech ends (s). Default 0.3. */
   release?: Sec;
-  /** Speech gaps shorter than this stay ducked (s). Default attack + release. */
+  /** Speech gaps shorter than this stay ducked (s). Default and minimum: attack + release. */
   hold?: Sec;
   /** Ignore speech bursts shorter than this (s). Default 0.12. */
   minSpeech?: Sec;
@@ -111,7 +111,9 @@ export function speechActivity(project: Project, plan: MixPlan, pcmFor: (assetId
 export function duckEnvelope(speech: [Sec, Sec][], opts: DuckingOptions = {}): Envelope {
   const depth = opts.depthDb ?? -12, attack = Math.max(0.001, opts.attack ?? 0.08), release = Math.max(0.001, opts.release ?? 0.3);
   const step = opts.step ?? 0.01, minSpeech = opts.minSpeech ?? 0.12;
-  const ranges = mergeClose(speech.filter(([a, b]) => b - a >= minSpeech), opts.hold ?? attack + release);
+  // Gaps shorter than release + attack cannot fit a full release and the next attack, so they are
+  // always bridged (a shorter `hold` would make the ramps overlap and the envelope non-monotonic).
+  const ranges = mergeClose(speech.filter(([a, b]) => b - a >= minSpeech), Math.max(opts.hold ?? 0, attack + release + 1e-6));
   if (!ranges.length || depth >= 0) return [];
   const env: Envelope = [];
   const ramp = (t0: Sec, t1: Sec, db0: number, db1: number) => {
