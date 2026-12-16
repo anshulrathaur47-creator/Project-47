@@ -177,6 +177,8 @@ export type HPose = {
   headYaw: number; headPitch: number; headRoll: number; spine: number; sit: number;
   eyes: number; brow: number; anger: number; mouth: number; smile: number; tear: number; lookX: number; lookY: number;
   capOnHead?: boolean; handR?: React.ReactNode; handL?: React.ReactNode;
+  /** optional overrides: thigh angle (rad, negative = forward) and knee bend; default comes from sit */
+  thigh?: number; knee?: number;
 };
 export const hRest = (): HPose => ({ walk: 0, phase: 0, armL: [0, 0.1], armR: [0, -0.1], elbowL: -0.15, elbowR: -0.15, headYaw: 0, headPitch: 0, headRoll: 0,
   spine: 0, sit: 0, eyes: 1, brow: 0, anger: 0, mouth: 0, smile: 0.1, tear: 0, lookX: 0, lookY: 0, capOnHead: true });
@@ -378,8 +380,8 @@ export const Human: React.FC<{ look: HLook; p: HPose }> = ({ look, p }) => {
     <group position={[0, bob, 0]}>
       {/* legs */}
       {[-1, 1].map((s) => {
-        const th = -2.2 * p.sit + (s < 0 ? swing : -swing);
-        const kn = 2.1 * p.sit + p.walk * 0.55 * Math.max(0, Math.sin(p.phase + (s < 0 ? 0 : Math.PI)));
+        const th = (p.thigh ?? -2.2 * p.sit) + (s < 0 ? swing : -swing);
+        const kn = (p.knee ?? 2.1 * p.sit) + p.walk * 0.55 * Math.max(0, Math.sin(p.phase + (s < 0 ? 0 : Math.PI)));
         return (
           <group key={s} position={[s * 0.09, hipY, 0]} rotation={[th, 0, s * 0.03]}>
             <Seg len={0.42} r0={legCloth ? 0.078 : 0.068} r1={legCloth ? 0.07 : 0.06} m={legCloth || look.bottomStyle === "shorts" ? bot : sk} />
