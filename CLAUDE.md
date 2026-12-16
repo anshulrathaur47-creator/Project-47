@@ -39,6 +39,7 @@ Learned from past feedback. Follow these unless the user says otherwise.
 - **Audio:** use the user's track as-is. Sync cuts, steps and signs to the beat and to the lyric timing.
 - **Transitions:** professional and varied, never one repeated move: whip-pan, zoom-through, 3D cube flip, vertical swipe, shutter/iris reveal, with directional motion blur and a matching whoosh/boom/shutter sound (the ui-explainer engine has these as `tr`).
 - **Handle:** the user's Instagram is **@anshul_rathaur47**. Put it on every reel; The Media Times .live branding is only for news reels.
+- **AI/tech handle (said 2026-12-16):** AI and tech promo reels (tool launches, AI agents, explainers) use **@learnwithanshul.ai** instead.
 
 ## Tools and how to render
 
