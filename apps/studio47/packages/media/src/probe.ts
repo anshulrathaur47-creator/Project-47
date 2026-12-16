@@ -166,7 +166,7 @@ export async function probeMedia(src: MediaInput, opts: ProbeOptions = {}): Prom
   }
 }
 
-/** Frame-duration spread test over the first packets: VFR if any duration deviates > 2 % from the median. */
+/** Frame-duration spread test over the first packets (see {@link isVfrTimestamps}). */
 async function detectVfr(input: Input, maxPackets: number): Promise<boolean> {
   const track = await input.getPrimaryVideoTrack();
   if (!track) return false;
@@ -176,13 +176,22 @@ async function detectVfr(input: Input, maxPackets: number): Promise<boolean> {
     ts.push(p.timestamp);
     if (ts.length >= maxPackets) break;
   }
-  if (ts.length < 4) return false;
-  ts.sort((a, b) => a - b);
+  return isVfrTimestamps(ts);
+}
+
+/**
+ * VFR test on presentation timestamps (seconds, any order): VFR when a frame duration deviates from
+ * the median by more than 2 % AND by more than 1.5 ms. The absolute floor keeps CFR files with a
+ * coarse 1 ms timescale (WebM/MKV, some muxers: 30 fps = 33, 33, 34 ms…) from reading as VFR.
+ */
+export function isVfrTimestamps(timestamps: readonly number[]): boolean {
+  if (timestamps.length < 4) return false;
+  const ts = [...timestamps].sort((a, b) => a - b);
   const d: number[] = [];
   for (let i = 1; i < ts.length; i++) d.push(ts[i] - ts[i - 1]);
   const med = [...d].sort((a, b) => a - b)[d.length >> 1];
   if (!(med > 0)) return false;
-  return d.some((x) => Math.abs(x - med) / med > 0.02);
+  return d.some((x) => Math.abs(x - med) > Math.max(0.02 * med, 0.0015));
 }
 
 /** Build an {@link Asset} (frozen contract fields only) from a probe result. */

@@ -143,6 +143,16 @@ async function conformAudio(a: PlanarAudio, length: number): Promise<Float32Arra
   return conformPlanar(a, SR, 2, length);
 }
 
+/**
+ * The project as the export evaluates it. `core.evaluate` snaps `t` to `project.format.fps`, so a
+ * preset whose fps differs from the project's (e.g. Reels 60 fps from a 30 fps project) would repeat
+ * every other frame. The returned view carries the export fps (same object when they already match,
+ * so the evaluate cache is shared with the editor).
+ */
+export function exportEvalProject(project: Project, fps: number): Project {
+  return project.format.fps === fps ? project : { ...project, format: { ...project.format, fps } };
+}
+
 const defaultFonts: FontLoader = { ensure: async () => {}, isLoaded: () => true };
 
 /** The export pipeline (stateless; `run` may be called repeatedly). */
@@ -158,6 +168,7 @@ export const ExportPipeline = {
     const nFrames = toFrame(Math.max(0, r1 - r0) + 1e-6, fps);
     if (nFrames <= 0) throw new Error('Export karne ke liye timeline khaali hai (duration 0).');
     const duration = nFrames / fps;
+    const evalProject = exportEvalProject(project, fps);
     // Platform size caps (e.g. WhatsApp Status 16 MB): lower the bitrate up front instead of failing QC.
     const settings = { ...resolved, ...fitBitrateToSize(resolved, duration, resolved.maxBytes) };
     if (settings.videoBitrate < resolved.videoBitrate) warnings.push(`${resolved.maxBytes! / 1048576 | 0} MB limit ke liye bitrate ${(settings.videoBitrate / 1e6).toFixed(1)} Mbps kiya.`);
@@ -208,7 +219,7 @@ export const ExportPipeline = {
       }
 
       if (!videoPlan) {
-        return await runFfmpeg(o, { settings, compositor, nFrames, fps, r0, planes, duration, warnings, t0, report: (f, fr) => { lastFrame = f; report('video', f, fr); } });
+        return await runFfmpeg(o, { evalProject, settings, compositor, nFrames, fps, r0, planes, duration, warnings, t0, report: (f, fr) => { lastFrame = f; report('video', f, fr); } });
       }
       if (videoPlan.aligned) warnings.push(`Encoder ne ${settings.width}x${settings.height} reject kiya; ${videoPlan.width}x${videoPlan.height} pe encode hua (halka sa stretch).`);
 
@@ -260,7 +271,7 @@ export const ExportPipeline = {
           if (signal?.aborted) throw abortError(signal);
           const t = r0 + i / fps;
           await feedAudioUntil(i / fps + 1);
-          const graph = evaluate(project, t);
+          const graph = evaluate(evalProject, t);
           await compositor.render(graph);
           if (blit) blit.drawImage(compositor.canvas, 0, 0, videoPlan.width, videoPlan.height);
           await video.add(i / fps, 1 / fps);
@@ -297,7 +308,7 @@ export const ExportPipeline = {
 
 async function runFfmpeg(
   o: ExportRunOptions,
-  x: { settings: ReturnType<typeof resolveExportSettings>; compositor: ReturnType<CompositorFactory>; nFrames: number; fps: number; r0: Sec; planes: Float32Array[] | null; duration: Sec; warnings: string[]; t0: number; report: (frame: number, fraction: number) => void },
+  x: { evalProject: Project; settings: ReturnType<typeof resolveExportSettings>; compositor: ReturnType<CompositorFactory>; nFrames: number; fps: number; r0: Sec; planes: Float32Array[] | null; duration: Sec; warnings: string[]; t0: number; report: (frame: number, fraction: number) => void },
 ): Promise<ExportResult> {
   x.warnings.push('WebCodecs H.264 encoder nahi mila; ffmpeg.wasm se export (slow) ho raha hai.');
   const { settings, compositor } = x;
@@ -308,7 +319,7 @@ async function runFfmpeg(
     videoBitrate: settings.videoBitrate, maxBitrate: settings.maxBitrate, audioBitrate: settings.audioBitrate,
     audio: x.planes ? { sampleRate: SR, channels: x.planes } : null, signal: o.signal,
     async renderFrame(i) {
-      await compositor.render(evaluate(o.project, x.r0 + i / x.fps));
+      await compositor.render(evaluate(x.evalProject, x.r0 + i / x.fps));
       sctx.drawImage(compositor.canvas, 0, 0, settings.width, settings.height);
       return snap.convertToBlob({ type: 'image/jpeg', quality: 0.92 });
     },

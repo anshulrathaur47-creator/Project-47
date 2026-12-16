@@ -68,7 +68,8 @@ interface VideoState {
   iter: AsyncGenerator<WrappedCanvas, void, unknown> | null; iterLast: Sec; iterDone: boolean;
   lastReqT: Sec; latestReq: number; lock: Promise<unknown>;
   sampleSink: VideoSampleSink; cursors: ExportCursor[]; held: VideoFrame[]; tick: number;
-  rotCanvas?: OffscreenCanvas;
+  /** Ring of upright canvases for rotated sources (HELD_FRAMES + 1, reused: no per-frame allocation). */
+  rotRing: OffscreenCanvas[]; rotNext: number;
 }
 interface ImageState { kind: 'image'; bitmap: ImageBitmap }
 type AssetState = VideoState | ImageState | { kind: 'none' };
@@ -151,7 +152,7 @@ export class MediaFrameProvider implements FrameProvider {
       kind: 'video', input, track, rotation, first, end: Math.max(end, first + frameDur), frameDur, canvasSink,
       cache: new LruMap<number, WrappedCanvas>(this.cacheFrames),
       iter: null, iterLast: -Infinity, iterDone: true, lastReqT: NaN, latestReq: 0, lock: Promise.resolve(),
-      sampleSink: new VideoSampleSink(track, decoderOptions), cursors: [], held: [], tick: 0,
+      sampleSink: new VideoSampleSink(track, decoderOptions), cursors: [], held: [], tick: 0, rotRing: [], rotNext: 0,
     };
     return st;
   }
@@ -327,8 +328,14 @@ export class MediaFrameProvider implements FrameProvider {
     if (st.rotation === 0) return s.toVideoFrame();
     const w = s.displayWidth, h = s.displayHeight;
     const rw = st.rotation % 180 ? h : w, rh = st.rotation % 180 ? w : h;
-    const c = new OffscreenCanvas(rw, rh); // fresh per frame: held frames must not be overwritten
+    // Reuse a ring of HELD_FRAMES + 1 canvases: the frame returned now stays intact for as long as a
+    // VideoFrame would (the next HELD_FRAMES calls), without allocating 8 MB per exported frame.
+    const slot = st.rotNext++ % (HELD_FRAMES + 1);
+    let c = st.rotRing[slot];
+    if (!c) c = st.rotRing[slot] = new OffscreenCanvas(rw, rh);
+    else if (c.width !== rw || c.height !== rh) { c.width = rw; c.height = rh; }
     const ctx = c.getContext('2d')!;
+    ctx.clearRect(0, 0, rw, rh);
     s.drawWithFit(ctx, { fit: 'fill', rotation: st.rotation });
     return c;
   }
@@ -354,6 +361,7 @@ function disposeState(st: AssetState): void {
   st.cursors.forEach(closeCursor);
   st.held.forEach((f) => f.close());
   st.cache.clear();
+  st.rotRing.length = 0;
   st.input.dispose();
 }
 
