@@ -120,7 +120,7 @@ export function createLutEffect(store: LutStore = lutStore, id = 'lut'): S47Effe
         }
         return out;
       },
-      textures(p) {
+      textures(p): Record<string, TextureSpec> {
         const r = resolve(p, store);
         if (!r) return {};
         const key = `lut:${r.id}:${store.version(r.id)}`;

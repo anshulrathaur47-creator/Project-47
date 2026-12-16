@@ -7,7 +7,7 @@
 //      textures themselves (see README "Data textures").
 // `curves-lite` is the uniform-only fallback: 5 fixed points per curve (x = 0, .25, .5, .75, 1),
 // evaluated in the shader with the same monotone spline. No textures at all.
-import type { DrawCtx } from '@s47/core';
+import type { DrawCtx, JSONSchema } from '@s47/core';
 import type { S47Effect, TextureSpec } from '../types.ts';
 import { frag } from '../glsl/common.ts';
 import { hasGl, hashFloats, textureFromSpec } from '../util/gpu.ts';
@@ -110,7 +110,7 @@ void main() {
   outColor = vec4(mix(src.rgb, c, uAmount), src.a);
 }`);
 
-const pointsSchema = (title: string) => ({
+const pointsSchema = (title: string): JSONSchema => ({
   type: 'array', title, default: [[0, 0], [1, 1]], format: 'curve',
   items: { type: 'array', items: { type: 'number', minimum: 0, maximum: 1 }, minItems: 2, maxItems: 2 },
   description: 'Control points [x, y] in 0..1',
@@ -176,7 +176,7 @@ void main() {
   outColor = vec4(mix(src.rgb, c, uAmount), src.a);
 }`);
 
-const liteSchema = (title: string) => ({
+const liteSchema = (title: string): JSONSchema => ({
   type: 'array', title, default: [...LITE_DEFAULT], minItems: 5, maxItems: 5,
   items: { type: 'number', minimum: 0, maximum: 1 }, description: 'Output at input 0, 25, 50, 75, 100 %',
 });
