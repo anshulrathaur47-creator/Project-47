@@ -6,7 +6,9 @@ Newest first. Working copies used in a reel also live in `assets/`, `references/
 | Date | File | Type | Size |
 |---|---|---|---|
 | 2026-12-16 | [Bauna_Insaaf_V2_Script.txt](2026-12-16/Bauna_Insaaf_V2_Script.txt) | text | 0.0 MB |
+| 2026-12-16 | [Complete_lyrics.txt](2026-12-16/Complete_lyrics.txt) | text | 0.0 MB |
 | 2026-12-16 | [bauna_insaaf_v2_vo.mp3](2026-12-16/bauna_insaaf_v2_vo.mp3) | audio | 1.3 MB |
+| 2026-12-16 | [reel-Dg4p-Umy0Ln.mp3](2026-12-16/reel-Dg4p-Umy0Ln.mp3) | audio | 0.6 MB |
 | 2026-12-14 | [Fact_By_Anshul_Chenab_Bridge_Science_Script.txt](2026-12-14/Fact_By_Anshul_Chenab_Bridge_Science_Script.txt) | text | 0.0 MB |
 | 2026-12-14 | [fact_by_anshul_chenab_bridge_science_vo.mp3](2026-12-14/fact_by_anshul_chenab_bridge_science_vo.mp3) | audio | 1.9 MB |
 | 2026-12-13 | [Netflix_Prahaar_Reel2_Script.txt](2026-12-13/Netflix_Prahaar_Reel2_Script.txt) | text | 0.0 MB |
