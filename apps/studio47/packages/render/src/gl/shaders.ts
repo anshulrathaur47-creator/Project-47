@@ -38,6 +38,7 @@ uniform vec4 uCrop;      // normalised source rect (x, y, w, h), top-left origin
 uniform vec2 uSrcTexel;  // 1 / source size
 uniform float uOpacity;
 uniform int uMode;
+uniform int uNearest;    // 1 = the layer maps 1:1 onto target pixels: exact texel fetch (cheaper, sharper)
 out vec4 outColor;
 void main() {
   vec2 fw = max(fwidth(vLocal), vec2(1e-6));
@@ -47,7 +48,11 @@ void main() {
   vec2 lo = uCrop.xy + 0.5 * uSrcTexel;
   vec2 hi = uCrop.xy + uCrop.zw - 0.5 * uSrcTexel;
   vec2 uv = clamp(uCrop.xy + clamp(vLocal, 0.0, 1.0) * uCrop.zw, min(lo, hi), max(lo, hi));
-  vec4 c = texture(uSrc, uv);
+  vec4 c;
+  if (uNearest == 1) {
+    vec2 sz = vec2(textureSize(uSrc, 0));
+    c = texelFetch(uSrc, ivec2(min(floor(uv * sz), sz - 1.0)), 0);
+  } else c = texture(uSrc, uv);
   if (uMode == 2) { outColor = vec4(c.r * cov); return; }
   c *= cov * uOpacity;
   if (uMode == 1) c = c.a > 1e-5 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
@@ -55,16 +60,19 @@ void main() {
 }
 `;
 
-/** Copy a texture (optionally converting straight ↔ premultiplied). uConv: 0 copy, 1 premul→straight, 2 straight→premul. */
+/**
+ * Copy a texture (optionally converting straight ↔ premultiplied). uConv: 0 copy, 1 premul→straight,
+ * 2 straight→premul. Source and destination always have the same size, so it fetches texels
+ * exactly (no filtering).
+ */
 export const COPY_FS = `#version 300 es
 precision highp float;
-in vec2 vUv;
 uniform sampler2D uTex;
 uniform int uConv;
 uniform vec4 uTint;      // multiplier applied after conversion (used for opacity), default 1
 out vec4 outColor;
 void main() {
-  vec4 c = texture(uTex, vUv);
+  vec4 c = texelFetch(uTex, ivec2(gl_FragCoord.xy), 0);
   if (uConv == 1) c = c.a > 1e-5 ? vec4(c.rgb / c.a, c.a) : vec4(0.0);
   else if (uConv == 2) { c = clamp(c, 0.0, 1.0); c = vec4(c.rgb * c.a, c.a); }
   outColor = c * uTint;

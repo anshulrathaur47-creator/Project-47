@@ -11,7 +11,7 @@ import { drawSticker } from '../stickers.ts';
 import { findSign } from '../signs.ts';
 import { pageWords } from '../captionEngine.ts';
 import {
-  bool, defineStyle, easeOut, num, S, springIn, str, paintText,
+  bool, defineStyle, easeOut, inFrame, num, S, springIn, str, paintText,
   type Props, type Scene, type StyleSpec, type StyleColors,
 } from '../render/engine.ts';
 import {
@@ -189,17 +189,23 @@ const chaosStack: StyleSpec = {
   },
   foreground(sc) {
     const { ctx, s, pt } = sc;
-    if (bool(sc.props, 'flash', true) && pt < 0.2) {
-      ctx.save(); ctx.globalAlpha = 0.5 * (1 - pt / 0.2); ctx.fillStyle = '#ffffff';
-      ctx.fillRect(0, sc.box.safe.top, sc.W, sc.box.safe.bottom - sc.box.safe.top);
-      ctx.restore();
+    if (bool(sc.props, 'flash', true) && pt < 0.22) {
+      // white flash burst centred on the words, kept inside the caption-safe area
+      inFrame(sc, () => {
+        const cx = sc.box.x + sc.box.w / 2, cy = sc.box.y + sc.box.h / 2;
+        const r = Math.max(sc.box.w, sc.box.h) * (0.9 + pt * 2);
+        const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+        const a = 0.7 * (1 - pt / 0.22);
+        g.addColorStop(0, `rgba(255,255,255,${a})`); g.addColorStop(0.5, `rgba(255,255,255,${a * 0.45})`); g.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = g; ctx.fillRect(cx - r, cy - r, 2 * r, 2 * r);
+      });
     }
     if (!bool(sc.props, 'burst', true) || pt > 0.9) return;
     const em = ['🔥', '💀', '😂'];
     const rnd = mulberry32(sc.seed);
     const cx = sc.box.x + sc.box.w / 2, cy = sc.box.y + sc.box.h / 2;
     const p = Easings.easeOut(clamp(pt / 0.6, 0, 1));
-    ctx.save();
+    inFrame(sc, () => {
     ctx.globalAlpha *= clamp((0.9 - pt) / 0.3, 0, 1);
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     for (let k = 0; k < 3; k++) {
@@ -210,7 +216,7 @@ const chaosStack: StyleSpec = {
       ctx.font = `${Math.round(90 * s * (0.6 + 0.4 * p))}px ${EMOJI_FONT}`;
       ctx.fillText(em[k], x, y);
     }
-    ctx.restore();
+    });
   },
   cues: pageStartCue('boom', 0.35),
 };
@@ -289,7 +295,7 @@ const highlighter: StyleSpec = {
   id: 'highlighter', name: 'Highlighter Study', tags: ['study', 'explainer', 'notes'],
   fonts: ['Lexend', 'Noto Sans Devanagari'],
   font: { family: 'Lexend', weight: 700, size: 54 },
-  lineHeight: 1.3, maxLines: 2, pad: [40, 30], widthFrac: 0.88,
+  lineHeight: 1.3, maxLines: 2, pad: [40, 30], widthFrac: 0.88, bleed: 48,
   schema: {
     marker: S.color('Marker', '#F5E663'), card: S.color('Note card', '#FFFDF4'),
     cardTilt: S.num('Card tilt (deg)', -1.2, -6, 6, 0.1),
@@ -323,7 +329,7 @@ const terminal: StyleSpec = {
   id: 'terminal', name: 'Terminal Tech', tags: ['tech', 'ai', 'typewriter'],
   fonts: ['JetBrains Mono', 'Noto Sans Devanagari'],
   font: { family: 'JetBrains Mono', weight: 700, size: 52 },
-  lineHeight: 1.3, maxLines: 3, pad: [44, 40], align: 'left', widthFrac: 0.92,
+  lineHeight: 1.3, maxLines: 3, pad: [44, 40], align: 'left', widthFrac: 0.92, bleed: 48,
   schema: {
     chip: S.color('Key chip', '#00E1FF'), window: S.color('Window', '#0B0F0C'), title: S.text('Window title', '~/reel — zsh'),
     prompt: S.text('Prompt', '$'),
@@ -393,7 +399,7 @@ const comicPanel: StyleSpec = {
   id: 'comic-panel', name: 'Comic Panel', tags: ['fun', 'comic', 'kids'],
   fonts: ['Bangers', 'Baloo 2'],
   font: { family: 'Bangers', weight: 400, size: 76, deva: 'Baloo 2' },
-  transform: 'upper', letterSpacing: 0.03, lineHeight: 1.1, maxLines: 2, pad: [46, 30], widthFrac: 0.82,
+  transform: 'upper', letterSpacing: 0.03, lineHeight: 1.1, maxLines: 2, pad: [46, 30], widthFrac: 0.82, bleed: 70,
   schema: {
     bubble: S.color('Bubble', '#FFFFFF'), outline: S.num('Bubble outline (px)', 6, 0, 16, 0.5),
     pow: S.color('POW burst', '#FFE400'), powText: S.text('Burst word', 'POW!'), halftone: S.bool('Halftone shadow', true),
@@ -457,7 +463,7 @@ const paperCut: StyleSpec = {
   id: 'paper-cut', name: 'Paper Cut', tags: ['craft', 'handmade', 'fun'],
   fonts: ['Gochi Hand', 'Kalam'],
   font: { family: 'Gochi Hand', weight: 400, size: 76, deva: 'Kalam' },
-  lineHeight: 1.25, maxLines: 2, pad: [0, 0], widthFrac: 0.84,
+  lineHeight: 1.25, maxLines: 2, pad: [0, 0], widthFrac: 0.84, bleed: 40,
   schema: { paper: S.color('Paper', '#FFF8EA'), stickerEvery: S.num('Sticker every (s)', 2.8, 0, 10, 0.1) },
   paginate: { minWords: 2, maxWords: 4, maxChars: 28, pauseBreak: 0.35 },
   reveal: 'page', wordAnim: 'fade', karaoke: true, colorActive: false, pageAnim: 'pop',
@@ -491,7 +497,7 @@ const newsDesk: StyleSpec = {
   id: 'news-desk', name: 'News Desk', tags: ['news', 'media-times', 'boxed'],
   fonts: ['Roboto Condensed', 'Noto Sans Devanagari'],
   font: { family: 'Roboto Condensed', weight: 800, size: 50 },
-  lineHeight: 1.22, maxLines: 2, pad: [34, 18], anchor: 'left', align: 'left', widthFrac: 0.94, reserveBottom: TICKER_H + 18,
+  lineHeight: 1.22, maxLines: 2, pad: [34, 18], anchor: 'left', align: 'left', widthFrac: 0.94, reserveBottom: TICKER_H + 18, bleed: 26,
   schema: {
     box: S.color('Box', '#0E1B2E'), ticker: S.text('Ticker text', 'ताज़ा ख़बर • Breaking updates every hour • Follow for more'),
     tickerSpeed: S.num('Ticker speed (px/s)', 120, 20, 400, 5), live: S.bool('LIVE chip', true),
@@ -536,7 +542,7 @@ const newsDesk: StyleSpec = {
     const tw = measure(ctx, text + '   •   ', ctx.font).w;
     if (text && tw > 0) {
       ctx.save();
-      ctx.beginPath(); ctx.rect(lw, y, sc.W - lw, h); ctx.clip();
+      ctx.beginPath(); ctx.rect(lw, y, sc.box.safe.right - lw, h); ctx.clip();
       const off = (sc.t * num(sc.props, 'tickerSpeed', 120) * (sc.W / 1080)) % tw;
       ctx.fillStyle = '#ffffff'; ctx.textBaseline = 'middle';
       for (let x = lw + 16 * s - off; x < sc.W; x += tw) ctx.fillText(text + '   •   ', x, y + h / 2 + 1 * s);
@@ -554,7 +560,7 @@ const editorialCards: StyleSpec = {
   id: 'editorial-cards', name: 'Editorial Cards', tags: ['editorial', 'magazine', 'clean'],
   fonts: ['Inter Tight', 'Noto Sans Devanagari'],
   font: { family: 'Inter Tight', weight: 800, size: 74 },
-  letterSpacing: -0.025, lineHeight: 1.08, maxLines: 3, pad: [48, 36], widthFrac: 0.86,
+  letterSpacing: -0.025, lineHeight: 1.08, maxLines: 3, pad: [48, 36], widthFrac: 0.86, bleed: 80,
   schema: { card: S.color('Card', '#F4EFE6'), circle: S.color('Key circle', '#E4572E') },
   paginate: { minWords: 2, maxWords: 4, maxChars: 26, pauseBreak: 0.35 },
   reveal: 'word', wordAnim: 'land', animDur: 0.3, colorActive: false, pageAnim: 'pop',
@@ -582,7 +588,7 @@ const neonMarquee: StyleSpec = {
   fonts: ['Inter', 'Instrument Serif', 'Baloo 2'],
   font: { family: 'Inter', weight: 800, size: 54, deva: 'Baloo 2' },
   keyFont: (p) => ({ family: 'Instrument Serif', weight: 400, size: num(p, 'size', 54) * 1.22, italic: true, deva: 'Baloo 2' }),
-  letterSpacing: -0.01, lineHeight: 1.15, maxLines: 2, pad: [44, 24],
+  letterSpacing: -0.01, lineHeight: 1.15, maxLines: 2, pad: [44, 24], bleed: 50,
   schema: { chip: S.color('Marquee chip', '#3D6BFF'), bar: S.color('Bar', '#D4FF3A'), bulbs: S.bool('Marquee bulbs', true) },
   paginate: { minWords: 2, maxWords: 3, maxChars: 24, pauseBreak: 0.35 },
   reveal: 'word', wordAnim: 'blurIn', animDur: 0.22, colorActive: false,
@@ -635,7 +641,7 @@ const glassRibbon: StyleSpec = {
   fonts: ['Inter', 'Instrument Serif', 'Noto Sans Devanagari'],
   font: { family: 'Inter', weight: 600, size: 58 },
   keyFont: (p) => ({ family: 'Instrument Serif', weight: 400, size: num(p, 'size', 58) * 1.2, italic: true, deva: 'Noto Serif Devanagari' }),
-  letterSpacing: -0.015, lineHeight: 1.18, maxLines: 2, pad: [46, 30],
+  letterSpacing: -0.015, lineHeight: 1.18, maxLines: 2, pad: [46, 30], bleed: 50,
   schema: { ribbonFrom: S.color('Ribbon from', '#B78CFF'), ribbonTo: S.color('Ribbon to', '#6B3BFF'), glass: S.num('Glass opacity', 0.16, 0, 0.6, 0.01) },
   paginate: { minWords: 2, maxWords: 3, maxChars: 26, pauseBreak: 0.35 },
   reveal: 'word', wordAnim: 'fadeRise', animDur: 0.24, colorActive: false, pageAnim: 'rise',
@@ -667,7 +673,7 @@ const glowCutout: StyleSpec = {
   id: 'glow-cutout', name: 'Glow Cutout', tags: ['glow', 'pill', 'cutout'],
   fonts: ['Inter', 'Mukta'],
   font: { family: 'Inter', weight: 700, size: 48, deva: 'Mukta' },
-  lineHeight: 1.2, maxLines: 2, pad: [38, 20],
+  lineHeight: 1.2, maxLines: 2, pad: [38, 20], bleed: 44,
   schema: { pill: S.color('Pill', '#121216'), glowColor: S.color('Glow', '#F5B942') },
   paginate: { minWords: 2, maxWords: 3, maxChars: 24, pauseBreak: 0.35 },
   reveal: 'page', wordAnim: 'fade', karaoke: true, keepSpoken: false, colorActive: false, pageAnim: 'pop',
@@ -853,7 +859,7 @@ const clean: StyleSpec = {
     const { s } = sc;
     const a = num(sc.props, 'boxOpacity', 0.6);
     if (a <= 0) return;
-    for (const r of lineRects(sc, 16 * s, 2 * s)) fillBox(sc.ctx, r.x, r.y, r.w, r.h, 8 * s, rgba(str(sc.props, 'box', '#000000'), a));
+    for (const r of lineRects(sc, 16 * s, 0)) fillBox(sc.ctx, r.x, r.y, r.w, r.h, 8 * s, rgba(str(sc.props, 'box', '#000000'), a));
   },
 };
 

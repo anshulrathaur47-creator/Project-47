@@ -317,6 +317,8 @@ export interface PlaceOptions {
   facePad?: number;
   /** Pixels reserved above the bottom safe line (e.g. a news ticker). */
   reserveBottom?: number;
+  /** Paint that bleeds outside the block (shadow, glow, rotation), kept inside the safe area too. */
+  bleed?: number;
 }
 
 export interface Placement extends Box { dodged: boolean; safe: SafeArea }
@@ -329,11 +331,12 @@ export interface Placement extends Box { dodged: boolean; safe: SafeArea }
 export function placeBlock(W: number, H: number, w: number, h: number, o: PlaceOptions): Placement {
   const safe0 = safeArea(W, H);
   const safe = o.reserveBottom ? { ...safe0, bottom: safe0.bottom - o.reserveBottom, height: safe0.height - o.reserveBottom } : safe0;
+  const b = Math.max(0, o.bleed ?? 0);
   const cx = o.cx ?? safe.cx;
-  const x = Math.min(Math.max(cx - w / 2, safe.left), Math.max(safe.left, safe.right - w));
+  const x = Math.min(Math.max(cx - w / 2, safe.left + Math.min(b, 12)), Math.max(safe.left, safe.right - w - Math.min(b, 12)));
   const clampY = (cy: number) => {
     const top = cy - h / 2;
-    return Math.min(Math.max(top, safe.top), Math.max(safe.top, safe.bottom - h));
+    return Math.min(Math.max(top, safe.top + b), Math.max(safe.top + b, safe.bottom - b - h));
   };
   const primary: Box = { x, y: clampY(o.y * H), w, h };
   if (!o.face || o.dodge === false) return { ...primary, dodged: false, safe };

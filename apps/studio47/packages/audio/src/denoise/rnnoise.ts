@@ -11,10 +11,11 @@ import { resample } from '../dsp/resample.ts';
 export const RNNOISE_RATE = 48000;
 export const RNNOISE_FRAME = 480;
 /**
- * Algorithmic delay of rnnoise_process_frame: one frame (480 samples, 10 ms) — the output frame
- * is the overlap-add of the previous analysis window. Compensated so output aligns with input.
+ * Input → output delay of this RNNoise build in 48 kHz samples: 960 (20 ms) — one frame of
+ * overlap-add plus one frame of look-ahead in the analysis window. Measured by cross-correlating
+ * speech in the browser test; compensated so the output lines up sample-accurately with the input.
  */
-export const RNNOISE_DELAY = 480;
+export const RNNOISE_DELAY = 960;
 
 interface DenoiseStateLike { processFrame(frame: Float32Array): number; destroy(): void }
 interface RnnoiseLike { frameSize: number; createDenoiseState(): DenoiseStateLike }
@@ -34,6 +35,8 @@ export interface DenoiseOptions {
   /** Progress 0..1 (called every ~1 s of audio per channel). */
   onProgress?: (p: number) => void;
   signal?: AbortSignal;
+  /** Delay compensation in 48 kHz samples. Default {@link RNNOISE_DELAY}. */
+  delay?: number;
 }
 
 export interface DenoiseResult {
@@ -53,6 +56,7 @@ export async function denoise(input: AudioInput, sampleRate?: number, opts: Deno
   const pcm = toPcm(input, sampleRate);
   const rn = await loadRnnoise();
   const F = rn.frameSize;
+  const delay = Math.max(0, Math.round(opts.delay ?? RNNOISE_DELAY));
   const mix = Math.max(0, Math.min(1, opts.mix ?? 1));
   const sr = pcm.sampleRate, n = pcm.channels[0].length;
   const channels: Float32Array[] = [];
@@ -62,7 +66,7 @@ export async function denoise(input: AudioInput, sampleRate?: number, opts: Deno
     const x48 = sr === RNNOISE_RATE ? pcm.channels[c] : resample(pcm.channels[c], sr, RNNOISE_RATE);
     const len = x48.length;
     // pad: delay compensation at the end, whole frames
-    const frames = Math.ceil((len + RNNOISE_DELAY) / F);
+    const frames = Math.ceil((len + delay) / F);
     const out48 = new Float32Array(frames * F);
     const frame = new Float32Array(F);
     const v = new Float32Array(frames);
@@ -77,7 +81,7 @@ export async function denoise(input: AudioInput, sampleRate?: number, opts: Deno
         if (opts.onProgress && f % 100 === 99) opts.onProgress((c + f / frames) / total);
       }
     } finally { st.destroy(); }
-    const aligned = out48.subarray(RNNOISE_DELAY, RNNOISE_DELAY + len);
+    const aligned = out48.subarray(delay, delay + len);
     let y = sr === RNNOISE_RATE ? aligned.slice() : resample(aligned, RNNOISE_RATE, sr);
     if (y.length !== n) { const z = new Float32Array(n); z.set(y.subarray(0, n)); y = z; }
     if (mix < 1) { const dry = pcm.channels[c]; for (let i = 0; i < n; i++) y[i] = mix * y[i] + (1 - mix) * dry[i]; }

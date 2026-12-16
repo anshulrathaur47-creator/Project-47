@@ -10,8 +10,11 @@ import type { EffectHint } from '../engine.ts';
 
 type MediaLayer = Extract<RenderLayer, { kind: 'media' }>;
 
-/** Source px per output px above which a mip chain is built for clean minification. */
-export const MIP_THRESHOLD = 2;
+/**
+ * Source px per output px above which a mip chain is built for clean minification. Preview
+ * tolerates more (mips of a re-uploaded video frame cost a full extra pass each frame).
+ */
+export const MIP_THRESHOLD = { export: 2, preview: 3 } as const;
 
 export function renderMediaLayer(e: WebGLCompositor, L: MediaLayer, acc: Accum) {
   if (!(L.opacity > 0) || !(Math.abs(L.transform.scale) > 0)) return;
@@ -24,7 +27,7 @@ export function renderMediaLayer(e: WebGLCompositor, L: MediaLayer, acc: Accum) 
   const nat = coverSize(sw, sh, crop, g.width, g.height);
   const geom = layerMatrix(L.transform, nat.w, nat.h, g.width, g.height, e.width, e.height);
   const outPx = nat.w * Math.abs(L.transform.scale) * e.scaleX;
-  const mips = (sw * crop.w) / Math.max(1, outPx) > MIP_THRESHOLD;
+  const mips = (sw * crop.w) / Math.max(1, outPx) > MIP_THRESHOLD[e.opts.mode ?? 'preview'];
   const up = e.uploadToSlot(L.clipId, frame, mips);
   const p: Placeable = { tex: up.tex, srcW: up.w, srcH: up.h, crop, geom };
   const blend = blendMode(L.blend);

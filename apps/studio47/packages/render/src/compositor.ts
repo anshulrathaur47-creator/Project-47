@@ -5,6 +5,7 @@ import type {
   Hex, JSONSchema, RenderGraph, RenderLayer, ResolvedEffect, Registries,
 } from '@s47/core';
 import { createGL, Quad, watchContextLoss, type AnyCanvas } from './gl/context.ts';
+import { isPixelExact } from './math.ts';
 import { bindTarget, blit, screenTarget, setScissor, TargetPool, type Box, type RenderTarget } from './gl/fbo.ts';
 import { ShaderCache, UniformBinder, type Program } from './gl/shaderCache.ts';
 import { BLEND_FS, COPY_FS, FULLSCREEN_VS, PLACE_FS, PLACE_VS, pluginFragment } from './gl/shaders.ts';
@@ -363,6 +364,7 @@ export class WebGLCompositor implements Compositor {
     b.set(prog, 'uSrcTexel', [1 / Math.max(1, p.srcW), 1 / Math.max(1, p.srcH)]);
     b.set(prog, 'uOpacity', opacity);
     b.set(prog, 'uMode', mode);
+    b.set(prog, 'uNearest', isPixelExact(p.geom, p.srcW * p.crop.w, p.srcH * p.crop.h) ? 1 : 0);
     this.quad.draw();
     this.stats.passes++;
   }

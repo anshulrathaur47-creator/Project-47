@@ -132,7 +132,8 @@ function scheduleVoice(ctx: BaseAudioContext, v: MixVoice, buf: AudioBuffer | un
   if (playTo <= playFrom + 1e-6) return null;
   const D = buf.duration;
   const srcT = voiceSourceTime(v, playFrom);
-  let offset = v.reverse ? D - srcT : srcT;
+  // reversed buffer index j holds source sample n−1−j, so source time s sits at (n−1)/sr − s
+  let offset = v.reverse ? (buf.length - 1) / buf.sampleRate - srcT : srcT;
   let when = ctxStart + (playFrom - fromT);
   if (offset < 0) { when += -offset / v.rate; offset = 0; }
   if (offset >= D) return null;

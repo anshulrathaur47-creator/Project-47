@@ -73,6 +73,18 @@ export interface Scene {
   font: FontSpec;
   /** Colours resolved from props. */
   color: string; activeColor: string; keyColor: string;
+  /** The canvas transform before the style drew anything (project px → canvas px). */
+  base: DOMMatrix | null;
+}
+
+/** Run `fn` in frame space (undoing page scale/rotation/slide), clipped to the caption-safe area. */
+export function inFrame(sc: Scene, fn: () => void, clipToSafe = true): void {
+  const { ctx } = sc;
+  ctx.save();
+  if (sc.base) ctx.setTransform(sc.base);
+  if (clipToSafe) { const sa = safeArea(sc.W, sc.H); ctx.beginPath(); ctx.rect(sa.left - (60 * sc.W) / 1080, sa.top, sa.right - sa.left + (60 * sc.W) / 1080, sa.bottom - sa.top); ctx.clip(); }
+  fn();
+  ctx.restore();
 }
 
 export interface WordPaint {
@@ -105,6 +117,8 @@ export interface StyleSpec {
   stack?: boolean;
   /** Pixels (at 1080x1920) reserved above the bottom safe line (news ticker etc.). */
   reserveBottom?: number;
+  /** Paint outside the block (px @1080: card shadows, glow, tilt) that must stay inside the safe area. */
+  bleed?: number;
   /** Stagger (s) between words for reveal 'page'. */
   stagger?: number;
   /** Extra scale of the whole block at this frame (beat pulse, snap zoom). */
@@ -290,9 +304,11 @@ export function prepareScene(spec: StyleSpec, c: DrawCtx, page: Caption, localT:
   const anchor = spec.anchor ?? 'center';
   const yFrac = spec.pageY ? spec.pageY(page, props, seed) : num(props, 'y', 74) / 100;
   const reserve = ((spec.reserveBottom ?? 0) * H) / 1920;
+  const shadowPx = num(props, 'shadow', 0) * s, strokePx = num(props, 'strokeWidth', 0) * s;
+  const bleed = Math.max((spec.bleed ?? 0) * s, shadowPx * 1.3 + strokePx, strokePx * 1.2) + 4 * s + layout.size * 0.06;
   const box = placeBlock(W, H, bw, bh, {
     y: yFrac, altY: typeof props.altY === 'number' ? (props.altY as number) / 100 : undefined,
-    face: c.faceBox, dodge: bool(props, 'faceDodge', true), reserveBottom: reserve,
+    face: c.faceBox, dodge: bool(props, 'faceDodge', true), reserveBottom: reserve, bleed,
     cx: anchor === 'left' ? safe.left + bw / 2 : anchor === 'right' ? safe.right - bw / 2 : undefined,
   });
   const ox = box.x + padX;
@@ -302,6 +318,7 @@ export function prepareScene(spec: StyleSpec, c: DrawCtx, page: Caption, localT:
     c, ctx, W, H, s, t: localT, pt: localT - page.startMs / 1000, left: page.endMs / 1000 - localT, page, words, states, keys, signs, active,
     layout, box, ox, oy, padX, padY, props, spec, seed, pageIndex, size: layout.size, font,
     color: str(props, 'color', '#FFFFFF'), activeColor: str(props, 'activeColor', '#FFD23F'), keyColor: str(props, 'keyColor', '#FFD23F'),
+    base: typeof ctx.getTransform === 'function' ? ctx.getTransform() : null,
   };
 }
 

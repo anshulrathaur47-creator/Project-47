@@ -75,8 +75,23 @@ export interface LayerGeometry {
   mvp: Mat4;
   /** Quad growth in layer units for ≈1 px of anti-aliasing margin. */
   expand: [number, number];
-  /** True when the layer covers the whole target with no rotation/perspective (fast-path hints). */
+  /** True when the layer has no rotation/perspective (fast-path hints). */
   axisAligned: boolean;
+  /** Layer size on the target in px (|scale| applied), for pixel-exactness checks. */
+  sizePx: [number, number];
+  /** Target px of the layer's top-left corner (meaningful when axisAligned). */
+  originPx: [number, number];
+}
+
+/**
+ * True when `g` maps a srcW×srcH image 1:1 onto whole target pixels (axis-aligned, unflipped,
+ * same size, integer offset). Such layers are sampled with texelFetch: cheaper and exact.
+ */
+export function isPixelExact(g: LayerGeometry, srcW: number, srcH: number, eps = 1e-3): boolean {
+  if (!g.axisAligned) return false;
+  const [w, h] = g.sizePx, [x, y] = g.originPx;
+  return Math.abs(w - srcW) < eps && Math.abs(h - srcH) < eps
+    && Math.abs(x - Math.round(x)) < eps && Math.abs(y - Math.round(y)) < eps;
 }
 
 /**
@@ -103,7 +118,9 @@ export function layerMatrix(t: ResolvedTransform, layerW: number, layerH: number
   m = mul(translate(t.x * targetW, t.y * targetH), m);
   m = mul(pxToClip(targetW, targetH), m);
   const ex = Math.min(1 / Math.max(1e-6, Math.abs(s) * lw), 0.5), ey = Math.min(1 / Math.max(1e-6, Math.abs(s) * lh), 0.5);
-  return { mvp: m, expand: [ex, ey], axisAligned: !has3d && (t.rotation % 360) === 0 };
+  const axisAligned = !has3d && (t.rotation % 360) === 0 && s > 0;
+  const originPx: [number, number] = [t.x * targetW - t.anchorX * lw * s, t.y * targetH - t.anchorY * lh * s];
+  return { mvp: m, expand: [ex, ey], axisAligned, sizePx: [Math.abs(s) * lw, Math.abs(s) * lh], originPx };
 }
 
 /**
