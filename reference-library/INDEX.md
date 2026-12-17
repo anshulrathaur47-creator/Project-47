@@ -5,6 +5,8 @@ Newest first. Working copies used in a reel also live in `assets/`, `references/
 
 | Date | File | Type | Size |
 |---|---|---|---|
+| 2026-12-17 | [What_Is_Muse_Ai_5min_Yt_Script.txt](2026-12-17/What_Is_Muse_Ai_5min_Yt_Script.txt) | text | 0.0 MB |
+| 2026-12-17 | [what_is_muse_ai_5min_yt_vo.mp3](2026-12-17/what_is_muse_ai_5min_yt_vo.mp3) | audio | 6.7 MB |
 | 2026-12-16 | [Bauna_Insaaf_V2_Script.txt](2026-12-16/Bauna_Insaaf_V2_Script.txt) | text | 0.0 MB |
 | 2026-12-16 | [Complete_lyrics.txt](2026-12-16/Complete_lyrics.txt) | text | 0.0 MB |
 | 2026-12-16 | [Meta_Muse_India_Promo_Script.txt](2026-12-16/Meta_Muse_India_Promo_Script.txt) | text | 0.0 MB |
