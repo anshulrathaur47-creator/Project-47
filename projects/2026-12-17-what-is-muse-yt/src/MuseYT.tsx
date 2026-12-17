@@ -170,7 +170,7 @@ const SH: ShotDef[] = [
     fx: (t) => <group position={st(0, -1.2 + 1.2 * eout(seg(t, 20.5, 21.2)), -0.9)}><group position={[0, 2.05, 0]}><BigText tex={bigTex("museai", "MUSE AI", "#ffffff", "#ff9ad8")} w={2.6} h={1.3} /></group></group> },
   { t: 22.02, tr: "whipR", set: "stage", cam: sOrb(2.5, 0.6, -0.3, 0.15, 40, 0.75), m: (t) => M(mWave(t, "L"), st(-0.2, hop(t, 22.5), 0), 0.15),
     fx: (t) => <><group position={st(0.28, 0, 0.05)} rotation={[0, -0.2, 0]} scale={1.2}><Flag t={t} /></group><Confetti t={t} a={22.2} o={st(0, 1.0, 0)} cols={["#ff9933", "#ffffff", "#138808"]} n={100} seed={700} /></>,
-    ov: (t) => <><Chip at={[W / 2, 140]} k={seg(t, 22.3, 22.6)} c="#ff9933">16 December 2026</Chip><Slam t={t} at={25.6} y={850} size={110} grad="linear-gradient(180deg,#ff9933 0%,#ff9933 36%,#ffffff 36%,#ffffff 64%,#138808 64%)">INDIA MEIN LAUNCH</Slam></> },
+    ov: (t) => <><Chip at={[W / 2, 140]} k={seg(t, 22.3, 22.6)} c="#ff9933">16 December 2026</Chip><Slam t={t} at={25.6} y={210} size={110} grad="linear-gradient(180deg,#ff9933 0%,#ff9933 36%,#ffffff 36%,#ffffff 64%,#138808 64%)">INDIA MEIN LAUNCH</Slam></> },
   { t: 27.68, tr: "up", set: "stage", cam: sOrb(2.7, 0.7, 0.0, 0.6, 42, 1.1), m: (t) => M(mProud(t), C0, 0),
     fx: (t) => <>{["#MuseAI trending", "Muse aa gaya!", "AI agent 🔥", "Ye kya hai?", "India launch"].map((s, j) => { const a = (j / 5) * PI * 2 + t * 0.4; return <Card key={j} t={t} a={27.8 + j * 0.3} p={st(Math.cos(a) * 1.4, 1.0 + (j % 2) * 0.45, Math.sin(a) * 1.4)} r={[0, -a + PI / 2, 0]} tex={bubbleTex("tr" + j, s, j % 2 === 0)} w={0.7} h={0.17} edge={j % 2 ? "#7ae8ff" : "#c08aff"} />; })}</> },
   { t: 31.14, tr: "cut", set: "stage", cam: sOrb(2.3, 0.4, -0.35, -0.15, 38, 0.8), m: (t) => M(mThink(t), st(-0.35, 0, 0), 0.25),
@@ -255,7 +255,7 @@ const SH: ShotDef[] = [
     ov: (t) => <Chip at={[W / 2, 150]} k={seg(t, 133.0, 133.3)} c="#3ae88a">Android: coming soon</Chip> },
   { t: 134.53, tr: "zoom", set: "stage", cam: sOrb(3.8, 0.6, -0.1, 0.1, 42, 1.3), m: (t) => { const j = eio(seg(t, 136.0, 136.6)); return M(mHappy(t), st(lerp(-1.3, 1.0, j), Math.sin(j * PI) * 0.6, lerp(0.6, 0.2, j)), lerp(0.8, -0.4, j)); }, rays: () => 0.8,
     fx: (t) => <group position={st(0, -1.6 + 1.6 * eout(seg(t, 135.0, 135.7)), -0.6)}><group position={[0, 1.6, 0]}><BigText tex={bigTex("20p", "20+", "#ffffff", "#ffb04a")} w={2.4} h={1.2} /></group></group>,
-    ov: (t) => <Slam t={t} at={137.5} y={880} size={100}>INDIAN SERVICES</Slam> },
+    ov: (t) => <Slam t={t} at={137.5} y={90} size={100}>INDIAN SERVICES</Slam> },
   { t: 141.46, tr: "whipR", set: "stage", cam: sOrb(2.9, 0.6, -0.4, 0.4, 42, 0.95), m: (t) => M(mJuggle(t), C0, 0),
     fx: (t) => <>{([[<Bowl />, 141.5], [<Bag />, 142.8], [<Ticket />, 144.3], [<Plane3 />, 145.3], [<Panel tex={cardTex("home", [["🏠 Home services", 46, "#fff"]], 520, 140)} w={0.5} h={0.14} />, 146.4]] as [React.ReactNode, number][]).map(([n, a], j) => {
       const k = eout(seg(t, a - 0.25, a + 0.2)); const ang = (j / 5) * PI * 2 + t * 0.9; const orbit: V = st(Math.cos(ang) * 0.95, 1.0 + 0.15 * Math.sin(t * 3 + j), Math.sin(ang) * 0.95);
@@ -337,7 +337,7 @@ const SH: ShotDef[] = [
       <Beam a={st(-1.6, 0.85, -0.3)} b={st(0.6, 0.85, -0.3)} c="#c08aff" k={eout(seg(t, 251.6, 255.0))} /></> },
   { t: 255.54, tr: "cut", set: "stage", cam: sOrb(3.2, 0.7, -0.25, 0.1, 42, 1.0), m: (t) => { const k = eio(seg(t, 256.4, 257.1)); return M(mHappy(t), st(lerp(-1.2, 0.35, k), Math.sin(k * PI) * 0.6, 0.3), 0); }, rays: () => 0.8,
     fx: (t) => <><Card t={t} a={255.6} p={st(-0.9, 1.2, -0.4)} tex={yearTex("2025", "Chatbots", "#aaa")} w={0.6} h={0.43} edge="#aaa" /><Card t={t} a={255.9} s={1.3} p={st(0.35, 1.55, -0.6)} tex={yearTex("2026", "AI Agents", "#3ae88a")} w={0.7} h={0.5} edge="#3ae88a" /></>,
-    ov: (t) => <Slam t={t} at={256.2} y={850} size={110} grad="linear-gradient(175deg,#fff,#3ae88a)">AI AGENTS KA ZAMANA</Slam> },
+    ov: (t) => <Slam t={t} at={256.2} y={90} size={110} grad="linear-gradient(175deg,#fff,#3ae88a)">AI AGENTS KA ZAMANA</Slam> },
   { t: 260.46, tr: "zoom", set: "stage", cam: orb(SP([0, 0.75, 0]), 1.9, -0.4, 0.3, -0.3, 44), m: (t) => M(mProud(t), C0, 0), rays: (t) => eout(seg(t, 260.5, 261.3)) },
   { t: 263.44, tr: "whipL", set: "room", cam: dol([1.6, 1.15, 1.9], [1.8, 1.15, 2.0], [0.0, 0.7, -1.0], [0.0, 0.7, -1.0], 42), h: (t) => { const a = kPhone(t); a.p.headPitch = 0.1; a.p.eyes = t > 264 ? 1.15 : 1; a.p.brow = t > 264 ? 0.5 : 0; a.p.mouth = t > 264 ? 0.4 : 0; a.p.smile = t > 265.5 ? 0.9 : 0.1; return a; },
     m: (t) => { const k = seg(t, 263.9, 264.5); const from = add(SOFA_K, [0.32, 0.95, 0.45]), to: V = [0.55, 0, -0.55]; const pos = L3(from, to, eout(k)); pos[1] = lerp(from[1], 0, k) + Math.sin(k * PI) * 0.45; return M(t > 264.7 ? mWave(t) : mBase(t), pos, -0.35, MS * lerp(0.08, 1, eout(k))); },
