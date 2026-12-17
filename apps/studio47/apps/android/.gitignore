@@ -1,0 +1,9 @@
+node_modules/
+release/
+*.apk
+*.aab
+*.aar
+*.jks
+*.keystore
+keystore.properties
+android/app/libs/*.aar

@@ -1,0 +1,42 @@
+{
+  "name": "2026-12-05_day1-ai-editing_v1",
+  "handle": "@learnwithanshul.ai",
+  "vo": "input/day1_vo.wav",
+  "music": "music/upbeat.mp3",
+  "musicVol": 0.05,
+  "lines": [
+    { "at": [0.0, 1.95], "roman": "*Day 1* of learning | *AI Video Editing*" },
+    { "at": [2.3, 5.95], "roman": "Bhai, agar tum aaj bhi | *5 ghante* lagakar | ek *Reel* edit karte ho," },
+    { "at": [6.0, 7.97], "roman": "toh tum bahut | *peeche* reh jaoge." },
+    { "at": [8.28, 12.3], "roman": "Agle *100 dino* mein, | bina kisi *mehenge laptop* | ya *bhaari software* ke," },
+    { "at": [12.36, 15.87], "roman": "main tumhe bilkul *zero* se | AI Video Editing ka *pro* | banane wala hoon." },
+    { "at": [16.22, 19.6], "roman": "Hum seekhenge ki | *1 click* mein *silence* | aur galat takes | kaise kaatne hain," },
+    { "at": [19.84, 22.1], "roman": "phone ki kharab audio ko | *studio quality* kaise banana hai," },
+    { "at": [22.12, 24.95], "roman": "*Claude AI* aur *Remotion* se | After Effects jaise" },
+    { "at": [25.0, 27.3], "roman": "*motion graphics* aur | *viral captions* kaise banwane hain," },
+    { "at": [27.6, 30.3], "roman": "AI se custom *B-roll* | aur *sound design* kaise karna hai," },
+    { "at": [30.49, 34.07], "roman": "aur last mein isi skill se | *freelancing* karke | *paise* kaise kamane hain." },
+    { "at": [34.33, 36.2], "roman": "Har roz sirf | *1 minute* ki video." },
+    { "at": [36.22, 37.5], "roman": "Koi bakwaas *theory* nahi," },
+    { "at": [37.56, 39.82], "roman": "seedha *practical demo* | aur *exact prompts*." },
+    { "at": [40.04, 41.2], "roman": "Matlab *100 din* baad," },
+    { "at": [41.36, 43.2], "roman": "jo kaam pehle | *5 ghante* leta tha," },
+    { "at": [43.22, 44.8], "roman": "tum *15 minute* | mein karoge." },
+    { "at": [45.35, 49.12], "roman": "Toh agar is *journey* mein | mere saath ho, | toh neeche comment mein | *DAY 1* likh do," },
+    { "at": [49.39, 51.9], "roman": "aur *Day 2* miss na ho, | isliye abhi *follow* | aur *subscribe* kar lo." },
+    { "at": [52.1, 52.72], "roman": "Milte hain *kal!*" }
+  ],
+  "scenes": [
+    { "start": 0.0, "kind": "day" },
+    { "start": 2.15, "kind": "slow", "tr": "flash" },
+    { "start": 8.15, "kind": "nolaptop", "tr": "whip" },
+    { "start": 12.25, "kind": "zeropro", "tr": "zoom" },
+    { "start": 16.05, "kind": "map1", "tr": "push" },
+    { "start": 22.05, "kind": "map2", "tr": "push" },
+    { "start": 30.4, "kind": "money", "tr": "zoom" },
+    { "start": 34.2, "kind": "daily", "tr": "whip" },
+    { "start": 37.45, "kind": "prompt", "tr": "flash" },
+    { "start": 39.95, "kind": "chai", "tr": "push" },
+    { "start": 44.95, "kind": "cta", "tr": "zoom" }
+  ]
+}

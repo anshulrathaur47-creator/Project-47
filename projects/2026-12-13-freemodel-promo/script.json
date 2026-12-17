@@ -1,0 +1,34 @@
+{
+  "name": "freemodel-promo",
+  "handle": "@anshul_rathaur47",
+  "vo": "/home/user/Project-47/assets/music/freemodel_vo.mp3",
+  "music": "",
+  "sfx": false,
+  "lines": [
+    {"at": [0.05, 2.2], "roman": "Tum *Claude* ke liye | har mahine *paise* | bhar rahe ho?"},
+    {"at": [2.5, 3.6], "roman": "Aaj ke time"},
+    {"at": [3.96, 5.14], "roman": "*reel* ho ya *website*,"},
+    {"at": [5.34, 6.48], "roman": "Claude *sab* banata hai,"},
+    {"at": [6.7, 8.04], "roman": "bas subscription | *mehenga* hai."},
+    {"at": [8.36, 10.5], "roman": "Is setup se | *Claude Desktop* | *free* mein chalta hai."},
+    {"at": [10.6, 13.7], "roman": "Har mahine | *1 million tokens*, | na *card*, na *subscription*."},
+    {"at": [13.9, 17.2], "roman": "Bas *key* daalo, | Claude Desktop kholo | aur *kaam shuru*."},
+    {"at": [17.3, 20.85], "roman": "*Reel* banao, | *website* banao, | *code* likhwao jo chaho."},
+    {"at": [20.9, 22.4], "roman": "Link aur *setup guide* chahiye?"},
+    {"at": [22.42, 23.6], "roman": "Comment karo *CLAUDE*."},
+    {"at": [23.62, 24.9], "roman": "Link *bio* mein milega."},
+    {"at": [24.92, 27.3], "roman": "Aur yaad rahe, | ye bilkul *free* hai."},
+    {"at": [27.32, 30.9], "roman": "Aise *tools* roz chahiye, | to *follow* kar lo."}
+  ],
+  "scenes": [
+    {"start": 0.0, "kind": "bill"},
+    {"start": 2.45, "kind": "wallbuild", "tr": "zoom"},
+    {"start": 6.65, "kind": "pricey", "tr": "flash"},
+    {"start": 8.3, "kind": "desktop", "tr": "whip"},
+    {"start": 10.6, "kind": "tokens", "tr": "zoom"},
+    {"start": 13.85, "kind": "apikey", "tr": "push"},
+    {"start": 17.25, "kind": "build3", "tr": "whip"},
+    {"start": 20.9, "kind": "ctaword", "tr": "zoom"},
+    {"start": 24.92, "kind": "freeend", "tr": "push"}
+  ]
+}

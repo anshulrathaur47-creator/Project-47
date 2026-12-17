@@ -1,0 +1,25 @@
+{
+  "title": "Claude for Open Source Reel",
+  "duration": 36.46,
+  "fps": 24,
+  "cues": {
+    "lid-pop": 1.56,
+    "free": 2.7,
+    "bars": 4.19,
+    "bar-grow": 4.9,
+    "limit-gone": 7.7,
+    "program": 8.5,
+    "open-source": 10.27,
+    "form": 13.82,
+    "price": 15.4,
+    "six-months": 17.91,
+    "zero": 20.99,
+    "steps": 22.19,
+    "climb": 24.52,
+    "guide": 26.9,
+    "comment": 29.52,
+    "dm": 30.67,
+    "follow": 32.48,
+    "end": 36.46
+  }
+}

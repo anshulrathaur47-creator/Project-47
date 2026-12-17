@@ -1,0 +1,13 @@
+{
+ "year_old": 2026,
+ "year_new": 2027,
+ "lines": ["Lagta hai 2026 mein", "maine kuch khaas", "kiya hi nahi..."],
+ "handle": "@anshul_rathaur47",
+ "cta": "Apna 2026 dikhao - Use template",
+ "music": {"src": "~/.claude/workspace/assets/music/generated/masti-upbeat-120bpm.mp3", "start": 0.49, "bpm": 120},
+ "opener": {"placeholder": true},
+ "months": [{"placeholder": true}, {"placeholder": true}, {"placeholder": true}, {"placeholder": true},
+            {"placeholder": true}, {"placeholder": true}, {"placeholder": true}, {"placeholder": true},
+            {"placeholder": true}, {"placeholder": true}, {"placeholder": true}, {"placeholder": true}],
+ "out": "exports/{date}_2027-template_v1.mp4"
+}

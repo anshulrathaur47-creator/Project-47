@@ -1,0 +1,57 @@
+============================================================
+JAGO GRAHAK JAGO REEL MAKING CHALLENGE 2026 (MyGov)
+Topic: Dark Patterns + National Consumer Helpline (1915) + e-Jagriti
+Duration: ~29.3 seconds (Strict limit: 15–30 seconds)
+Format: MP4 | Resolution: 1080 x 1920 (HD Vertical)
+Deadline: 6 December 2026, 11:45 PM IST
+Submission Link: https://www.mygov.in/task/jago-grahak-jago-reel-making-challenge-2026
+============================================================
+
+1. SPOKEN SCRIPT (HINGLISH)
+---------------------------
+[APP - Urgent, sneaky, fast-paced voice]
+Jaldi karo! Sirf 2 minute bache hain! Aakhiri 1 seat left hai! Aur checkout par chupke se... ₹199 extra fee add!
+
+[NARRATOR - Sharp interruption, confident & energetic]
+Ruko! Ye koi offer nahi, ise kehte hain Dark Pattern! Fake countdown timer, chhipe hue charges, aur bina pooche cart mein extra item jodna — Bharat mein ye gair-kanooni hai. Agli baar koi app ya website aisi chalaki kare, toh screenshot lo, National Consumer Helpline 1915 par call karo, ya e-Jagriti par online complaint file karo. Jaldi mein mat phanso — Jago Grahak Jago!
+
+
+2. SPOKEN SCRIPT (HINDI / DEVANAGARI - EXACT VOICEOVER)
+-------------------------------------------------------
+App:
+जल्दी करो! सिर्फ़ दो मिनट बचे हैं! आख़िरी एक सीट लेफ़्ट है! और चेकआउट पर चुपके से... एक सौ निन्यानवे रुपये एक्स्ट्रा फ़ीस ऐड!
+
+Narrator:
+रुको! ये कोई ऑफ़र नहीं, इसे कहते हैं डार्क पैटर्न! फ़ेक काउंटडाउन टाइमर, छिपे हुए चार्जेस, और बिना पूछे कार्ट में एक्स्ट्रा आइटम जोड़ना, भारत में ये ग़ैर-क़ानूनी है। अगली बार कोई ऐप या वेबसाइट ऐसी चालाकी करे, तो स्क्रीनशॉट लो, नेशनल कंज्यूमर हेल्पलाइन एक नौ एक पाँच पर कॉल करो, या ई-जागृति पर ऑनलाइन कंप्लेंट फ़ाइल करो। जल्दी में मत फँसो — जागो ग्राहक जागो!
+
+
+3. SHOT-BY-SHOT VISUAL, ON-SCREEN TEXT & SFX GUIDE
+--------------------------------------------------
+0:00 - 0:08 | THE TRAP (App Voice)
+- Visual: Phone scroll karte hue urgent/panicked expression; fast zoom cuts.
+- On-Screen Text Pop-ups: "01:59 LEFT!", "ONLY 1 SEAT LEFT!", "+₹199 Hidden Fee"
+- SFX: Fast ticking clock / notification pops.
+
+0:08 - 0:19 | THE EXPOSE (Narrator)
+- Visual: Record-scratch pause; camera ki taraf "Stop" hand gesture + sharp zoom-in.
+- On-Screen Text: "DARK PATTERN", "FAKE TIMER", "HIDDEN FEES", "BASKET SNEAKING" -> Red Stamp: "ILLEGAL"
+- SFX: Record scratch / whoosh at 0:08 + stamp thud.
+
+0:19 - 0:27 | ACTIONABLE SOLUTION (Narrator)
+- Visual: Phone par screenshot click animation -> clean bold graphics.
+- On-Screen Text: "1. Take Screenshot" | "2. Call 1915 (National Consumer Helpline)" | "3. File on e-Jagriti"
+- SFX: Camera shutter click + crisp pop.
+
+0:27 - 0:29.3 | SIGN-OFF (Narrator)
+- Visual: Confident smile + clean end slate.
+- On-Screen Text: "JAGO GRAHAK JAGO"
+
+
+4. EXPORT & SUBMISSION CHECKLIST
+--------------------------------
+[ ] Resolution: 1080 x 1920 pixels (9:16 vertical)
+[ ] File format: .mp4
+[ ] Final video length: Strictly <= 30.0 seconds (target 29.3–29.8 sec)
+[ ] Audio: Copyright-free BGM (low volume under voiceover)
+[ ] Captions: Bold, readable word-by-word captions
+[ ] Submit on MyGov before 6 Dec 2026, 11:45 PM IST

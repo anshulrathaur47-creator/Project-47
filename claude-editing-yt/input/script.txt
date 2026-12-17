@@ -1,0 +1,156 @@
+YOUTUBE VIDEO SCRIPT (10 MIN)
+Title: Claude se Video Editing Kaise Kare (2026 Complete A-to-Z Guide)
+Language: Hindi / Hinglish
+
+======================================================================
+00:00 - 00:50 | HOOK AUR INTRO
+======================================================================
+[VISUAL] Split screen: Left side par Premiere Pro ki complex, messy timeline (frustrated face), Right side par Claude Code terminal mein ek prompt likhte hi clean edited video play hoti hui.
+[SFX] Whoosh + subtle riser.
+
+VOICEOVER:
+Kya aap bhi aaj bhi Premiere Pro, After Effects ya DaVinci Resolve ki timeline par ghanto baithkar cuts lagate ho, silence hatate ho aur ek-ek caption type karte ho? Bhai, ab wo zamana badalne wala hai. Aaj ki tareekh mein aap sirf text likhkar Claude AI se apni poori video edit karwa sakte ho. Ji haan — raw footage se silence aur galat takes hatana, word-by-word viral captions lagana, smooth zoom effects daalna, animated title cards banana aur yahan tak ki final MP4 video export karna, ye sab kuch Claude kar sakta hai.
+
+Toh hello dosto, swagat hai aapka aaj ke is complete A-to-Z guide mein. Is 10 minute ki video mein main aapko upar-upar se nahi, balki har ek chhoti-badi detail ke saath bataunga ki 2026 mein Claude se video editing kaise karni hai. Poora setup, kaun se tools aur commands chahiye, exact prompts kya likhne hain, sound design kaise hoga, aur wo kaun si galtiyan hain jinse aapko bachna hai — sab kuch step-by-step cover karenge. Toh chaliye bina time waste kiye seedha shuru karte hain.
+
+======================================================================
+00:50 - 02:10 | CLAUDE VIDEO EDITING KE 4 REAL TARIKE
+======================================================================
+[VISUAL] 4 clean animated cards screen par ek-ek karke pop hon:
+1. Claude Code + FFmpeg / video-use
+2. Claude Code + Remotion
+3. Premiere Pro / MCP Plugins
+4. Claude Motion
+[SFX] Soft pop on each card.
+
+VOICEOVER:
+Sabse pehle ek bahut zaroori baat samajh lo. Bahut saare log sochte hain ki Claude chat mein video upload karo aur wo edit karke de dega. Nahi bhai, aise nahi hota. Aaj ki tareekh mein Claude se video editing karne ke 4 asli aur practical tarike hain:
+
+Pehla tarika hai Claude Code ke saath FFmpeg aur video-use jaise open-source tools. Isme aap apni raw video ek folder mein daalte ho, Claude ko batate ho ki kya kaatna hai, kya jodna hai, aur wo khud commands chalakar clean MP4 bana deta hai.
+
+Doosra aur sabse powerful tarika hai Claude Code ke saath Remotion. Remotion ek React-based framework hai jo code se video banata hai. Isse aap After Effects jaise motion graphics, lower thirds, viral captions aur B-roll overlays banwa sakte ho — aur iske liye aapko coding aane ki bilkul zaroorat nahi hai.
+
+Teesra tarika hai direct editing software integration — jaise Premiere Pro ke liye AutoEdit Creator Mode plugin, ya ChatCut aur MCP connectors. Isme Claude seedhe aapki timeline ke andar baithkar transcript padhta hai aur rough cut bana deta hai.
+
+Aur chautha tarika hai Claude Motion, jo Claude ka built-in feature hai. Ye real camera footage edit nahi karta, balki aapke text, charts aur images se short animated explainer video banakar MP4 mein export kar deta hai.
+
+Is video mein hum jis workflow ko poora step-by-step seekhenge, wo hai Claude Code + FFmpeg + Remotion — kyunki ye sabse zyada control deta hai, YouTube long video aur Reels dono par kaam karta hai, aur ek baar setup ho gaya toh aapki editing speed 5x badh jayegi.
+
+======================================================================
+02:10 - 03:45 | PREREQUISITES AUR COMPLETE STEP-BY-STEP SETUP
+======================================================================
+[VISUAL] Screen recording: Node.js website, terminal commands type hote hue, aur Remotion Studio browser mein khulta hua.
+[ON-SCREEN COMMANDS]
+- Windows FFmpeg: winget install Gyan.FFmpeg
+- Mac FFmpeg: brew install ffmpeg
+- Claude Code: npm install -g @anthropic-ai/claude-code
+- Project Create: npx create-video --yes --blank my-video && cd my-video
+- Remotion Skills: npx remotion skills add
+- Live Preview: npm run dev
+
+VOICEOVER:
+Toh chaliye ab aate hain complete setup par. Aapko apne computer par kul 5 cheezein chahiye hongi:
+
+Number 1, Claude ka paid plan. Claude Code chalane ke liye aapke paas Claude Pro, Max ya API account hona zaroori hai — free plan par Claude Code nahi chalta.
+
+Number 2, Node.js. Aap nodejs.org par jakar iska latest LTS version download aur install kar lo.
+
+Number 3, FFmpeg. Yahi wo engine hai jo aapki video kaatne, jodne aur audio process karne ka saara bhaari kaam karta hai. Windows par aap terminal mein "winget install Gyan.FFmpeg" chala sakte ho, aur Mac par "brew install ffmpeg" se 1 minute mein ye install ho jata hai.
+
+Number 4, Local Whisper ya koi transcription tool. Isse Claude ko aapki video ke har ek shabd ka exact timestamp mil jata hai.
+
+Aur number 5, Claude Code. Apne terminal mein "npm install -g @anthropic-ai/claude-code" run karo, fir sirf "claude" likhkar Enter dabao aur apne account se login kar lo.
+
+Ab project kaise banana hai, dhyan se suno. Terminal mein ek khaali folder banao aur command chalao "npx create-video --yes --blank my-video". Isse aapka Remotion project ban jayega. Fir "cd my-video" karke us folder ke andar jao.
+
+Aur ab aata hai sabse important step jo zyada tar log miss kar dete hain — aapko Remotion ke official agent skills Claude Code mein add karne hain. Command hai "npx remotion skills add". Isse kya hota hai? Claude ko Remotion ke saare rules, animation math, captions aur rendering ke sahi tarike pehle se pata chal jate hain, toh wo andaza nahi lagata balki ekdam sateek code likhta hai. Iske baad ek terminal mein "npm run dev" chalao, jisse aapke browser mein Remotion Studio ka live preview khul jayega, aur doosre terminal mein "claude" start kar lo. Aapka poora AI editing studio ab ready hai.
+
+======================================================================
+03:45 - 05:30 | STEP 1: RAW FOOTAGE PREP, SILENCE & BAD TAKES CUTTING
+======================================================================
+[VISUAL] Raw video raw.mp4 ko public/ folder mein drag-drop karte hue dikhao. Audio waveform par red silence gaps highlight hote aur auto-trim hote hue.
+[SFX] Snip / cut sound effects.
+
+VOICEOVER:
+Ab setup ho gaya hai, toh chaliye asli editing shuru karte hain. Step 1 hai raw footage ki safai — yaani silence removal aur bad takes kaatna.
+
+Maan lo aapne 10 minute ki talking-head video shoot ki hai, jisme beech mein aap atak gaye ho, kai jagah 2-3 baar ek hi line repeat ki hai, aur kaafi dead air yaani sannata hai. Sabse pehle apni is raw file ko — maan lo iska naam raw.mp4 hai — project ke public folder ke andar copy kar do.
+
+Ab yahan ek bahut bada pro tip suno, jo aapko zyada tar tutorials mein koi nahi batayega. Agar aap Claude ko sirf transcript ke aadhar par video kaatne bologe, toh kai baar aakhiri shabd ka sound khatam hone se pehle hi clip kat jati hai, jisse audio bahut jerky aur ajeeb lagta hai. Iska solution ye hai ki aap Claude ko bolo ki wo transcript ke saath-saath FFmpeg se audio waveform bhi check kare. Jab transcript aur waveform dono match hote hain, toh cut ekdam natural jagah par lagta hai.
+
+Toh Claude Code mein aapko kuch aisa prompt dena hai — dhyan se sunna:
+
+[EXACT PROMPT 1]
+"public/ folder mein maujood raw.mp4 ko analyze karo. Pehle Whisper se word-level timestamps nikalo aur FFmpeg se audio waveform check karo. 0.4 second se lambi saari silence hata do. Jahan maine koi line repeat ki hai ya atak gaya hoon, wahan sirf aakhiri aur sabse clean take rakho. Har cut ke aage aur peeche 50 millisecond ka buffer aur smooth audio crossfade lagao taaki awaaz kate nahi. Aur final clean video ko public/clean.mp4 mein save kar do."
+
+Jaise hi aap ye prompt doge, Claude khud script likhega, audio transcribe karega, kharab takes ki list banayega aur FFmpeg chalakar aapki ekdam crisp rough cut video taiyaar kar dega. Aur haan, agar aap already Premiere Pro user ho aur terminal mein nahi jana chahte, toh aap AutoEdit Creator Mode plugin ya video-use tool ka istemal kar sakte ho. Premiere Pro mein Claude aapki timeline ke bad takes ko delete karne ke bajay disable kar deta hai, taaki aap baad mein ek-ek cut ko khud review karke wapas on ya off kar sako.
+
+======================================================================
+05:30 - 07:15 | STEP 2: MOTION GRAPHICS, CAPTIONS, ZOOMS & OVERLAYS
+======================================================================
+[VISUAL] Remotion Studio live preview showing word-by-word yellow highlighted captions, subtle 1.08x punch-in zoom, animated dark-theme chapter card, aur split-screen image overlay.
+[SFX] Subtle pop & slide sounds.
+
+VOICEOVER:
+Chaliye, ab aapki clean rough cut video taiyaar hai. Ab aata hai Step 2, jo aapki simple video ko ek high-retention, professional YouTube ya Instagram Reel edit mein badal dega — yaani motion graphics, dynamic captions, zooms aur B-roll overlays.
+
+Yahan par kaam aata hai Remotion. Iska concept bahut simple hai. Agar aapki video 30 FPS yaani 30 frame prati second ki hai, toh har 1 second ka matlab hai 30 frame. Remotion har frame ko ek design ki tarah render karta hai. Aapko iski math ya React code mein ulajhne ki zaroorat nahi hai, kyunki Remotion skills ki wajah se Claude ye saara calculation khud kar leta hai.
+
+Ab dekho aap Claude se ek hi prompt mein kya-kya banwa sakte ho:
+1. Word-by-word animated captions: Jaise aajkal bade creators ki video mein ek-ek shabd bolne ke saath yellow ya green color mein highlight hota hai aur halka bounce karta hai.
+2. Dynamic punch-in zoom: Har 4 se 5 second ya naye point par camera halka sa 1.08x zoom in aur zoom out ho, jisse viewer ka dhyan screen par bana rahe.
+3. Animated lower thirds aur chapter title cards: Jab bhi aapka naya topic shuru ho, screen par ek clean slide-in card aaye jis par chapter ka naam likha ho, ya neeche corner mein aapke channel ka naam aur Instagram handle animate hokar aaye.
+4. B-roll aur screen overlays: Agar aapne koi screen recording, photo ya B-roll clip public folder mein daali hai, toh aap Claude ko bol sakte ho ki jab main setup ke baare mein boloon, tab screen ke upar ye wala screenshot slide-in karke dikha do.
+
+Iske liye Claude Code mein aap ekdam clear prompt do:
+
+[EXACT PROMPT 2]
+"Ek nayi Remotion composition banao jiska resolution 1920x1080 aur frame rate 30 fps ho. Base video public/clean.mp4 rakho. Shuru ke 3 second mein ek modern dark-theme title card animate karo. Poori video mein center-bottom par bold Hinglish word-by-word captions lagao, jisme bola ja raha shabd bright yellow color mein highlight ho. Har 5 second par halka smooth zoom in aur zoom out effect daalo. Aur timestamp 1:10 par public/demo.png ko split screen mein 4 second ke liye dikhao."
+
+Claude kuch hi second mein poora code likh dega. Ab bas apne browser mein khule Remotion Studio par jao aur Play button dabao. Sabse mazedaar baat ye hai ki yahan aap live feedback de sakte ho. Maan lo aapko laga ki captions thode neeche ja rahe hain ya font chhota hai, toh aapko kuch code nahi chhoona — bas Claude ko bolo ki "captions ko 80 pixel upar shift karo, font size badhao aur background mein halka black shadow daal do". Claude turant update kar dega aur browser mein aapko live badlaav dikh jayega.
+
+======================================================================
+07:15 - 08:30 | STEP 3: AUDIO, SFX, MUSIC & CUSTOM EDITING SKILL
+======================================================================
+[VISUAL] public/audio/ folder dikhate hue (whoosh.mp3, pop.mp3, bgm.mp3), audio ducking meter (-22 dB), aur ek clean editing-skill.md file save hote hue.
+
+VOICEOVER:
+Ab visuals toh ekdam kamaal ke ho gaye, lekin bhai, ek baat hamesha yaad rakhna — video dekhne mein kitni bhi achhi ho, agar audio aur sound design feeka hai, toh wo professional nahi lagti. Toh ab aate hain Step 3 par, yaani sound effects, background music aur sabse bada game-changer: aapka apna custom Claude editing skill.
+
+Sound design ke liye aapke paas 2 badhiya option hain. Pehla, aap apne free sound effects jaise whoosh, pop, click aur ek non-copyright background music track public/audio folder mein rakh do. Aur doosra, aap Claude Code mein ElevenLabs ka MCP server connect kar sakte ho, jisse Claude zaroorat ke hisaab se naye sound effects aur music khud generate kar lega.
+
+Ab Claude ko bas itna bolo ki jahan bhi title card ya screenshot slide-in ho, wahan whoosh sound effect lagao, jahan highlighted text aaye wahan halka pop sound daalo, aur background music ko poori video mein lagao lekin meri awaaz ke muqable uska volume -22 dB par auto-duck kar do taaki meri awaaz ekdam clear sunai de.
+
+Aur ab suno is poori video ka sabse powerful hack. Kya aapko har nayi video mein ye saare prompts, fonts, colors aur volume settings baar-baar likhni padengi? Bilkul nahi. Aap Claude ko bolkar apna ek reusable editing skill banwa sakte ho.
+
+Iska matlab ye hai ki jab aapki pehli video ekdam perfect ban jaye, toh Claude se kaho ki "is poore editing style, mere brand colors, caption font, zoom speed, audio ducking aur cutting rules ko ek Markdown skill file mein save kar do". Ab agli baar jab aap koi nayi video shoot karoge, toh bas raw footage folder mein daalni hai aur Claude ko ek line likhni hai ki "mere custom editing skill ka use karke is video ka final edit taiyaar kar do". Socho bhai, jo kaam pehle 5 se 6 ghante leta tha, wo ab ek repeatable system ban gaya hai.
+
+======================================================================
+08:30 - 09:25 | STEP 4: FINAL RENDER, EXPORT & 4 COMMON MISTAKES
+======================================================================
+[VISUAL] Terminal render progress bar (npx remotion render MainVideo out/final.mp4), fir 4 clean warning icons ke saath key takeaways.
+
+VOICEOVER:
+Ab aate hain Step 4 par, yaani final video render aur export karna. Jab Remotion Studio mein sab kuch perfect dikhne lage, toh terminal mein bas command chalao "npx remotion render MainVideo out/final.mp4", ya fir seedha Claude ko bol do ki "high quality 1080p MP4 render kar do". Kuch hi der mein aapki poori edited video out folder mein taiyaar mil jayegi.
+
+Lekin video khatam karne se pehle, ek bahut zaroori reality check aur 4 common mistakes jaan lo, taaki aapka time aur mehnat dono bachein:
+
+Mistake 1 - Seedha 4K ya bahut lambi video local laptop par render karna:
+Remotion har frame ko headless Chrome browser mein screenshot karke video banata hai. Toh 30 second ki video mein 900 frames hote hain, aur 10 minute ki video mein 18,000 frames. Agar laptop ka CPU aur RAM kam hai, toh pehle chhota hissa ya 1080p test render karo, aur bade projects ke liye aap Remotion Lambda yaani cloud rendering use kar sakte ho.
+
+Mistake 2 - AI par aankh band karke bharosa karke seedha upload kar dena:
+Claude aapka 80 se 90% boring aur repetitive kaam khatam kar deta hai, lekin khaaskar Hinglish captions ki spelling aur comedy ya emotional timing ek baar khud zaroor check karo.
+
+Mistake 3 - Licensing ignore karna:
+Agar aap individual creator ho ya aapki company mein 3 ya usse kam log hain, toh Remotion bilkul free hai. Lekin agar aap kisi badi agency ya company ke liye client work kar rahe ho, toh unka company license zaroor check kar lena.
+
+Mistake 4 - Har tarah ki video mein AI ghusana:
+Talking-head YouTube video, tech tutorials, podcast clips, Shorts aur Reels ke liye Claude ka ye workflow unbeatable hai. Lekin agar aap koi cinematic travel film ya heavy multi-cam documentary edit kar rahe ho, toh wahan Premiere Pro ya DaVinci Resolve ke saath hybrid tarika hi sabse best rehta hai.
+
+======================================================================
+09:25 - 10:00 | OUTRO & CALL TO ACTION
+======================================================================
+[VISUAL] Creator full-screen talking head + pinned comment graphic "CLAUDE EDIT" + Subscribe animation.
+
+VOICEOVER:
+Toh dosto, ye tha Claude se video editing karne ka complete A-to-Z practical guide. Agar aap chahte ho ki main is video mein istemal hue saare exact prompts, terminal commands aur ek ready-to-use Claude editing skill template aapko free mein doon, toh neeche comment box mein "CLAUDE EDIT" likh do. Video se kuch naya seekha ho toh video ko like kar dena, channel ko subscribe kar lo kyunki aise hi practical AI workflows yahan lagatar aate rehte hain. Main milta hoon aapse agli video mein, tab tak ke liye — keep creating, keep growing!

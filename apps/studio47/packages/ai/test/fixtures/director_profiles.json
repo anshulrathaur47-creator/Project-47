@@ -1,0 +1,23 @@
+[
+  { "name": "talking head (Hinglish, 45 s, face on camera)", "expect": "retention-edit", "expectCaption": "halo-cut",
+    "profile": { "duration": 45, "aspect": 0.5625, "videoCount": 1, "hasAudio": true, "words": 120, "speechRatio": 0.82, "lang": "hinglish", "faceRatio": 0.93, "faceSize": 0.3 } },
+  { "name": "talking head, short hook (12 s)", "expect": "hook-lab",
+    "profile": { "duration": 12, "aspect": 0.5625, "videoCount": 1, "hasAudio": true, "words": 34, "speechRatio": 0.9, "lang": "en", "faceRatio": 0.88 } },
+  { "name": "long podcast, 16:9 → clip-miner + reframe suggested", "expect": "retention-edit", "expectTools": ["clip-miner", "reframe"],
+    "profile": { "duration": 900, "aspect": 1.7778, "videoCount": 1, "hasAudio": true, "words": 2400, "speechRatio": 0.85, "lang": "hi", "faceRatio": 0.7 } },
+  { "name": "song + lyrics, no footage (house lyric reel)", "expect": "lyric-story", "expectCaption": "lyric-devanagari",
+    "profile": { "duration": 30, "hasAudio": true, "words": 4, "speechRatio": 0.05, "bpm": 92, "hasLyrics": true, "text": "tauba tauba dil" } },
+  { "name": "song + one cover image", "expect": "spotify-lyrics",
+    "profile": { "duration": 30, "imageCount": 1, "hasAudio": true, "bpm": 104, "hasLyrics": true } },
+  { "name": "bhajan audio", "expect": "devotional",
+    "profile": { "duration": 40, "hasAudio": true, "bpm": 76, "hasLyrics": true, "text": "जय श्री राम भजन" } },
+  { "name": "screen recording with voice-over", "expect": "explainer-panel",
+    "profile": { "duration": 60, "aspect": 0.4615, "videoCount": 1, "hasAudio": true, "words": 150, "speechRatio": 0.7, "lang": "hinglish", "faceRatio": 0.0, "screenScore": 0.86 } },
+  { "name": "beat footage, 124 BPM", "expect": "beat-montage",
+    "profile": { "duration": 25, "aspect": 0.5625, "videoCount": 8, "hasAudio": true, "bpm": 124, "cutsPerMin": 40 } },
+  { "name": "slow 16:9 trip footage", "expect": "travel-cinematic",
+    "profile": { "duration": 40, "aspect": 1.7778, "videoCount": 5, "hasAudio": true, "bpm": 88, "cutsPerMin": 8, "text": "manali trip" } },
+  { "name": "voice-over on b-roll (no face)", "expect": "story-cards",
+    "profile": { "duration": 50, "aspect": 0.5625, "videoCount": 6, "hasAudio": true, "words": 130, "speechRatio": 0.8, "lang": "hi", "faceRatio": 0.05 } },
+  { "name": "nothing", "expect": "kinetic-type", "profile": { "duration": 0 } }
+]

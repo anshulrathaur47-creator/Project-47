@@ -1,0 +1,175 @@
+{
+ "duration": 86.0,
+ "handle": "Fact by Anshul  \u2022  @anshul_rathaur47",
+ "unit": "%",
+ "label": "AABADI GAREEBI MEIN",
+ "hook": {
+  "state": "Bihar",
+  "tQ": 2.0,
+  "q": [
+   "SABSE GAREEB DISTRICT",
+   "BIHAR MEIN?"
+  ],
+  "tX": 3.84,
+  "x": "GALAT!"
+ },
+ "intro": {
+  "host": "host",
+  "tHost": 4.49,
+  "brand": [
+   "FACT",
+   "BY ANSHUL"
+  ],
+  "tSource": 6.4,
+  "source": [
+   "SOURCE: NITI AAYOG",
+   "National Multidimensional Poverty Index"
+  ],
+  "tTitle": 11.0,
+  "title": [
+   "TOP 10",
+   "SABSE GAREEB",
+   "DISTRICTS"
+  ],
+  "tEnd": 14.85
+ },
+ "ranks": [
+  {
+   "n": 10,
+   "district": "East Jaintia Hills",
+   "state": "Meghalaya",
+   "tCard": 15.05,
+   "tState": 16.2,
+   "tName": 16.86,
+   "tNum": 18.55,
+   "tLock": 19.8,
+   "value": 43.79,
+   "dec": 2
+  },
+  {
+   "n": 9,
+   "district": "Malkangiri",
+   "state": "Odisha",
+   "tCard": 21.62,
+   "tState": 22.25,
+   "tName": 23.12,
+   "tNum": 24.72,
+   "tLock": 25.62,
+   "value": 45.01,
+   "dec": 2
+  },
+  {
+   "n": 8,
+   "district": "Jhabua",
+   "state": "Madhya Pradesh",
+   "tCard": 27.37,
+   "tState": 28.42,
+   "tName": 29.16,
+   "tNum": 30.16,
+   "tLock": 31.42,
+   "value": 49.62,
+   "dec": 2
+  },
+  {
+   "n": 7,
+   "district": "Shravasti",
+   "state": "Uttar Pradesh",
+   "tCard": 34.12,
+   "tState": 35.08,
+   "tName": 35.82,
+   "tNum": 36.74,
+   "tLock": 37.78,
+   "value": 49.62,
+   "dec": 2,
+   "tag": "= JHABUA KE BARABAR",
+   "tTag": 38.3
+  },
+  {
+   "n": 6,
+   "district": "Bijapur",
+   "state": "Chhattisgarh",
+   "tCard": 39.9,
+   "tState": 40.8,
+   "tName": 41.54,
+   "tNum": 42.8,
+   "tLock": 44.02,
+   "value": 49.72,
+   "dec": 2
+  },
+  {
+   "n": 5,
+   "district": "Pakur",
+   "state": "Jharkhand",
+   "tCard": 45.9,
+   "tState": 46.9,
+   "tName": 47.46,
+   "tNum": 48.6,
+   "tLock": 49.84,
+   "value": 49.87,
+   "dec": 2
+  },
+  {
+   "n": 4,
+   "district": "Araria",
+   "state": "Bihar",
+   "tCard": 52.47,
+   "tState": 53.3,
+   "tName": 53.74,
+   "tNum": 54.78,
+   "tLock": 56.36,
+   "value": 52.07,
+   "dec": 2
+  },
+  {
+   "n": 3,
+   "district": "West Jaintia Hills",
+   "state": "Meghalaya",
+   "tCard": 57.9,
+   "tState": 58.88,
+   "tName": 59.42,
+   "tNum": 61.16,
+   "tLock": 62.44,
+   "value": 52.08,
+   "dec": 2
+  },
+  {
+   "n": 2,
+   "district": "West Khasi Hills",
+   "state": "Meghalaya",
+   "tCard": 64.55,
+   "tState": 65.34,
+   "tName": 66.42,
+   "tNum": 67.98,
+   "tLock": 69.28,
+   "value": 52.48,
+   "dec": 2,
+   "tag": "PHIR SE MEGHALAYA!",
+   "tTag": 65.4
+  },
+  {
+   "n": 1,
+   "district": "Bahraich",
+   "state": "Uttar Pradesh",
+   "tCard": 70.75,
+   "tState": 72.02,
+   "tName": 73.02,
+   "tNum": 74.5,
+   "tLock": 75.82,
+   "value": 54.44,
+   "dec": 2,
+   "tag": "SABSE GAREEB DISTRICT",
+   "tTag": 76.3,
+   "winner": true
+  }
+ ],
+ "outro": {
+  "t": 78.65,
+  "tGlow": 79.88,
+  "tCount": 82.3,
+  "value": 13.5,
+  "big": "CRORE+",
+  "label": "LOG GAREEBI SE BAHAR NIKLE",
+  "tEnd": 85.3,
+  "chip": "ACHHI KHABAR"
+ }
+}

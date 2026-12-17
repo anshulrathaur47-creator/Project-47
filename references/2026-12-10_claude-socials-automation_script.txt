@@ -1,0 +1,84 @@
+YOUTUBE VIDEO SCRIPT (5 MIN)
+Title: Claude Se Instagram, YouTube & All Socials Automate Kaise Kare (2026 Guide)
+Duration: ~4-5 minutes
+Language: Hindi / Hinglish
+
+======================================================================
+00:00 - 00:35 | HOOK & INTRO
+======================================================================
+[VISUAL] Creator frustrated hokar 5 alag tabs (YouTube Studio, Instagram, LinkedIn, X, Threads) par ek hi video upload aur copy-paste karta hua -> screen glitch -> single Claude window mein 1 prompt se sab platforms par green "SCHEDULED" pop-ups.
+[SFX] Keyboard smash -> whoosh + ding.
+
+VOICEOVER:
+Kya aap aaj bhi ek hi video banakar pehle YouTube par upload karte ho, fir Instagram kholkar caption aur hashtags paste karte ho, fir LinkedIn aur Twitter ke liye alag se post likhte ho? Bhai, ye copy-paste wala zamana ab khatam ho chuka hai. Aaj ki is 5 minute ki video mein main aapko step-by-step dikhaunga ki aap Claude AI se apna Instagram, YouTube aur baaki saare social media accounts ko ek saath automate kaise kar sakte ho - idea research se lekar caption likhne, schedule karne aur analytics padhne tak, sab kuch sirf ek prompt se. Toh chaliye shuru karte hain.
+
+======================================================================
+00:35 - 01:15 | COPY-PASTE KHATAM - MCP KYA HAI?
+======================================================================
+[VISUAL] Simple clean diagram animation: Claude AI <-> [MCP Connector Plug] <-> Instagram / YouTube / LinkedIn / X. Old way (Drafts only X) vs New way (Direct Upload + Schedule + Analytics TICK).
+[SFX] Plug-in click + pop.
+
+VOICEOVER:
+Sabse pehle ye samjho ki Claude seedhe aapke Instagram ya YouTube par post kaise kar pata hai. Iske peeche jo jaadu kaam karta hai, uska naam hai MCP yaani Model Context Protocol. Simple bhasha mein, MCP ek plug ya connector hai jo Claude ko aapke social media apps ke haath-pair de deta hai. Pehle aap Claude se sirf caption likhwate the aur fir khud 5 tabs kholkar post karte the. Ab MCP connector jodte hi Claude khud aapki video upload kar sakta hai, sahi time par schedule kar sakta hai, aur pichle hafte kaun si Reel sabse zyada chali, uska data bhi padh sakta hai.
+
+======================================================================
+01:15 - 02:35 | STEP 1: CLAUDE KO INSTA, YT & ALL SOCIALS SE CONNECT KARNA
+======================================================================
+[VISUAL] 3 crisp tool cards pop on screen, fir Claude Desktop/Web screen recording: Settings -> Customize -> Connectors -> Add Custom Connector + Official OAuth login window + Claude Code command overlay.
+[ON-SCREEN TEXT]
+- Free Start: Buffer MCP / Metricool MCP
+- All-in-One (12 Platforms + Comments/DMs): Blotato (mcp.blotato.com/mcp)
+- Open-Source (30+ Platforms): Postiz (mcp.postiz.com/mcp)
+- Claude Code CLI: claude mcp add ...
+
+VOICEOVER:
+Toh chaliye aate hain Step 1 par - Claude ko Instagram, YouTube aur baaki saare socials se connect kaise karna hai. Iske liye aapke paas 3 best option hain:
+
+Agar aapko bilkul free aur sabse aasaan shuruat karni hai, toh Buffer ya Metricool use karo. Dono ka free plan hai aur dono ka official Claude connector aata hai.
+
+Agar aap solo creator ho aur ek hi jagah se Instagram, YouTube, LinkedIn, Threads aur X - 12 platforms par posting, analytics aur yahan tak ki comments aur DMs bhi manage karna chahte ho, toh Blotato MCP best hai.
+
+Aur agar aap open-source lover ho ya 30 se zyada platforms automate karna chahte ho, toh Postiz MCP use karo, jise aap khud ke server par free mein host bhi kar sakte ho.
+
+Connect karna 2 minute ka kaam hai. Claude app ya Claude Desktop kholo, Settings mein Customize aur fir Connectors par jao, Add Custom Connector dabao, apne tool ka MCP URL paste karo aur apne Instagram Business ya YouTube account se official login karke permission de do. Aur agar aap Claude Code user ho, toh terminal mein sirf "claude mcp add" command chalakar ise jod sakte ho.
+
+======================================================================
+02:35 - 03:45 | STEP 2: 1-PROMPT MULTI-PLATFORM PUBLISHING & RESEARCH
+======================================================================
+[VISUAL] Claude chat mein exact prompt type hote hue -> live tool calls firing (upload_media, schedule_post for YT Shorts, IG Reels, LinkedIn) -> vidIQ MCP viral outlier table flash.
+
+VOICEOVER:
+Ab aate hain Step 2 par - asli one-prompt multi-platform automation workflow. Maan lo aapki nayi Reel ya Short video taiyaar hai. Ab aapko 5 jagah dimaag nahi lagana. Pehle Claude mein apna ek Brand Voice Skill save rakho jisme aapki tone, Hinglish style aur CTA fix ho.
+
+Fir Claude ko sirf ek prompt do:
+
+[EXACT PROMPT]
+"Mere folder se final.mp4 video lo. Ise kal subah 11 baje YouTube Shorts, Instagram Reels aur LinkedIn par schedule kar do. Lekin har platform ke liye alag text likho - YouTube ke liye high-CTR search title aur tags, Instagram ke liye hook wala Hinglish caption aur 5 niche hashtags, aur LinkedIn ke liye ek short professional takeaway post."
+
+Claude kuch hi second mein teenon platforms ke liye alag-alag optimized copy likhega, video upload karega aur teenon ko schedule kar dega. Itna hi nahi, agar aap vidIQ ka MCP connector bhi jod dete ho, toh har Monday subah Claude khud aapke niche ke viral outlier videos scan karke agle 7 din ke topics aur hooks bhi bana dega.
+
+======================================================================
+03:45 - 04:35 | STEP 3: FULL AUTOPILOT & 2 CRITICAL SAFETY RULES
+======================================================================
+[VISUAL] Claude Cowork Scheduled Tasks / n8n workflow diagram flash, fir 2 bold red/green warning cards:
+1. OFFICIAL OAUTH ONLY (NO PASSWORD BOTS)
+2. DRAFT / APPROVAL GATE FIRST
+[SFX] Alert chime + lock click.
+
+VOICEOVER:
+Ab aate hain Step 3 par - full autopilot aur 2 bahut zaroori safety rules. Agar aap chahte ho ki ye sab roz ya har hafte apne aap chale, toh aap Claude Cowork ke scheduled tasks ya n8n workflow ke saath ise jod sakte ho.
+
+Lekin 2 safety rules kabhi mat bhoolna:
+
+Number 1: Kabhi bhi kisi aise third-party tool ko apna Instagram username aur password mat dena jo bina official login ke bot chalata ho - isse aapka account suspend ho sakta hai. Hamesha Instagram Business ya Creator account ko official OAuth connector ke zariye hi jodo.
+
+Number 2: Seedha auto-publish karne ke bajay shuru mein Draft Mode ya Approval Gate rakho taaki post live hone se pehle aap 30 second mein khud ek baar check kar lo.
+
+======================================================================
+04:35 - 05:00 | OUTRO & CTA
+======================================================================
+[VISUAL] Creator full-screen talking head + timer graphic "15 HRS/WEEK -> 10 MINS" + pinned comment pop-up 'Comment "AUTOMATE"' + Subscribe animation.
+[SFX] Ding + swoosh out.
+
+VOICEOVER:
+Toh dosto, bas is 3-step setup se aap apna hafte ka 10 se 15 ghante ka social media kaam sirf 10 minute mein khatam kar sakte ho. Agar aapko in saare MCP connectors ke links aur mere exact automation prompts chahiye, toh neeche comment mein "AUTOMATE" likh do. Video pasand aayi ho toh like aur subscribe zaroor karna. Main milta hoon aapse agli video mein!

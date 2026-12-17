@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Studio47 test shell</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; background:#0b0614; color:#f3eefc; font:15px/1.45 system-ui,sans-serif; padding:16px; }
+  h1 { font-size:20px; margin:0 0 8px; background:linear-gradient(90deg,#8b5cf6,#ec4899); -webkit-background-clip:text; color:transparent; }
+  button { background:#2a1745; color:#fff; border:1px solid #6d3fd0; border-radius:10px; padding:10px 12px; margin:4px 4px 4px 0; font-size:14px; }
+  pre { background:#150c24; border-radius:10px; padding:10px; white-space:pre-wrap; word-break:break-word; max-height:45vh; overflow:auto; font-size:12px; }
+  progress { width:100%; height:10px; }
+  video { width:100%; max-height:30vh; background:#000; border-radius:10px; }
+</style>
+</head>
+<body>
+<h1>Studio47 test shell</h1>
+<p>Yeh placeholder page hai: asli UI baad mein <code>../web/dist</code> se aayega. Neeche ke buttons native plugins test karte hain.</p>
+<div>
+  <button id="b-env">WebView check</button>
+  <button id="b-status">Model status</button>
+  <button id="b-dl">Model download</button>
+  <button id="b-cancel">Cancel</button>
+  <button id="b-import">Model import (.tar.bz2)</button>
+  <button id="b-rm">Model hatao</button>
+</div>
+<div>
+  <button id="b-pick">Video/audio chuno</button>
+  <button id="b-asr">ASR chalao</button>
+  <button id="b-write">50 MB export likho</button>
+  <button id="b-gallery">Gallery mein save</button>
+  <button id="b-share">Share</button>
+  <button id="b-secret">Secret test</button>
+</div>
+<progress id="prog" max="1" value="0"></progress>
+<video id="vid" controls playsinline></video>
+<pre id="log"></pre>
+<script src="test-shell.js"></script>
+</body>
+</html>

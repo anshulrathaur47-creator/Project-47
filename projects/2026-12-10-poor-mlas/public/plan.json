@@ -1,0 +1,179 @@
+{
+ "duration": 104.6,
+ "handle": "Fact by Anshul  •  @anshul_rathaur47",
+ "unit": "",
+ "label": "KUL SAMPATTI",
+ "hook": {
+  "state": "West Bengal",
+  "tQ": 0.35,
+  "q": [
+   "EK VIDHAYAK KI",
+   "KUL SAMPATTI"
+  ],
+  "tX": 5.66,
+  "x": "SIRF ₹1,700"
+ },
+ "intro": {
+  "host": "host",
+  "tHost": 7.72,
+  "brand": [
+   "FACT",
+   "BY ANSHUL"
+  ],
+  "tSource": 9.88,
+  "source": [
+   "SOURCE: ADR REPORT",
+   "Chunaavi halafname (affidavits)"
+  ],
+  "tTitle": 13.36,
+  "title": [
+   "TOP 10",
+   "SABSE KAM",
+   "SAMPATTI WALE MLAs"
+  ],
+  "tEnd": 18.5
+ },
+ "ranks": [
+  {
+   "n": 10,
+   "name": "Ramvriksh Sada",
+   "party": "RJD",
+   "state": "Bihar",
+   "tCard": 18.66,
+   "tState": 19.82,
+   "tName": 21.28,
+   "tNum": 24.88,
+   "tLock": 25.98,
+   "value": 70000,
+   "dec": 0
+  },
+  {
+   "n": 9,
+   "name": "Nandita Debbarma",
+   "party": "TIPRA MOTHA",
+   "state": "Tripura",
+   "tCard": 26.28,
+   "tState": 27.72,
+   "tName": 29.5,
+   "tNum": 31.52,
+   "tLock": 32.62,
+   "value": 63000,
+   "dec": 0
+  },
+  {
+   "n": 8,
+   "name": "Chandana Bauri",
+   "party": "BJP",
+   "state": "West Bengal",
+   "tCard": 34.02,
+   "tState": 35.38,
+   "tName": 37.04,
+   "tNum": 38.6,
+   "tLock": 39.7,
+   "value": 62296,
+   "dec": 0
+  },
+  {
+   "n": 7,
+   "name": "Sanjali Murmu",
+   "party": "BJP",
+   "state": "Odisha",
+   "tCard": 41.94,
+   "tState": 43.42,
+   "tName": 44.86,
+   "tNum": 46.4,
+   "tLock": 47.5,
+   "value": 35076,
+   "dec": 0
+  },
+  {
+   "n": 6,
+   "name": "Anil Kumar Anil Pradhan",
+   "party": "SAMAJWADI PARTY",
+   "state": "Uttar Pradesh",
+   "tCard": 48.96,
+   "tState": 50.08,
+   "tName": 51.98,
+   "tNum": 54.54,
+   "tLock": 55.64,
+   "value": 30496,
+   "dec": 0
+  },
+  {
+   "n": 5,
+   "name": "Pundarikakshya Saha",
+   "party": "TMC",
+   "state": "West Bengal",
+   "tCard": 57.22,
+   "tState": 58.98,
+   "tName": 60.7,
+   "tNum": 62.3,
+   "tLock": 63.4,
+   "value": 30423,
+   "dec": 0,
+   "tag": "PHIR SE WEST BENGAL!",
+   "tTag": 59.3
+  },
+  {
+   "n": 4,
+   "name": "Mehraj Malik",
+   "party": "AAP",
+   "state": "Jammu and Kashmir",
+   "tCard": 64.76,
+   "tState": 66.08,
+   "tName": 67.74,
+   "tNum": 69.7,
+   "tLock": 70.8,
+   "value": 29070,
+   "dec": 0
+  },
+  {
+   "n": 3,
+   "name": "Narinder Kaur Bharaj",
+   "party": "AAP",
+   "state": "Punjab",
+   "tCard": 72.26,
+   "tState": 74.38,
+   "tName": 75.62,
+   "tNum": 78.14,
+   "tLock": 79.24,
+   "value": 24409,
+   "dec": 0
+  },
+  {
+   "n": 2,
+   "name": "Narinder Pal Singh Sawna",
+   "party": "AAP",
+   "state": "Punjab",
+   "tCard": 81.1,
+   "tState": 82.52,
+   "tName": 83.82,
+   "tNum": 86.5,
+   "tLock": 87.6,
+   "value": 18370,
+   "dec": 0,
+   "tag": "PUNJAB KE HI!",
+   "tTag": 82.7
+  },
+  {
+   "n": 1,
+   "name": "Nirmal Kumar Dhara",
+   "party": "BJP",
+   "state": "West Bengal",
+   "tCard": 88.82,
+   "tState": 90.98,
+   "tName": 92.64,
+   "tNum": 96.42,
+   "tLock": 97.52,
+   "value": 1700,
+   "dec": 0,
+   "tag": "SABSE KAM SAMPATTI",
+   "tTag": 97.6,
+   "winner": true
+  }
+ ],
+ "outro": {
+  "t": 98.6,
+  "tEnd": 104.0
+ }
+}

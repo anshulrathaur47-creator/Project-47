@@ -1,0 +1,37 @@
+{
+  "name": "2026-12-05_jago-grahak-dark-patterns_v1",
+  "handle": "",
+  "vo": "input/vo.wav",
+  "music": "music/jago_bed.mp3",
+  "musicVol": 0.15,
+  "duration": 29.8,
+  "lines": [
+    { "at": [0.0, 0.46], "roman": "*Jaldi* karo!", "ws": [0.0, 0.26] },
+    { "at": [0.58, 1.47], "roman": "Sirf *2 minute* bache hain!", "ws": [0.58, 0.78, 0.98, 1.18, 1.38] },
+    { "at": [1.73, 2.87], "roman": "Aakhiri *1 seat* left hai!", "ws": [1.73, 2.1, 2.34, 2.58, 2.8] },
+    { "at": [3.35, 4.7], "roman": "Aur checkout par | *chupke se...*", "ws": [3.35, 3.54, 3.96, 4.08, 4.42] },
+    { "at": [5.22, 7.48], "roman": "*₹199* extra fee *add!*", "ws": [5.22, 6.66, 6.98, 7.28] },
+    { "at": [8.07, 8.41], "roman": "*Ruko!*", "ws": [8.07] },
+    { "at": [8.74, 9.62], "roman": "Ye koi *offer* nahi,", "ws": [8.74, 8.84, 9.04, 9.38] },
+    { "at": [10.03, 11.42], "roman": "ise kehte hain | *Dark Pattern!*", "ws": [10.03, 10.22, 10.56, 10.76, 11.04] },
+    { "at": [11.82, 12.86], "roman": "*Fake countdown timer,*", "ws": [11.82, 12.14, 12.48] },
+    { "at": [13.08, 13.94], "roman": "*chhipe hue charges,*", "ws": [13.08, 13.32, 13.46] },
+    { "at": [14.12, 16.04], "roman": "aur bina pooche | cart mein *extra item* jodna,", "ws": [14.12, 14.24, 14.52, 14.78, 15.02, 15.2, 15.48, 15.7] },
+    { "at": [16.06, 17.64], "roman": "Bharat mein ye | *gair-kanooni* hai.", "ws": [16.06, 16.62, 16.8, 16.92, 17.52] },
+    { "at": [17.93, 20.25], "roman": "Agli baar koi app | ya website | aisi chalaki kare,", "ws": [17.93, 18.39, 18.57, 18.77, 19.03, 19.13, 19.49, 19.65, 20.03] },
+    { "at": [20.41, 21.11], "roman": "toh *screenshot* lo,", "ws": [20.41, 20.55, 21.01] },
+    { "at": [21.35, 24.15], "roman": "National Consumer Helpline | *1915* par *call* karo,", "ws": [21.35, 21.73, 22.15, 22.57, 23.5, 23.69, 23.93] },
+    { "at": [24.22, 26.51], "roman": "ya *e-Jagriti* par | online *complaint* | file karo.", "ws": [24.22, 24.53, 25.21, 25.37, 25.77, 26.11, 26.29] },
+    { "at": [26.9, 27.72], "roman": "Jaldi mein | *mat phanso!*", "ws": [26.9, 27.24, 27.36, 27.48] }
+  ],
+  "scenes": [
+    { "start": 0.0, "kind": "jtimer" },
+    { "start": 1.65, "kind": "jseat", "tr": "zoom" },
+    { "start": 3.25, "kind": "jcheckout", "tr": "whip" },
+    { "start": 7.8, "kind": "jstop", "tr": "flash", "trSfx": "scratch", "trVol": 0.6 },
+    { "start": 11.6, "kind": "jthree", "tr": "push" },
+    { "start": 17.85, "kind": "jshot", "tr": "whip" },
+    { "start": 21.25, "kind": "jsteps", "tr": "zoom" },
+    { "start": 26.75, "kind": "jend", "tr": "push" }
+  ]
+}

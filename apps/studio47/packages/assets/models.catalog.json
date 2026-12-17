@@ -1,0 +1,102 @@
+[
+  {
+    "id": "blaze_face_short_range",
+    "file": "blaze_face_short_range.tflite",
+    "url": "https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite",
+    "bytes": 229746,
+    "sha256": "b4578f35940bf5a1a655214a1cce5cab13eba73c1297cd78e1a04c2380b0152f",
+    "bundled": true,
+    "set": "core",
+    "purpose": "Face detection for auto-reframe and face-aware caption placement"
+  },
+  {
+    "id": "face_landmarker",
+    "file": "face_landmarker.task",
+    "url": "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/latest/face_landmarker.task",
+    "bytes": 3758596,
+    "sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff",
+    "bundled": true,
+    "set": "core",
+    "purpose": "Face mesh + blendshapes (expressions, eye/mouth anchors)"
+  },
+  {
+    "id": "pose_landmarker_lite",
+    "file": "pose_landmarker_lite.task",
+    "url": "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/latest/pose_landmarker_lite.task",
+    "bytes": 5777746,
+    "sha256": "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a",
+    "bundled": true,
+    "set": "core",
+    "purpose": "Body pose for reframing and motion-aware effects"
+  },
+  {
+    "id": "selfie_segmenter",
+    "file": "selfie_segmenter.tflite",
+    "url": "https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter/float16/latest/selfie_segmenter.tflite",
+    "bytes": 249537,
+    "sha256": "191ac9529ae506ee0beefa6b2c945a172dab9d07d1e802a290a4e4038226658b",
+    "bundled": true,
+    "set": "core",
+    "purpose": "Person matte (portrait) for behind-the-person text, glow cutout, background blur"
+  },
+  {
+    "id": "selfie_segmenter_landscape",
+    "file": "selfie_segmenter_landscape.tflite",
+    "url": "https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter_landscape/float16/latest/selfie_segmenter_landscape.tflite",
+    "bytes": 250177,
+    "sha256": "490e9ea734313e0de10fa0cd9e3c6133e36ea4db2b7a49bde9ef019f72796b8e",
+    "bundled": true,
+    "set": "core",
+    "purpose": "Person matte for landscape sources"
+  },
+  {
+    "id": "silero_vad",
+    "file": "silero_vad.onnx",
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/silero_vad.onnx",
+    "bytes": 643854,
+    "sha256": "9e2449e1087496d8d4caba907f23e0bd3f78d91fa552479bb9c23ac09cbb1fd6",
+    "bundled": true,
+    "set": "core",
+    "purpose": "Voice activity detection: silence cuts and sentence breaks for ASR"
+  },
+  {
+    "id": "efficientdet_lite0",
+    "file": "efficientdet_lite0.tflite",
+    "url": "https://storage.googleapis.com/mediapipe-models/object_detector/efficientdet_lite0/float16/latest/efficientdet_lite0.tflite",
+    "bytes": 7254339,
+    "sha256": "4b59100025bea1235a84c1038879a6cccc9f6c49f5e41144e91e74d99e780993",
+    "bundled": false,
+    "set": "all",
+    "purpose": "Object detection for smart reframe of non-person subjects"
+  },
+  {
+    "id": "magic_touch",
+    "file": "magic_touch.tflite",
+    "url": "https://storage.googleapis.com/mediapipe-models/interactive_segmenter/magic_touch/float32/latest/magic_touch.tflite",
+    "bytes": 6227884,
+    "sha256": "e24338a717c1b7ad8d159666677ef400babb7f33b8ad60c4d96db4ecf694cd25",
+    "bundled": false,
+    "set": "all",
+    "purpose": "Tap-to-select interactive segmentation"
+  },
+  {
+    "id": "selfie_multiclass_256x256",
+    "file": "selfie_multiclass_256x256.tflite",
+    "url": "https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_multiclass_256x256/float32/latest/selfie_multiclass_256x256.tflite",
+    "bytes": 16371837,
+    "sha256": "c6748b1253a99067ef71f7e26ca71096cd449baefa8f101900ea23016507e0e0",
+    "bundled": false,
+    "set": "all",
+    "purpose": "Multi-class matte (hair, skin, clothes) for desktop"
+  },
+  {
+    "id": "omnilingual_asr_300m_int8",
+    "file": "sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12.tar.bz2",
+    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12.tar.bz2",
+    "bytes": 292571207,
+    "sha256": "cdcd0559c7c73efed54209a926e321afc914d046c5fdbf3665f00dc78180e5ed",
+    "bundled": false,
+    "set": "asr",
+    "purpose": "Offline speech recognition (1600 languages incl. Hindi) for captions and lyric timing; downloaded on first use, extracted into app storage"
+  }
+]

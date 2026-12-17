@@ -1,0 +1,21 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2023", "DOM"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "allowImportingTsExtensions": true,
+    "types": ["node"],
+    "paths": {
+      "@s47/core": ["./../../packages/core/src/index.ts"],
+      "@s47/platform/ipc-contract": ["./../../packages/platform/src/ipc-contract.ts"]
+    }
+  },
+  "include": ["src", "../../packages/platform/src/ipc-contract.ts"]
+}

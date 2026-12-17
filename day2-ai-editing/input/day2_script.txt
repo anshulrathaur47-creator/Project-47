@@ -1,0 +1,58 @@
+YOUTUBE SHORTS / REELS SCRIPT - DAY 2 / 100
+Series: 100 Days of AI Video Editing
+Topic: Manual Editing vs AI Editing - 5 Ghante Ka Kaam 15 Minute Mein Kaise?
+Duration: ~50 seconds
+Language: Hindi / Hinglish
+
+======================================================================
+00:00 - 00:06 | HOOK
+======================================================================
+[VISUAL] Split screen: Left par red timer "5 HOURS (MANUAL)" aur Right par green timer "15 MINS (AI)". Top badge: "DAY 2 / 100".
+[SFX] Whoosh + clock tick.
+
+VOICEOVER:
+Day 2 of learning AI Video Editing. Bhai, 5 ghante ki manual editing banaam 15 minute ki AI editing. Aakhir itna bada farq aata kahan se hai?
+
+======================================================================
+00:06 - 00:18 | MANUAL EDITING BREAKDOWN
+======================================================================
+[VISUAL] Red checklist screen par ek-ek karke pop ho aur total timer 5:00 HOURS tak badhe:
+- 1 hr: Silence & bad takes cutting
+- 1 hr: Manual captions typing
+- 2 hrs: B-roll, zooms & motion graphics
+- 1 hr: Audio & SFX
+[SFX] Heavy thud on each item.
+
+VOICEOVER:
+Dhyan se dekho. Jab tum manually ek video edit karte ho, toh 1 ghanta jata hai silence aur galat takes kaatne mein, 1 ghanta ek-ek caption type karne mein, 2 ghante B-roll, zooms aur motion graphics lagane mein, aur 1 ghanta audio aur sound effects set karne mein. Total 5 ghante khatam.
+
+======================================================================
+00:18 - 00:36 | AI EDITING BREAKDOWN
+======================================================================
+[VISUAL] Green fast-paced checklist + quick screen flashes (waveform auto-cut, auto captions, Claude + Remotion preview). Timer hits 15 MINS:
+- 2 mins: Auto silence & bad takes cut
+- 3 mins: Studio audio + word-by-word captions
+- 5 mins: Claude + Remotion zooms, title cards & overlays
+- 5 mins: Human review & final polish
+[SFX] Crisp pop / chime on each item.
+
+VOICEOVER:
+Ab yahi kaam AI workflow mein dekho. 2 minute mein AI tumhare saare silence aur bad takes kaat deta hai. 3 minute mein audio studio quality aur word-by-word captions ready. 5 minute mein Claude aur Remotion zooms, title cards aur overlays laga dete hain. Aur aakhiri 5 minute tum sirf review aur final polish mein lagate ho. Total 15 minute.
+
+======================================================================
+00:36 - 00:46 | THE 80/20 RULE
+======================================================================
+[VISUAL] Clean pie-chart / bar graphic: "80% AI (Boring Work) + 20% YOU (Hook & Storytelling)".
+[ON-SCREEN TEXT] 80% AI + 20% HUMAN TOUCH
+
+VOICEOVER:
+Secret bahut simple hai. 80% boring aur repetitive kaam AI se karao, aur apna 20% creative dimaag hook aur storytelling par lagao.
+
+======================================================================
+00:46 - 00:54 | CTA
+======================================================================
+[VISUAL] Teaser text: "DAY 3: 5 FREE AI TOOLS" + floating "Comment DAY 2" + Follow/Subscribe button animation.
+[SFX] Ding + swoosh out.
+
+VOICEOVER:
+Kal Day 3 mein main tumhe 5 aise free AI tools bataunga jinse tum aaj hi start kar sakte ho. Toh abhi follow kar lo aur comment mein "DAY 2" likh do!

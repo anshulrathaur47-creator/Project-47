@@ -1,0 +1,13 @@
+# Toba Toba VO, 0-20 s. Devanagari lines (Whisper text, one per segment), then the matching script (Roman).
+इक वक ता जब हम सब बच्पन में तोबा तोबा को देखकर सरफ वहस देते देथे.
+पर क्या अपने कभी सुचा है की उस हसी के पीचे कितना गयरा दर चुपा था?
+हर सुभा वयंकर परी की दाध, कभी सब कि सामने थबबड, और कभी बेजदती.
+फिर भी तोबा तोबा बिना कुच कहे बस मुस्कुरा कर उसके पीचे चलता रेता.
+लोग उसे बेशरम
+
+# script
+Ek waqt tha jab hum sab bachpan mein Toba Toba ko dekh kar sirf hans dete the.
+Par kya aapne kabhi socha hai, ki us hansi ke peeche kitna gehra dard chhupa tha?
+Har subah Bhayankar Pari ki daant, kabhi sabke saamne thappad, aur kabhi beizzati.
+Phir bhi Toba Toba bina kuch kahe, bas muskurakar uske peeche chalta rehta.
+Log use besharam kehte, uska mazak udate, par usne kabhi palat kar jawab nahi diya.
