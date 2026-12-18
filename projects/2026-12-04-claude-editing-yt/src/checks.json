@@ -1,0 +1,762 @@
+[
+{
+"t": 5.42,
+"phrase": "cuts lagate",
+"what": "beat in HookSplit"
+},
+{
+"t": 6.32,
+"phrase": "silence hatate",
+"what": "beat in HookSplit"
+},
+{
+"t": 7.95,
+"phrase": "caption type",
+"what": "beat in HookSplit"
+},
+{
+"t": 10.68,
+"phrase": "zamana badalne",
+"what": "beat in HookSplit"
+},
+{
+"t": 12.2,
+"phrase": "Aaj ki tareekh mein aap sirf",
+"what": "beat in HookSplit"
+},
+{
+"t": 13.2,
+"phrase": "sirf text likhkar",
+"what": "slam SIRF TEXT"
+},
+{
+"t": 14.19,
+"phrase": "Claude AI se apni",
+"what": "beat in HookSplit"
+},
+{
+"t": 17.08,
+"phrase": "Ji haan",
+"what": "cut → Capabilities"
+},
+{
+"t": 18.5,
+"phrase": "silence aur galat",
+"what": "beat in Capabilities"
+},
+{
+"t": 20.1,
+"phrase": "word-by-word viral",
+"what": "beat in Capabilities"
+},
+{
+"t": 22.08,
+"phrase": "smooth zoom",
+"what": "beat in Capabilities"
+},
+{
+"t": 23.48,
+"phrase": "animated title",
+"what": "beat in Capabilities"
+},
+{
+"t": 26.28,
+"phrase": "final MP4",
+"what": "beat in Capabilities"
+},
+{
+"t": 28.42,
+"phrase": "ye sab kuch Claude",
+"what": "beat in Capabilities"
+},
+{
+"t": 30.54,
+"phrase": "Toh hello dosto",
+"what": "cut → Title"
+},
+{
+"t": 31.58,
+"phrase": "swagat hai",
+"what": "beat in Title"
+},
+{
+"t": 34.3,
+"phrase": "Is 10 minute",
+"what": "cut → Agenda"
+},
+{
+"t": 43.6,
+"phrase": "Poora setup",
+"what": "beat in Agenda"
+},
+{
+"t": 44.57,
+"phrase": "kaun se tools",
+"what": "beat in Agenda"
+},
+{
+"t": 46.27,
+"phrase": "exact prompts",
+"what": "beat in Agenda"
+},
+{
+"t": 47.89,
+"phrase": "sound design",
+"what": "beat in Agenda"
+},
+{
+"t": 50.39,
+"phrase": "galtiyan",
+"what": "beat in Agenda"
+},
+{
+"t": 57.24,
+"phrase": "Sabse pehle ek bahut",
+"what": "cut → Chapter"
+},
+{
+"t": 59.62,
+"phrase": "Bahut saare log",
+"what": "cut → Myth"
+},
+{
+"t": 63.73,
+"phrase": "Nahi bhai",
+"what": "beat in Myth"
+},
+{
+"t": 65.72,
+"phrase": "Aaj ki tareekh mein Claude se video editing karne",
+"what": "cut → FourWays"
+},
+{
+"t": 70.68,
+"phrase": "Pehla tarika",
+"what": "cut → Way"
+},
+{
+"t": 76.6,
+"phrase": "raw video ek folder",
+"what": "beat in Way"
+},
+{
+"t": 81.61,
+"phrase": "khud commands chalakar",
+"what": "beat in Way"
+},
+{
+"t": 84.38,
+"phrase": "Doosra aur sabse powerful",
+"what": "cut → Way"
+},
+{
+"t": 88.74,
+"phrase": "Remotion ek",
+"what": "beat in Way"
+},
+{
+"t": 100.35,
+"phrase": "coding aane",
+"what": "beat in Way"
+},
+{
+"t": 100.35,
+"phrase": "coding aane",
+"what": "slam 0% CODING"
+},
+{
+"t": 102.968,
+"phrase": "Teesra tarika",
+"what": "cut → Way"
+},
+{
+"t": 107.27,
+"phrase": "AutoEdit",
+"what": "beat in Way"
+},
+{
+"t": 115.28,
+"phrase": "rough cut bana",
+"what": "beat in Way"
+},
+{
+"t": 116.69,
+"phrase": "Aur chautha tarika",
+"what": "cut → Way"
+},
+{
+"t": 123.23,
+"phrase": "text, charts",
+"what": "beat in Way"
+},
+{
+"t": 127.33,
+"phrase": "MP4 mein export",
+"what": "beat in Way"
+},
+{
+"t": 129.22,
+"phrase": "Is video mein hum jis workflow",
+"what": "cut → FourWays"
+},
+{
+"t": 132.1,
+"phrase": "wo hai Claude Code",
+"what": "beat in FourWays"
+},
+{
+"t": 135.4,
+"phrase": "kyunki ye sabse zyada",
+"what": "cut → Pipeline"
+},
+{
+"t": 135.94,
+"phrase": "sabse zyada control",
+"what": "beat in Pipeline"
+},
+{
+"t": 137.42,
+"phrase": "YouTube long video",
+"what": "beat in Pipeline"
+},
+{
+"t": 142.0,
+"phrase": "editing speed",
+"what": "beat in Pipeline"
+},
+{
+"t": 142.0,
+"phrase": "editing speed",
+"what": "slam 5X SPEED"
+},
+{
+"t": 144.62,
+"phrase": "Toh chaliye ab aate hain complete setup",
+"what": "cut → Chapter"
+},
+{
+"t": 147.0,
+"phrase": "Aapko apne computer par",
+"what": "cut → Checklist"
+},
+{
+"t": 150.05,
+"phrase": "Number 1",
+"what": "beat in Checklist"
+},
+{
+"t": 155.95,
+"phrase": "free plan par",
+"what": "slam FREE PLAN = NO"
+},
+{
+"t": 158.49,
+"phrase": "Number 2",
+"what": "beat in Checklist"
+},
+{
+"t": 165.42,
+"phrase": "Number 3",
+"what": "beat in Checklist"
+},
+{
+"t": 172.63,
+"phrase": "Windows par aap terminal",
+"what": "cut → Commands"
+},
+{
+"t": 173.79,
+"phrase": "winget install",
+"what": "beat in Commands"
+},
+{
+"t": 176.48,
+"phrase": "brew install",
+"what": "beat in Commands"
+},
+{
+"t": 179.83,
+"phrase": "Number 4, Local Whisper",
+"what": "cut → Checklist"
+},
+{
+"t": 186.98,
+"phrase": "Aur number 5",
+"what": "beat in Checklist"
+},
+{
+"t": 189.41,
+"phrase": "Apne terminal mein \"npm install",
+"what": "cut → Commands"
+},
+{
+"t": 190.62,
+"phrase": "npm install -g",
+"what": "beat in Commands"
+},
+{
+"t": 194.12,
+"phrase": "sirf claude likhkar",
+"what": "beat in Commands"
+},
+{
+"t": 197.28,
+"phrase": "Ab project kaise banana hai",
+"what": "cut → Commands"
+},
+{
+"t": 200.98,
+"phrase": "khaali folder banao",
+"what": "beat in Commands"
+},
+{
+"t": 202.68,
+"phrase": "npx create-video",
+"what": "beat in Commands"
+},
+{
+"t": 208.55,
+"phrase": "cd my-video",
+"what": "beat in Commands"
+},
+{
+"t": 211.02,
+"phrase": "Aur ab aata hai sabse important step",
+"what": "cut → Commands"
+},
+{
+"t": 219.09,
+"phrase": "Command hai",
+"what": "beat in Commands"
+},
+{
+"t": 229.72,
+"phrase": "andaza nahi",
+"what": "beat in Commands"
+},
+{
+"t": 233.01,
+"phrase": "Iske baad ek terminal mein",
+"what": "cut → Studio"
+},
+{
+"t": 239.44,
+"phrase": "doosre terminal mein",
+"what": "beat in Studio"
+},
+{
+"t": 242.6,
+"phrase": "AI editing studio",
+"what": "beat in Studio"
+},
+{
+"t": 244.1,
+"phrase": "Ab setup ho gaya hai",
+"what": "cut → Chapter"
+},
+{
+"t": 249.54,
+"phrase": "silence removal",
+"what": "beat in Chapter"
+},
+{
+"t": 250.82,
+"phrase": "bad takes",
+"what": "beat in Chapter"
+},
+{
+"t": 252.34,
+"phrase": "Maan lo aapne 10 minute",
+"what": "cut → Silence"
+},
+{
+"t": 255.56,
+"phrase": "atak gaye",
+"what": "beat in Silence"
+},
+{
+"t": 260.22,
+"phrase": "sannata hai",
+"what": "beat in Silence"
+},
+{
+"t": 267.56,
+"phrase": "Ab yahan ek bahut bada pro tip",
+"what": "cut → ProTip"
+},
+{
+"t": 268.24,
+"phrase": "bahut bada pro tip",
+"what": "slam PRO TIP"
+},
+{
+"t": 283.18,
+"phrase": "Iska solution",
+"what": "beat in ProTip"
+},
+{
+"t": 294.69,
+"phrase": "Toh Claude Code mein aapko",
+"what": "cut → Prompt"
+},
+{
+"t": 297.27,
+"phrase": "dhyan se sunna",
+"what": "slam EXACT PROMPT"
+},
+{
+"t": 298.53,
+"phrase": "public/ folder mein maujood",
+"what": "beat in Prompt"
+},
+{
+"t": 326.14,
+"phrase": "Jaise hi aap ye prompt",
+"what": "beat in Prompt"
+},
+{
+"t": 327.82,
+"phrase": "Claude khud script",
+"what": "beat in Prompt"
+},
+{
+"t": 336.66,
+"phrase": "Aur haan, agar aap already",
+"what": "cut → Disable"
+},
+{
+"t": 341.22,
+"phrase": "AutoEdit Creator Mode",
+"what": "beat in Disable"
+},
+{
+"t": 343.74,
+"phrase": "video-use tool",
+"what": "beat in Disable"
+},
+{
+"t": 348.39,
+"phrase": "delete karne ke bajay",
+"what": "beat in Disable"
+},
+{
+"t": 349.49,
+"phrase": "disable kar deta",
+"what": "beat in Disable"
+},
+{
+"t": 355.27,
+"phrase": "Chaliye, ab aapki clean rough cut",
+"what": "cut → Chapter"
+},
+{
+"t": 365.59,
+"phrase": "motion graphics",
+"what": "beat in Chapter"
+},
+{
+"t": 366.81,
+"phrase": "dynamic captions",
+"what": "beat in Chapter"
+},
+{
+"t": 368.21,
+"phrase": "zooms aur",
+"what": "beat in Chapter"
+},
+{
+"t": 368.97,
+"phrase": "B-roll overlays",
+"what": "beat in Chapter"
+},
+{
+"t": 370.29,
+"phrase": "Yahan par kaam aata hai Remotion",
+"what": "cut → Frames"
+},
+{
+"t": 380.69,
+"phrase": "Remotion har frame",
+"what": "beat in Frames"
+},
+{
+"t": 387.75,
+"phrase": "Remotion skills ki wajah",
+"what": "beat in Frames"
+},
+{
+"t": 391.87,
+"phrase": "Ab dekho aap Claude se",
+"what": "cut → Features"
+},
+{
+"t": 397.29,
+"phrase": "Word-by-word animated",
+"what": "beat in Features"
+},
+{
+"t": 408.07,
+"phrase": "Dynamic punch-in",
+"what": "beat in Features"
+},
+{
+"t": 419.65,
+"phrase": "Animated lower thirds",
+"what": "beat in Features"
+},
+{
+"t": 433.3,
+"phrase": "B-roll aur screen",
+"what": "beat in Features"
+},
+{
+"t": 445.95,
+"phrase": "Iske liye Claude Code mein aap",
+"what": "cut → Prompt"
+},
+{
+"t": 449.589,
+"phrase": "Ek nayi Remotion composition",
+"what": "beat in Prompt"
+},
+{
+"t": 480.0,
+"phrase": "Claude kuch hi second",
+"what": "beat in Prompt"
+},
+{
+"t": 480.0,
+"phrase": "Claude kuch hi second",
+"what": "beat in Prompt"
+},
+{
+"t": 482.46,
+"phrase": "Ab bas apne browser mein",
+"what": "cut → LiveTweak"
+},
+{
+"t": 488.43,
+"phrase": "live feedback",
+"what": "slam LIVE EDIT"
+},
+{
+"t": 495.78,
+"phrase": "captions ko 80 pixel",
+"what": "beat in LiveTweak"
+},
+{
+"t": 505.26,
+"phrase": "Ab visuals toh ekdam kamaal",
+"what": "cut → Compare"
+},
+{
+"t": 514.52,
+"phrase": "professional nahi lagti",
+"what": "beat in Compare"
+},
+{
+"t": 515.88,
+"phrase": "Toh ab aate hain Step 3",
+"what": "cut → Chapter"
+},
+{
+"t": 517.78,
+"phrase": "sound effects",
+"what": "beat in Chapter"
+},
+{
+"t": 518.7,
+"phrase": "background music",
+"what": "beat in Chapter"
+},
+{
+"t": 519.68,
+"phrase": "sabse bada game-changer",
+"what": "slam GAME CHANGER"
+},
+{
+"t": 522.1,
+"phrase": "custom Claude editing skill",
+"what": "beat in Chapter"
+},
+{
+"t": 524.237,
+"phrase": "Sound design ke liye aapke paas",
+"what": "cut → Sound"
+},
+{
+"t": 536.64,
+"phrase": "ElevenLabs",
+"what": "beat in Sound"
+},
+{
+"t": 543.81,
+"phrase": "Ab Claude ko bas itna",
+"what": "beat in Sound"
+},
+{
+"t": 559.74,
+"phrase": "auto-duck",
+"what": "beat in Sound"
+},
+{
+"t": 563.08,
+"phrase": "Aur ab suno is poori video",
+"what": "cut → Compare"
+},
+{
+"t": 572.46,
+"phrase": "Bilkul nahi",
+"what": "slam BILKUL NAHI"
+},
+{
+"t": 574.82,
+"phrase": "reusable editing skill",
+"what": "beat in Compare"
+},
+{
+"t": 577.17,
+"phrase": "Iska matlab ye hai ki jab",
+"what": "cut → Skill"
+},
+{
+"t": 588.05,
+"phrase": "Markdown skill file",
+"what": "beat in Skill"
+},
+{
+"t": 590.0,
+"phrase": "Ab agli baar",
+"what": "beat in Skill"
+},
+{
+"t": 605.32,
+"phrase": "Ab aate hain Step 4",
+"what": "cut → Chapter"
+},
+{
+"t": 609.65,
+"phrase": "Jab Remotion Studio mein sab kuch perfect",
+"what": "cut → Render"
+},
+{
+"t": 623.88,
+"phrase": "Kuch hi der mein",
+"what": "beat in Render"
+},
+{
+"t": 627.79,
+"phrase": "Lekin video khatam karne se pehle",
+"what": "cut → Chapter"
+},
+{
+"t": 632.69,
+"phrase": "4 common mistakes",
+"what": "beat in Chapter"
+},
+{
+"t": 637.06,
+"phrase": "Mistake 1",
+"what": "cut → Mistake"
+},
+{
+"t": 655.12,
+"phrase": "pehle chhota hissa",
+"what": "beat in Mistake"
+},
+{
+"t": 659.15,
+"phrase": "Remotion Lambda",
+"what": "beat in Mistake"
+},
+{
+"t": 662.21,
+"phrase": "Mistake 2",
+"what": "cut → Mistake"
+},
+{
+"t": 672.88,
+"phrase": "spelling",
+"what": "beat in Mistake"
+},
+{
+"t": 674.64,
+"phrase": "timing ek baar",
+"what": "beat in Mistake"
+},
+{
+"t": 677.18,
+"phrase": "Mistake 3",
+"what": "cut → Mistake"
+},
+{
+"t": 680.49,
+"phrase": "individual creator",
+"what": "beat in Mistake"
+},
+{
+"t": 686.27,
+"phrase": "badi agency",
+"what": "beat in Mistake"
+},
+{
+"t": 691.31,
+"phrase": "Mistake 4",
+"what": "cut → Mistake"
+},
+{
+"t": 694.89,
+"phrase": "Talking-head YouTube",
+"what": "beat in Mistake"
+},
+{
+"t": 702.13,
+"phrase": "cinematic travel",
+"what": "beat in Mistake"
+},
+{
+"t": 710.25,
+"phrase": "Toh dosto, ye tha",
+"what": "cut → Recap"
+},
+{
+"t": 717.97,
+"phrase": "exact prompts",
+"what": "beat in Recap"
+},
+{
+"t": 719.25,
+"phrase": "terminal commands",
+"what": "beat in Recap"
+},
+{
+"t": 721.91,
+"phrase": "skill template",
+"what": "beat in Recap"
+},
+{
+"t": 723.91,
+"phrase": "toh neeche comment box",
+"what": "cut → Outro"
+},
+{
+"t": 725.09,
+"phrase": "CLAUDE EDIT",
+"what": "beat in Outro"
+},
+{
+"t": 728.21,
+"phrase": "like kar dena",
+"what": "beat in Outro"
+},
+{
+"t": 729.43,
+"phrase": "subscribe kar lo",
+"what": "beat in Outro"
+},
+{
+"t": 729.43,
+"phrase": "subscribe kar lo",
+"what": "beat in Outro"
+}
+]

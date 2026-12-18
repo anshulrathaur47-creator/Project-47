@@ -1,0 +1,37 @@
+{
+ "name": "2026-12-09_day4-silence-removal_v1",
+ "handle": "@anshul_rathaur47",
+ "vo": "projects/2026-12-09-day4-silence-removal/vo.mp3",
+ "music": "music/upbeat.mp3",
+ "musicVol": 0.05,
+ "lines": [
+  {"at": [0.0, 1.9], "roman": "*Day 4* of learning | AI Video Editing"},
+  {"at": [1.9, 4.3], "roman": "Bhai, video editing ka | sabse *boring* kaam"},
+  {"at": [4.3, 6.4], "roman": "beech ke *sannaate* aur | *umm-uhh* kaatna"},
+  {"at": [6.4, 8.45], "roman": "Aaj ise *10 second* mein | khatam karte hain"},
+  {"at": [9.3, 11.9], "roman": "Reel mein *aadhe second* ka | bhi faaltu pause hai"},
+  {"at": [11.9, 13.4], "roman": "toh viewer turant | *swipe* kar deta hai"},
+  {"at": [13.66, 15.9], "roman": "Manually kaatne mein | *1 ghanta* lagta hai"},
+  {"at": [15.9, 17.35], "roman": "lekin AI se sirf | *1 click*"},
+  {"at": [17.4, 19.5], "roman": "Phone par ho, toh | *CapCut* mein video daalo"},
+  {"at": [19.5, 22.55], "roman": "*Text-Based Editing* par jao, | *Remove Filler Words* | on kar do"},
+  {"at": [22.6, 25.9], "roman": "Laptop par ho, toh | *Descript* mein | *Remove Word Gaps* dabao"},
+  {"at": [26.1, 29.6], "roman": "*100% free* open-source | chahiye, toh | *Auto-Editor* chalao"},
+  {"at": [29.7, 31.47], "roman": "2 second mein | poori timeline *clean*"},
+  {"at": [31.87, 33.3], "roman": "Ek *pro tip* | yaad rakhna"},
+  {"at": [33.4, 36.4], "roman": "Silence threshold | *0.3 second* aur"},
+  {"at": [36.4, 38.95], "roman": "*50 millisecond* ka padding, | warna shabd | *kat jayenge*"},
+  {"at": [39.76, 43.7], "roman": "Kal *Day 5* mein | bina *Premiere Pro* ke | *rough cut* banana seekhenge"},
+  {"at": [43.8, 44.6], "roman": "Abhi *follow* kar lo"},
+  {"at": [44.6, 47.1], "roman": "teenon tools ke link ke liye | comment mein | *DAY 4* likh do!"}
+ ],
+ "scenes": [
+  {"start": 0.0, "kind": "d4hook"},
+  {"start": 9.0, "kind": "d4why", "tr": "whip"},
+  {"start": 17.4, "kind": "d4capcut", "tr": "flash"},
+  {"start": 22.6, "kind": "d4descript", "tr": "push"},
+  {"start": 26.0, "kind": "d4auto", "tr": "zoom"},
+  {"start": 32.4, "kind": "d4tip", "tr": "flash"},
+  {"start": 39.3, "kind": "d4cta", "tr": "whip"}
+ ]
+}

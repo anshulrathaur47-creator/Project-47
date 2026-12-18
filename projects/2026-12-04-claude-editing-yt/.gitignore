@@ -1,0 +1,7 @@
+out/
+node_modules
+public/audio.mp3
+public/audio_raw.wav
+whisper.log
+fill.log
+vad.log

@@ -1,0 +1,73 @@
+YOUTUBE SHORTS / REELS SCRIPT - DAY 3 / 100
+Series: 100 Days of AI Video Editing
+Topic: 5 Free AI Editing Tools Jo Har Beginner Ke Phone/Laptop Mein Hone Chahiye
+Duration: ~60 seconds (tight edit ~57s)
+Language: Hindi / Hinglish
+
+======================================================================
+00:00 - 00:06 | HOOK
+======================================================================
+[VISUAL] Tight punch-in zoom on face, top badge: "DAY 3 / 100". Screen par bold text pop ho: "BUDGET = Rs. 0" + 5 blurred tool logos.
+[SFX] Boom + quick whoosh.
+
+VOICEOVER:
+Day 3 of learning AI Video Editing. Bhai, agar tumhara budget Rs. 0 hai, toh ye 5 free AI tools aaj hi apne phone ya laptop mein save kar lo.
+
+======================================================================
+00:06 - 00:17 | TOOL 1 - ADOBE PODCAST ENHANCE SPEECH
+======================================================================
+[VISUAL] Screen recording: podcast.adobe.com/enhance - noisy audio waveform toggle ON hote hi clean blue waveform ban jaye.
+[ON-SCREEN TEXT] 1. ADOBE PODCAST (FREE AUDIO MAGIC)
+[SFX] Pop.
+
+VOICEOVER:
+Number 1, Adobe Podcast Enhance Speech. Ye bilkul free website hai jo tumhari phone se record hui kharab aur shor wali audio ko 1 click mein studio mic jaisi bana deti hai.
+
+======================================================================
+00:17 - 00:26 | TOOL 2 - CAPCUT
+======================================================================
+[VISUAL] CapCut interface flash: Auto Captions generating + 1-click Background Removal demo.
+[ON-SCREEN TEXT] 2. CAPCUT (PHONE + PC)
+[SFX] Pop.
+
+VOICEOVER:
+Number 2, CapCut. Phone ho ya laptop, iske free version mein auto captions, background removal aur trending templates ek saath mil jate hain.
+
+======================================================================
+00:26 - 00:35 | TOOL 3 - DAVINCI RESOLVE
+======================================================================
+[VISUAL] DaVinci Resolve clean timeline + color wheels screen flash.
+[ON-SCREEN TEXT] 3. DAVINCI RESOLVE (ZERO WATERMARK)
+[SFX] Pop.
+
+VOICEOVER:
+Number 3, DaVinci Resolve. Ye duniya ka sabse powerful free editing software hai, bina kisi watermark ke. Pro-level cutting aur color grading ke liye best.
+
+======================================================================
+00:35 - 00:44 | TOOL 4 - OPUSCLIP
+======================================================================
+[VISUAL] YouTube link paste hote hi 5-6 viral vertical Shorts cards generate hote hue dikhao.
+[ON-SCREEN TEXT] 4. OPUSCLIP (LONG -> SHORTS)
+[SFX] Pop.
+
+VOICEOVER:
+Number 4, OpusClip. Iske free plan mein tum kisi bhi lambi video ka link daalo, aur ye khud uske best viral Shorts kaatkar de deta hai.
+
+======================================================================
+00:44 - 00:54 | TOOL 5 - FFMPEG + WHISPER
+======================================================================
+[VISUAL] Terminal screen flash with FFmpeg + Whisper logos + Claude logo glow.
+[ON-SCREEN TEXT] 5. FFMPEG + WHISPER (100% OPEN SOURCE)
+[SFX] Whoosh + subtle riser.
+
+VOICEOVER:
+Aur number 5, mera favorite - FFmpeg aur Whisper. 100% free aur open source. Aage jab hum Claude AI se video edit karenge, toh yahi dono tools asli magic karenge.
+
+======================================================================
+00:54 - 01:00 | CTA
+======================================================================
+[VISUAL] Teaser text: "DAY 4: 1-CLICK SILENCE REMOVAL" + floating 'Comment "DAY 3"' + Follow/Subscribe animation.
+[SFX] Ding + swoosh out.
+
+VOICEOVER:
+Kal Day 4 mein hum seekhenge ki 1 click mein apni poori video ki silence aur "umm-uhh" kaise hatani hai. Toh abhi follow kar lo aur in paanchon tools ki list ke liye comment mein "DAY 3" likh do!

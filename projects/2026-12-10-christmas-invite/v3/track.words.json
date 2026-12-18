@@ -1,0 +1,249 @@
+{
+ "language": "en",
+ "duration": 21.9545,
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 4.38,
+   "text": "Jingle bells, jingle bells, jingle all the way",
+   "words": [
+    {
+     "start": 0.0,
+     "end": 0.96,
+     "word": "Jingle"
+    },
+    {
+     "start": 0.96,
+     "end": 1.32,
+     "word": "bells,"
+    },
+    {
+     "start": 1.62,
+     "end": 1.86,
+     "word": "jingle"
+    },
+    {
+     "start": 1.86,
+     "end": 2.54,
+     "word": "bells,"
+    },
+    {
+     "start": 2.7,
+     "end": 2.96,
+     "word": "jingle"
+    },
+    {
+     "start": 2.96,
+     "end": 3.58,
+     "word": "all"
+    },
+    {
+     "start": 3.58,
+     "end": 3.78,
+     "word": "the"
+    },
+    {
+     "start": 3.78,
+     "end": 4.38,
+     "word": "way"
+    }
+   ]
+  },
+  {
+   "start": 4.38,
+   "end": 8.64,
+   "text": "Oh what fun it is to ride in a one horse open sleigh",
+   "words": [
+    {
+     "start": 4.38,
+     "end": 5.08,
+     "word": "Oh"
+    },
+    {
+     "start": 5.08,
+     "end": 5.34,
+     "word": "what"
+    },
+    {
+     "start": 5.34,
+     "end": 5.66,
+     "word": "fun"
+    },
+    {
+     "start": 5.66,
+     "end": 5.96,
+     "word": "it"
+    },
+    {
+     "start": 5.96,
+     "end": 6.18,
+     "word": "is"
+    },
+    {
+     "start": 6.18,
+     "end": 6.38,
+     "word": "to"
+    },
+    {
+     "start": 6.38,
+     "end": 6.72,
+     "word": "ride"
+    },
+    {
+     "start": 6.72,
+     "end": 6.92,
+     "word": "in"
+    },
+    {
+     "start": 6.92,
+     "end": 7.04,
+     "word": "a"
+    },
+    {
+     "start": 7.04,
+     "end": 7.26,
+     "word": "one"
+    },
+    {
+     "start": 7.26,
+     "end": 7.48,
+     "word": "horse"
+    },
+    {
+     "start": 7.48,
+     "end": 7.94,
+     "word": "open"
+    },
+    {
+     "start": 7.94,
+     "end": 8.64,
+     "word": "sleigh"
+    }
+   ]
+  },
+  {
+   "start": 8.64,
+   "end": 12.92,
+   "text": "Hey, jingle bells, jingle bells, jingle all the way",
+   "words": [
+    {
+     "start": 8.64,
+     "end": 8.88,
+     "word": "Hey,"
+    },
+    {
+     "start": 9.1,
+     "end": 9.5,
+     "word": "jingle"
+    },
+    {
+     "start": 9.5,
+     "end": 10.12,
+     "word": "bells,"
+    },
+    {
+     "start": 10.34,
+     "end": 10.58,
+     "word": "jingle"
+    },
+    {
+     "start": 10.58,
+     "end": 11.18,
+     "word": "bells,"
+    },
+    {
+     "start": 11.46,
+     "end": 11.7,
+     "word": "jingle"
+    },
+    {
+     "start": 11.7,
+     "end": 12.3,
+     "word": "all"
+    },
+    {
+     "start": 12.3,
+     "end": 12.46,
+     "word": "the"
+    },
+    {
+     "start": 12.46,
+     "end": 12.92,
+     "word": "way"
+    }
+   ]
+  },
+  {
+   "start": 13.5,
+   "end": 17.78,
+   "text": "Oh what fun it is to ride in a one horse open sleigh",
+   "words": [
+    {
+     "start": 13.5,
+     "end": 13.82,
+     "word": "Oh"
+    },
+    {
+     "start": 13.82,
+     "end": 14.06,
+     "word": "what"
+    },
+    {
+     "start": 14.06,
+     "end": 14.4,
+     "word": "fun"
+    },
+    {
+     "start": 14.4,
+     "end": 14.7,
+     "word": "it"
+    },
+    {
+     "start": 14.7,
+     "end": 14.92,
+     "word": "is"
+    },
+    {
+     "start": 14.92,
+     "end": 15.12,
+     "word": "to"
+    },
+    {
+     "start": 15.12,
+     "end": 15.46,
+     "word": "ride"
+    },
+    {
+     "start": 15.46,
+     "end": 15.64,
+     "word": "in"
+    },
+    {
+     "start": 15.64,
+     "end": 15.74,
+     "word": "a"
+    },
+    {
+     "start": 15.74,
+     "end": 15.94,
+     "word": "one"
+    },
+    {
+     "start": 15.94,
+     "end": 16.26,
+     "word": "horse"
+    },
+    {
+     "start": 16.26,
+     "end": 16.66,
+     "word": "open"
+    },
+    {
+     "start": 16.66,
+     "end": 17.78,
+     "word": "sleigh"
+    }
+   ]
+  }
+ ]
+}
